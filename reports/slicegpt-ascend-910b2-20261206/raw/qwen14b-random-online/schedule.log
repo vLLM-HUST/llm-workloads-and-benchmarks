@@ -1,0 +1,143 @@
+2026-11-26T08:44:15Z start random-online-dense-r1 kind=dense
+2026-11-26T08:51:04Z server ready: dense-r1
+--- dense-r1 (request-rate=1, official pinned) ---
+Successful requests:                     200
+Request throughput (req/s):              0.86
+Output token throughput (tok/s):         221.39
+Mean TTFT (ms):                          396.31
+Median TTFT (ms):                        350.23
+P99 TTFT (ms):                           2056.36
+Mean TPOT (ms):                          124.19
+Median TPOT (ms):                        124.24
+P99 TPOT (ms):                           126.99
+Mean ITL (ms):                           124.19
+--- dense-r1 (request-rate=inf, saturated) ---
+Successful requests:                     200
+Request throughput (req/s):              2.21
+Output token throughput (tok/s):         566.38
+Mean TTFT (ms):                          27277.86
+Median TTFT (ms):                        15202.33
+P99 TTFT (ms):                           57839.83
+Mean TPOT (ms):                          157.74
+Median TPOT (ms):                        163.31
+P99 TPOT (ms):                           224.77
+Mean ITL (ms):                           157.74
+2026-11-26T09:02:36Z start random-online-s2-both-r1 kind=sliced
+2026-11-26T09:11:22Z server ready: s2-both-r1
+--- s2-both-r1 (request-rate=1, official pinned) ---
+Successful requests:                     200
+Request throughput (req/s):              0.90
+Output token throughput (tok/s):         230.94
+Total token throughput (tok/s):          1154.69
+Mean TTFT (ms):                          359.13
+Median TTFT (ms):                        298.44
+P99 TTFT (ms):                           2142.96
+Mean TPOT (ms):                          92.67
+Median TPOT (ms):                        92.24
+P99 TPOT (ms):                           98.65
+Mean ITL (ms):                           92.67
+2026-11-26T09:20:13Z start random-online-s2-both-r2 kind=sliced
+2026-11-26T09:28:17Z server ready: s2-both-r2
+--- s2-both-r2 (request-rate=1, official pinned) ---
+Successful requests:                     200
+Request throughput (req/s):              0.90
+Output token throughput (tok/s):         230.93
+Total token throughput (tok/s):          1154.63
+Mean TTFT (ms):                          368.24
+Median TTFT (ms):                        306.69
+P99 TTFT (ms):                           2431.58
+Mean TPOT (ms):                          92.69
+Median TPOT (ms):                        92.66
+P99 TPOT (ms):                           98.45
+Mean ITL (ms):                           92.69
+--- s2-both-r2 (request-rate=inf, saturated) ---
+Successful requests:                     200
+Request throughput (req/s):              2.53
+Output token throughput (tok/s):         646.77
+Total token throughput (tok/s):          3233.83
+Mean TTFT (ms):                          22997.27
+Median TTFT (ms):                        13855.64
+P99 TTFT (ms):                           52815.35
+Mean TPOT (ms):                          144.03
+Median TPOT (ms):                        155.46
+P99 TPOT (ms):                           197.60
+Mean ITL (ms):                           144.03
+2026-11-26T09:39:21Z start random-online-dense-r2 kind=dense
+2026-11-26T09:45:54Z server ready: dense-r2
+--- dense-r2 (request-rate=1, official pinned) ---
+Successful requests:                     200
+Request throughput (req/s):              0.87
+Output token throughput (tok/s):         221.74
+Total token throughput (tok/s):          1108.70
+Mean TTFT (ms):                          387.32
+Median TTFT (ms):                        341.37
+P99 TTFT (ms):                           1936.68
+Mean TPOT (ms):                          122.91
+Median TPOT (ms):                        123.29
+P99 TPOT (ms):                           124.70
+Mean ITL (ms):                           122.91
+--- dense-r2 (request-rate=inf, saturated) ---
+Successful requests:                     200
+Request throughput (req/s):              2.24
+Output token throughput (tok/s):         572.89
+Total token throughput (tok/s):          2864.45
+Mean TTFT (ms):                          27182.08
+Median TTFT (ms):                        15301.63
+P99 TTFT (ms):                           57491.32
+Mean TPOT (ms):                          155.61
+Median TPOT (ms):                        161.46
+P99 TPOT (ms):                           221.09
+Mean ITL (ms):                           155.62
+2026-11-26T09:57:40Z start random-online-dense-r3 kind=dense
+2026-11-26T10:04:57Z server ready: dense-r3
+--- dense-r3 (request-rate=1, official pinned) ---
+Successful requests:                     200
+Request throughput (req/s):              0.87
+Output token throughput (tok/s):         221.98
+Total token throughput (tok/s):          1109.90
+Mean TTFT (ms):                          391.98
+Median TTFT (ms):                        342.89
+P99 TTFT (ms):                           2052.48
+Mean TPOT (ms):                          122.92
+Median TPOT (ms):                        123.08
+P99 TPOT (ms):                           124.73
+Mean ITL (ms):                           122.92
+--- dense-r3 (request-rate=inf, saturated) ---
+Successful requests:                     200
+Request throughput (req/s):              2.23
+Output token throughput (tok/s):         571.80
+Total token throughput (tok/s):          2859.00
+Mean TTFT (ms):                          27180.14
+Median TTFT (ms):                        15265.58
+P99 TTFT (ms):                           57508.39
+Mean TPOT (ms):                          155.89
+Median TPOT (ms):                        161.72
+P99 TPOT (ms):                           221.51
+Mean ITL (ms):                           155.89
+2026-11-26T10:16:35Z start random-online-s2-both-r3 kind=sliced
+2026-11-26T10:25:30Z server ready: s2-both-r3
+--- s2-both-r3 (request-rate=1, official pinned) ---
+Successful requests:                     200
+Request throughput (req/s):              0.90
+Output token throughput (tok/s):         230.91
+Total token throughput (tok/s):          1154.54
+Mean TTFT (ms):                          356.71
+Median TTFT (ms):                        298.54
+P99 TTFT (ms):                           1913.71
+Mean TPOT (ms):                          92.54
+Median TPOT (ms):                        92.25
+P99 TPOT (ms):                           98.39
+Mean ITL (ms):                           92.54
+--- s2-both-r3 (request-rate=inf, saturated) ---
+Successful requests:                     200
+Request throughput (req/s):              2.51
+Output token throughput (tok/s):         642.24
+Total token throughput (tok/s):          3211.20
+Mean TTFT (ms):                          23194.39
+Median TTFT (ms):                        13954.96
+P99 TTFT (ms):                           53334.03
+Mean TPOT (ms):                          144.94
+Median TPOT (ms):                        156.37
+P99 TPOT (ms):                           198.74
+Mean ITL (ms):                           144.94
+ALL_3_ROUNDS_DONE: /data/shared_upload/workspace-4721f26c-13f6-4816-819f-669593e0f4db/wc-slicegpt-npu/runs/npu-random-online-20261126T084415Z-24230
