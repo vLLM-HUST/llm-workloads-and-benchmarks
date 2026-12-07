@@ -78,7 +78,7 @@
     "website-publication/data/dataset_validation_qwen35_tp2_matrix.json": "8ac9f3d688d8543a75f3de70e69d3009a21ea48d1f1ed784be15f2fc2f8c4aa4",
     "website-publication/data/dataset_validation_v1.b0.json": "806660ab87d26bd426bcaddacc30e9bc030028f57c0ea62b23c8560eb7298584",
     "website-publication/data/dataset_validation_v1.empty.json": "c2ee55aa22a212142b7b313d2b178acf8c4bf8ba713a1d98b87e34914fe10ef5",
-    "website-publication/data/ecosystem.json": "b69042fc69c04199cfca2b6710638990be6d4100d3a168ba67abf90356a013fb",
+    "website-publication/data/ecosystem.json": "4eb87e0d3dbbe1af78b724cf215a7e5ce18a4acbc1b42686fd0d017442ba3852",
     "website-publication/data/engine-release-history-v1.json": "0a8aa523215b36760eed4daf3d3d36ecf7c3d8c3ce764c0d9c104780a139db16",
     "website-publication/data/examples/frontier-submission/README.md": "fd9b6dd05694594a5473e604932e646569c5937bc76678a8710d62e019590311",
     "website-publication/data/examples/frontier-submission/evidence.json": "54b69199c24872c6638263a3afefd60a5dc167c93e6648d6b00c98884670e086",
@@ -957,7 +957,7 @@
       "storage_paths": [
         "website-publication/data/ecosystem.json"
       ],
-      "sha256": "b69042fc69c04199cfca2b6710638990be6d4100d3a168ba67abf90356a013fb",
+      "sha256": "4eb87e0d3dbbe1af78b724cf215a7e5ce18a4acbc1b42686fd0d017442ba3852",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -7957,6 +7957,13 @@
       "resolution": "literal-external-link-not-fetched"
     },
     {
+      "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/2fb7d8905584b06df1098042144107282c8916a8/reports/slicegpt-ascend-910b2-20261206/README.md",
+      "consumers": [
+        "website-publication/data/ecosystem.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
       "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/30d5da53dd67134b31c3a487bd4210c60f4a8725/reports/vllm-hust-midterm-20261019/中期测试报告.md",
       "consumers": [
         "website-publication/data/midterm-v079.json",
@@ -10871,13 +10878,6 @@
       "target": "https://github.com/vLLM-HUST/vllm-hust-slicegpt/commit/6acf19d9cbb3ed6caa3f5e6341b1da41941f9f2e",
       "consumers": [
         "website-publication/data/core_contributors.json"
-      ],
-      "resolution": "literal-external-link-not-fetched"
-    },
-    {
-      "target": "https://github.com/vLLM-HUST/vllm-hust-slicegpt/pull/2",
-      "consumers": [
-        "website-publication/data/ecosystem.json"
       ],
       "resolution": "literal-external-link-not-fetched"
     },
