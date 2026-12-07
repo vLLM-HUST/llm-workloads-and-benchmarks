@@ -1535,29 +1535,32 @@
       "maturity": "experimental",
       "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-slicegpt",
       "upstream_repository": null,
-      "summary_en": "Packaged SliceGPT conversion toolkit plus default-off ECPA runtime artifact loader for Llama and Qwen2/Qwen2.5, with a versioned artifact format, compatibility checks, rollback documentation, and clean-wheel lifecycle tests.",
-      "summary_zh": "已打包的 SliceGPT 转换 Toolkit 与默认关闭的 ECPA Runtime 产物加载器，支持 Llama 和 Qwen2/Qwen2.5，并提供版本化产物格式、兼容检查、回滚文档和 clean-wheel 生命周期测试。",
-      "public_effect_en": "Offline conversion and package lifecycle are implemented and covered by 44 tests. Real CUDA/NPU model loading, serving restoration, accuracy, memory, and performance remain unqualified.",
-      "public_effect_zh": "离线转换和包生命周期已经实现并通过 44 项测试；真实 CUDA/NPU 模型加载、服务恢复、精度、显存和性能仍未验收。",
-      "public_effect_status": "validated",
-      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-slicegpt/pull/2",
+      "summary_en": "Packaged SliceGPT conversion toolkit (FP16/BF16/FP32) plus default-off ECPA runtime loader for Llama and Qwen2/Qwen2.5 with CUDA and Ascend 910B2 Stage-1/Stage-2 eager fast paths, versioned artifact validation, and serving acceptance gates.",
+      "summary_zh": "已打包的 SliceGPT 转换 Toolkit（支持 FP16/BF16/FP32）与默认关闭的 ECPA Runtime 加载器，覆盖 Llama 与 Qwen2/Qwen2.5 的 CUDA 及昇腾 910B2 两阶段 eager 快速路径、版本化产物校验和服务验收门。",
+      "public_effect_en": "Hardware-verified in enforce_eager=True mode on Ascend 910B2 full custom-kernel stack and NVIDIA A800 CUDA (not mixed into graph-mode public leaderboards). Qwen2.5-14B-Instruct (25% sparsity, FP16) on 910B2 reached 1138.38 total tok/s on ShareGPT (+35.24% vs dense 841.74; WikiText-2 PPL 8.732741), reduced online random 1024+256 request_rate=1 Mean TPOT by 24.90% (123.34 to 92.63 ms), and raised saturated throughput by +13.00%. Gates 1/2/5/6 passed on 910B2 (runtime_effective remains null pending Gate 4 host observer); Llama-2-7B matched bit-for-bit across CUDA/NPU (+8.09% Stage-2 on 910B2) and BF16 converter PPL matched toolkit (8.7344 vs 8.7330).",
+      "public_effect_zh": "已在昇腾 910B2 完整自定义算子栈与 NVIDIA A800 CUDA 上完成 enforce_eager=True 实机验收（不混入图模式公共榜单）。910B2 上 Qwen2.5-14B-Instruct（25% 稀疏度，FP16）ShareGPT 3 轮均值达 1138.38 total tok/s（相对 dense 841.74 提速 +35.24%，WikiText-2 PPL 8.732741）；random 1024+256 在线 request_rate=1 Mean TPOT 降低 24.90%（123.34 至 92.63 ms），饱和总吞吐 +13.00%。910B2 上 Gate 1/2/5/6 全部通过（Gate 4 宿主观测点待交付，runtime_effective 保持 null）；Llama-2-7B 跨平台生成逐位一致（910B2 Stage-2 +8.09%），BF16 转换 serving PPL（8.7344）与 toolkit（8.7330）一致。",
+      "public_effect_status": "beneficial",
+      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/2fb7d8905584b06df1098042144107282c8916a8/reports/slicegpt-ascend-910b2-20261206/README.md",
       "compatibility": {
         "status": "experimental",
-        "host": "Offline Toolkit + default-off ECPA runtime loader",
+        "host": "Offline Toolkit + default-off ECPA runtime loader (TP=1, PP=1, enforce_eager=True)",
         "versions": [
-          "Merge fc157ab",
+          "Main 70a9c5a (PR #6/#7/#9/#10)",
+          "vLLM 0.29.1.post1.dev298+g3e67bc6b5",
+          "vLLM-Ascend g83a519c8e",
           "Manifest 0.3"
         ],
         "platforms": [
-          "Offline conversion validated; CUDA/NPU serving pending"
+          "Ascend 910B2 (CANN 9.1.0, enforce_eager=True)",
+          "NVIDIA A800 CUDA (enforce_eager=True)"
         ],
         "python": [
           ">=3.10"
         ],
-        "requirements_en": "Use the versioned converted artifact and pass host compatibility checks. Real-device model loading, inference correctness, rollback and performance still require qualification.",
-        "requirements_zh": "需使用版本化转换产物并通过宿主兼容检查；真实设备模型加载、推理正确性、回滚和性能仍需验收。"
+        "requirements_en": "Requires a sealed slicegpt-artifact/1 checkpoint, TP=1, PP=1, unquantized weights, and enforce_eager=True. Gate 4 owning-process observer (runtime_effective) and graph-mode serving remain pending.",
+        "requirements_zh": "需使用规范封存的 slicegpt-artifact/1 产物，并满足 TP=1、PP=1、非量化权重及 enforce_eager=True。Gate 4 宿主观测点（runtime_effective）与图模式支持仍待推进。"
       },
-      "evidence_level": "integration_tested",
+      "evidence_level": "hardware_verified",
       "name_en": "SliceGPT Model Pruning",
       "name_zh": "SliceGPT 模型剪枝"
     },
