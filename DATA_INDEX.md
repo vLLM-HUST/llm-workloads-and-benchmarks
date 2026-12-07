@@ -5,9 +5,9 @@
 
 ## SliceGPT 昇腾 910B2 完整栈实机验收与评测（2026-12-06）
 
-[910B2 服务验收门、Stage-2 消融、在线延迟与 Llama/BF16 实测](reports/slicegpt-ascend-910b2-20261206/README.md)
-收录 `enforce_eager=True` 独立硬件验收证据（Gate 1/2/5/6、Qwen2.5-14B ShareGPT 与 `random 1024+256`
-在线评测、Llama-2-7B 跨平台一致性及 BF16 转换 PPL 验证）；`runtime_effective` 保持 `null`，不混入图模式公共榜单。
+[910B2 服务验收门、Stage-2 消融、在线延迟与 Llama/BF16 实测](reports/slicegpt-ascend-910b2-20261206/README.md) 收录
+`enforce_eager=True` 独立硬件验收证据（Gate 1/2/5/6、Qwen2.5-14B ShareGPT 与 `random 1024+256` 在线评测、Llama-2-7B
+跨平台一致性及 BF16 转换 PPL 验证）；`runtime_effective` 保持 `null`，不混入图模式公共榜单。
 
 ## PyramidKV rc2（2026-12-01 UTC）
 
