@@ -1,0 +1,8 @@
+{
+  "model_id": "/data/shared_upload/workspace-4721f26c-13f6-4816-819f-669593e0f4db/wc-slicegpt-npu/artifacts/qwen14b-s025-v1",
+  "elapsed_time": 83.31484774313867,
+  "num_requests": 200,
+  "total_num_tokens": 88257,
+  "requests_per_second": 2.40053250312122,
+  "tokens_per_second": 1059.3189856398476
+}

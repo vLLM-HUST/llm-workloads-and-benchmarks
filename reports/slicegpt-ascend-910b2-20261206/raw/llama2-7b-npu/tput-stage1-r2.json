@@ -1,0 +1,8 @@
+{
+  "model_id": "/data/shared_upload/workspace-4721f26c-13f6-4816-819f-669593e0f4db/wc-slicegpt-npu/artifacts/llama2-7b-s025-v1",
+  "elapsed_time": 105.43258168548346,
+  "num_requests": 200,
+  "total_num_tokens": 101517,
+  "requests_per_second": 1.8969468147580901,
+  "tokens_per_second": 962.8617489689852
+}

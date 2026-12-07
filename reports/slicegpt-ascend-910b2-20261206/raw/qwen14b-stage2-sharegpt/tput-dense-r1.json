@@ -1,0 +1,8 @@
+{
+  "model_id": "/data/shared_models/Qwen2.5-14B-Instruct",
+  "elapsed_time": 103.11876872507855,
+  "num_requests": 200,
+  "total_num_tokens": 88257,
+  "requests_per_second": 1.9395111333535529,
+  "tokens_per_second": 855.8771704819226
+}

@@ -1,0 +1,97 @@
+{
+  "contract": "slicegpt-ascend-910b2-full-stack-acceptance-and-eval-v1",
+  "date_utc": "2026-12-06",
+  "execution_mode": "enforce_eager",
+  "leaderboard_admission_note": "SliceGPT runtime currently enforces enforce_eager=True (check_execution_config). Per agent.md, eager-mode runs are archived here as separately labelled hardware verification evidence and are NOT mixed into graph-mode public leaderboard snapshots.",
+  "runtime_effective": null,
+  "gate4_note": "Owning-process ECPA host observer (gate 4) is not yet delivered by the host; runtime_effective remains explicitly null.",
+  "repositories": {
+    "plugin_repo": "https://github.com/vLLM-HUST/vllm-hust-slicegpt",
+    "plugin_main_commit": "9b568cb6c925d244d55761f221d78053752cb3be",
+    "plugin_wheel_filename": "vllm_hust_slicegpt-0.1.0a1-py3-none-any.whl",
+    "plugin_wheel_sha256": "1191f9d9269b589df573ba4a0489ec56fd003a81be752579498f1fde3401c440",
+    "bf16_converter_pr": "https://github.com/vLLM-HUST/vllm-hust-slicegpt/pull/9",
+    "bf16_converter_commit": "95b2056f15aa31fd7ac335600bf6841425c24691",
+    "vllm_host_version": "0.29.1.post1.dev298+g3e67bc6b5",
+    "vllm_host_commit": "3e67bc6b5734f98600bb171039b375f2c4f2d2ea",
+    "vllm_ascend_version": "0.25.1rc2.dev754+hust.20260903.4.g83a519c8e",
+    "vllm_ascend_commit": "83a519c8e915938724369c6d6232d73a425a1034",
+    "vllm_ascend_custom_kernels": true
+  },
+  "hardware": {
+    "ascend_npu": {
+      "vendor": "Huawei",
+      "chip_model": "910B2",
+      "hbm_gib": 64,
+      "chip_count": 1,
+      "node_count": 1,
+      "cann_version": "9.1.0",
+      "host": "coder-user-hust-wc2-68cbc975dc-ssbsc"
+    },
+    "cuda_gpu": {
+      "vendor": "NVIDIA",
+      "chip_model": "A800-80GB-PCIe",
+      "chip_count": 1,
+      "node_count": 1
+    }
+  },
+  "artifacts": {
+    "qwen25_14b_s025_fp16": {
+      "base_model_id": "Qwen/Qwen2.5-14B-Instruct",
+      "base_revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+      "license": "apache-2.0",
+      "architecture": "SliceGPTQwen2ForCausalLM",
+      "torch_dtype": "float16",
+      "sparsity": 0.25,
+      "model_safetensors_sha256": "169155e7512efb301df0176aba41d6d84b97ce17dd1467b06109cd18a7c604d1"
+    },
+    "qwen25_14b_s025_bf16": {
+      "base_model_id": "Qwen/Qwen2.5-14B-Instruct",
+      "base_revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+      "license": "apache-2.0",
+      "architecture": "SliceGPTQwen2ForCausalLM",
+      "torch_dtype": "bfloat16",
+      "sparsity": 0.25,
+      "model_safetensors_sha256": "45123f312cdc7e9d02b28fe1c595abd14a4fead3fe5be0700ad807ed25c077d8"
+    },
+    "llama2_7b_s025_fp16": {
+      "base_model_id": "meta-llama/Llama-2-7b-hf",
+      "base_revision": "01c7f73d771dfac7d292323805ebc428287df4f9",
+      "license": "llama2",
+      "architecture": "SliceGPTLlamaForCausalLM",
+      "torch_dtype": "float16",
+      "sparsity": 0.25,
+      "model_safetensors_sha256": "eaf71b76aa9f44acee02c0008f9dcac7853dfb9be36a812cc55d7cb6bf56ad42"
+    }
+  },
+  "datasets": {
+    "sharegpt": {
+      "repo": "anon8231489123/ShareGPT_Vicuna_unfiltered",
+      "file": "ShareGPT_V3_unfiltered_cleaned_split.json",
+      "revision": "192ab2185289094fc556ec8ce5ce1e8e587154ca",
+      "license": "apache-2.0",
+      "sha256": "35f0e213ce091ed9b9af2a1f0755e9d39f9ccec34ab281cd4ca60d70f6479ba4",
+      "num_prompts": 200,
+      "seed": 0
+    },
+    "random_online": {
+      "scenario_ref": "docs/official-baselines/official-ascend-jan-2026-v0180-slicegpt-compression-online-qwen25-14b-910b2.json",
+      "dataset_name": "random",
+      "num_prompts": 200,
+      "random_input_len": 1024,
+      "random_output_len": 256,
+      "request_rates": [
+        1,
+        "inf"
+      ],
+      "seed": 0
+    },
+    "wikitext2": {
+      "dataset": "wikitext2",
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "license": "cc-by-sa-4.0",
+      "chunks": 146,
+      "seqlen": 2048
+    }
+  }
+}
