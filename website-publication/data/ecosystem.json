@@ -544,19 +544,19 @@
       "upstream_repository": "https://github.com/KimmoZAG/SuperLoad",
       "summary_en": "SuperLoad reloads cached KV prefixes from storage to Ascend HBM through a vLLM V1 connector. Separate bounded read and H2D stages prioritize requests with less KV to reload.",
       "summary_zh": "SuperLoad 通过 vLLM V1 连接器把存储中的前缀 KV 回载到昇腾 HBM。它在两个有界阶段分别执行读取和 H2D 拷贝，优先推进已到达的低回载量请求。",
-      "public_effect_en": "Qwen3.5-35B-A3B, two 910B2s and eight simultaneous requests. Single-reader 0.3.0 delivered 21.65 token/s. Three-reader 0.4.0 delivered 22.11 from disk and 29.01 with all pages cached on the host. The cache budget was 2 GiB per rank, with fill excluded. Warm outputs matched full prefill on 28/48 requests. Diagnostic only.",
-      "public_effect_zh": "Qwen3.5-35B-A3B 双卡 910B2 八并发诊断中，0.3.0 单路读盘为 21.65，0.4.0 三路读盘为 22.11，主机全命中为 29.01 token/s。每个 rank 的缓存上限为 2 GiB，未计入填充耗时。热缓存两次回放的输出与完整预填充一致 28/48，不计入排名。",
+      "public_effect_en": "Qwen3.5-35B-A3B, two 910B2s and eight concurrent requests using anonymous Bailian blocks. On 32 new requests, 2,048-token boundaries gave 0 hits, 128-token boundaries 13, and second-touch writes 10. Throughput was 20.47, 7.34 and 13.28 token/s, including writes. Concurrent outputs differed. Diagnostic only.",
+      "public_effect_zh": "Qwen3.5-35B-A3B 双卡 910B2，八并发百炼匿名轨迹回放。首轮 32 条请求，2,048 边界命中 0 条，128 边界命中 13 条，二次出现才写入命中 10 条。三组分别为 20.47、7.34、13.28 token/s。同步写入计入耗时，并发输出存在差异，仅作诊断。",
       "public_effect_status": "measured",
-      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/e3f2ef94d8be359af2ef643867a1405c90676d89/reports/superload-q35-read-cache-20261213/README.md",
+      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/f3fd9c0372b269b54b7a6776f43f664679ca988c/reports/superload-q35-dynamic-20261213/README.md",
       "compatibility": {
         "status": "experimental",
         "host": "vLLM V1 KV connector on Ascend",
-        "versions": ["SuperLoad 0.4.0 · Manifest 0.3", "vLLM 0.23.0 · vLLM-Ascend 0.23.0"],
+        "versions": ["SuperLoad 0.5.1 · Manifest 0.3", "vLLM 0.23.0 · vLLM-Ascend 0.23.0"],
         "platforms": ["Linux · Ascend 910B2 · eager · Longhorn ext4", "Single device (dense) or TP2 (experimental hybrid)"],
         "models": ["Qwen2.5-3B-Instruct · BF16 · 128-token KV blocks", "Qwen3.5-35B-A3B · BF16 · TP2 · 2048-token logical blocks"],
         "python": [">=3.10"],
-        "requirements_en": "Use SuperLoadConnector for dense single-device KV. The experimental SuperLoadHybridConnector requires aligned prefix caching, TP2, text-only eager decoding and a separate prefix store per rank. No graph, LoRA or speculative decoding.",
-        "requirements_zh": "单卡标准 KV 使用 SuperLoadConnector。实验性 SuperLoadHybridConnector 要求 TP2、对齐的混合前缀缓存、纯文本 eager 解码和分 rank 前缀库。不支持图模式、LoRA 或投机解码。"
+        "requirements_en": "Use SuperLoadConnector for dense single-device KV. The experimental SuperLoadHybridConnector requires aligned prefix caching, TP2, text-only eager decoding and a separate prefix store per rank. Dynamic short prefixes require SuperLoadHybridScheduler and synchronous scheduling. No graph, LoRA or speculative decoding.",
+        "requirements_zh": "单卡标准 KV 使用 SuperLoadConnector。实验性 SuperLoadHybridConnector 要求 TP2、对齐的混合前缀缓存、纯文本 eager 解码和分 rank 前缀库。动态短前缀另需 SuperLoadHybridScheduler 和同步调度。不支持图模式、LoRA 或投机解码。"
       },
       "evidence_level": "performance_verified"
     },
