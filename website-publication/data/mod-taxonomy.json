@@ -56,7 +56,7 @@
       "capability": "kv_management",
       "phases": ["state_lifecycle"],
       "lifecycle": "implemented_restricted",
-      "evidence": "historical_scoped_positive_current_unqualified"
+      "evidence": "measured_inconclusive"
     },
     "bidkv": {
       "kind": "runtime_mod",

@@ -97,8 +97,8 @@
         "launch_acceptance": "not-reproduced-this-round",
         "configuration_path": "not-evaluated",
         "analysis_integration": "external-harness",
-        "note_en": "Archived results use the original vLLM-Ascend connector entry and ShareGPT replay harness.",
-        "note_zh": "现有实测通过原版 vLLM-Ascend 连接器入口与 ShareGPT 回放脚本获得。"
+        "note_en": "Historical single-card connector replay and separate TP2 plugin diagnostics. Neither used Manager.",
+        "note_zh": "历史单卡连接器回放与双卡插件诊断独立记录，均未通过 Manager 启动。"
       },
       "default_observation_id": "superload:sharegpt-910b2-variable-pages",
       "observations": [
@@ -116,6 +116,25 @@
               "candidate": 49.58813941914185,
               "model_label": "Qwen2.5-3B-Instruct",
               "scope": "Fixed two-page FIFO vs 2/8/28-page SuperLoad on vLLM and vLLM-Ascend 0.23.0; BF16 eager, Direct I/O, 378 MiB host buffers, eight requests per round, 16 output tokens each; pooled tokens divided by elapsed time over six rounds per configuration."
+            }
+          ]
+        },
+        {
+          "id": "superload:qwen35-tp2-sharegpt",
+          "kind": "published-comparisons",
+          "diagnostic_only": true,
+          "url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/7cfb433c9efab9339bccc566edbd6c6c8e80dd51/reports/superload-qwen35-tp2-20261213/README.md",
+          "setting_label_en": "Qwen3.5-35B-A3B · 2×910B2 · TP2 · concurrency 4",
+          "setting_label_zh": "Qwen3.5-35B-A3B · 双卡 910B2 · TP2 · 并发 4",
+          "aggregation_note_en": "Two runs per policy in opposite orders. Pooled tokens divided by elapsed time. Concurrent outputs differ, excluded from ranked gains.",
+          "aggregation_note_zh": "两次顺序互换，合并输出 token 总数除以总耗时。并发输出存在差异，不计入增益排名。",
+          "comparisons": [
+            {
+              "metric": "output_tps",
+              "baseline": 11.149224323621201,
+              "candidate": 12.40850890101656,
+              "model_label": "Qwen3.5-35B-A3B",
+              "scope": "TP2 BF16 eager, ShareGPT text windows, 4 requests per round, 16 output tokens each, 12 measured rounds per policy. Longhorn ext4 Direct I/O, fixed 2-page FIFO vs 2/8/28-page SuperLoad, 168 MiB host buffer budget. Diagnostic only."
             }
           ]
         }

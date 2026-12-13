@@ -544,19 +544,19 @@
       "upstream_repository": "https://github.com/KimmoZAG/SuperLoad",
       "summary_en": "SuperLoad reloads cached KV prefixes from storage to Ascend HBM through a vLLM V1 connector. Separate bounded read and H2D stages prioritize requests with less KV to reload.",
       "summary_zh": "SuperLoad 通过 vLLM V1 连接器把存储中的前缀 KV 回载到昇腾 HBM。它在两个有界阶段分别执行读取和 H2D 拷贝，优先推进已到达的低回载量请求。",
-      "public_effect_en": "In the archived ShareGPT continuation replay on one Ascend 910B2, the 2/8/28-page SuperLoad configuration reduced low-reload TTFT P95 from 1,678.01 to 523.45 ms and raised generation throughput from 44.43 to 49.59 token/s against fixed two-page FIFO. Each configuration ran six measured rounds with the same 378 MiB host buffer budget. Fixed eight-page SuperLoad achieved 52.07 token/s and a lower high-reload TTFT P95. All 192 measured output sequences matched full prefill. The published run used the original connector entry.",
-      "public_effect_zh": "单张昇腾 910B2 的 ShareGPT 会话续接回放中，2/8/28 页变块配置相较同后端固定 2 页 FIFO，将低回载量组首 token P95 从 1,678.01 ms 降至 523.45 ms，生成吞吐从 44.43 提升至 49.59 token/s。四种配置各计时六轮，主机缓冲预算均为 378 MiB。固定 8 页配置的吞吐为 52.07 token/s，高回载量组首 token P95 也更低。192 个计时请求的输出均与完整 prefill 一致。该实验使用打包前的连接器入口。",
+      "public_effect_en": "Qwen3.5-35B-A3B on two 910B2s, Direct I/O: fixed FIFO 11.15 vs SuperLoad 12.41 token/s. Full prefill 13.77, native HBM hit 15.89, warmed Buffered I/O 14.86. All 28 isolated outputs matched. Concurrent SuperLoad outputs matched full prefill on 34/48 requests. Diagnostic only. The historical single-card Qwen2.5 comparison remains separate.",
+      "public_effect_zh": "Qwen3.5-35B-A3B 双卡 910B2 诊断中，Direct I/O 固定两页 FIFO 为 11.15，SuperLoad 为 12.41 token/s。完整预填充为 13.77，原生显存命中为 15.89，预热 Buffered I/O 为 14.86 token/s。串行 28 条输出均一致，并发 Direct I/O 的 SuperLoad 与完整预填充有 34/48 条完全一致。仅作诊断，历史单卡 Qwen2.5 收益单独展示。",
       "public_effect_status": "measured",
-      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/de1931ebd96859b84ef6b87c3d42bbdf13604827/reports/superload-sharegpt-20261130/README.md",
+      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/7cfb433c9efab9339bccc566edbd6c6c8e80dd51/reports/superload-qwen35-tp2-20261213/README.md",
       "compatibility": {
         "status": "experimental",
         "host": "vLLM V1 KV connector on Ascend",
-        "versions": ["SuperLoad wheel 0.2.0 · Manifest 0.3", "Published measurement: vLLM 0.23.0 with vLLM-Ascend"],
-        "platforms": ["Linux · single Ascend 910B2 · eager · Longhorn ext4 Direct I/O"],
-        "models": ["Qwen2.5-3B-Instruct · BF16 · 128-token KV blocks"],
+        "versions": ["SuperLoad 0.3.0 · Manifest 0.3", "vLLM 0.23.0 · vLLM-Ascend 0.23.0"],
+        "platforms": ["Linux · Ascend 910B2 · eager · Longhorn ext4", "Single device (dense) or TP2 (experimental hybrid)"],
+        "models": ["Qwen2.5-3B-Instruct · BF16 · 128-token KV blocks", "Qwen3.5-35B-A3B · BF16 · TP2 · 2048-token logical blocks"],
         "python": [">=3.10"],
-        "requirements_en": "Requires a pre-seeded prefix store matching the model and block layout, a single dense K/V group, and standard decoding. Enable explicitly and select SuperLoadConnector through KVTransferConfig. The result covers the archived scope. Graph mode and multi-card runtime are unqualified.",
-        "requirements_zh": "需要与模型及分块布局一致的种子前缀库、单组连续的 K/V 和标准解码。显式启用后，通过 KVTransferConfig 选择 SuperLoadConnector。结果适用于现有测量范围。图模式和多卡运行尚待验证。"
+        "requirements_en": "Use SuperLoadConnector for dense single-device KV. The experimental SuperLoadHybridConnector requires aligned prefix caching, TP2, text-only eager decoding and a separate prefix store per rank. No graph, LoRA or speculative decoding.",
+        "requirements_zh": "单卡标准 KV 使用 SuperLoadConnector。实验性 SuperLoadHybridConnector 要求 TP2、对齐的混合前缀缓存、纯文本 eager 解码和分 rank 前缀库。不支持图模式、LoRA 或投机解码。"
       },
       "evidence_level": "performance_verified"
     },
