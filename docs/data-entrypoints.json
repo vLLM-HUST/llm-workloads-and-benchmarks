@@ -78,7 +78,7 @@
     "website-publication/data/dataset_validation_qwen35_tp2_matrix.json": "8ac9f3d688d8543a75f3de70e69d3009a21ea48d1f1ed784be15f2fc2f8c4aa4",
     "website-publication/data/dataset_validation_v1.b0.json": "806660ab87d26bd426bcaddacc30e9bc030028f57c0ea62b23c8560eb7298584",
     "website-publication/data/dataset_validation_v1.empty.json": "c2ee55aa22a212142b7b313d2b178acf8c4bf8ba713a1d98b87e34914fe10ef5",
-    "website-publication/data/ecosystem.json": "2783403cebfba596388d39e9818fe697309c684540e0a15891dd0af8a5fdb5ae",
+    "website-publication/data/ecosystem.json": "07338073bca1b0be4673c12b96c925933d2c802cbfd0670b6a015ae2a9a95460",
     "website-publication/data/engine-release-history-v1.json": "0a8aa523215b36760eed4daf3d3d36ecf7c3d8c3ce764c0d9c104780a139db16",
     "website-publication/data/examples/frontier-submission/README.md": "fd9b6dd05694594a5473e604932e646569c5937bc76678a8710d62e019590311",
     "website-publication/data/examples/frontier-submission/evidence.json": "54b69199c24872c6638263a3afefd60a5dc167c93e6648d6b00c98884670e086",
@@ -235,7 +235,7 @@
     "website-publication/data/optimization-exploration-20261115-v1/provenance.json": "2929a9a0ac2869e6ef61546261d22d8e86c653d1bca24a06ffb5dc773f0b53ac",
     "website-publication/data/optimization-exploration-20261115-v1/tradeoff.json": "660338aad600d2a25f80ca07ce41f0ed2c4aef9a0c8972a811c9f46e85133cfe",
     "website-publication/data/optimization-exploration-20261115-v1/tradeoff.svg": "4efff3e4428c77ffb6820ec1a228c6544287d7a35d207e8a4aea672a4ac0f7d3",
-    "website-publication/data/plugin-performance.json": "ea92bdb7b399f0b3e8aea9f5b96de3a1900f6b97f4a96107853509c72381b545",
+    "website-publication/data/plugin-performance.json": "f17e38aef5293dfe1683030274c234635850f7b844636b320912ea47c7876fb7",
     "website-publication/data/plugin-workload-navigation.json": "7847c3e142a3b5b65680000601b528a5bf0e5de16dd3e64ec7df2a26b636a4d5",
     "website-publication/data/plugin-workshop-metadata.json": "dfd41eb1054068e1ba32cadd3b815d5b686130fd3e3535fb32019cb278446189",
     "website-publication/data/qwen35-9b-reference-41-dag.json": "53b0ac2cd821ed562e5ec42825416325a47c38cad5dd99c18bef2dc8d4c93fe0",
@@ -957,7 +957,7 @@
       "storage_paths": [
         "website-publication/data/ecosystem.json"
       ],
-      "sha256": "2783403cebfba596388d39e9818fe697309c684540e0a15891dd0af8a5fdb5ae",
+      "sha256": "07338073bca1b0be4673c12b96c925933d2c802cbfd0670b6a015ae2a9a95460",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -2338,7 +2338,7 @@
       "storage_paths": [
         "website-publication/data/plugin-performance.json"
       ],
-      "sha256": "ea92bdb7b399f0b3e8aea9f5b96de3a1900f6b97f4a96107853509c72381b545",
+      "sha256": "f17e38aef5293dfe1683030274c234635850f7b844636b320912ea47c7876fb7",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -8949,7 +8949,6 @@
     {
       "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/7cfb433c9efab9339bccc566edbd6c6c8e80dd51/reports/superload-qwen35-tp2-20261213/README.md",
       "consumers": [
-        "website-publication/data/ecosystem.json",
         "website-publication/data/plugin-performance.json"
       ],
       "resolution": "literal-external-link-not-fetched"
@@ -9273,6 +9272,14 @@
       "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/e2481edfeb341e856ac11705336f8e872f423a23/website-publication/data/r10-parallel-components-20261124/summary.json#L5",
       "consumers": [
         "website-publication/data/ecosystem.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
+      "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/e3f2ef94d8be359af2ef643867a1405c90676d89/reports/superload-q35-read-cache-20261213/README.md",
+      "consumers": [
+        "website-publication/data/ecosystem.json",
+        "website-publication/data/plugin-performance.json"
       ],
       "resolution": "literal-external-link-not-fetched"
     },
@@ -22637,7 +22644,7 @@
   ],
   "counts": {
     "publication_bindings": 307,
-    "references": 1510,
+    "references": 1511,
     "releases": 33,
     "assets": 478
   }

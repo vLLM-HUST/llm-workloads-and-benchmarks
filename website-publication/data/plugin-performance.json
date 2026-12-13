@@ -137,6 +137,25 @@
               "scope": "TP2 BF16 eager, ShareGPT text windows, 4 requests per round, 16 output tokens each, 12 measured rounds per policy. Longhorn ext4 Direct I/O, fixed 2-page FIFO vs 2/8/28-page SuperLoad, 168 MiB host buffer budget. Diagnostic only."
             }
           ]
+        },
+        {
+          "id": "superload:qwen35-tp2-host-cache",
+          "kind": "published-comparisons",
+          "diagnostic_only": true,
+          "url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/e3f2ef94d8be359af2ef643867a1405c90676d89/reports/superload-q35-read-cache-20261213/README.md",
+          "setting_label_zh": "Qwen3.5-35B-A3B · TP2 · 八并发 · 三路读盘与主机全命中",
+          "setting_label_en": "Qwen3.5-35B-A3B · TP2 · concurrency 8 · three readers with and without a warm host cache",
+          "aggregation_note_zh": "相同的 0.4.0 三路读取，未缓存为 22.11，主机全命中为 29.01 token/s。每个 rank 的缓存上限为 2 GiB。并发输出未完全匹配完整预填充，仅作诊断。",
+          "aggregation_note_en": "With three readers in 0.4.0, Direct I/O delivered 22.11 token/s and a fully warm host cache delivered 29.01 token/s. Budget of 2 GiB per rank. Concurrent outputs differed from full prefill. Diagnostic only.",
+          "comparisons": [
+            {
+              "metric": "output_tps",
+              "baseline": 22.11197275515298,
+              "candidate": 29.006059473518352,
+              "model_label": "Qwen3.5-35B-A3B",
+              "scope": "SuperLoad 0.4.0, TP2 BF16 eager, two 910B2s, ShareGPT, 8 simultaneous requests. Three readers, Direct I/O vs fully warm LRU with 2 GiB per rank. Two runs of 24 timed requests with 16 output tokens. Local APC reset each pass. Cache fill excluded. Diagnostic only."
+            }
+          ]
         }
       ]
     },
