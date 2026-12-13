@@ -5,7 +5,8 @@
 
 ## SuperLoad 0.5.1 双卡 Qwen3.5 动态前缀（2026-12-13）
 
-[短前缀、动态写入与二次出现才写入](reports/superload-q35-dynamic-20261213/README.md)分开列出百炼匿名块回放、只读交叉复测、ShareGPT 串行读回和离线覆盖推算。
+[短前缀、动态写入与二次出现才写入](reports/superload-q35-dynamic-20261213/README.md)分开列出百炼匿名块回放、只读交叉复测、ShareGPT
+串行读回和离线覆盖推算。
 
 ## SuperLoad 0.4.0 双卡 Qwen3.5 回载优化（2026-12-13）
 
