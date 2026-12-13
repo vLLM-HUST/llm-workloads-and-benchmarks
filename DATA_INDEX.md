@@ -3,6 +3,10 @@
 先读 [agent.md](agent.md)，再用本页定位数据。索引只是导航，不证明实验通过、数据可比或 原件已恢复。不要因为文件位于 benchmark
 就把失败、诊断、估算、历史数据当作正式成绩。
 
+## SuperLoad 0.4.0 双卡 Qwen3.5 回载优化（2026-12-13）
+
+[三路读取、主机缓存和分组放行](reports/superload-q35-read-cache-20261213/README.md)分别列出四并发、八并发、按计划到达、输出差异和静态种子覆盖上界。
+
 ## SuperLoad 双卡 Qwen3.5 前缀回载（2026-12-13）
 
 [双 910B2、TP2、BF16 实测](reports/superload-qwen35-tp2-20261213/README.md)收录 Direct I/O
