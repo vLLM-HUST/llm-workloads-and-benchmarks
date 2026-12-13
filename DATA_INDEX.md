@@ -3,6 +3,11 @@
 先读 [agent.md](agent.md)，再用本页定位数据。索引只是导航，不证明实验通过、数据可比或 原件已恢复。不要因为文件位于 benchmark
 就把失败、诊断、估算、历史数据当作正式成绩。
 
+## SuperLoad 双卡 Qwen3.5 前缀回载（2026-12-13）
+
+[双 910B2、TP2、BF16 实测](reports/superload-qwen35-tp2-20261213/README.md)收录 Direct I/O
+顺序互换、原生预填充与显存命中、预热 Buffered I/O 和独立串行逐字节核验。
+
 ## SliceGPT 昇腾 910B2 完整栈实机验收与评测（2026-12-06）
 
 [910B2 服务验收门、Stage-2 消融、在线延迟与 Llama/BF16 实测](reports/slicegpt-ascend-910b2-20261206/README.md) 收录

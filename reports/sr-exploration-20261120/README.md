@@ -186,3 +186,8 @@ Graph Coverage 同卡十题吞吐 +15.42%，P95 TTFT -10.24%，P95 TPOT -9.31%�
 
 [双 910B2 冻结负载与逐请求配对汇总](../r12-prefill-checkpoint-20261201/README.md)收录原版 R11、dev5、dev7 及两次 dev8
 实测，含命中与未命中分组、冷前缀尾延迟和输出一致性。
+
+## 后续探索 · SuperLoad 双卡混合前缀回载（2026-12-13）
+
+[双 910B2、TP2、BF16 实测](../superload-qwen35-tp2-20261213/README.md)记录同后端 FIFO
+对照、原生对照和输出差异。仅作独立开发诊断，不计入冻结版本收益。
