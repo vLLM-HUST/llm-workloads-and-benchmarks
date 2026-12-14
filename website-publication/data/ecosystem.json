@@ -4927,6 +4927,72 @@
           "name": "张书豪"
         }
       ]
+    },
+    {
+      "id": "internlumina-u2",
+      "name": "InternLumina-U2 Ascend MOD",
+      "name_en": "InternLumina-U2 Ascend MOD",
+      "name_zh": "InternLumina-U2 昇腾 MOD",
+      "artifact_type": "runtime_component",
+      "system_role": "runtime_extension",
+      "integration_contracts": [
+        "Manifest 0.3 · runtime_bridge"
+      ],
+      "integration_surfaces": [
+        "torch-npu · internlumina-u2 Provider",
+        "vllm-hust-u2 --graph · t2i / edit / under / text"
+      ],
+      "execution_planes": [
+        "offline",
+        "device"
+      ],
+      "deployment_topology": "standalone_process",
+      "delivery_model": "plugin_bundle",
+      "ownership": "hust_owned_subsystem",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-internlumina-u2",
+      "repository_visibility": "private",
+      "upstream_repository": "https://github.com/InternLM/InternLumina-U2",
+      "bonus_url": "./bonus.html#internlumina-u2",
+      "public_surface": true,
+      "maintainers": [
+        "CubeLander"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "CubeLander",
+          "name": "田景远"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "在一张昇腾 910B2 上生成和编辑图像、看图问答、生成文本。每个请求启动独立进程。预测头逐码追加 KV，按剩余位置数选图重放。",
+      "summary_en": "Generate and edit images, answer visual questions and generate text on one Ascend 910B2. Each request runs in a separate process. The image head appends KV per code and replays a graph sized to the remaining positions.",
+      "public_effect_zh": "0.1.0 安装包完成四项单卡功能复验。红杯文生图研发样例（512×512、96 轮）的同进程热态耗时从约 29.1 秒降至 10.62 秒。起点已适配主干图和 MoE，首尾跨版本，不代表 0.1.1 命令行冷启动耗时。",
+      "public_effect_en": "Four single-device tasks passed with package 0.1.0. Warm generation of the red mug (512×512, 96 rounds) went from about 29.1 s to 10.62 s across development revisions. The starting point already used backbone graphs and MoE adaptations. CLI cold start for 0.1.1 was not timed.",
+      "public_effect_status": "functional",
+      "public_effect_url": "./data/bonus/catalog.json",
+      "evidence_level": "integration_tested",
+      "compatibility": {
+        "status": "experimental",
+        "host": "torch-npu · runtime_bridge",
+        "versions": [
+          "MOD 0.1.1 · Extension Manager b544e54",
+          "InternLumina-U2 7fa4d2c · CANN/OPP 9.1.1",
+          "torch 2.10.0 · torch-npu 2.10.0.post4 · Triton-Ascend 3.2.2"
+        ],
+        "platforms": [
+          "Linux aarch64 · 1 × Ascend 910B2 64 GiB"
+        ],
+        "models": [
+          "InternLumina-U2 · BF16"
+        ],
+        "python": [
+          "3.12"
+        ],
+        "requirements_zh": "默认禁用。用独立的上游副本和权重，图像任务另需 AToken。检查兼容性后手动启用，通过 vllm-hust-u2 运行。禁用仅拦截新请求，回退需改用干净的官方副本。不接入 vllm serve。",
+        "requirements_en": "Disabled by default. Use a dedicated upstream checkout and weights, plus AToken for images. Check compatibility and enable manually. Run vllm-hust-u2 outside vllm serve. Disabling blocks new requests. Use a clean checkout for rollback."
+      }
     }
   ]
 }

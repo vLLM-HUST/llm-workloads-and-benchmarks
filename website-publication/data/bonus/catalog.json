@@ -1,0 +1,231 @@
+{
+  "schema": "bonus-support/v1",
+  "entries": [
+    {
+      "id": "internlumina-u2",
+      "name": "InternLumina-U2",
+      "platform": "1 × Ascend 910B2 · 64 GiB",
+      "date": "2026-12-12",
+      "samples": [
+        {
+          "image": "internlumina-u2-red.png",
+          "title": {
+            "zh": "文生图",
+            "en": "Text to image"
+          },
+          "description": {
+            "zh": "在浅木桌上生成一只红色陶瓷杯，杯柄朝右。",
+            "en": "Generate a red ceramic mug on a light wooden table, handle on the right."
+          }
+        },
+        {
+          "image": "internlumina-u2-blue.png",
+          "title": {
+            "zh": "图像编辑",
+            "en": "Image editing"
+          },
+          "description": {
+            "zh": "将红杯改为蓝色，保留桌面、光线和杯柄朝向。",
+            "en": "Turn the mug blue and keep the table, lighting and handle position."
+          }
+        }
+      ],
+      "responses": [
+        {
+          "title": {
+            "zh": "图像理解",
+            "en": "Visual question answering"
+          },
+          "prompt": {
+            "zh": "图中杯子是什么颜色？杯柄在哪一侧？",
+            "en": "What color is the mug, and on which side is its handle?"
+          },
+          "answer": "The mug is blue, and its handle is on the right side."
+        },
+        {
+          "title": {
+            "zh": "文本生成",
+            "en": "Text generation"
+          },
+          "prompt": {
+            "zh": "法国的首都是哪里？",
+            "en": "What is the capital of France?"
+          },
+          "answer": "Paris"
+        }
+      ],
+      "verification": {
+        "zh": "四项用例均在 0.1.0 安装包上逐请求运行。0.1.1 的 Python 源码与补丁相同，完成了构建和无卡检查，尚未重复跑卡。",
+        "en": "Each task ran in its own process with package 0.1.0. Version 0.1.1 has identical Python sources and patches. It passed build and CPU checks without a new device run."
+      },
+      "timing": {
+        "title": {
+          "zh": "生成一张红杯图需要多久？",
+          "en": "How long does it take to generate the red mug?"
+        },
+        "recipe": "BF16 · 512 × 512 · 96 rounds · CFG 4 · T 0.9 · seed 42",
+        "scope": {
+          "zh": "单请求热态计时涵盖采样和 AToken 解码至 PIL，排除加载、首次编译建图和写盘。起点已有主干图和 MoE 适配。首尾跨多个研发版本，不能推算相对原版的加速或命令行冷启动耗时。",
+          "en": "Warm single-request timing includes sampling and AToken decoding to PIL. It excludes loading, first compilation, graph capture and disk writes. The starting point already included backbone graphs and MoE support. These development endpoints do not measure speedup over stock upstream or CLI cold start."
+        },
+        "method": {
+          "zh": "每行独立预热，在同一进程关闭采集和校验，依次运行旧、新、新、旧。表中保留两次读数，版本号对应导出前的实验。各行收益不能相加。",
+          "en": "Each row is a separate warm comparison in one process with profiling and verification off. The run order was old, new, new, old. Both readings are shown. IDs refer to development revisions before export. Gains cannot be added across rows."
+        },
+        "insight": {
+          "zh": "最大变化来自预测头。每个位置依次生成八码时，每层只追加当前码的键和值，累计处理的输入从 36 行减到 8 行。每轮重新开始，历史不跨请求复用。",
+          "en": "The image head saved the most time. For eight codes per position, each layer appends only the current key and value, reducing cumulative input from 36 rows to 8. History resets every round and never crosses requests."
+        },
+        "pairs": [
+          {
+            "change": {
+              "zh": "预测头增量 KV",
+              "en": "Incremental KV in the image head"
+            },
+            "revision": "5c126a7",
+            "before": [
+              29.08,
+              29.03
+            ],
+            "after": [
+              15.87,
+              16.22
+            ],
+            "approximate": false
+          },
+          {
+            "change": {
+              "zh": "八码合并为一次图重放",
+              "en": "Replay all eight codes in one graph"
+            },
+            "revision": "bae5e5d",
+            "before": [
+              17.1,
+              16.2
+            ],
+            "after": [
+              14.5,
+              14.5
+            ],
+            "approximate": true
+          },
+          {
+            "change": {
+              "zh": "短序列专用注意力",
+              "en": "Short-sequence attention"
+            },
+            "revision": "2fc755d",
+            "before": [
+              14.46,
+              14.51
+            ],
+            "after": [
+              13.73,
+              13.7
+            ],
+            "approximate": false
+          },
+          {
+            "change": {
+              "zh": "固定 KV 槽与向量核融合",
+              "en": "Fixed KV slots and fused vector kernels"
+            },
+            "revision": "f8ebb16",
+            "before": [
+              13.79,
+              13.79
+            ],
+            "after": [
+              12.74,
+              12.73
+            ],
+            "approximate": false
+          },
+          {
+            "change": {
+              "zh": "每轮两张图、一次回执",
+              "en": "Two graphs with one host response"
+            },
+            "revision": "7350618",
+            "before": [
+              12.73,
+              12.74
+            ],
+            "after": [
+              11.84,
+              11.87
+            ],
+            "approximate": false
+          },
+          {
+            "change": {
+              "zh": "主干向量融合与画布合表",
+              "en": "Fused backbone kernels and canvas lookup"
+            },
+            "revision": "e1f84ab",
+            "before": [
+              11.86,
+              11.86
+            ],
+            "after": [
+              10.75,
+              10.73
+            ],
+            "approximate": false
+          },
+          {
+            "change": {
+              "zh": "随机数生成与首码计算并行",
+              "en": "Overlap random draws with the first code"
+            },
+            "revision": "a8c386b",
+            "before": [
+              10.82,
+              10.79
+            ],
+            "after": [
+              10.62,
+              10.62
+            ],
+            "approximate": false
+          }
+        ]
+      },
+      "notes": [
+        {
+          "title": {
+            "zh": "如何运行与核验",
+            "en": "Running and checking the MOD"
+          },
+          "body": {
+            "zh": "在独立 Python 3.12 环境准备官方 Ascend 权重和干净的 7fa4d2c 源码副本。图像任务另需 Apple AToken。运行 vllm-hust-u2-prepare，确认管理器报告 compatible 和 configured 后手动启用。通过 vllm-hust-u2 --graph --verify 启动任务。红杯样例需检查输出图像、96 轮设备步进和 192 次分支计算。",
+            "en": "Use an isolated Python 3.12 environment, official Ascend weights and a clean checkout at 7fa4d2c. Images need Apple AToken. Run vllm-hust-u2-prepare and confirm compatible and configured before manual activation. Run tasks with vllm-hust-u2 --graph --verify. Check the output image, 96 device rounds and 192 decoder branch calls for the red mug."
+          }
+        },
+        {
+          "title": {
+            "zh": "适用条件与回退",
+            "en": "Limits and rollback"
+          },
+          "body": {
+            "zh": "图内循环限单路或双路 CFG、初始有效位置 1–1024，超出范围由主机步进。BF16 舍入可能改变采样。默认禁用，每个请求启动独立进程。先结束在途进程再禁用，回到官方实现需另用未修改的副本。未验收并发服务、视频、3D 或其他设备。",
+            "en": "The device loop accepts one or two CFG branches and 1–1024 initial active positions. Other cases use host stepping. BF16 rounding can change samples. Disabled by default, the MOD runs one process per request. Finish active processes before disabling and use a clean checkout to restore upstream. Concurrent serving, video, 3D and other devices remain unverified."
+          }
+        }
+      ],
+      "environment": "Linux aarch64 · CANN/OPP 9.1.1 · torch 2.10.0 · torch-npu 2.10.0.post4 · Triton-Ascend 3.2.2",
+      "upstream": "https://github.com/InternLM/InternLumina-U2/tree/7fa4d2c24831824f23a91745600de7fd8601434d",
+      "source": {
+        "repository": "vLLM-HUST/vllm-hust-internlumina-u2",
+        "revision": "c1d076b52a26b82406ff6206ac4de26bb19e3336",
+        "files": [
+          "README.md#performance",
+          "VERIFICATION.md",
+          "examples/red.png",
+          "examples/blue.png"
+        ],
+        "visibility": "private"
+      }
+    }
+  ]
+}
