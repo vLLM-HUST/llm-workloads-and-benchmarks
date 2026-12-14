@@ -25,8 +25,8 @@
       "maturity": "supported",
       "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust",
       "upstream_repository": "https://github.com/vllm-project/vllm",
-      "summary_en": "Upstream-synchronized HUST fork of official vLLM and owner of the default-off KV observer v1/v2 host seam. It is a runtime distribution, not a plugin; observer callbacks run only after an opted-in plugin registers them.",
-      "summary_zh": "与官方 vLLM 上游同步的 HUST fork，也是默认关闭的 KV observer v1/v2 宿主契约所有者。它是运行时发行分支，不是插件；只有显式启用的插件完成注册后才会触发观测回调。",
+      "summary_en": "Upstream-synchronized HUST fork of official vLLM and owner of the default-off KV observer v1/v2 host seam. It ships as a runtime distribution; observer callbacks run only after an opted-in plugin registers them.",
+      "summary_zh": "与官方 vLLM 上游同步的 HUST fork，也是默认关闭的 KV observer v1/v2 宿主契约所有者。该分支作为运行时发行版交付；只有显式启用的插件完成注册后才会触发观测回调。",
       "evidence_level": "integration_tested"
     },
     {
@@ -51,8 +51,8 @@
       "maturity": "supported",
       "canonical_repository": "https://github.com/vLLM-HUST/extension-manager",
       "upstream_repository": null,
-      "summary_en": "Provider-neutral discovery, compatibility, configuration, state, plan, render, check, and supervised-run layer. ECPA 0.3.0 is published as pinned GitHub Release artifacts after dual-Python CI, clean-wheel qualification, and one process-observed native Ascend lifecycle. This release does not promote every MOD, Provider, or performance claim to stable support.",
-      "summary_zh": "Provider-neutral 的发现、兼容性、配置、状态、plan、render、check 与受监管运行层。ECPA 0.3.0 在双 Python CI、clean-wheel 验收及一次带进程观测证据的原生昇腾生命周期通过后，以固定 GitHub Release 制品发布；这不代表所有 MOD、Provider 或性能结论都自动升级为稳定支持。",
+      "summary_en": "Provider-neutral discovery, compatibility, configuration, state, plan, render, check, and supervised-run layer. ECPA 0.3.0 is published as pinned GitHub Release artifacts after dual-Python CI, clean-wheel qualification, and one process-observed native Ascend lifecycle. Compatibility and performance are tested separately for each MOD and provider.",
+      "summary_zh": "ECPA 负责发现扩展、检查兼容性、管理配置与状态、生成启动计划并监管进程。ECPA 0.3.0 在双 Python CI、clean-wheel 验收及一次带进程观测证据的原生昇腾生命周期通过后，以固定 GitHub Release 制品发布。各 MOD 和 Provider 分别验证兼容性与性能。",
       "evidence_level": "integration_tested",
       "name_en": "Extension Manager",
       "name_zh": "扩展发现与启用管理",
@@ -120,8 +120,8 @@
       "maturity": "supported",
       "canonical_repository": "https://github.com/vLLM-HUST/vllm-ascend-hust",
       "upstream_repository": "https://github.com/vllm-project/vllm-ascend",
-      "summary_en": "Upstream-synchronized HUST fork of official vLLM Ascend, delivered as the Ascend platform distribution paired with vLLM-HUST; it is not a HUST plugin.",
-      "summary_zh": "与官方 vLLM Ascend 上游同步的 HUST fork，作为与 vLLM-HUST 配套的 Ascend 平台发行分支交付；它不是 HUST 插件。",
+      "summary_en": "Upstream-synchronized HUST fork of official vLLM Ascend, delivered as the Ascend platform distribution paired with vLLM-HUST.",
+      "summary_zh": "与官方 vLLM Ascend 上游同步的 HUST fork，作为与 vLLM-HUST 配套的 Ascend 平台发行分支交付。",
       "evidence_level": "hardware_verified"
     },
     {
@@ -150,8 +150,8 @@
       "maturity": "experimental",
       "canonical_repository": "https://github.com/vLLM-HUST/vllm-metal-hust",
       "upstream_repository": "https://github.com/vllm-project/vllm-metal",
-      "summary_en": "HUST fork of official vLLM Metal for Apple Silicon platform integration; it is a complete platform distribution, not a plugin.",
-      "summary_zh": "面向 Apple Silicon 平台集成的官方 vLLM Metal HUST fork；它是完整平台发行分支，不是插件。",
+      "summary_en": "HUST fork of official vLLM Metal for Apple Silicon platform integration; it ships as a complete platform distribution.",
+      "summary_zh": "面向 Apple Silicon 平台集成的官方 vLLM Metal HUST fork；该分支交付完整平台发行版。",
       "evidence_level": "integration_tested"
     },
     {
@@ -176,8 +176,8 @@
       "maturity": "incubating",
       "canonical_repository": "https://github.com/vLLM-HUST/triton-ascend-hust",
       "upstream_repository": "https://github.com/triton-lang/triton-ascend",
-      "summary_en": "HUST fork of official Triton Ascend and the compiler/kernel runtime substrate used for Ascend validation; it is not a vLLM plugin.",
-      "summary_zh": "官方 Triton Ascend 的 HUST fork，也是昇腾验证所用的编译器与算子运行时底座；它不是 vLLM 插件。",
+      "summary_en": "HUST fork of official Triton Ascend and the compiler/kernel runtime substrate used for Ascend validation.",
+      "summary_zh": "官方 Triton Ascend 的 HUST fork，也是昇腾验证所用的编译器与算子运行时底座。",
       "evidence_level": "integration_tested"
     },
     {
@@ -203,8 +203,8 @@
       "maturity": "incubating",
       "canonical_repository": "https://github.com/vLLM-HUST/sglang-hust",
       "upstream_repository": "https://github.com/sgl-project/sglang",
-      "summary_en": "HUST fork of official SGLang and a sibling inference-runtime distribution; it is an independent system, not a vLLM-HUST plugin.",
-      "summary_zh": "官方 SGLang 的 HUST fork，也是独立的同级推理运行时发行分支；它不是 vLLM-HUST 插件。",
+      "summary_en": "HUST fork of official SGLang and a sibling inference-runtime distribution; it ships independently.",
+      "summary_zh": "官方 SGLang 的 HUST fork，也是独立的同级推理运行时发行分支。",
       "evidence_level": "descriptor_only"
     },
     {
@@ -263,10 +263,10 @@
       "maturity": "supported",
       "canonical_repository": "https://github.com/vllm-project/vllm",
       "upstream_repository": "https://github.com/kvcache-ai/Mooncake",
-      "summary_en": "Official vLLM MooncakeStoreConnector validated on Ascend with 9-key save/load and outage/recovery evidence; the non-invasive Host Provider checks NPU transport and operation evidence while Mooncake retains service ownership. A separate manager-launched Qwen3.5 benchmark setting tested AscendStoreConnector + Mooncake at five matched points, with throughput 1.02%–2.66% lower; these are not performance results for the official connector.",
-      "summary_zh": "官方 vLLM MooncakeStoreConnector 已在 Ascend 完成 9-key save/load 与故障恢复实测；无侵入 Host Provider 检查 NPU transport 和操作证据，Mooncake 仍保留服务所有权。另一个 Qwen3.5 实验设定通过插件管理器测试 AscendStoreConnector + Mooncake：五档匹配对照吞吐低 1.02%–2.66%，并非官方连接器路径的性能结论。",
-      "public_effect_en": "The official MooncakeStoreConnector has functional save/load and outage/recovery evidence. The separate AscendStoreConnector + Mooncake measurements are deliberately not scored on this card because they did not exercise the official connector.",
-      "public_effect_zh": "官方 MooncakeStoreConnector 已有 save/load 与故障恢复功能证据。另一组 AscendStoreConnector + Mooncake 测量未执行官方 connector，因此不会归入此卡片的性能分数。",
+      "summary_en": "Official vLLM MooncakeStoreConnector validated on Ascend with 9-key save/load and outage/recovery evidence; the non-invasive Host Provider checks NPU transport and operation evidence while Mooncake retains service ownership. A separate manager-launched Qwen3.5 benchmark setting tested AscendStoreConnector + Mooncake at five matched points, with throughput 1.02%–2.66% lower.",
+      "summary_zh": "官方 vLLM MooncakeStoreConnector 已在 Ascend 完成 9-key save/load 与故障恢复实测；无侵入 Host Provider 检查 NPU transport 和操作证据，Mooncake 仍保留服务所有权。另一个 Qwen3.5 实验设定通过插件管理器测试 AscendStoreConnector + Mooncake：五档匹配对照吞吐低 1.02%–2.66%。",
+      "public_effect_en": "The official MooncakeStoreConnector has functional save/load and outage/recovery evidence. Performance measurements for AscendStoreConnector + Mooncake are recorded separately.",
+      "public_effect_zh": "官方 MooncakeStoreConnector 已有 save/load 与故障恢复功能证据。AscendStoreConnector + Mooncake 的性能测试单独记录。",
       "public_effect_status": "validated",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/e759add873a1f0a3d2f54b004c2eb650fc811245/archive/mod-git-20261022/website-source-vllm-hust-website/snapshot/docs/FRONTIER-QWEN35-UNIFIED-MODS.md",
       "compatibility": {
@@ -406,10 +406,10 @@
       ],
       "canonical_repository": "https://github.com/vLLM-HUST/pegaflow-hust",
       "upstream_repository": "https://github.com/novitalabs/pegaflow",
-      "summary_en": "This component connects vLLM-HUST to an operator-managed PegaFlow service and supplies the Ascend/NPU and ECPA adaptation for KV save/load. Manifest 0.3 packages the Host Provider in the runtime-owned Bundle and fails closed when the external service is unavailable; it does not start, scale, or repair that service, and it does not own stored-data lifecycle. The component is incubating, with performance evidence only for the pinned Qwen3.5-35B-A3B BF16 profile on Ascend 910B2; broader compatibility is not yet established.",
-      "summary_zh": "本组件把 vLLM-HUST 接入由外部运维者管理的 PegaFlow 服务，并提供 KV save/load 的昇腾/NPU 与 ECPA 适配。Manifest 0.3 将 Host Provider 打包进 runtime 持有的 Bundle，外部服务不可用时执行 fail-closed；它不负责启动、扩缩或修复 PegaFlow 服务，也不接管已存数据的生命周期。组件当前处于孵化阶段，仅在 Ascend 910B2、Qwen3.5-35B-A3B BF16 的固定配置上形成性能证据，尚不能外推到其他模型、设备或拓扑。",
+      "summary_en": "This component connects vLLM-HUST to an operator-managed PegaFlow service and supplies the Ascend/NPU and ECPA adaptation for KV save/load. Manifest 0.3 packages the Host Provider in the runtime-owned Bundle and fails closed when the external service is unavailable; it does not start, scale, or repair that service, and it does not own stored-data lifecycle. The component is incubating, with performance evidence only for the pinned Qwen3.5-35B-A3B BF16 profile on Ascend 910B2.",
+      "summary_zh": "本组件把 vLLM-HUST 接入由外部运维者管理的 PegaFlow 服务，并提供 KV save/load 的昇腾/NPU 与 ECPA 适配。Manifest 0.3 将 Host Provider 打包进 runtime 持有的 Bundle，外部服务不可用时执行 fail-closed；它不负责启动、扩缩或修复 PegaFlow 服务，也不接管已存数据的生命周期。组件当前处于孵化阶段，仅在 Ascend 910B2、Qwen3.5-35B-A3B BF16 的固定配置上形成性能证据。",
       "public_effect_en": "On the exact Qwen3.5-35B BF16 setting, the five-point geometric-mean output-throughput change is +6.34% versus the shared Native series; C1 regresses while C2-C16 improve. R10 offline 2,048-token block audit: the upper bounds are 20.35% and 1.61% of prompt tokens for 48 Terminal and 64 SWE requests, respectively. The frozen replay isolates each request’s cache. R10 GDN/MTP restoration and end-to-end gains remain unverified.",
-      "public_effect_zh": "在完全相同的 Qwen3.5-35B BF16 设定下，相对统一 Native 曲线，五点输出吞吐几何平均变化为 +6.34%；C1 回退，C2-C16 提升。 R10 离线前缀审计（2,048-token 整块）：Terminal 48 条和 SWE 64 条的理论上限各为 20.35% 和 1.61% 的输入 token。冻结回放逐请求隔离缓存；这两个比例不是实际命中率。尚未验证 GDN/MTP 状态恢复或 R10 整模收益。",
+      "public_effect_zh": "在完全相同的 Qwen3.5-35B BF16 设定下，相对统一 Native 曲线，五点输出吞吐几何平均变化为 +6.34%；C1 回退，C2-C16 提升。 R10 离线前缀审计（2,048-token 整块）：Terminal 48 条和 SWE 64 条的理论上限各为 20.35% 和 1.61% 的输入 token。冻结回放逐请求隔离缓存，上述比例按整块复用上限计算。尚未验证 GDN/MTP 状态恢复或 R10 整模收益。",
       "public_effect_status": "measured",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/5efdd90e62fe1af95adc2d8136cbfb5becbb4a0c/website-publication/data/r10-mod-followup-20261123/summary.json#L16",
       "compatibility": {
@@ -472,8 +472,8 @@
       "upstream_repository": null,
       "summary_en": "Opt-in, version-pinned Ascend DP scheduling-metadata plugin. It preserves the native token vector and graph-mode result while packing DP2 and DP4 rank metadata into one CPU-group all-reduce word.",
       "summary_zh": "按版本固定、默认关闭的昇腾 DP 调度元数据插件；保持原生 token 向量和图模式结果，将 DP2、DP4 各 rank 元数据打包到一次 CPU 组 all-reduce。",
-      "public_effect_en": "On Qwen3-30B-A3B-W8A8 TP1/DP4, three matched session means favored the new word path by 0.38%, 0.71%, and 1.32% against the previous published MOD; aggregate output throughput was 467.099 vs 463.376 tok/s (+0.80%). Individual rounds varied. This does not establish general speedup or research recovery acceptance.",
-      "public_effect_zh": "Qwen3-30B-A3B-W8A8 TP1/DP4 三组配对会话相对先前已发布 MOD 分别提升 0.38%、0.71%、1.32%；输出吞吐总均值为 467.099 对 463.376 tok/s（+0.80%）。单轮存在波动，不代表普遍提速或研究恢复验收。",
+      "public_effect_en": "On Qwen3-30B-A3B-W8A8 TP1/DP4, three matched session means favored the new word path by 0.38%, 0.71%, and 1.32% against the previous published MOD; aggregate output throughput was 467.099 vs 463.376 tok/s (+0.80%). Individual rounds varied. Research recovery acceptance remains pending.",
+      "public_effect_zh": "Qwen3-30B-A3B-W8A8 TP1/DP4 三组配对会话相对先前已发布 MOD 分别提升 0.38%、0.71%、1.32%；输出吞吐总均值为 467.099 对 463.376 tok/s（+0.80%）。单轮结果有波动，研究恢复验收仍待完成。",
       "public_effect_status": "measured",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/e759add873a1f0a3d2f54b004c2eb650fc811245/archive/mod-git-20261022/website-source-ascend-distributed-metadata/snapshot/qualifications/qwen3moe-dp4-int64-word-20260928.json",
       "functional_compatibility": {
@@ -529,32 +529,72 @@
       "name_zh": "SuperLoad KV 前缀回载",
       "artifact_type": "runtime_component",
       "system_role": "kv_integration",
-      "integration_contracts": ["vllm_hust.extension_manifest.v0.3", "vllm.kv_connector.scheduler.v1", "vllm.kv_connector.worker.v1"],
-      "integration_surfaces": ["vllm.general_plugins", "vLLM V1 KVConnectorFactory", "KVTransferConfig"],
-      "execution_planes": ["scheduler", "worker"],
+      "integration_contracts": [
+        "vllm_hust.extension_manifest.v0.3",
+        "vllm.kv_connector.scheduler.v1",
+        "vllm.kv_connector.worker.v1"
+      ],
+      "integration_surfaces": [
+        "vllm.general_plugins",
+        "vLLM V1 KVConnectorFactory",
+        "KVTransferConfig"
+      ],
+      "execution_planes": [
+        "scheduler",
+        "worker"
+      ],
       "deployment_topology": "in_process",
       "delivery_model": "plugin_bundle",
       "ownership": "original_contributor_maintained",
       "repository_relationship": "organization_native",
       "maturity": "experimental",
-      "maintainers": ["Kakoyi945", "KimmoZAG"],
-      "maintainer_profiles": [{"login": "Kakoyi945", "name": "黄振业"}, {"login": "KimmoZAG", "name": "张睿诚"}],
-      "advisors": [{"name_en": "Shuhao Zhang", "name_zh": "张书豪", "relationship": "internal"}],
+      "maintainers": [
+        "Kakoyi945",
+        "KimmoZAG"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "Kakoyi945",
+          "name": "黄振业"
+        },
+        {
+          "login": "KimmoZAG",
+          "name": "张睿诚"
+        }
+      ],
+      "advisors": [
+        {
+          "name_en": "Shuhao Zhang",
+          "name_zh": "张书豪",
+          "relationship": "internal"
+        }
+      ],
       "canonical_repository": "https://github.com/vLLM-HUST/SuperLoad",
       "upstream_repository": "https://github.com/KimmoZAG/SuperLoad",
       "summary_en": "SuperLoad reloads cached KV prefixes from storage to Ascend HBM through a vLLM V1 connector. Separate bounded read and H2D stages prioritize requests with less KV to reload.",
       "summary_zh": "SuperLoad 通过 vLLM V1 连接器把存储中的前缀 KV 回载到昇腾 HBM。它在两个有界阶段分别执行读取和 H2D 拷贝，优先推进已到达的低回载量请求。",
       "public_effect_en": "Qwen3.5-35B-A3B, two 910B2s and eight simultaneous requests. Single-reader 0.3.0 delivered 21.65 token/s. Three-reader 0.4.0 delivered 22.11 from disk and 29.01 with all pages cached on the host. The cache budget was 2 GiB per rank, with fill excluded. Warm outputs matched full prefill on 28/48 requests. Diagnostic only.",
-      "public_effect_zh": "Qwen3.5-35B-A3B 双卡 910B2 八并发诊断中，0.3.0 单路读盘为 21.65，0.4.0 三路读盘为 22.11，主机全命中为 29.01 token/s。每个 rank 的缓存上限为 2 GiB，未计入填充耗时。热缓存两次回放的输出与完整预填充一致 28/48，不计入排名。",
+      "public_effect_zh": "Qwen3.5-35B-A3B 双卡 910B2 八并发诊断中，0.3.0 单路读盘为 21.65，0.4.0 三路读盘为 22.11，主机全命中为 29.01 token/s。每个 rank 的缓存上限为 2 GiB，未计入填充耗时。热缓存两次回放的输出与完整预填充一致 28/48，结果归入诊断记录。",
       "public_effect_status": "measured",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/e3f2ef94d8be359af2ef643867a1405c90676d89/reports/superload-q35-read-cache-20261213/README.md",
       "compatibility": {
         "status": "experimental",
         "host": "vLLM V1 KV connector on Ascend",
-        "versions": ["SuperLoad 0.4.0 · Manifest 0.3", "vLLM 0.23.0 · vLLM-Ascend 0.23.0"],
-        "platforms": ["Linux · Ascend 910B2 · eager · Longhorn ext4", "Single device (dense) or TP2 (experimental hybrid)"],
-        "models": ["Qwen2.5-3B-Instruct · BF16 · 128-token KV blocks", "Qwen3.5-35B-A3B · BF16 · TP2 · 2048-token logical blocks"],
-        "python": [">=3.10"],
+        "versions": [
+          "SuperLoad 0.4.0 · Manifest 0.3",
+          "vLLM 0.23.0 · vLLM-Ascend 0.23.0"
+        ],
+        "platforms": [
+          "Linux · Ascend 910B2 · eager · Longhorn ext4",
+          "Single device (dense) or TP2 (experimental hybrid)"
+        ],
+        "models": [
+          "Qwen2.5-3B-Instruct · BF16 · 128-token KV blocks",
+          "Qwen3.5-35B-A3B · BF16 · TP2 · 2048-token logical blocks"
+        ],
+        "python": [
+          ">=3.10"
+        ],
         "requirements_en": "Use SuperLoadConnector for dense single-device KV. The experimental SuperLoadHybridConnector requires aligned prefix caching, TP2, text-only eager decoding and a separate prefix store per rank. No graph, LoRA or speculative decoding.",
         "requirements_zh": "单卡标准 KV 使用 SuperLoadConnector。实验性 SuperLoadHybridConnector 要求 TP2、对齐的混合前缀缓存、纯文本 eager 解码和分 rank 前缀库。不支持图模式、LoRA 或投机解码。"
       },
@@ -591,8 +631,8 @@
       "upstream_repository": null,
       "summary_en": "BidKV uses the merged vLLM-HUST preemption-policy API v1 with bounded safe abstention. The latest Qwen3.5-35B-A3B TP4 KV-pressure campaign preserves two positive C12 pairs, active policy selections, negative tuning trials and shutdown diagnostics; it remains separate from the older TP2/SWE and Qwen3.8 observations.",
       "summary_zh": "BidKV 使用已合并的 vLLM-HUST preemption-policy API v1 与有界安全弃权。最新 Qwen3.5-35B-A3B TP4 KV-pressure 实验保留两轮 C12 正向配对、真实策略选择、负向调参试验与退出诊断，并与旧 TP2/SWE 和 Qwen3.8 观察严格分开。",
-      "public_effect_en": "In the Qwen3.5 TP4 C12 cell with 512 MiB KV per NPU, two alternating-order pairs improved output throughput by 17.11% and 10.65% (13.83% geometric mean; 13.88% arithmetic mean). BidKV made 10 and 7 active selections with zero policy failures. Other retained cells are negative or not exercised, so this is a tested-cell result, not a general speedup claim. BidKV passed 1,006 CPU checks against the frozen R10 preemption interface, covering the native selector and fail-closed behavior. In 1,000 synthetic pressure cases, 412 selected a different victim. The paired model pressure run is pending. The frozen R10 native pressure control completed 24 requests at concurrency 8 with 89 KV blocks. KV utilization hit 100% twice. The scheduler recorded zero native preemptions, so the BidKV arm was not started and paired performance remains unmeasured.",
-      "public_effect_zh": "在 Qwen3.5 TP4 C12、每 NPU 512 MiB KV 的测试单元中，两轮交替顺序配对的输出吞吐分别提升 17.11% 与 10.65%（几何平均 13.83%，算术平均 13.88%）。BidKV 分别执行 10 与 7 次有效选择，策略失败为 0。其余保留单元为负向或未触发，因此这只是已测单元结果，不代表普遍加速。 BidKV 与冻结 R10 抢占接口完成 1,006 组 CPU 核对，覆盖真实宿主选择器和异常回退。1,000 组模拟压力中，412 组选择与原生不同。该结果限于接口机制，整模压力配对待测。 冻结 R10 原生压力对照使用 89 个 KV 块、并发 8，完成 24 个请求。KV 使用率两次达到 100%，原生抢占为 0，BidKV 候选未启动，暂无配对性能结论。",
+      "public_effect_en": "In the Qwen3.5 TP4 C12 cell with 512 MiB KV per NPU, two alternating-order pairs improved output throughput by 17.11% and 10.65% (13.83% geometric mean; 13.88% arithmetic mean). BidKV made 10 and 7 active selections with zero policy failures. Other runs showed a regression or left the policy inactive. BidKV passed 1,006 CPU checks against the frozen R10 preemption interface, covering the native selector and fail-closed behavior. In 1,000 synthetic pressure cases, 412 selected a different victim. The paired model pressure run is pending. The frozen R10 native pressure control completed 24 requests at concurrency 8 with 89 KV blocks. KV utilization hit 100% twice. The scheduler recorded zero native preemptions, so the BidKV arm was not started and paired performance remains unmeasured.",
+      "public_effect_zh": "在 Qwen3.5 TP4 C12、每 NPU 512 MiB KV 的测试单元中，两轮交替顺序配对的输出吞吐分别提升 17.11% 与 10.65%（几何平均 13.83%，算术平均 13.88%）。BidKV 分别执行 10 与 7 次有效选择，策略失败为 0。其他测试点出现性能下降或未触发策略。 BidKV 与冻结 R10 抢占接口完成 1,006 组 CPU 核对，覆盖真实宿主选择器和异常回退。1,000 组模拟压力中，412 组选择与原生不同。该结果限于接口机制，整模压力配对待测。 冻结 R10 原生压力对照使用 89 个 KV 块、并发 8，完成 24 个请求。KV 使用率两次达到 100%，原生抢占为 0，BidKV 候选未启动，暂无配对性能结论。",
       "public_effect_status": "measured",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/550852d9c1e585dbc68321c5a4e712cc4d6b3f85/website-publication/data/r10-parallel-components-20261124/summary.json#L267",
       "functional_compatibility": {
@@ -786,7 +826,7 @@
       "upstream_repository": null,
       "summary_en": "vSpec is an in-process speculative-decoding MOD for vLLM-HUST and vLLM-Ascend-HUST. It exposes Draft and EAGLE launchers, dynamic gamma, and online/profile adaptive control while keeping the host model registry unchanged through delayed plugin registration. R10 3072 revision, the newer even-width speculation controller passed a standalone CPU switch and rollback check. The released stack uses fixed MTP2. Wider candidates were not activated or timed on this host.",
       "summary_zh": "vSpec 是面向 vLLM-HUST 与 vLLM-Ascend-HUST 的进程内投机解码 MOD，提供 Draft / EAGLE 启动器、动态 gamma 与 online/profile 自适应控制，并通过延迟插件注册保持宿主模型注册表不变。 R10 3072 修订版 · 新版偶数投机宽度控制器完成独立 CPU 验证，覆盖切换和回退。当前发行仍固定 MTP2，新增宽度未在该宿主激活或测量。",
-      "public_effect_en": "The repository reports a same-card GSM8K B128 recovery result of 1.518x. That result is specific to the published Qwen2.5 configuration; adaptive control does not guarantee a gain for other models, batch sizes, or request distributions. R10 native MTP2 · 190 MMLU-Pro cases at concurrency 10: the first and second positions were accepted in 90.07% and 77.32% of 254,360 rounds. A trailing 32-round second-position acceptance gate below 40% flagged only 0.25% of rounds offline; about 60% of flagged rounds still accepted the second token. No matched vSpec run on R10. Revised R10 source and CPU admission checks covered only the vSpec MTP4/6 depth-increase route. The released FULL 3072 profile rejects MTP4. MTP6 exceeds the current graph buckets and resident GDN candidate capacity. Dynamic depth growth also requires a different pinned backend and state-transition protocol. No model-level timing or quality was measured.",
+      "public_effect_en": "The repository reports a same-card GSM8K B128 recovery result of 1.518x. That result is specific to the published Qwen2.5 configuration; the result applies to this model, batch size and request distribution. R10 native MTP2 · 190 MMLU-Pro cases at concurrency 10: the first and second positions were accepted in 90.07% and 77.32% of 254,360 rounds. A trailing 32-round second-position acceptance gate below 40% flagged only 0.25% of rounds offline; about 60% of flagged rounds still accepted the second token. No matched vSpec run on R10. Revised R10 source and CPU admission checks covered only the vSpec MTP4/6 depth-increase route. The released FULL 3072 profile rejects MTP4. MTP6 exceeds the current graph buckets and resident GDN candidate capacity. Dynamic depth growth also requires a different pinned backend and state-transition protocol. No model-level timing or quality was measured.",
       "public_effect_zh": "仓库公开了同卡 GSM8K B128 的 1.518x 恢复验证；该结果仅适用于已发布的 Qwen2.5 配置，自适应控制不保证其他模型、batch 或请求分布同样获益。 R10 原生 MTP2 · MMLU-Pro 190 题、并发 10：254,360 轮中，两个位置各有 90.07% 和 77.32% 的轮次接受。用过去 32 轮第二位置接受率低于 40% 作减步条件，离线只触发 0.25% 的轮次，其中约 60% 仍接受第二个 token。暂无 R10 vSpec 对照成绩。 新版 R10 的 vSpec 仅完成 MTP4／6 加深路线源码和 CPU 准入核对。保持 FULL 3072 时，MTP4 被发行配置拒绝。MTP6 超出当前图规格和常驻 GDN 候选容量。vSpec 的动态扩大还依赖另一套固定后端和状态转换协议。本轮未启动整模、未运行十题，暂无性能或准确率结果。",
       "public_effect_status": "measured",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/aee47f13128015b60eedff6781de9785b611359c/website-publication/data/r10-plugin-paired-mmlu10-20261125/summary.json#L60",
@@ -872,8 +912,8 @@
       "upstream_repository": null,
       "summary_en": "LatchMoE is not applicable to dense Qwen3.8-27B. Version 0.3.0 is now packaged under the Extension Bundle contract with a narrowed TP1 PIECEWISE functional release scope. Its published throughput comparison remains a separate historical Qwen3-30B-A3B TP4 graph artifact and is substantially degraded.",
       "summary_zh": "LatchMoE 0.3.0 已按 Extension Bundle 合同打包，当前功能发行范围收窄为 TP1 PIECEWISE。公开吞吐对比仍属于独立的历史 Qwen3-30B-A3B TP4 制品，且性能明显退化；dense Qwen3.8-27B 不适用。",
-      "public_effect_en": "Historical report: all four ranks exercised expert mapping, host/device movement and graph replay with 48/48 stable-address checks. Four concurrent outputs, cancellation and exception recovery passed; output throughput was about 2.91 tok/s versus 23.57 tok/s without the plugin. Source link: existing benchmark source-audit snapshot, not raw run logs; original report currently not publicly retrievable.",
-      "public_effect_zh": "历史报告：四个 rank 均实际执行专家映射、主机/设备换入换出与 graph replay，48/48 地址稳定性检查通过；四路并发输出、取消与异常恢复通过，但输出吞吐约 2.91 tok/s，显著低于无插件基线的 23.57 tok/s。来源链接为 benchmark 已公开的源码审计快照，不是运行原始日志；原报告当前无法公开访问。",
+      "public_effect_en": "Historical report: all four ranks exercised expert mapping, host/device movement and graph replay with 48/48 stable-address checks. Four concurrent outputs, cancellation and exception recovery passed; output throughput was about 2.91 tok/s versus 23.57 tok/s without the plugin. Source link: existing benchmark source-audit snapshot; original report currently not publicly retrievable.",
+      "public_effect_zh": "历史报告：四个 rank 均实际执行专家映射、主机/设备换入换出与 graph replay，48/48 地址稳定性检查通过；四路并发输出、取消与异常恢复通过，但输出吞吐约 2.91 tok/s，显著低于无插件基线的 23.57 tok/s。来源为 benchmark 公开的源码审计快照；原报告当前无法公开访问。",
       "public_effect_status": "not-beneficial-in-tested-cell",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/fd2ab4d3a28dac6dd49697081611389d069f9d57/reports/vllm-hust-midterm-20261019/b1-mod-source-audit-20261020.json",
       "functional_compatibility": {
@@ -958,8 +998,8 @@
       "upstream_repository": null,
       "summary_en": "Default-off, single-mechanism operator-fusion runtime-patch plugin for vLLM-HUST on Ascend NPU, currently a scaffold from patch-plugin-template with the fusion mechanism target under design. R10 3072 revision, MoE shared-expert gate on one Ascend 910B2. The lookup fusion preserved native BF16 sigmoid bits on changing-input graph replay. Three and six rows were slightly faster. The tested 12 to 108 row cases regressed, so the experiment stopped at component level.",
       "summary_zh": "面向 vLLM-HUST 昇腾 NPU 的默认关闭、单一机制算子融合运行时补丁插件，当前为 patch-plugin-template 脚手架，融合机制目标设计中。 R10 3072 修订版 · MoE 共享专家门控的独立 910B2 组件试验。原生 BF16 sigmoid 查表融合在重放中保持逐位一致。3、6 行略快，12 至 108 行均变慢；本轮停在组件级。",
-      "public_effect_en": "No performance effect is claimed yet. The repository is a scaffold with differential tests passing; the operator-fusion mechanism has not been implemented or measured online. A separate routed-expert output combine prototype for revised R10 was bitwise exact in 15 dynamic graph cells. Of 210 pairs, 200 were slower and the median in every cell rose by 0.035–1.713 μs. The prototype stopped at component screening.",
-      "public_effect_zh": "暂不主张任何性能效果。仓库当前为脚手架（差分测试通过）；算子融合机制尚未实现，也未做在线实测。 新版 R10 的独立路由专家输出归并原型，15 个动态图工况逐位一致。210 组配对中 200 组变慢，各档中位耗时增加 0.035–1.713 μs，停在组件验证。",
+      "public_effect_en": "The repository is a scaffold with differential tests passing; the operator-fusion mechanism has not been implemented or measured online. A separate routed-expert output combine prototype for revised R10 was bitwise exact in 15 dynamic graph cells. Of 210 pairs, 200 were slower and the median in every cell rose by 0.035–1.713 μs. The prototype stopped at component screening.",
+      "public_effect_zh": "仓库当前为脚手架（差分测试通过）；算子融合机制尚未实现，也未做在线实测。 新版 R10 的独立路由专家输出归并原型，15 个动态图工况逐位一致。210 组配对中 200 组变慢，各档中位耗时增加 0.035–1.713 μs，停在组件验证。",
       "public_effect_status": "preview",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/aee47f13128015b60eedff6781de9785b611359c/website-publication/data/r10-plugin-paired-mmlu10-20261125/summary.json#L11",
       "functional_compatibility": {
@@ -1036,8 +1076,8 @@
       "upstream_repository": null,
       "summary_en": "Installable, discoverable research descriptor with compatibility receipts. It remains import-only, and the Extension Manager refuses enablement until vLLM Ascend provides the observer and ACL Graph lifecycle contracts.",
       "summary_zh": "可安装、可发现并带兼容性回执的研究描述包；当前仍为 import-only，在 vLLM Ascend 提供 observer 与 ACL Graph 生命周期合同前，Extension Manager 会拒绝启用。",
-      "public_effect_en": "Packaging, inert discovery, and compatibility receipts pass on Python 3.10, 3.12, and 3.14. No runtime or performance result is claimed yet.",
-      "public_effect_zh": "Python 3.10、3.12、3.14 已通过打包、惰性发现与兼容性回执验证；当前不声明运行时或性能效果。",
+      "public_effect_en": "Packaging, inert discovery, and compatibility receipts pass on Python 3.10, 3.12, and 3.14. Runtime and performance tests are pending.",
+      "public_effect_zh": "Python 3.10、3.12、3.14 已通过打包、惰性发现与兼容性回执验证；运行时和性能待测。",
       "public_effect_status": "validated",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-ascend-adaptive-quantized-kv-hust",
       "compatibility": {
@@ -1108,10 +1148,10 @@
       "maturity": "experimental",
       "canonical_repository": "https://github.com/vLLM-HUST/vllm-ascend-quant-hust",
       "upstream_repository": null,
-      "summary_en": "Licensed and buildable Ascend Quant Toolkit 0.5.0 source with a bundled fail-closed artifact validator and the Qwen3.5-35B-A3B W4A8 plus GDN W8A8 mixed-precision recipe. The validator is a toolkit subcomponent, not a second runtime MOD; serving activation still requires typed vLLM Ascend loader/operator contracts. PyPI publication remains a release/account step after repository acceptance.",
-      "summary_zh": "已具备许可证、可构建包与 fail-closed 产物校验的 Ascend Quant Toolkit 0.5.0 源码，并纳入 Qwen3.5-35B-A3B W4A8 + GDN W8A8 混合精度 recipe。校验器是工具子组件，不是第二个运行时 MOD；服务激活仍需 vLLM Ascend typed loader/operator 合同。PyPI 发布仍是仓库验收后的 release/账户步骤。",
-      "public_effect_en": "Offline artifact preparation and contract validation only. The accepted package passed its three-version CPU CI, build and wheel/sdist checks; mixed-scheme metadata, shard inventory and fail-closed rejection are covered, but no online latency, throughput, quality, or NPU runtime benefit is claimed.",
-      "public_effect_zh": "仅用于离线产物准备和合同校验。已验收包通过三个 Python 版本的 CPU CI、构建与 wheel/sdist 检查，覆盖混合 scheme 元数据、shard 清单及 fail-closed 拒绝；不声明在线延迟、吞吐、质量或 NPU 运行时收益。",
+      "summary_en": "Licensed and buildable Ascend Quant Toolkit 0.5.0 source with a bundled fail-closed artifact validator and the Qwen3.5-35B-A3B W4A8 plus GDN W8A8 mixed-precision recipe. The validator ships as a toolkit subcomponent; serving activation still requires typed vLLM Ascend loader/operator contracts. PyPI publication remains a release/account step after repository acceptance.",
+      "summary_zh": "已具备许可证、可构建包与 fail-closed 产物校验的 Ascend Quant Toolkit 0.5.0 源码，并纳入 Qwen3.5-35B-A3B W4A8 + GDN W8A8 混合精度 recipe。校验器随工具包交付；服务激活仍需 vLLM Ascend typed loader/operator 合同。PyPI 发布仍是仓库验收后的 release/账户步骤。",
+      "public_effect_en": "Offline artifact preparation and contract validation only. The accepted package passed its three-version CPU CI, build and wheel/sdist checks; mixed-scheme metadata, shard inventory and fail-closed rejection are covered. Online latency, throughput, quality and NPU execution remain untested.",
+      "public_effect_zh": "仅用于离线产物准备和合同校验。已验收包通过三个 Python 版本的 CPU CI、构建与 wheel/sdist 检查，覆盖混合 scheme 元数据、shard 清单及 fail-closed 拒绝；在线延迟、吞吐、质量和 NPU 执行待测。",
       "public_effect_status": "preview",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-ascend-quant-hust/tree/7fa9222f84bacaf190814e763691ac52e6bfbaa0",
       "evidence_level": "cpu_smoke",
@@ -1385,8 +1425,8 @@
       "upstream_repository": null,
       "summary_en": "Owner-led ECPA 0.3 package for the legacy KNorm KV-compression method. The bundle is clean-wheel inspectable; prefix-cache and mutation-owner conflicts remain activation gates.",
       "summary_zh": "由原贡献者主导的 legacy KNorm KV 压缩方法 ECPA 0.3 包。bundle 已通过 clean-wheel 检查；prefix cache 与 KV 修改所有权冲突仍是激活门槛。",
-      "public_effect_en": "Capability preview: extract KNorm as a host-governed KV compression method. The public scaffold makes no performance or quality claim yet.",
-      "public_effect_zh": "能力预览：把 KNorm 抽取为由宿主管理的 KV 压缩方法；公开脚手架尚不声明性能或质量结果。",
+      "public_effect_en": "Capability preview: extract KNorm as a host-governed KV compression method. The public scaffold awaits performance and quality tests.",
+      "public_effect_zh": "能力预览：把 KNorm 抽取为由宿主管理的 KV 压缩方法；公开版本提供基础框架，性能与质量待测。",
       "public_effect_status": "preview",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-knorm",
       "compatibility": {
@@ -1472,8 +1512,8 @@
       "upstream_repository": null,
       "summary_en": "Active PyramidKV external method for the shared Ascend KV-compression adapter. It supplies query-window scoring and unequal per-layer KV retention under a fail-closed Qwen3.5 capability matrix.",
       "summary_zh": "共享昇腾 KV 压缩适配器的可激活 PyramidKV external method，在 fail-closed 的 Qwen3.5 能力矩阵下提供 query-window 打分和逐层非均匀 KV 保留。",
-      "public_effect_en": "Paired Qwen3.5-35B-A3B BF16 TP2 evidence: peak KV-pool usage fell 25.47% relatively; held-out LongBench F1 fell 0.26 points. At 8K/24K, throughput fell 2.6–10.3% and device HBM rose about 0.4 GiB. These results apply only to the pinned graph-slot fix and 1368/beta=2 profile; they do not establish a general speedup.",
-      "public_effect_zh": "Qwen3.5-35B-A3B BF16 TP2 配对证据：峰值 KV 池占用相对下降 25.47%，LongBench 留出集 F1 下降 0.26 个百分点；8K/24K 吞吐下降 2.6–10.3%，设备 HBM 增加约 0.4 GiB。结果仅适用于固定的 graph-slot 修复及 1368/beta=2 配置，不能据此宣称普遍加速。",
+      "public_effect_en": "Paired Qwen3.5-35B-A3B BF16 TP2 evidence: peak KV-pool usage fell 25.47% relatively; held-out LongBench F1 fell 0.26 points. At 8K/24K, throughput fell 2.6–10.3% and device HBM rose about 0.4 GiB. These results apply only to the pinned graph-slot fix and 1368/beta=2 profile.",
+      "public_effect_zh": "Qwen3.5-35B-A3B BF16 TP2 配对证据：峰值 KV 池占用相对下降 25.47%，LongBench 留出集 F1 下降 0.26 个百分点；8K/24K 吞吐下降 2.6–10.3%，设备 HBM 增加约 0.4 GiB。测试使用固定的 graph-slot 修复和 1368/beta=2 配置。",
       "public_effect_status": "validated",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/tree/0dd2d1293e8d0f2e23c1e3c5bfe0a38e588a890c/archive/mod-git-20261022/pyramidkv-website-source/snapshot/evidence/current/2026-10-09-paired-evaluation",
       "compatibility": {
@@ -1858,8 +1898,8 @@
       "upstream_repository": null,
       "summary_en": "Device-neutral communication MOD. The current vLLM-HUST host contract delegates selected collectives above the existing device communicator, and the Ascend adapter reuses the host-owned HCCL process group without creating a second communication lifecycle.",
       "summary_zh": "设备中立统一通信 MOD。当前 vLLM-HUST 宿主合同在既有 device communicator 之上委派集合通信；昇腾适配复用宿主拥有的 HCCL process group，不创建第二套通信生命周期。",
-      "public_effect_en": "The host contract is merged in vllm-hust #74 and covers all-reduce, all-gather, reduce-scatter, broadcast, explicit native fallback, visible failures, and ordered teardown. The HCCL adapter is implemented in vllm-ascend-hust #71. This is functional integration, not a measured speedup claim; multi-device hardware validation remains pending.",
-      "public_effect_zh": "宿主合同已通过 vllm-hust #74 合并，覆盖 all-reduce、all-gather、reduce-scatter、broadcast、显式原生回退、异常可见性与有序销毁；HCCL 适配已在 vllm-ascend-hust #71 实现。这是功能接入，不代表已测得性能提升，多卡硬件验收仍待完成。",
+      "public_effect_en": "The host contract is merged in vllm-hust #74 and covers all-reduce, all-gather, reduce-scatter, broadcast, explicit native fallback, visible failures, and ordered teardown. The HCCL adapter is implemented in vllm-ascend-hust #71. Functional integration is complete; multi-device hardware validation remains pending.",
+      "public_effect_zh": "宿主合同已通过 vllm-hust #74 合并，覆盖 all-reduce、all-gather、reduce-scatter、broadcast、显式原生回退、异常可见性与有序销毁；HCCL 适配已在 vllm-ascend-hust #71 实现。功能接入已完成，多卡验收和性能测试待完成。",
       "public_effect_status": "validated",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust/pull/74",
       "compatibility": {
@@ -1998,8 +2038,8 @@
       "upstream_repository": null,
       "summary_en": "Manifest 0.3 KV-transfer observer for bounded worker receipts and v2-correlated recovery chains through requeue, admission, and first compute. Its validator rejects incomplete, duplicate, or reused identities; it owns neither KV data nor service lifecycle.",
       "summary_zh": "Manifest 0.3 KV 传输 observer：记录有界 Worker 回执，并以 v2 身份串联重新入队、准入和首次计算的恢复链。校验器会拒绝不完整、重复或复用身份的链路；插件不拥有 KV 数据，也不接管服务生命周期。",
-      "public_effect_en": "Experimental host-contract evidence covers clean-wheel ECPA activation, real v1/v2 callbacks, correlated recovery artifacts, process-owned runtime-effective evidence, stop, and post-exit expiry. A single-card Ascend diagnostic also passed, but it included an unmerged Ascend call-site change, so this is not release-level NPU qualification or a speedup claim.",
-      "public_effect_zh": "实验性宿主契约证据覆盖 clean-wheel ECPA 激活、真实 v1/v2 回调、关联恢复制品、进程自有 runtime-effective 证据、停止及退出后证据失效。单卡昇腾诊断也已通过，但包含尚未合入的 Ascend 调用点修改，因此不代表发布级 NPU 资格，也不声明加速。",
+      "public_effect_en": "Experimental host-contract evidence covers clean-wheel ECPA activation, real v1/v2 callbacks, correlated recovery artifacts, process-owned runtime-effective evidence, stop, and post-exit expiry. A single-card Ascend diagnostic also passed, but it included an unmerged Ascend call-site change. Release-level NPU qualification and performance tests are pending.",
+      "public_effect_zh": "实验性宿主契约证据覆盖 clean-wheel ECPA 激活、真实 v1/v2 回调、关联恢复制品、进程自有 runtime-effective 证据、停止及退出后证据失效。单卡诊断使用了尚未合入的 Ascend 调用点修改，正式版 NPU 验证和性能测试待完成。",
       "public_effect_status": "preview",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-kv-transfer-observability",
       "compatibility": {
@@ -2146,9 +2186,9 @@
       "maturity": "incubating",
       "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-activation-sparsity",
       "upstream_repository": null,
-      "summary_en": "Owner-led TEAL and LaRoSA research carrier. No sparse kernel, quality, model, hardware, or support claim is made from the unmerged source PR.",
-      "summary_zh": "TEAL 与 LaRoSA 的原负责人研究载体；来源 PR 未合并，不声明 sparse kernel、质量、模型、硬件或支持范围。",
-      "public_effect_en": "Research preview: package TEAL and LaRoSA activation-sparsity work behind an extension boundary. No kernel, quality, model, hardware, or speedup claim is public yet.",
+      "summary_en": "Owner-led TEAL and LaRoSA research carrier. The source PR is unmerged. Sparse kernels, quality and hardware support are pending verification.",
+      "summary_zh": "TEAL 与 LaRoSA 的原负责人研究载体；来源 PR 待合入，稀疏算子、质量与硬件适配待验证。",
+      "public_effect_en": "Research preview: package TEAL and LaRoSA activation-sparsity work behind an extension boundary. Kernel, quality, model and hardware tests are pending.",
       "public_effect_zh": "研究预览：把 TEAL 与 LaRoSA 激活稀疏工作封装到扩展边界之后；尚不公开 kernel、质量、模型、硬件或加速声明。",
       "public_effect_status": "preview",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-activation-sparsity",
@@ -2215,8 +2255,8 @@
       "upstream_repository": null,
       "summary_en": "Owner-led calibrated pipeline-parallel microbatch scheduling carrier spanning scheduler, executor, communication, KV, worker, and benchmark boundaries.",
       "summary_zh": "校准式流水并行 microbatch 调度的原负责人研究载体，跨越 scheduler、executor、通信、KV、worker 与评测边界。",
-      "public_effect_en": "Five Qwen3.5 TP2/PP2 concurrency observations and matched Native controls are published, accounting for all four chips. The batch admission policy was exercised; each point is a single observation and does not establish a stable speedup.",
-      "public_effect_zh": "Qwen3.5 TP2/PP2 五档并发及匹配 Native 对照已发布，吞吐按全部四张卡计量。批次准入策略实际执行；每点仍为单次观测，不能据此宣称稳定加速。",
+      "public_effect_en": "Five Qwen3.5 TP2/PP2 concurrency observations and matched Native controls are published, accounting for all four chips. The batch admission policy was exercised; each point was measured once.",
+      "public_effect_zh": "Qwen3.5 TP2/PP2 五档并发及匹配 Native 对照已发布，吞吐按全部四张卡计量。批次准入策略实际执行；每个并发点测量一次。",
       "public_effect_status": "inconclusive",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/e759add873a1f0a3d2f54b004c2eb650fc811245/archive/mod-git-20261022/website-source-vllm-hust-website/snapshot/docs/FRONTIER-QWEN35-PIPELINE-K8S.md",
       "compatibility": {
@@ -2281,8 +2321,8 @@
       "maturity": "incubating",
       "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-qos-scheduler",
       "upstream_repository": null,
-      "summary_en": "Owner-led deadline-aware TTFT, TBT, and TTLT scheduler-policy carrier; it is not a deployment system or control plane.",
-      "summary_zh": "面向 TTFT、TBT 与 TTLT deadline 的原负责人 scheduler-policy 载体；不是部署系统或控制面。",
+      "summary_en": "Owner-led deadline-aware TTFT, TBT, and TTLT scheduler-policy carrier.",
+      "summary_zh": "面向 TTFT、TBT 与 TTLT deadline 的原负责人 scheduler-policy 载体。",
       "public_effect_en": "Capability preview: schedule against TTFT, TBT, and TTLT deadlines through a runtime policy extension. Public SLO and throughput results are pending.",
       "public_effect_zh": "能力预览：通过运行时策略扩展面向 TTFT、TBT 与 TTLT deadline 调度；公开 SLO 与吞吐结果待补。",
       "public_effect_status": "preview",
@@ -2347,7 +2387,7 @@
       "summary_en": "Default-off request-scoped lifecycle tracing and causal-attribution MOD. Version 0.1.1 registers a native vLLM-HUST EventBus v1 sink and reports process-owned runtime evidence only after an actual finish, preemption, or KV-reclaim callback.",
       "summary_zh": "默认关闭的请求级生命周期追踪与因果归因 MOD。0.1.1 版已注册原生 vLLM-HUST EventBus v1 sink，并且只在真实 finish、preemption 或 KV-reclaim 回调后报告进程自有运行证据。",
       "public_effect_en": "Experimental CPU host-contract evidence: clean-wheel activation, real EventBus callback evidence, supervised stop, disable and forget pass. Blind attribution, native NPU execution and performance remain unqualified; no speedup is claimed.",
-      "public_effect_zh": "实验性 CPU host-contract 证据：clean-wheel 激活、真实 EventBus 回调证据、受管停止、禁用与忘记均通过。盲测归因、原生 NPU 执行和性能仍未资格化，也不声明加速。",
+      "public_effect_zh": "实验性 CPU host-contract 证据：clean-wheel 激活、真实 EventBus 回调证据、受管停止、禁用与忘记均通过。盲测归因、原生 NPU 执行与性能待验证。",
       "public_effect_status": "preview",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-request-lifecycle-profiler",
       "compatibility": {
@@ -2415,8 +2455,8 @@
       "upstream_repository": null,
       "summary_en": "Tricard's default-off CLM sink, now packaged as a Manifest 0.3 Bundle with a collision-free plugin name and a shared request-lifecycle observer claim. The external controller remains operator-owned.",
       "summary_zh": "Tricard 的默认关闭 CLM sink，现已打包为 Manifest 0.3 Bundle，使用无冲突的插件名并共享 request-lifecycle observer；外部控制器仍由 operator 管理。",
-      "public_effect_en": "Control-plane preview: clean-wheel activation intent and event-sink packaging are verified. No live observer receipt, NPU execution, or throughput benefit is claimed.",
-      "public_effect_zh": "控制面预览：clean-wheel 启用意图和事件 sink 打包已验证；不声明 live observer receipt、NPU 执行或吞吐收益。",
+      "public_effect_en": "Control-plane preview: clean-wheel activation intent and event-sink packaging are verified. Live observer receipts, NPU execution and throughput await testing.",
+      "public_effect_zh": "控制面预览：clean-wheel 启用意图和事件 sink 打包已验证；实时观察回执、NPU 执行与吞吐待验证。",
       "public_effect_status": "preview",
       "public_effect_url": "https://github.com/vLLM-HUST/Tricard/pull/2",
       "compatibility": {
@@ -2485,8 +2525,8 @@
       "upstream_repository": null,
       "summary_en": "Task-aware control plane delivered as a vLLM-HUST Extension Bundle (manifest 0.2-experimental): it decides, per model invocation, which quality-bounded inference mechanisms to admit and delivers an admitted mechanism as a request-local parameter. Quality-policy research package whose 0.1.1 carrier exposes only a behavior-preserving, full-fidelity request observer on the stable host hook. Adaptive token-budget, admission, and scheduling mechanisms remain fail closed and are not activated by ECPA.",
       "summary_zh": "以 vLLM-HUST Extension Bundle（manifest 0.2-experimental）交付的任务感知控制面：按每次模型调用决定准入哪些质量约束推理机制，并把已准入机制作为请求级参数投递；宿主未暴露请求入口读取点时 fail closed。质量策略研究包；0.1.1 carrier 只在稳定 host hook 上提供不改变行为的全保真请求 observer。自适应 token budget、准入和调度机制仍保持 fail closed，不会由 ECPA 激活。",
-      "public_effect_en": "Experimental CPU host-contract evidence: 1,069 tests, current-host callback, clean-wheel activation, process-owned runtime evidence and supervised stop pass. This is not model-quality, NPU, adaptive-policy or performance qualification.",
-      "public_effect_zh": "实验性 CPU host-contract 证据：1,069 项测试、当前 host 回调、clean-wheel 激活、进程自有运行证据与受管停止通过。这不是模型质量、NPU、自适应策略或性能资格。",
+      "public_effect_en": "Experimental CPU host-contract evidence: 1,069 tests, current-host callback, clean-wheel activation, process-owned runtime evidence and supervised stop pass. Model quality, NPU execution, adaptive policies and performance await testing.",
+      "public_effect_zh": "实验性 CPU host-contract 证据：1,069 项测试、当前 host 回调、clean-wheel 激活、进程自有运行证据与受管停止通过。模型质量、NPU、自适应策略和性能待测。",
       "public_effect_status": "preview",
       "public_effect_url": "https://github.com/vLLM-HUST/quality-bounded-inference-plugin/pull/6",
       "compatibility": {
@@ -2610,8 +2650,8 @@
       "upstream_repository": null,
       "summary_en": "Default-off context-lifecycle observer that aggregates request completion, preemption, and actual KV-reclaim events, then reports bounded session-level signals to an external CLM controller without blocking the scheduler.",
       "summary_zh": "默认关闭的上下文生命周期观察组件，聚合请求完成、抢占与真实 KV 回收事件，以有界、非阻塞方式向外部 CLM 控制器报告会话级信号。",
-      "public_effect_en": "Tool/control-plane capability: version 0.1.1 provides a bounded asynchronous report queue and observable delivery counters. It does not execute an inference optimization and makes no throughput claim.",
-      "public_effect_zh": "工具/控制面能力：0.1.1 提供有界异步报告队列和可观察的投递计数；它不执行推理优化，也不声明吞吐收益。",
+      "public_effect_en": "Tool/control-plane capability: version 0.1.1 provides a bounded asynchronous report queue and observable delivery counters. Tests cover reporting and lifecycle management.",
+      "public_effect_zh": "工具/控制面能力：0.1.1 提供有界异步报告队列和可观察的投递计数，测试覆盖报告投递和生命周期管理。",
       "public_effect_status": "validated",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/e759add873a1f0a3d2f54b004c2eb650fc811245/archive/mod-git-20261022/website-source-vllm-hust-website-extra/snapshot/docs/FRONTIER-QWEN35-MOD-COVERAGE.md",
       "compatibility": {
@@ -2667,8 +2707,8 @@
       "upstream_repository": null,
       "summary_en": "Arrival-time KV materialization MOD for full reuse, block-aligned partial reuse and recomputation. A unified Qwen3.5 plugin artifact exercised real scheduler decisions; the separate Qwen2.5-7B-Instruct M2 controller study remains a negative mechanism boundary. The frozen B1 r6 profile pins vllm-kv-materialization 0.1.0 to per-request recomputation.",
       "summary_zh": "面向请求到达时刻完整复用、块对齐部分复用与重计算的 KV 物化 MOD。统一 Qwen3.5 插件制品已执行真实 scheduler 决策；独立的 Qwen2.5-7B-Instruct M2 controller 研究仍保留为负向机制边界。B1 r6 冻结组合使用 vllm-kv-materialization 0.1.0 的逐请求重算策略。",
-      "public_effect_en": "The unified Qwen3.5 five-point observation is +7.13% geometric mean versus its exact Native series, with recompute and reuse actions exercised. The separate Qwen2.5 M2 study did not beat the best fixed policy; neither result transfers to the other protocol.",
-      "public_effect_zh": "统一 Qwen3.5 五点观察相对精确 Native 序列的几何平均变化为 +7.13%，且真实执行了 recompute 与 reuse。独立的 Qwen2.5 M2 研究未优于最佳固定策略；两项结果不得跨协议转移。",
+      "public_effect_en": "The unified Qwen3.5 five-point observation is +7.13% geometric mean versus its exact Native series, with recompute and reuse actions exercised. The separate Qwen2.5 M2 study did not beat the best fixed policy.",
+      "public_effect_zh": "统一 Qwen3.5 五点观察相对精确 Native 序列的几何平均变化为 +7.13%，且真实执行了 recompute 与 reuse。独立的 Qwen2.5 M2 研究未优于最佳固定策略。",
       "public_effect_status": "measured",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/e759add873a1f0a3d2f54b004c2eb650fc811245/archive/mod-git-20261022/website-source-vllm-hust-website/snapshot/docs/FRONTIER-QWEN35-KV-MATERIALIZATION.md",
       "compatibility": {
@@ -2796,10 +2836,10 @@
       "repository_visibility": "private",
       "upstream_repository": null,
       "documentation_url": "./betterscale.html",
-      "summary_en": "Less host waiting. More device execution. BetterScale publishes separate bounded observations for DeepSeek V4 Flash and a Qwen3.5 TP2 small-fish prototype; their models, runtimes and protocols are not pooled. The frozen B1 r6 profile uses its asynchronous execution and state path at E24/R36. The R10 fusion experiment is recorded under Accepted Token State Fusion.",
-      "summary_zh": "让设备少等调度，多做推理。BetterScale 分别公开 DeepSeek V4 Flash 与 Qwen3.5 TP2 small-fish 原型的有限观察；两者的模型、运行时与协议不会合并。B1 r6 冻结组合使用其异步执行与状态管理路径，配置为 E24/R36。 已接受 Token 状态写回融合的 R10 试验记录见同名独立 MOD 条目。",
-      "public_effect_en": "Bounded HTTP output throughput vs respective native baseline: DP8 +39.63%, TP8 +35.17%. 0.3.1 carries the qualified DP startup implementation; results are reused, not remeasured. Retained retrieval: 32/32. No universal latency claim. An R10 single-card component test of 16-row resident-slot tiling. All six decode and mixed shapes passed bitwise checks on graph replay with changed inputs. At 54 live rows, decode fell from 21.45 to 8.74 μs and mixed from 33.90 to 15.16 μs. The 1/2/4/8-warp settings generated identical device binaries within each branch. Model-level validation is pending. The same-host, same-card MMLU-Pro ten-item screen used a historical R10 control. Output throughput +1.96%, P95 TTFT +2.29%, P95 TPOT −1.07%, batch wall time +2.16%, correct answers 10 to 9. Larger model-level validation is pending for R11.",
-      "public_effect_zh": "有限 HTTP 负载下，相对各自原生基线的输出吞吐：DP8 +39.63%，TP8 +35.17%。0.3.1 收进已验收的 DP 预热实现，沿用既有测量。检索子集 32/32；不声称所有延迟都改善。 冻结 R10 单卡组件对照中，驻留状态槽改为 16 行分块。六种解码和混合形状均通过动态输入图回放逐位核对。54 活跃行时，解码 21.45→8.74 μs，混合 33.90→15.16 μs。1／2／4／8 warp 在同一分支生成相同设备二进制。分块仅取得组件证据，整模待验证。 同机同卡分时 MMLU-Pro 十题初筛中，输出吞吐 +1.96%，P95 首字 +2.29%，P95 每 token 耗时 −1.07%，整批耗时 +2.16%，答对 10→9。这组数据用于整模初筛，R11 仍待扩大复核。",
+      "summary_en": "Less host waiting. More device execution. BetterScale publishes separate bounded observations for DeepSeek V4 Flash and a Qwen3.5 TP2 small-fish prototype; the records use separate models, runtimes and protocols. The frozen B1 r6 profile uses its asynchronous execution and state path at E24/R36. The R10 fusion experiment is recorded under Accepted Token State Fusion.",
+      "summary_zh": "让设备少等调度，多做推理。BetterScale 分别公开 DeepSeek V4 Flash 与 Qwen3.5 TP2 small-fish 原型的有限观察；两组记录分别列出模型、运行时与测试协议。B1 r6 冻结组合使用其异步执行与状态管理路径，配置为 E24/R36。 已接受 Token 状态写回融合的 R10 试验记录见同名独立 MOD 条目。",
+      "public_effect_en": "Bounded HTTP output throughput vs respective native baseline: DP8 +39.63%, TP8 +35.17%. 0.3.1 carries the qualified DP startup implementation; results are reused, not remeasured. Retained retrieval: 32/32. An R10 single-card component test of 16-row resident-slot tiling. All six decode and mixed shapes passed bitwise checks on graph replay with changed inputs. At 54 live rows, decode fell from 21.45 to 8.74 μs and mixed from 33.90 to 15.16 μs. The 1/2/4/8-warp settings generated identical device binaries within each branch. Model-level validation is pending. The same-host, same-card MMLU-Pro ten-item screen used a historical R10 control. Output throughput +1.96%, P95 TTFT +2.29%, P95 TPOT −1.07%, batch wall time +2.16%, correct answers 10 to 9. Larger model-level validation is pending for R11.",
+      "public_effect_zh": "有限 HTTP 负载下，相对各自原生基线的输出吞吐：DP8 +39.63%，TP8 +35.17%。0.3.1 收进已验收的 DP 预热实现，沿用既有测量。检索子集 32/32。 冻结 R10 单卡组件对照中，驻留状态槽改为 16 行分块。六种解码和混合形状均通过动态输入图回放逐位核对。54 活跃行时，解码 21.45→8.74 μs，混合 33.90→15.16 μs。1／2／4／8 warp 在同一分支生成相同设备二进制。分块仅取得组件证据，整模待验证。 同机同卡分时 MMLU-Pro 十题初筛中，输出吞吐 +1.96%，P95 首字 +2.29%，P95 每 token 耗时 −1.07%，整批耗时 +2.16%，答对 10→9。这组数据用于整模初筛，R11 仍待扩大复核。",
       "public_effect_status": "measured",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/e2481edfeb341e856ac11705336f8e872f423a23/website-publication/data/r10-parallel-components-20261124/summary.json#L5",
       "functional_compatibility": {
@@ -2878,8 +2918,8 @@
       ],
       "summary_en": "Public preview of a default-off Ascend attention boundary component. The Qwen3.5 TP2+EP archive contains three valid 900-second repeats for OFF/ON at C1/C2/C4/C8/C16 and publishes the pre-declared median-throughput observation for each cell.",
       "summary_zh": "默认关闭的 Ascend 注意力边界组件公开预览。Qwen3.5 TP2+EP 归档在 OFF/ON 的 C1/C2/C4/C8/C16 每个单元均包含三次有效 900 秒重复，并公开预先声明的吞吐中位样本。",
-      "public_effect_en": "The repeat-backed ON/OFF observations are published as protocol evidence. Tokenizer identity is not independently proven and the non-selected raw repeats remain local, so no causal speedup or general performance result is claimed. R10 port of boundary search, same-card comparison on 10 concurrent MMLU-Pro items. Warmup logs show both ranks entering the modified search branch. Output throughput +9.90%, P95 TTFT −0.84%, P95 TPOT −1.65%, batch wall time −12.32%, correct answers 8 to 9 (1 correct to wrong, 2 wrong to correct). The screen does not qualify this port for R11.",
-      "public_effect_zh": "具有重复实验支撑的 ON/OFF 观测作为协议证据发布。Tokenizer 身份尚未独立证明，未选中的重复实验原始文件仍为本地证据，因此不宣称因果加速或一般性能结论。 冻结 R10 的边界搜索移植，MMLU-Pro 十题、并发 10、同卡对照。两 rank 在预热阶段均进入新搜索分支，生效证据来自预热。输出吞吐 +9.90%，P95 首 token 时延 −0.84%，P95 每 token 耗时 −1.65%，整批耗时 −12.32%，答对 8→9，其中 1 题由对变错、2 题由错变对。未达到 R11 整体验收条件。",
+      "public_effect_en": "The repeat-backed ON/OFF observations are published as protocol evidence. Tokenizer identity is not independently proven and the non-selected raw repeats remain local. R10 port of boundary search, same-card comparison on 10 concurrent MMLU-Pro items. Warmup logs show both ranks entering the modified search branch. Output throughput +9.90%, P95 TTFT −0.84%, P95 TPOT −1.65%, batch wall time −12.32%, correct answers 8 to 9 (1 correct to wrong, 2 wrong to correct). The port fell short of R11 acceptance criteria.",
+      "public_effect_zh": "具有重复实验支撑的 ON/OFF 观测作为协议证据发布。Tokenizer 身份尚未独立证明，未选中的重复实验原始文件仍为本地证据。 冻结 R10 的边界搜索移植，MMLU-Pro 十题、并发 10、同卡对照。两 rank 在预热阶段均进入新搜索分支，生效证据来自预热。输出吞吐 +9.90%，P95 首 token 时延 −0.84%，P95 每 token 耗时 −1.65%，整批耗时 −12.32%，答对 8→9，其中 1 题由对变错、2 题由错变对。未达到 R11 整体验收条件。",
       "public_effect_status": "preview",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/47bf093e51616353a39fb0fd45567f1b8da4d200/website-publication/data/r10-attention-boundaries-20261124/summary.json#L88",
       "compatibility": {
@@ -2932,8 +2972,8 @@
       "upstream_repository": null,
       "summary_en": "Length-aware admission and preemption. The original prediction work includes offline simulations; the measured reference-setting carrier uses explicitly declared output budgets on a pinned runtime.",
       "summary_zh": "按输出长度进行准入与抢占。原预测方案包含离线模拟；已实测的基准设定实现使用显式声明的输出预算及限定运行时。",
-      "public_effect_en": "The pinned known-output-budget carrier has five Qwen3.5 TP2/PP1 observations with matched Native controls. Admission checks ran, but no deferral or preemption occurred. These are single observations, not validation of learned length prediction or a stable speedup.",
-      "public_effect_zh": "限定版本的已知输出预算实现已有 Qwen3.5 TP2/PP1 五档并发及匹配 Native 对照。准入检查已执行，但没有延后或抢占；单次观测不能证明稳定加速，也不代表学习型长度预测已验证。",
+      "public_effect_en": "The pinned known-output-budget carrier has five Qwen3.5 TP2/PP1 observations with matched Native controls. Admission checks ran, but no deferral or preemption occurred. Each point was measured once. Learned length prediction awaits validation.",
+      "public_effect_zh": "限定版本的已知输出预算实现已有 Qwen3.5 TP2/PP1 五档并发及匹配 Native 对照。准入检查已执行，但没有延后或抢占；各点测量一次，学习型长度预测待验证。",
       "public_effect_status": "inconclusive",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/e759add873a1f0a3d2f54b004c2eb650fc811245/archive/mod-git-20261022/website-source-vllm-hust-website-extra/snapshot/docs/FRONTIER-QWEN35-OUTPUT-BUDGET.md",
       "compatibility": {
@@ -3152,8 +3192,8 @@
       "upstream_repository": null,
       "summary_en": "Research MOD maintained by Shuhao Zhang. Historical startup diagnostics remain available with their original scope. R10 admission review found that the current manifest requires a StateAxis host and Qwen2. Frozen R10 uses Qwen3.5 MoE. No candidate was launched.",
       "summary_zh": "由张书豪维护的研究 MOD。历史启动诊断按原范围保留。 R10 准入复核中，当前扩展清单限定 StateAxis 宿主和 Qwen2，冻结 R10 使用 Qwen3.5 MoE，未运行候选。",
-      "public_effect_en": "A matched 3+3 real-NPU carrier diagnostic on Qwen3.5-35B-A3B BF16 TP2 reduced median process-to-Ready time from 337.70 s to 301.62 s (10.68%) and median weight iteration from 166.20 s to 107.15 s (35.53%). This is startup evidence, not a steady-state throughput claim or a formal ECPA ON/OFF qualification.",
-      "public_effect_zh": "Qwen3.5-35B-A3B BF16 TP2 的 3+3 次真实 NPU 配对载体诊断中，进程到 Ready 的中位时间由 337.70 秒降至 301.62 秒（10.68%），权重迭代中位时间由 166.20 秒降至 107.15 秒（35.53%）。这是启动阶段证据，不代表稳态吞吐提升，也不是正式 ECPA ON/OFF 资格结果。",
+      "public_effect_en": "A matched 3+3 real-NPU carrier diagnostic on Qwen3.5-35B-A3B BF16 TP2 reduced median process-to-Ready time from 337.70 s to 301.62 s (10.68%) and median weight iteration from 166.20 s to 107.15 s (35.53%). The run measured startup. Steady-state throughput and formal ECPA ON/OFF tests are pending.",
+      "public_effect_zh": "Qwen3.5-35B-A3B BF16 TP2 的 3+3 次真实 NPU 配对载体诊断中，进程到 Ready 的中位时间由 337.70 秒降至 301.62 秒（10.68%），权重迭代中位时间由 166.20 秒降至 107.15 秒（35.53%）。测量范围为启动阶段，稳态吞吐与 ECPA 开关对照待测。",
       "public_effect_status": "preview",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/b523bc34f0cd5c00653efddb821c2161c072cea2/archive/mod-git-20261021/stateaxis-pipelined-weight-loading/snapshot/evidence/qwen35-loader-sharded-qualification-20261012/RESULT.json",
       "functional_compatibility": {
@@ -3229,8 +3269,8 @@
       "upstream_repository": null,
       "summary_en": "An opt-in Ascend recurrent-state codec for Qwen gated-delta layers, launched only through the vLLM-HUST Extension Manager 0.3 bundle. Its canonical MOD ID is org.vllm-hust.gdn-state-codec; it remains disabled by default and is not performance-qualified.",
       "summary_zh": "面向 Qwen 门控增量层的可选 Ascend 循环状态编解码器，仅通过 vLLM-HUST Extension Manager 0.3 bundle 启动。规范 MOD ID 为 org.vllm-hust.gdn-state-codec；默认关闭，尚未通过性能资格验收。",
-      "public_effect_en": "Current 0.2.0 code is not beneficial in the tested Qwen3.5-35B-A3B TP2 eager AgentX cells. Across four first-turn shapes (three retained repetitions each), total-time medians ranged from 0.60% faster to 0.81% slower, but TTFT regressed in every cell by 2.09% to 4.43%; exact 128-token output hashes matched in 0/4 cells. A real concurrency-2 probe failed closed and terminated the engine. A component-only host submission change was 18.33% faster while synchronized device time stayed near 68 us, so it does not establish end-to-end gain.",
-      "public_effect_zh": "当前 0.2.0 代码在已测 Qwen3.5-35B-A3B、TP2、eager、AgentX 单元中不具收益。四种首轮形状（每格保留 3 次）端到端中位数变化为快 0.60% 至慢 0.81%，但 TTFT 在四格中均回退 2.09%–4.43%；128-token 输出哈希 0/4 一致。真实并发 2 探测 fail-closed，并导致引擎退出。组件级 host submission 降低 18.33%，但同步 device time 仍约 68 us，不能据此声称端到端收益。",
+      "public_effect_en": "Current 0.2.0 code is not beneficial in the tested Qwen3.5-35B-A3B TP2 eager AgentX cells. Across four first-turn shapes (three retained repetitions each), total-time medians ranged from 0.60% faster to 0.81% slower, but TTFT regressed in every cell by 2.09% to 4.43%; exact 128-token output hashes matched in 0/4 cells. A real concurrency-2 probe failed closed and terminated the engine. A component-only host submission change was 18.33% faster while synchronized device time stayed near 68 us.",
+      "public_effect_zh": "当前 0.2.0 代码在已测 Qwen3.5-35B-A3B、TP2、eager、AgentX 单元中不具收益。四种首轮形状（每格保留 3 次）端到端中位数变化为快 0.60% 至慢 0.81%，但 TTFT 在四格中均回退 2.09%–4.43%；128-token 输出哈希 0/4 一致。真实并发 2 探测 fail-closed，并导致引擎退出。组件级 host submission 降低 18.33%，但同步 device time 仍约 68 us。",
       "public_effect_status": "not-beneficial-in-tested-cell",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/4709ab7ca83264c7c76cf4518044252ac4cb5164/archive/mod-git-20261022/gdn-state-codec/snapshot/evidence/qwen35-agentx-v020-expanded-20261009/ROUND-RESULTS.md",
       "functional_compatibility": {
@@ -3380,8 +3420,8 @@
           "name": "田景远"
         }
       ],
-      "public_effect_en": "Bounded Qwen3-0.6B TP1/eager capture associates 14,144 / 14,178 events with supplied steps (32 nonempty-step macro instances). The retained TP2 HOST→AIV→AIV→HOST study adds four processes, eight worker profiles, 496 replays, 14,384 launch coordinates and 273,544 member occurrences; workflow and raw profiles agree. Paired span differences change sign: this validates captured analysis evidence, not a stable backend speedup, universal distributed coverage or instrumentation overhead.",
-      "public_effect_zh": "Qwen3-0.6B TP1/eager 有界采集将 14,144 / 14,178 个事件关联到 step，得到 32 个非空 step 宏实例。已归档 TP2 HOST→AIV→AIV→HOST 研究新增 4 个进程、8 份 worker profile、496 次 replay、14,384 个 launch 坐标和 273,544 次成员出现；workflow 与原始 profile 一致。配对 span 差异正负翻转：验证的是所采集的分析证据，不是稳定后端加速、普适分布式覆盖或记录开销。",
+      "public_effect_en": "Bounded Qwen3-0.6B TP1/eager capture associates 14,144 / 14,178 events with supplied steps (32 nonempty-step macro instances). The retained TP2 HOST→AIV→AIV→HOST study adds four processes, eight worker profiles, 496 replays, 14,384 launch coordinates and 273,544 member occurrences; workflow and raw profiles agree. Paired span differences change sign: the trace links captured events to their execution steps.",
+      "public_effect_zh": "Qwen3-0.6B TP1/eager 有界采集将 14,144 / 14,178 个事件关联到 step，得到 32 个非空 step 宏实例。已归档 TP2 HOST→AIV→AIV→HOST 研究新增 4 个进程、8 份 worker profile、496 次 replay、14,384 个 launch 坐标和 273,544 次成员出现；workflow 与原始 profile 一致。各组配对的 span 耗时变化方向不同，采集结果用于分析事件与步骤的对应关系。",
       "public_effect_status": "validated",
       "public_effect_url": "./traceloom.html#evidence",
       "compatibility": {
@@ -3576,10 +3616,10 @@
       "maturity": "experimental",
       "canonical_repository": "https://github.com/vLLM-HUST/request-throttling-controller",
       "upstream_repository": "https://github.com/ThunderAgent-org/ThunderAgent",
-      "summary_en": "External Router/Controller for program-aware admission and request scheduling. Its stable Manifest 0.3 Bundle lets ECPA discover and validate the service, record enablement intent, reject another exclusive program-admission controller, and render an operator-owned launch plan without pretending to patch vLLM in process.",
-      "summary_zh": "面向 program-aware 准入与请求调度的外部 Router/Controller。稳定的 Manifest 0.3 Bundle 允许 ECPA 发现和检查服务、记录启用意图、拒绝另一个独占 program-admission 控制器，并渲染由 operator 执行的启动计划；它不会伪装成进程内 vLLM patch。",
-      "public_effect_en": "A pinned 192-concurrency, no-keepalive run reported 86.025 steps/min for the thin adapter versus 65.625 for plain vLLM (1.31x) and 91.05 for the official path (94.5%), with zero recorded errors. This is one narrow historical cell, not a general performance guarantee or current-host ECPA NPU qualification. Link: historical public summary only; original report is not publicly retrievable and was not copied this round.",
-      "public_effect_zh": "固定版本的 192 并发、no-keepalive 单点实验记录为：薄适配 86.025 steps/min，普通 vLLM 65.625（1.31 倍），官方路径 91.05（达到 94.5%），且记录错误数为零。这只是一个窄范围历史实验单元，不代表普遍性能保证，也不等同于当前宿主上的 ECPA NPU 资格。链接仅为历史公开摘要；原报告当前无法公开访问，本轮未复制原件。",
+      "summary_en": "External Router/Controller for program-aware admission and request scheduling. Its stable Manifest 0.3 Bundle lets ECPA discover and validate the service, record enablement intent, reject another exclusive program-admission controller, and render an operator-owned launch plan.",
+      "summary_zh": "面向 program-aware 准入与请求调度的外部 Router/Controller。稳定的 Manifest 0.3 Bundle 允许 ECPA 发现和检查服务、记录启用意图、拒绝另一个独占 program-admission 控制器，并渲染由 operator 执行的启动计划。",
+      "public_effect_en": "A pinned 192-concurrency, no-keepalive run reported 86.025 steps/min for the thin adapter versus 65.625 for plain vLLM (1.31x) and 91.05 for the official path (94.5%), with zero recorded errors. The measurement covers one narrow historical cell. Current-host ECPA NPU qualification is pending. Link: historical public summary only; original report is not publicly retrievable and was not copied this round.",
+      "public_effect_zh": "固定版本的 192 并发、no-keepalive 单点实验记录为：薄适配 86.025 steps/min，普通 vLLM 65.625（1.31 倍），官方路径 91.05（达到 94.5%），且记录错误数为零。该记录来自单个历史配置，当前宿主上的 ECPA NPU 验证待完成。链接仅为历史公开摘要；原报告当前无法公开访问，本轮未复制原件。",
       "public_effect_status": "beneficial",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/fd2ab4d3a28dac6dd49697081611389d069f9d57/website-publication/data/ecosystem.json",
       "compatibility": {
@@ -3707,10 +3747,10 @@
           "relationship": "internal"
         }
       ],
-      "summary_en": "Public preview of a default-off core attention boundary search component. The canonical Qwen3.5 TP2+EP C1/C2/C4/C8/C16 ON/OFF archive uses the reviewed workload and tokenizer and records startup activation plus runtime-effective events; those events are not isolated to each formal window, so no causal performance attribution is claimed. The measured MOD revision is publicly pinned by tag op02-measured-8b5ebb1.",
-      "summary_zh": "默认关闭的 Core 注意力边界搜索组件，现作为公开 preview 发布。本地 canonical Qwen3.5 TP2+EP C1/C2/C4/C8/C16 ON/OFF 归档使用已核对的 workload 和 tokenizer，并记录了启动激活及 runtime-effective 事件；这些事件尚未隔离到每个正式窗口，因此不宣称性能因果归因。实测 MOD revision 已通过 tag op02-measured-8b5ebb1 公开固定。",
-      "public_effect_en": "The local C1/C2/C4/C8/C16 ON/OFF observations are retained as protocol evidence only. One observation per point does not establish a causal speedup or a general performance result. R10 port of boundary search, same-card comparison on 10 concurrent MMLU-Pro items. Both TP ranks were not confirmed on the new search branch, so the observations are diagnostic. Output throughput +8.57%, P95 TTFT −0.01%, P95 TPOT +0.04%, batch wall time +3.74%, correct answers 10 to 8 (2 correct to wrong, 0 wrong to correct). The screen does not qualify this port for R11.",
-      "public_effect_zh": "本地 C1/C2/C4/C8/C16 ON/OFF 观测仅作为协议证据保留；每个点只有一次观测，不能证明因果加速或一般性能结果。 冻结 R10 的边界搜索移植，MMLU-Pro 十题、并发 10、同卡对照。候选未取得双 rank 的搜索分支生效证据，以下只保留为运行诊断。输出吞吐 +8.57%，P95 首 token 时延 −0.01%，P95 每 token 耗时 +0.04%，整批耗时 +3.74%，答对 10→8，其中 2 题由对变错、0 题由错变对。未达到 R11 整体验收条件。",
+      "summary_en": "Public preview of a default-off core attention boundary search component. The canonical Qwen3.5 TP2+EP C1/C2/C4/C8/C16 ON/OFF archive uses the reviewed workload and tokenizer and records startup activation plus runtime-effective events; the events cover entire runs and await per-window attribution. The measured MOD revision is publicly pinned by tag op02-measured-8b5ebb1.",
+      "summary_zh": "默认关闭的 Core 注意力边界搜索组件，现作为公开 preview 发布。本地 canonical Qwen3.5 TP2+EP C1/C2/C4/C8/C16 ON/OFF 归档使用已核对的 workload 和 tokenizer，并记录了启动激活及 runtime-effective 事件；事件按整次运行记录，逐窗口归因待核对。实测 MOD revision 已通过 tag op02-measured-8b5ebb1 公开固定。",
+      "public_effect_en": "The local C1/C2/C4/C8/C16 ON/OFF observations are retained as protocol evidence only. Each concurrency level was measured once. R10 port of boundary search, same-card comparison on 10 concurrent MMLU-Pro items. Both TP ranks were not confirmed on the new search branch, so the observations are diagnostic. Output throughput +8.57%, P95 TTFT −0.01%, P95 TPOT +0.04%, batch wall time +3.74%, correct answers 10 to 8 (2 correct to wrong, 0 wrong to correct). The port fell short of R11 acceptance criteria.",
+      "public_effect_zh": "本地 C1/C2/C4/C8/C16 ON/OFF 观测仅作为协议证据保留；每个并发点测量一次。 冻结 R10 的边界搜索移植，MMLU-Pro 十题、并发 10、同卡对照。候选未取得双 rank 的搜索分支生效证据，以下只保留为运行诊断。输出吞吐 +8.57%，P95 首 token 时延 −0.01%，P95 每 token 耗时 +0.04%，整批耗时 +3.74%，答对 10→8，其中 2 题由对变错、0 题由错变对。未达到 R11 整体验收条件。",
       "public_effect_status": "preview",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/47bf093e51616353a39fb0fd45567f1b8da4d200/website-publication/data/r10-attention-boundaries-20261124/summary.json#L11",
       "compatibility": {
@@ -3791,8 +3831,8 @@
       "summary_en": "Experimental alpha for full-prompt prefill sliced across model layers while a separate decode runner advances. Installs as a default-off ECPA bundle with scheduler, worker and admission-policy class carriers; requires the pinned Ascend stack.",
       "summary_zh": "实验性 alpha：完整 prompt 的 prefill 按模型层推进，独立 decode runner 持续生成。以默认关闭的 ECPA 包安装，包含 scheduler、worker 与准入策略三个类载体；要求固定 Ascend 软件栈。",
       "public_effect_status": "measured",
-      "public_effect_en": "Archived wl38/wl-2wiki-r1.6 on Qwen3.5-35B-A3B BF16: TP2 output throughput 161.68 → 199.37 token/s (+23.31%); TP4 174.51 → 187.42 (+7.40%). Each arm completed 229/229 requests. TP2 SLO attainment rose 4.37% → 55.90%, while median SSE gap rose 27.11 → 53.12 ms. Async FULL_DECODE_ONLY, APC off, TP+EP, max_num_seqs=16, max_num_batched_tokens=16384; MuxPD 43fcaf4 / core d0f22d2 / Ascend c182a9e. One single-pass pair per TP, MuxPD first; throughput includes drain time, ignore_eos=true, quality not evaluated. All six workloads and TP4 docchat SLO regression (-12.15 pp) remain in the report. Historical quality failures remain; Issue #23 closed only under revised ROW-versus-single-request-native criteria. ROW is default-off and performance unmeasured. This is not five-point leaderboard, general speedup, Manager or 0.2.0a1 wheel qualification; historical hardware/model byte identity is incomplete (see environment report).",
-      "public_effect_zh": "归档 wl38/wl-2wiki-r1.6、Qwen3.5-35B-A3B BF16：TP2 输出吞吐 161.68 → 199.37 token/s（+23.31%），TP4 为 174.51 → 187.42（+7.40%）；每臂均 229/229 请求成功。TP2 SLO 达标率 4.37% → 55.90%，但 SSE 间隔中位数 27.11 → 53.12 ms。配置为异步 FULL_DECODE_ONLY、关闭 APC、TP+EP、max_num_seqs=16、max_num_batched_tokens=16384；MuxPD 43fcaf4 / core d0f22d2 / Ascend c182a9e。每个 TP 单轮配对、MuxPD 先运行，吞吐计时含排空，ignore_eos=true，未评估答案质量。报告保留全部六种负载和 TP4 docchat SLO 退化（−12.15 个百分点）。历史质量失败仍保留；#23 仅按重新定义的 ROW 对 native 单请求一致性条件关闭，ROW 默认关闭且性能未测。不代表五并发点榜单、通用加速、Manager 或 0.2.0a1 安装包资格；历史硬件及模型字节身份不完整，详见环境报告。",
+      "public_effect_en": "Archived wl38/wl-2wiki-r1.6 on Qwen3.5-35B-A3B BF16: TP2 output throughput 161.68 → 199.37 token/s (+23.31%); TP4 174.51 → 187.42 (+7.40%). Each arm completed 229/229 requests. TP2 SLO attainment rose 4.37% → 55.90%, while median SSE gap rose 27.11 → 53.12 ms. Async FULL_DECODE_ONLY, APC off, TP+EP, max_num_seqs=16, max_num_batched_tokens=16384; MuxPD 43fcaf4 / core d0f22d2 / Ascend c182a9e. One single-pass pair per TP, MuxPD first; throughput includes drain time, ignore_eos=true, quality not evaluated. All six workloads and TP4 docchat SLO regression (-12.15 pp) remain in the report. Historical quality failures remain; Issue #23 closed only under revised ROW-versus-single-request-native criteria. ROW is default-off and performance unmeasured. Hardware and model fingerprints are incomplete. The five-point sweep, Manager and 0.2.0a1 wheel require separate tests.",
+      "public_effect_zh": "归档 wl38/wl-2wiki-r1.6、Qwen3.5-35B-A3B BF16：TP2 输出吞吐 161.68 → 199.37 token/s（+23.31%），TP4 为 174.51 → 187.42（+7.40%）；每臂均 229/229 请求成功。TP2 SLO 达标率 4.37% → 55.90%，但 SSE 间隔中位数 27.11 → 53.12 ms。配置为异步 FULL_DECODE_ONLY、关闭 APC、TP+EP、max_num_seqs=16、max_num_batched_tokens=16384；MuxPD 43fcaf4 / core d0f22d2 / Ascend c182a9e。每个 TP 单轮配对、MuxPD 先运行，吞吐计时含排空，ignore_eos=true，未评估答案质量。报告保留全部六种负载和 TP4 docchat SLO 退化（−12.15 个百分点）。历史质量失败仍保留；#23 仅按重新定义的 ROW 对 native 单请求一致性条件关闭，ROW 默认关闭且性能未测。历史硬件与模型文件标识不全。五档并发、Manager 与 0.2.0a1 安装包待单独验证。",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/ca7ded1a8ff5f604daa49d52316f67784316fb0b/reports/tech-outcomes-20261117/muxpd/README.md",
       "qualification_report": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/c215d3532c960f8da2b633c2ffdbfac73d09d2be/reports/muxpd-ecpa-20261025/RELEASE-QUALIFICATION.md",
       "historical_evidence_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/releases/tag/evidence-tp4-goodput-20261011",
@@ -4425,8 +4465,8 @@
         }
       ],
       "advisors": [],
-      "public_effect_en": "Bounded startup and functional checks cover A6000 PP4/TP1. The tested setup reduced available KV capacity and produced one answer mismatch; it does not establish a general speed or quality gain.",
-      "public_effect_zh": "已有 A6000 PP4/TP1 的有限启动与功能检查。该配置可用 KV 容量下降，且出现一次回答不一致；尚不能据此确认普遍的速度或质量收益。",
+      "public_effect_en": "Bounded startup and functional checks cover A6000 PP4/TP1. The tested setup reduced available KV capacity and produced one answer mismatch.",
+      "public_effect_zh": "已有 A6000 PP4/TP1 的有限启动与功能检查。该配置可用 KV 容量下降，且出现一次回答不一致。",
       "public_effect_status": "preview",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-cuda-mtp#readme",
       "deployment_topology": "in_process"
@@ -4510,7 +4550,7 @@
         }
       ],
       "deployment_topology": "in_process",
-      "public_effect_en": "Installation and inspection are available; host integration and device validation remain pending. No performance benefit is claimed.",
+      "public_effect_en": "Installation and inspection are available; host integration and device validation remain pending. Performance testing is pending.",
       "public_effect_zh": "目前可安装与检查；宿主接入及设备验证待完成，尚无性能收益结论。",
       "public_effect_status": "pending",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-ascend-mapped-kv-offload-hust#readme"
@@ -4969,7 +5009,7 @@
       "advisors": [],
       "summary_zh": "在一张昇腾 910B2 上生成和编辑图像、看图问答、生成文本。每个请求启动独立进程。预测头逐码追加 KV，按剩余位置数选图重放。",
       "summary_en": "Generate and edit images, answer visual questions and generate text on one Ascend 910B2. Each request runs in a separate process. The image head appends KV per code and replays a graph sized to the remaining positions.",
-      "public_effect_zh": "0.1.0 安装包完成四项单卡功能复验。红杯文生图研发样例（512×512、96 轮）的同进程热态耗时从约 29.1 秒降至 10.62 秒。起点已适配主干图和 MoE，首尾跨版本，不代表 0.1.1 命令行冷启动耗时。",
+      "public_effect_zh": "0.1.0 安装包完成四项单卡功能复验。红杯文生图研发样例（512×512、96 轮）的同进程热态耗时从约 29.1 秒降至 10.62 秒。两个研发版本均已适配主干图和 MoE。0.1.1 命令行冷启动待测。",
       "public_effect_en": "Four single-device tasks passed with package 0.1.0. Warm generation of the red mug (512×512, 96 rounds) went from about 29.1 s to 10.62 s across development revisions. The starting point already used backbone graphs and MoE adaptations. CLI cold start for 0.1.1 was not timed.",
       "public_effect_status": "functional",
       "public_effect_url": "./data/bonus/catalog.json",

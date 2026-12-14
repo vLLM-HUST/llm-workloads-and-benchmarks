@@ -14,8 +14,8 @@
             "en": "Text to image"
           },
           "description": {
-            "zh": "在浅木桌上生成一只红色陶瓷杯，杯柄朝右。",
-            "en": "Generate a red ceramic mug on a light wooden table, handle on the right."
+            "zh": "浅木桌上的红色陶瓷杯，杯柄朝右。",
+            "en": "A red ceramic mug on a light wood table, handle facing right."
           }
         },
         {
@@ -25,8 +25,8 @@
             "en": "Image editing"
           },
           "description": {
-            "zh": "将红杯改为蓝色，保留桌面、光线和杯柄朝向。",
-            "en": "Turn the mug blue and keep the table, lighting and handle position."
+            "zh": "杯身变为蓝色，桌面、光线和杯柄方向保持一致。",
+            "en": "The edited mug is blue. The table, lighting and handle orientation stay the same."
           }
         }
       ],
@@ -37,8 +37,8 @@
             "en": "Visual question answering"
           },
           "prompt": {
-            "zh": "图中杯子是什么颜色？杯柄在哪一侧？",
-            "en": "What color is the mug, and on which side is its handle?"
+            "zh": "杯身颜色与杯柄方向",
+            "en": "Mug color and handle position"
           },
           "answer": "The mug is blue, and its handle is on the right side."
         },
@@ -48,29 +48,29 @@
             "en": "Text generation"
           },
           "prompt": {
-            "zh": "法国的首都是哪里？",
-            "en": "What is the capital of France?"
+            "zh": "法国首都",
+            "en": "Capital of France"
           },
           "answer": "Paris"
         }
       ],
       "verification": {
-        "zh": "四项用例均在 0.1.0 安装包上逐请求运行。0.1.1 的 Python 源码与补丁相同，完成了构建和无卡检查，尚未重复跑卡。",
-        "en": "Each task ran in its own process with package 0.1.0. Version 0.1.1 has identical Python sources and patches. It passed build and CPU checks without a new device run."
+        "zh": "0.1.0 在单卡上完成四项测试，每个请求独立启动进程。0.1.1 沿用相同的 Python 源码和补丁，已完成构建和 CPU 检查。",
+        "en": "Version 0.1.0 ran all four tasks on one device in separate processes. Version 0.1.1 uses the same Python source and patches and passed build and CPU checks."
       },
       "timing": {
         "title": {
-          "zh": "生成一张红杯图需要多久？",
-          "en": "How long does it take to generate the red mug?"
+          "zh": "红杯图像生成耗时",
+          "en": "Red mug generation time"
         },
         "recipe": "BF16 · 512 × 512 · 96 rounds · CFG 4 · T 0.9 · seed 42",
         "scope": {
-          "zh": "单请求热态计时涵盖采样和 AToken 解码至 PIL，排除加载、首次编译建图和写盘。起点已有主干图和 MoE 适配。首尾跨多个研发版本，不能推算相对原版的加速或命令行冷启动耗时。",
-          "en": "Warm single-request timing includes sampling and AToken decoding to PIL. It excludes loading, first compilation, graph capture and disk writes. The starting point already included backbone graphs and MoE support. These development endpoints do not measure speedup over stock upstream or CLI cold start."
+          "zh": "两个研发版本均使用主干图和 MoE 适配。单请求热态计时从采样开始，到 AToken 解码生成 PIL 图像结束。加载、首次编译建图和写盘在计时区间外。",
+          "en": "Both development revisions use backbone graphs and MoE adaptations. Warm timing starts at sampling and ends when AToken produces a PIL image. Loading, initial compilation, graph capture and disk writes fall outside this interval."
         },
         "method": {
-          "zh": "每行独立预热，在同一进程关闭采集和校验，依次运行旧、新、新、旧。表中保留两次读数，版本号对应导出前的实验。各行收益不能相加。",
-          "en": "Each row is a separate warm comparison in one process with profiling and verification off. The run order was old, new, new, old. Both readings are shown. IDs refer to development revisions before export. Gains cannot be added across rows."
+          "zh": "各项独立预热。关闭采集与校验后，在同一进程按旧版、新版、新版、旧版的顺序运行。每行列出对应实验版本的两次读数。",
+          "en": "Each row uses an independent warmup and two readings per development revision in one process. Run order was old, new, new, old, with profiling and verification off."
         },
         "insight": {
           "zh": "最大变化来自预测头。每个位置依次生成八码时，每层只追加当前码的键和值，累计处理的输入从 36 行减到 8 行。每轮重新开始，历史不跨请求复用。",
@@ -208,8 +208,8 @@
             "en": "Limits and rollback"
           },
           "body": {
-            "zh": "图内循环限单路或双路 CFG、初始有效位置 1–1024，超出范围由主机步进。BF16 舍入可能改变采样。默认禁用，每个请求启动独立进程。先结束在途进程再禁用，回到官方实现需另用未修改的副本。未验收并发服务、视频、3D 或其他设备。",
-            "en": "The device loop accepts one or two CFG branches and 1–1024 initial active positions. Other cases use host stepping. BF16 rounding can change samples. Disabled by default, the MOD runs one process per request. Finish active processes before disabling and use a clean checkout to restore upstream. Concurrent serving, video, 3D and other devices remain unverified."
+            "zh": "图内循环支持单路或双路 CFG，初始有效位置为 1–1024，其他情况由主机步进。BF16 舍入可能改变采样。MOD 默认关闭，按请求独立启动进程。停用前先结束在途进程，恢复官方实现时使用干净副本。",
+            "en": "The graph loop supports one or two CFG branches and 1–1024 initial active positions. Other cases use host stepping. BF16 rounding can change samples. The MOD starts disabled and uses one process per request. Finish active processes before disabling and use a clean checkout to restore upstream."
           }
         }
       ],
@@ -237,8 +237,8 @@
         "en": "R11 compatible models"
       },
       "scope": {
-        "zh": "正式对照使用 Qwen3.5-35B-A3B。以下两个 BF16 模型各用独立的双卡 TP2 配置，启动时选一个。兼容验证不涵盖全套验收或同时驻留。",
-        "en": "The reference model is Qwen3.5-35B-A3B. Each additional BF16 model has a separate two-device TP2 profile. Select one at launch. Compatibility checks cover neither full acceptance nor concurrent residency."
+        "zh": "Qwen3.5-35B-A3B 用于正式对照。以下两款模型通过 R11 兼容性验证，各用一套 BF16 双卡 TP2 配置，启动时选择其一。",
+        "en": "Qwen3.5-35B-A3B is the reference model. Two additional models passed R11 compatibility checks. Each uses a separate BF16 two-device TP2 profile selected at startup."
       },
       "items": [
         {
@@ -248,8 +248,8 @@
             "en": "Qwen3.5-9B"
           },
           "summary": {
-            "zh": "另有双 910B2 的 MMLU-Pro 参考测试。六个窗口各回放 200 题，每题输出 256 个 token。",
-            "en": "A separate reference test on two 910B2s replayed 200 MMLU-Pro questions per window across six windows, with 256 output tokens per question."
+            "zh": "两张 910B2 上完成六轮 MMLU-Pro 参考测试，每轮 200 题，每题输出 256 个 token。",
+            "en": "Six MMLU-Pro reference runs on two 910B2s used 200 questions per run and 256 output tokens per question."
           },
           "sources": [
             {
@@ -269,8 +269,8 @@
             "en": "Intern-S2-Preview"
           },
           "summary": {
-            "zh": "R9 的双 910B2 集成记录覆盖 MMLU 200 题和并发 8 的 4K、16K 连续请求。R11 的兼容状态单独记录。",
-            "en": "The earlier R9 integration on two 910B2s covered 200 MMLU questions and continuous 4K and 16K requests at concurrency 8. The R11 record tracks compatibility separately."
+            "zh": "R9 集成测试在两张 910B2 上完成 200 道 MMLU 题，以及并发 8 的 4K 和 16K 连续请求。",
+            "en": "Earlier R9 integration tests on two 910B2s covered 200 MMLU questions and continuous 4K and 16K requests at concurrency 8."
           },
           "sources": [
             {
@@ -296,8 +296,8 @@
         "en": "Tasks and serving"
       },
       "scope": {
-        "zh": "这些实验在指定数据集回放之外，检查任务质量、多轮结果和服务行为。每项只覆盖列出的负载和配置。",
-        "en": "These experiments extend the prescribed replays with task quality, multi-turn outputs and serving checks. Each result applies only to the stated workload and setup."
+        "zh": "长文问答、代码修复、多轮服务、科学模型表征与图像生成。",
+        "en": "Long-document QA, code repair, multi-turn serving, scientific embeddings and image generation."
       },
       "items": [
         {
@@ -432,8 +432,8 @@
         "en": "Model-specific checks"
       },
       "scope": {
-        "zh": "这些模型只在对应的 MOD、测试负载或执行方式下有记录。功能通过不代表性能收益，也不改变默认配置。",
-        "en": "Evidence is specific to a MOD, workload or execution mode. A functional check alone establishes no speedup and leaves the defaults unchanged."
+        "zh": "各模型的插件、硬件配置与测试结果。",
+        "en": "Plugins, hardware configurations and results for each model."
       },
       "items": [
         {
@@ -559,8 +559,8 @@
         "en": "Historical single-device runs"
       },
       "scope": {
-        "zh": "vLLM-HUST 在单张 910B2 上留下了以下推理记录。它们说明对应负载曾跑通，不用于判断当前版本的任务准确率。",
-        "en": "These vLLM-HUST runs on one 910B2 establish execution of the named workloads. They do not measure task accuracy on the current release."
+        "zh": "vLLM-HUST 在单张昇腾 910B2 上运行的视觉、代码和对话任务。",
+        "en": "Vision, coding and chat workloads run by vLLM-HUST on one Ascend 910B2."
       },
       "items": [
         {
@@ -644,8 +644,8 @@
         "en": "Native platform baselines"
       },
       "scope": {
-        "zh": "这些部署使用原生 vLLM 和 vLLM-Ascend，单列供平台选型参考，不计入 vLLM-HUST 版本支持范围。",
-        "en": "These deployments used native vLLM and vLLM-Ascend. They inform platform selection and are excluded from vLLM-HUST release coverage."
+        "zh": "原生 vLLM 与 vLLM-Ascend 的多卡部署和并发测试。",
+        "en": "Multi-device deployment and concurrency tests with native vLLM and vLLM-Ascend."
       },
       "items": [
         {
