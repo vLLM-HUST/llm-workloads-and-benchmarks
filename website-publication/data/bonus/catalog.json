@@ -227,5 +227,470 @@
         "visibility": "private"
       }
     }
+  ],
+  "evidence_revision": "ba11043f354689aca6d8e6c6fff9ba0b459320d7",
+  "groups": [
+    {
+      "id": "compatibility",
+      "title": {
+        "zh": "R11 兼容模型",
+        "en": "R11 compatible models"
+      },
+      "scope": {
+        "zh": "正式对照使用 Qwen3.5-35B-A3B。以下两个 BF16 模型各用独立的双卡 TP2 配置，启动时选一个。兼容验证不涵盖全套验收或同时驻留。",
+        "en": "The reference model is Qwen3.5-35B-A3B. Each additional BF16 model has a separate two-device TP2 profile. Select one at launch. Compatibility checks cover neither full acceptance nor concurrent residency."
+      },
+      "items": [
+        {
+          "id": "qwen35-9b",
+          "name": {
+            "zh": "Qwen3.5-9B",
+            "en": "Qwen3.5-9B"
+          },
+          "summary": {
+            "zh": "另有双 910B2 的 MMLU-Pro 参考测试。六个窗口各回放 200 题，每题输出 256 个 token。",
+            "en": "A separate reference test on two 910B2s replayed 200 MMLU-Pro questions per window across six windows, with 256 output tokens per question."
+          },
+          "sources": [
+            {
+              "kind": "publication",
+              "key": "engine-release-history-v1.json"
+            },
+            {
+              "kind": "report",
+              "key": "qwen35-9b-reference-41-20261128"
+            }
+          ]
+        },
+        {
+          "id": "intern-s2",
+          "name": {
+            "zh": "Intern-S2-Preview",
+            "en": "Intern-S2-Preview"
+          },
+          "summary": {
+            "zh": "R9 的双 910B2 集成记录覆盖 MMLU 200 题和并发 8 的 4K、16K 连续请求。R11 的兼容状态单独记录。",
+            "en": "The earlier R9 integration on two 910B2s covered 200 MMLU questions and continuous 4K and 16K requests at concurrency 8. The R11 record tracks compatibility separately."
+          },
+          "sources": [
+            {
+              "kind": "publication",
+              "key": "engine-release-history-v1.json"
+            },
+            {
+              "kind": "report",
+              "key": "r9-intern-native-20261120"
+            },
+            {
+              "kind": "mod",
+              "key": "intern-s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "title": {
+        "zh": "扩展任务与服务",
+        "en": "Tasks and serving"
+      },
+      "scope": {
+        "zh": "这些实验在指定数据集回放之外，检查任务质量、多轮结果和服务行为。每项只覆盖列出的负载和配置。",
+        "en": "These experiments extend the prescribed replays with task quality, multi-turn outputs and serving checks. Each result applies only to the stated workload and setup."
+      },
+      "items": [
+        {
+          "id": "longbench",
+          "name": {
+            "zh": "LongBench 长文问答",
+            "en": "LongBench question answering"
+          },
+          "summary": {
+            "zh": "Qwen3.5-35B-A3B 在双 910B2 上运行 NarrativeQA、Qasper、2WikiMQA 各 100 题。PyramidKV 通过两组 F1 门槛，但开启压缩后四个 8K、24K 测点的输出吞吐均下降。",
+            "en": "Qwen3.5-35B-A3B ran 100 cases each from NarrativeQA, Qasper and 2WikiMQA on two 910B2s. PyramidKV passed both F1 checks. Compression reduced output throughput at all four 8K and 24K operating points."
+          },
+          "sources": [
+            {
+              "kind": "report",
+              "key": "pyramidkv-rc2-longbench-20261201"
+            }
+          ]
+        },
+        {
+          "id": "swe-verified",
+          "name": {
+            "zh": "SWE-bench Verified 真实修复",
+            "en": "SWE-bench Verified patch evaluation"
+          },
+          "summary": {
+            "zh": "双 A6000 上，智能体对 28 道独立 SymPy 题生成补丁并实际评分。固定环境下，原生组与 Ray 限流组的最终补丁逐份一致，各解决 1 题。",
+            "en": "An agent produced patches for 28 distinct SymPy tasks on two A6000s. With the environment fixed, native and rate-limited Ray runs produced identical final patches and each solved one task."
+          },
+          "sources": [
+            {
+              "kind": "report",
+              "key": "swe-thunderagent-9455"
+            }
+          ]
+        },
+        {
+          "id": "ray-serve",
+          "name": {
+            "zh": "Ray Serve 多轮闭环",
+            "en": "Ray Serve multi-turn sessions"
+          },
+          "summary": {
+            "zh": "双 A6000 上，对比独立进程与 Ray Serve LLM 中的 ThunderAgent 限流层。固定回放的 1,152 份回答逐字节一致，真实闭环的 192 条完整历史全部一致。",
+            "en": "On two A6000s, ThunderAgent running standalone and in Ray Serve LLM matched byte for byte on 1,152 replay answers. All 192 complete closed-loop histories also matched."
+          },
+          "sources": [
+            {
+              "kind": "report",
+              "key": "thunderagent-ray-serve-9455-20261129"
+            }
+          ]
+        },
+        {
+          "id": "multi-instance",
+          "name": {
+            "zh": "双实例跨轮续接",
+            "en": "Multi-turn serving on two instances"
+          },
+          "summary": {
+            "zh": "四张 910B2 运行两个 35B TP2 实例，56 条 SWE-smith 轨迹派生 112 个三轮任务。直连和限流各完成 336 次请求。此次单次配对中限流组整批慢 3.67%。",
+            "en": "Two 35B TP2 instances on four 910B2s ran 112 three-turn programs from 56 SWE-smith traces. Direct and rate-limited runs completed 336 requests each. Rate limiting took 3.67% longer in this single pair."
+          },
+          "sources": [
+            {
+              "kind": "report",
+              "key": "controller-35b-two-devbox-20261125"
+            }
+          ]
+        },
+        {
+          "id": "multi-node",
+          "name": {
+            "zh": "四节点高并发调度",
+            "en": "Four-node scheduling"
+          },
+          "summary": {
+            "zh": "四张 A6000、192 个并发任务，两轮交换顺序的对照中各组均完成 576 次请求。限流缩短了整批时间，但首轮首个 token 的尾延迟上升。",
+            "en": "With 192 concurrent programs on four A6000s, every arm completed 576 requests across two order-reversed pairs. Rate limiting shortened batch time while increasing first-turn tail latency to first token."
+          },
+          "sources": [
+            {
+              "kind": "report",
+              "key": "controller-9455-a6000-20261128"
+            }
+          ]
+        },
+        {
+          "id": "scaling",
+          "name": {
+            "zh": "副本扩缩容与排空",
+            "en": "Replica scaling and draining"
+          },
+          "summary": {
+            "zh": "四张 A6000 各运行一个 Qwen2.5-7B-Instruct 副本。单峰、双峰场景每组分别完成 6,870 和 10,050 条请求。两种场景均未通过动态扩缩容的联合门槛。",
+            "en": "Four A6000s hosted one Qwen2.5-7B-Instruct replica each. Each arm completed 6,870 single-peak and 10,050 double-peak requests. Dynamic scaling missed the combined criteria in both scenarios."
+          },
+          "sources": [
+            {
+              "kind": "report",
+              "key": "instance-controller-scaling-20261120"
+            },
+            {
+              "kind": "mod",
+              "key": "instance-controller"
+            }
+          ]
+        },
+        {
+          "id": "bio-vllm",
+          "name": {
+            "zh": "Bio-vLLM 科学模型表征",
+            "en": "Bio-vLLM scientific embeddings"
+          },
+          "summary": {
+            "zh": "独立项目在单张 910B2 上验证了 ESM-2 150M 的原生任务和 SpliceBERT 的离线表征提取。ProtBERT 通过离线多进程验证，进程内首次调用的开销仍超标。",
+            "en": "The separate Bio-vLLM project checked ESM-2 150M native tasks and offline SpliceBERT embeddings on one 910B2. ProtBERT passed offline multiprocessing checks but exceeded the first-call overhead limit in process."
+          },
+          "sources": [
+            {
+              "kind": "showcase",
+              "key": "scientist-lightweight-vllm-pages"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "specialized",
+      "title": {
+        "zh": "模型专项验证",
+        "en": "Model-specific checks"
+      },
+      "scope": {
+        "zh": "这些模型只在对应的 MOD、测试负载或执行方式下有记录。功能通过不代表性能收益，也不改变默认配置。",
+        "en": "Evidence is specific to a MOD, workload or execution mode. A functional check alone establishes no speedup and leaves the defaults unchanged."
+      },
+      "items": [
+        {
+          "id": "qwen38-27b",
+          "name": {
+            "zh": "Qwen3.8-27B",
+            "en": "Qwen3.8-27B"
+          },
+          "summary": {
+            "zh": "BiDKV 在昇腾 TP4、FULL_DECODE_ONLY 模式下完成制品功能验证。性能对照尚未覆盖所有组合。",
+            "en": "BiDKV passed artifact functionality checks on Ascend TP4 with FULL_DECODE_ONLY. The performance matrix remains incomplete."
+          },
+          "sources": [
+            {
+              "kind": "mod",
+              "key": "bidkv"
+            }
+          ]
+        },
+        {
+          "id": "qwen3-30b",
+          "name": {
+            "zh": "Qwen3-30B-A3B-W8A8",
+            "en": "Qwen3-30B-A3B-W8A8"
+          },
+          "summary": {
+            "zh": "ADM 在 TP1、DP4 下完成三组配对测试，核对各副本的调度元数据。对照基线是上一版 MOD。",
+            "en": "ADM ran three paired sessions at TP1 and DP4 with replica scheduling metadata checks. The comparator was the previous MOD release."
+          },
+          "sources": [
+            {
+              "kind": "mod",
+              "key": "adm"
+            }
+          ]
+        },
+        {
+          "id": "qwen3-small",
+          "name": {
+            "zh": "Qwen3-0.6B",
+            "en": "Qwen3-0.6B"
+          },
+          "summary": {
+            "zh": "单张 910B2、FP16 的历史测试覆盖图捕获范围和预填充准入策略。结论限于记录中的批次和调度预算。",
+            "en": "Historical FP16 runs on one 910B2 covered graph capture sizes and prefill admission at specific batch sizes and scheduling budgets."
+          },
+          "sources": [
+            {
+              "kind": "mod",
+              "key": "graph-coverage"
+            },
+            {
+              "kind": "mod",
+              "key": "prefill-admission"
+            }
+          ]
+        },
+        {
+          "id": "qwen25-3b",
+          "name": {
+            "zh": "Qwen2.5-3B-Instruct",
+            "en": "Qwen2.5-3B-Instruct"
+          },
+          "summary": {
+            "zh": "单张 910B2、BF16 eager 模式下，SuperLoad 通过外部 KV 连接器续接 ShareGPT 会话。四种配置各计时 48 次请求。",
+            "en": "SuperLoad resumed ShareGPT sessions through the external KV connector in BF16 eager mode on one 910B2. Each of four configurations timed 48 requests."
+          },
+          "sources": [
+            {
+              "kind": "report",
+              "key": "superload-sharegpt-20261130"
+            },
+            {
+              "kind": "mod",
+              "key": "superload"
+            }
+          ]
+        },
+        {
+          "id": "qwen25-small",
+          "name": {
+            "zh": "Qwen2.5-0.5B-Instruct",
+            "en": "Qwen2.5-0.5B-Instruct"
+          },
+          "summary": {
+            "zh": "双 A6000 上部署两个副本，验证 KV Controller 对 SWE-smith 的后台预热。24 个任务同时到达，各组均完成 437 次前台调用。",
+            "en": "Two replicas on two A6000s exercised KV Controller background warmup. Each arm completed 437 foreground calls from 24 simultaneously arriving SWE-smith programs."
+          },
+          "sources": [
+            {
+              "kind": "report",
+              "key": "kv-controller-swe-smith-20261114"
+            },
+            {
+              "kind": "mod",
+              "key": "kv-controller"
+            }
+          ]
+        },
+        {
+          "id": "llama2-slice",
+          "name": {
+            "zh": "Llama-2-7B · SliceGPT",
+            "en": "Llama-2-7B · SliceGPT"
+          },
+          "summary": {
+            "zh": "25% 剪枝的 FP16 模型在 910B2 和 A800 上进行跨平台生成对照，五组冒烟测试的输出 token 一致。昇腾仅限 eager 路径。",
+            "en": "For a 25% pruned FP16 checkpoint, generated tokens matched across five smoke configurations on 910B2 and A800. Ascend support is limited to eager execution."
+          },
+          "sources": [
+            {
+              "kind": "report",
+              "key": "slicegpt-ascend-910b2-20261206"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "historical",
+      "title": {
+        "zh": "历史单卡模型",
+        "en": "Historical single-device runs"
+      },
+      "scope": {
+        "zh": "vLLM-HUST 在单张 910B2 上留下了以下推理记录。它们说明对应负载曾跑通，不用于判断当前版本的任务准确率。",
+        "en": "These vLLM-HUST runs on one 910B2 establish execution of the named workloads. They do not measure task accuracy on the current release."
+      },
+      "items": [
+        {
+          "id": "qwen25-vl",
+          "name": {
+            "zh": "Qwen2.5-VL-7B-Instruct",
+            "en": "Qwen2.5-VL-7B-Instruct"
+          },
+          "summary": {
+            "zh": "VisionArena 在线图文请求，覆盖图像输入与文本回答。",
+            "en": "Online VisionArena requests with image inputs and text responses."
+          },
+          "sources": [
+            {
+              "kind": "publication",
+              "key": "leaderboard_single.json"
+            }
+          ]
+        },
+        {
+          "id": "qwen25-coder",
+          "name": {
+            "zh": "Qwen2.5-Coder-14B-Instruct",
+            "en": "Qwen2.5-Coder-14B-Instruct"
+          },
+          "summary": {
+            "zh": "InstructCoder 在线代码指令生成。",
+            "en": "Online code generation from InstructCoder prompts."
+          },
+          "sources": [
+            {
+              "kind": "publication",
+              "key": "leaderboard_single.json"
+            }
+          ]
+        },
+        {
+          "id": "qwen25-7b",
+          "name": {
+            "zh": "Qwen2.5-7B-Instruct",
+            "en": "Qwen2.5-7B-Instruct"
+          },
+          "summary": {
+            "zh": "InstructCoder 在线请求，使用 n-gram 推测解码。",
+            "en": "Online InstructCoder requests with n-gram speculative decoding."
+          },
+          "sources": [
+            {
+              "kind": "publication",
+              "key": "leaderboard_single.json"
+            }
+          ]
+        },
+        {
+          "id": "qwen25-14b",
+          "name": {
+            "zh": "Qwen2.5-14B-Instruct",
+            "en": "Qwen2.5-14B-Instruct"
+          },
+          "summary": {
+            "zh": "覆盖 ShareGPT、重复前缀、对数概率和 Agent Research。另有双卡 TP2 的 CONCUR 多轮调度测试，各组完成 32 个任务、384 次调用。",
+            "en": "Single-device runs covered ShareGPT, repeated prefixes, log probabilities and Agent Research. A separate dual-device TP2 CONCUR test completed 32 programs and 384 calls per arm."
+          },
+          "sources": [
+            {
+              "kind": "publication",
+              "key": "leaderboard_single.json"
+            },
+            {
+              "kind": "report",
+              "key": "concur-14b-tuned-20261205"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "platforms",
+      "title": {
+        "zh": "原生平台基线",
+        "en": "Native platform baselines"
+      },
+      "scope": {
+        "zh": "这些部署使用原生 vLLM 和 vLLM-Ascend，单列供平台选型参考，不计入 vLLM-HUST 版本支持范围。",
+        "en": "These deployments used native vLLM and vLLM-Ascend. They inform platform selection and are excluded from vLLM-HUST release coverage."
+      },
+      "items": [
+        {
+          "id": "deepseek-v4",
+          "name": {
+            "zh": "DeepSeek V4 Flash",
+            "en": "DeepSeek V4 Flash"
+          },
+          "summary": {
+            "zh": "W8A8 在八张 910B2 上完成 SWE 前缀复用负载。另有八张物理 910C、16 个逻辑 die 的单机 TP4、DP4、EP16 测试，两台机器各自独立运行。",
+            "en": "W8A8 ran the SWE prefix workload on eight 910B2s. A separate TP4, DP4, EP16 test ran on eight physical 910Cs with 16 logical dies per host. The two hosts served independently."
+          },
+          "sources": [
+            {
+              "kind": "publication",
+              "key": "leaderboard_frontier.json"
+            },
+            {
+              "kind": "report",
+              "key": "deepseek-v4-flash-910c-20261014"
+            }
+          ]
+        },
+        {
+          "id": "glm-flash",
+          "name": {
+            "zh": "GLM-5.3 Flash",
+            "en": "GLM-5.3 Flash"
+          },
+          "summary": {
+            "zh": "八张 910B2 的原生 W8A8 部署完成 SWE 前缀复用并发扫描，保留每个有效窗口的请求与延迟记录。",
+            "en": "A native W8A8 deployment on eight 910B2s ran a SWE prefix concurrency sweep. Request and latency records are available for each valid window."
+          },
+          "sources": [
+            {
+              "kind": "publication",
+              "key": "leaderboard_frontier.json"
+            },
+            {
+              "kind": "publication",
+              "key": "leaderboard_frontier_native_20261013_evidence.json"
+            }
+          ]
+        }
+      ]
+    }
   ]
 }
