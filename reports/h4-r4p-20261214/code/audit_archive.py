@@ -14,9 +14,9 @@ import tarfile
 import zipfile
 from pathlib import Path
 
-ARCHIVE = "077dd9b4bd9874c1edb3b2a79f50db9ee624b500b87ecde51a42a6d6ab7a4ce6"
-BASE = "8cf18bfddf40de4c92a79a88654c558fdba4987a"
-COMMIT = "f85c9d2384cb02ae8cd5609b2d839e1e42a34a29"
+ARCHIVE = "077dd9b4bd9874c1edb3b2a79f50db9ee624b500b87ecde51a42a6d6ab7a4ce6"  # pragma: allowlist secret  (public artifact or Git digest)
+BASE = "8cf18bfddf40de4c92a79a88654c558fdba4987a"  # pragma: allowlist secret  (public artifact or Git digest)
+COMMIT = "f85c9d2384cb02ae8cd5609b2d839e1e42a34a29"  # pragma: allowlist secret  (public artifact or Git digest)
 
 
 def sha(b):
