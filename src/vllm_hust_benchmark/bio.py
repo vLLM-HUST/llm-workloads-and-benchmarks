@@ -33,9 +33,27 @@ def source_snapshot(scientist, registry=None):
     from experiments.benchmark.representative.suite import load_registry
 
     registry = registry or load_registry()
+    scoped = registry.document.get("source_capture") == "registered_dependencies_v1"
+    representative = scientist / "experiments/benchmark/representative"
+    driver_sources = (
+        [
+            representative / name
+            for name in (
+                "__init__.py",
+                "__main__.py",
+                "adapters.py",
+                "native.py",
+                "reference.py",
+                "suite.py",
+                "worker.py",
+            )
+        ]
+        if scoped
+        else representative.glob("*.py")
+    )
     scientist_files = source_manifest()
     for path in [
-        *(scientist / "experiments/benchmark/representative").glob("*.py"),
+        *driver_sources,
         *(scientist / "docs/benchmark").glob("phase2*"),
         scientist / "architectures/transformer/encoder/bio_encoder.py",
         scientist / "architectures/transformer/decoder/progen2.py",
@@ -52,14 +70,25 @@ def source_snapshot(scientist, registry=None):
         "src/vllm_hust_benchmark/bio.py",
         "src/vllm_hust_benchmark/bio_report.py",
         "src/vllm_hust_benchmark/bio_pair.py",
+        "src/vllm_hust_benchmark/bio_scientific.py",
+        "tests/test_bio_scientific.py",
         "src/vllm_hust_benchmark/models.py",
         "pyproject.toml",
         "tests/test_bio_benchmark.py",
         "docs/BIO_NATIVE_BENCHMARK.zh-CN.md",
         "README.md",
     ]
+    registry_sources = (
+        [
+            registry.source,
+            registry.source.parent / registry.document["asset_manifest"],
+            scientist / "docs/benchmark/registered_suite.schema.json",
+        ]
+        if scoped
+        else (scientist / "docs/benchmark").glob("registered_*")
+    )
     for path in [
-        *(scientist / "docs/benchmark").glob("registered_*"),
+        *registry_sources,
         scientist / "docs/benchmark/native_registry.json",
     ]:
         scientist_files[str(path.relative_to(scientist))] = file_digest(path)
@@ -84,7 +113,7 @@ def source_snapshot(scientist, registry=None):
             raise ValueError(
                 "Registered component source must belong to a selected source checkout"
             )
-    return {
+    snapshot = {
         "registry": registry.identity(),
         "asset_definitions_sha256": file_digest(
             registry.source.parent / registry.document["asset_manifest"]
@@ -106,6 +135,9 @@ def source_snapshot(scientist, registry=None):
             },
         },
     }
+    if scoped:
+        snapshot["source_capture"] = "registered_dependencies_v1"
+    return snapshot
 
 
 def archive_sources(snapshot, scientist, output):
@@ -180,6 +212,16 @@ def run(args, scientist):
                 }
             )
     initial = source_snapshot(scientist, registry)
+    if initial.get("source_capture") == "registered_dependencies_v1":
+        selected_suite = args.suite.resolve()
+        if (
+            not selected_suite.is_relative_to(scientist)
+            or str(selected_suite.relative_to(scientist))
+            not in initial["scientist"]["files"]
+        ):
+            raise ValueError(
+                "Scoped registry must explicitly capture its selected suite"
+            )
     manifest = {
         "schema_version": 2,
         "registry": registry.identity(),
@@ -362,6 +404,9 @@ def run(args, scientist):
         summary = summarize(output)
         write_json(output / "summary.json", summary)
         (output / "report.md").write_text(render_markdown(summary))
+        from .bio_scientific import export_artifacts
+
+        export_artifacts(output, output)
         record(
             "native_numerical_statistics_and_cleanup",
             True,
@@ -533,6 +578,9 @@ def verify(output, scientist):
     if result["stage"] != (stage + "_pilot" if manifest["pilot"] else stage):
         raise ValueError("Pilot and full-stage identities disagree")
     actual = summarize(output)
+    from .bio_scientific import export_artifacts
+
+    export_artifacts(output, output, check=True)
     if (
         actual != read_json(output / "summary.json")
         or render_markdown(actual) != (output / "report.md").read_text()
@@ -619,6 +667,9 @@ def main():
         args.destination.mkdir(parents=True, exist_ok=False)
         write_json(args.destination / "summary.json", summary)
         (args.destination / "report.md").write_text(render_markdown(summary))
+        from .bio_scientific import export_artifacts
+
+        export_artifacts(args.output, args.destination)
         passed = True
     print(
         json.dumps(
