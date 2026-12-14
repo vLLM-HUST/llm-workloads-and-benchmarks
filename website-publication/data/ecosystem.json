@@ -426,8 +426,8 @@
         "python": [
           ">=3.10"
         ],
-        "requirements_en": "PegaFlow remains an external operator-owned service. The measured profile requires a 30 GiB pinned pool, PegaKVConnector read_write mode, APC, async scheduling, Mamba align, and native MTP2. Capacity planning, fault recovery, and stored-data retention remain external responsibilities; results must not be generalized beyond the pinned model, device, and parallel topology.",
-        "requirements_zh": "PegaFlow 仍是由外部运维者管理的服务；实测 profile 要求 30 GiB pinned pool、PegaKVConnector read_write、APC、异步调度、Mamba align 与原生 MTP2。容量规划、故障恢复和数据留存仍由外部服务承担，结果不得外推到固定模型、设备与并行拓扑之外。",
+        "requirements_en": "PegaFlow remains an external operator-owned service. The measured profile requires a 30 GiB pinned pool, PegaKVConnector read_write mode, APC, async scheduling, Mamba align, and native MTP2. Capacity planning, fault recovery, and stored-data retention remain external responsibilities; the results cover the pinned model, device and parallel topology.",
+        "requirements_zh": "PegaFlow 仍是由外部运维者管理的服务；实测 profile 要求 30 GiB pinned pool、PegaKVConnector read_write、APC、异步调度、Mamba align 与原生 MTP2。容量规划、故障恢复和数据留存仍由外部服务承担，测试采用固定的模型、设备和并行拓扑。",
         "models": [
           "Qwen3.5-35B-A3B — unified BF16 setting verified"
         ]
@@ -679,7 +679,7 @@
           "Qwen2.5-3B — vLLM/vLLM-Ascend 0.23 lane"
         ],
         "requirements_en": "The Qwen3.5 result used Core f18cf803, Ascend 249ac12 plus the recorded build patch, FULL_AND_PIECEWISE graph, C12 and 512 MiB KV/NPU. Do not pool it with the TP2/SWE five-point observation or the older Qwen3.8 matrix. Functional compatibility, per-cell effectiveness, and live runtime-effective state are separate facts.",
-        "requirements_zh": "Qwen3.5 结果使用 Core f18cf803、Ascend 249ac12 加已记录构建补丁、FULL_AND_PIECEWISE graph、C12 与每 NPU 512 MiB KV。不得与 TP2/SWE 五点观察或旧 Qwen3.8 矩阵合并。功能兼容、逐单元效果与当前实例 runtime-effective 状态是不同事实。"
+        "requirements_zh": "Qwen3.5 结果使用 Core f18cf803、Ascend 249ac12 加已记录构建补丁、FULL_AND_PIECEWISE graph、C12 与每 NPU 512 MiB KV。TP2/SWE 五点测试与旧 Qwen3.8 矩阵分别统计。功能兼容、各测试点表现与实例运行状态分别记录。"
       },
       "evidence_level": "performance_verified",
       "advisors": [
@@ -950,8 +950,8 @@
           "GLM-4.7-Flash — historical single-NPU lane",
           "Qwen3-Next-80B-A3B-Instruct — historical single-NPU lane"
         ],
-        "requirements_en": "The current 0.3.0 package scope and the historical TP4 performance artifact are different qualifications. The -87.65% card result belongs only to artifact 63781f3d on Qwen3-30B-A3B BF16 TP4 PIECEWISE graph with max_num_seqs=4; it must not be transferred to the TP1 release package.",
-        "requirements_zh": "当前 0.3.0 包范围与历史 TP4 性能制品是两项不同资格。卡片中的 -87.65% 仅属于制品 63781f3d 在 Qwen3-30B-A3B BF16、TP4 PIECEWISE、max_num_seqs=4 下的结果，不得转移到 TP1 发行包。"
+        "requirements_en": "The current 0.3.0 package scope and the historical TP4 performance artifact are different qualifications. The -87.65% card result belongs only to artifact 63781f3d on Qwen3-30B-A3B BF16 TP4 PIECEWISE graph with max_num_seqs=4. The TP1 release package requires separate testing.",
+        "requirements_zh": "当前 0.3.0 包范围与历史 TP4 性能制品是两项不同资格。卡片中的 -87.65% 仅属于制品 63781f3d 在 Qwen3-30B-A3B BF16、TP4 PIECEWISE、max_num_seqs=4 下的结果。TP1 发行包单独验证。"
       },
       "evidence_level": "hardware_verified",
       "advisors": [
@@ -1358,8 +1358,8 @@
       "upstream_repository": null,
       "summary_en": "Experimental device/CPU/filesystem KV tiering packaged as an ECPA 0.3 custom Provider. The merged package is inspectable; current-host activation and recovery remain separate gates.",
       "summary_zh": "实验性的设备、CPU、文件系统 KV 分层，已打包为 ECPA 0.3 自定义 Provider。合并后的包可检查；当前宿主激活与恢复仍是独立门槛。",
-      "public_effect_en": "Five Qwen3.5 TP2 concurrency points and matched Native controls are measured through Extension Manager. Throughput is 2.33–5.23% lower in these single observations; all windows show cache stores but zero restores, so no reuse benefit is demonstrated.",
-      "public_effect_zh": "已通过插件管理器完成 Qwen3.5 TP2 五档并发及匹配 Native 对照。本次单次观测中吞吐低 2.33%–5.23%；所有窗口仅写出缓存、没有回读，未证明复用收益。",
+      "public_effect_en": "Five Qwen3.5 TP2 concurrency points and matched Native controls are measured through Extension Manager. Throughput is 2.33–5.23% lower in these single observations; all windows show cache stores but zero restores.",
+      "public_effect_zh": "已通过插件管理器完成 Qwen3.5 TP2 五档并发及匹配 Native 对照。本次单次观测中吞吐低 2.33%–5.23%；所有测试窗口都有缓存写入，回读次数为零。",
       "public_effect_status": "inconclusive",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/e759add873a1f0a3d2f54b004c2eb650fc811245/archive/mod-git-20261022/website-source-vllm-hust-website-extra/snapshot/docs/FRONTIER-KV-TIERING-20260926.md",
       "compatibility": {
@@ -3920,8 +3920,8 @@
       "evidence_level": "measured",
       "public_effect_status": "neutral",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/releases/tag/gdn-static-decay-formal-retest-20261107",
-      "public_effect_en": "Formal Qwen3.5-35B-A3B BF16 TP2 testing completed three alternating fresh-process pairs. Throughput changes were +0.292%, +0.214%, and -0.516% (geometric aggregate -0.004%); TTFT/TPOT changes were also sub-percent. All 210 paired quality outputs and reasoning hashes were exact. Static decay is qualified as quality-equivalent in this cell, but no stable speedup is demonstrated.",
-      "public_effect_zh": "固定 Qwen3.5-35B-A3B BF16 TP2 正式测试完成三组新鲜进程交替配对。吞吐变化为 +0.292%、+0.214%、-0.516%（几何汇总 -0.004%），TTFT/TPOT 变化也低于 1%；210 条配对质量输出及推理哈希全部一致。静态衰减在本单元可认定质量等价，但未证明稳定加速。"
+      "public_effect_en": "Formal Qwen3.5-35B-A3B BF16 TP2 testing completed three alternating fresh-process pairs. Throughput changes were +0.292%, +0.214%, and -0.516% (geometric aggregate -0.004%); TTFT/TPOT changes were also sub-percent. All 210 paired quality outputs and reasoning hashes were exact. Static decay is qualified as quality-equivalent in this cell. Throughput varied across pairs.",
+      "public_effect_zh": "固定 Qwen3.5-35B-A3B BF16 TP2 正式测试完成三组独立进程交替配对。吞吐变化为 +0.292%、+0.214%、-0.516%（几何汇总 -0.004%），TTFT/TPOT 变化也低于 1%；210 条配对质量输出及推理哈希全部一致。静态衰减的输出质量一致，三组吞吐有升有降。"
     },
     {
       "id": "runtime-micro-optimizations",
@@ -3982,8 +3982,8 @@
       "evidence_level": "measured",
       "public_effect_status": "neutral",
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/releases/tag/runtime-micro-formal-retest-20261107",
-      "public_effect_en": "Formal Qwen3.5-35B-A3B BF16 TP2 testing completed three alternating fresh-process pairs. Throughput changes were +0.841%, -0.494%, and -0.213% (geometric aggregate +0.043%); TTFT/TPOT changes were also sub-percent. All 210 paired quality outputs and reasoning hashes were exact. The MOD is qualified as quality-equivalent in this cell, but no stable speedup is demonstrated.",
-      "public_effect_zh": "固定 Qwen3.5-35B-A3B BF16 TP2 正式测试完成三组新鲜进程交替配对。吞吐变化为 +0.841%、-0.494%、-0.213%（几何汇总 +0.043%），TTFT/TPOT 变化也低于 1%；210 条配对质量输出及推理哈希全部一致。本单元可认定质量等价，但未证明稳定加速。"
+      "public_effect_en": "Formal Qwen3.5-35B-A3B BF16 TP2 testing completed three alternating fresh-process pairs. Throughput changes were +0.841%, -0.494%, and -0.213% (geometric aggregate +0.043%); TTFT/TPOT changes were also sub-percent. All 210 paired quality outputs and reasoning hashes were exact. The MOD is qualified as quality-equivalent in this cell. Throughput varied across pairs.",
+      "public_effect_zh": "固定 Qwen3.5-35B-A3B BF16 TP2 正式测试完成三组独立进程交替配对。吞吐变化为 +0.841%、-0.494%、-0.213%（几何汇总 +0.043%），TTFT/TPOT 变化也低于 1%；210 条配对质量输出及推理哈希全部一致。输出质量一致，三组吞吐有升有降。"
     },
     {
       "id": "ascend-attention-optimizations",
