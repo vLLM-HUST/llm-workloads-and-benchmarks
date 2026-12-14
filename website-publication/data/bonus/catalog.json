@@ -443,8 +443,8 @@
             "en": "Qwen3.8-27B"
           },
           "summary": {
-            "zh": "BiDKV 在昇腾 TP4、FULL_DECODE_ONLY 模式下完成制品功能验证。性能对照尚未覆盖所有组合。",
-            "en": "BiDKV passed artifact functionality checks on Ascend TP4 with FULL_DECODE_ONLY. The performance matrix remains incomplete."
+            "zh": "BidKV 在昇腾上通过功能验证，采用四路张量并行（TP4）和 FULL_DECODE_ONLY 模式。",
+            "en": "BidKV passed functional checks on Ascend with four-way tensor parallelism (TP4) and FULL_DECODE_ONLY."
           },
           "sources": [
             {
@@ -477,8 +477,8 @@
             "en": "Qwen3-0.6B"
           },
           "summary": {
-            "zh": "单张 910B2、FP16 的历史测试覆盖图捕获范围和预填充准入策略。结论限于记录中的批次和调度预算。",
-            "en": "Historical FP16 runs on one 910B2 covered graph capture sizes and prefill admission at specific batch sizes and scheduling budgets."
+            "zh": "单张 910B2 上的两组 FP16 测试分别调整图捕获范围和预填充策略。前者将捕获批次上限从 4 扩至 32，后者在总预算 256 下将单请求预填充上限设为 224。",
+            "en": "Two FP16 tests ran on one 910B2. One extended the maximum captured batch size from 4 to 32. The other capped prefill at 224 tokens per request within a total budget of 256."
           },
           "sources": [
             {
