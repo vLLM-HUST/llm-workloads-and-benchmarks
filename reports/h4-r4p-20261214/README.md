@@ -28,3 +28,7 @@ CPU 额外开销为同轮 Manager 目标首行耗时减直接目标首行耗时�
 两组 HTTP 就绪分别早 2.081 和 1.190 秒，平均早 1.635 秒（−1.14%）。吞吐平均 +0.89%，P99 平均 −2.25%。两种顺序方向一致。短长资格启动的 ECPA 时间在 137.010 与 147.689 秒间波动，不能把整体差额归因给 Manager。有效四轮 1,088 条均成功，其中 1,024 条计量。输出文本一致，达到长度上限，不据此判断整道任务正确。四角色各一次 KVCompress → Profiler，每轮完成和回收各 272 条，完整负载没有足够内部后缀逐请求重建关联。
 
 六段表单位 ms。Manual 没有 Manager 五段。worker 取两个 worker 最早开始到最晚结束，排除 API 和调度器。消息与字节只统计本次最终 Host 证据快照，非全部 IPC。HBM 为请求前两卡单点 MiB，没有峰值、CPU 时间或主机内存窗口。
+
+## 源码复核
+
+[独立验证与回归记录](code/README.md)对应 [Manager 整理版](https://github.com/vLLM-HUST/extension-manager/commit/dbb714c1d065937a7d7e39591141c159c5773841)。用原始 LF 检出执行 code/replay.py。code-delivery.patch 是相对 8cf18bf 的开发差异，未包含实装二进制。
