@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 16830,
+  "file_count": 16836,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -2132,6 +2132,24 @@
       "entrypoint_count": 1,
       "entrypoints": [
         "reports/greedy-bf16-v2-20261124/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/h4-r4p-20261214",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 6,
+      "formats": {
+        ".json": 2,
+        ".md": 2,
+        ".py": 1,
+        "[no extension]": 1
+      },
+      "entrypoint_count": 2,
+      "entrypoints": [
+        "reports/h4-r4p-20261214/README.md",
+        "reports/h4-r4p-20261214/SHA256SUMS"
       ],
       "entrypoints_truncated": false
     },
