@@ -4931,6 +4931,7 @@
     {
       "id": "internlumina-u2",
       "name": "InternLumina-U2 Ascend MOD",
+      "catalog_mark": "U2",
       "name_en": "InternLumina-U2 Ascend MOD",
       "name_zh": "InternLumina-U2 昇腾 MOD",
       "artifact_type": "runtime_component",
