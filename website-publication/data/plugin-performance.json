@@ -8,8 +8,8 @@
         "launch_acceptance": "not-reproduced-this-round",
         "configuration_path": "not-evaluated",
         "analysis_integration": "external-harness",
-        "note_en": "Archived wl38 source-entry measurements; not Manager or 0.2.0a1 wheel performance qualification.",
-        "note_zh": "归档 wl38 普通源码入口实测；不授予 Manager 或 0.2.0a1 安装包性能资格。"
+        "note_en": "The archived wl38 run used the source entry point. Manager and the 0.2.0a1 wheel require separate tests.",
+        "note_zh": "wl38 历史测试使用源码入口。Manager 与 0.2.0a1 安装包待单独测试。"
       },
       "default_observation_id": "muxpd:wl38-2wiki-tp2",
       "observations": [
@@ -18,8 +18,8 @@
           "kind": "published-comparisons",
           "setting_label_en": "BF16 TP2+EP · wl38/2wiki-r1.6 · single-pass",
           "setting_label_zh": "BF16 TP2+EP · wl38/2wiki-r1.6 · 单轮",
-          "aggregation_note_en": "161.68 → 199.37 token/s; one single-pass pair, including drain time; quality not evaluated. Separate TP results, not a five-concurrency aggregate.",
-          "aggregation_note_zh": "161.68 → 199.37 token/s；单轮配对，计时含排空；未评估答案质量。TP 分别报告，不是五并发点汇总。",
+          "aggregation_note_en": "161.68 → 199.37 token/s; one single-pass pair, including drain time; quality not evaluated. Results are grouped by TP configuration.",
+          "aggregation_note_zh": "161.68 → 199.37 token/s；单轮配对，计时含排空；未评估答案质量。各 TP 配置分别统计。",
           "comparisons": [
             {
               "metric": "output_tps",
@@ -35,8 +35,8 @@
           "kind": "published-comparisons",
           "setting_label_en": "BF16 TP4+EP · wl38/2wiki-r1.6 · single-pass",
           "setting_label_zh": "BF16 TP4+EP · wl38/2wiki-r1.6 · 单轮",
-          "aggregation_note_en": "174.51 → 187.42 token/s; one single-pass pair, including drain time; quality not evaluated. Separate TP results, not a five-concurrency aggregate.",
-          "aggregation_note_zh": "174.51 → 187.42 token/s；单轮配对，计时含排空；未评估答案质量。TP 分别报告，不是五并发点汇总。",
+          "aggregation_note_en": "174.51 → 187.42 token/s; one single-pass pair, including drain time; quality not evaluated. Results are grouped by TP configuration.",
+          "aggregation_note_zh": "174.51 → 187.42 token/s；单轮配对，计时含排空；未评估答案质量。各 TP 配置分别统计。",
           "comparisons": [
             {
               "metric": "output_tps",
@@ -501,8 +501,8 @@
     "manager_repository": "https://github.com/vLLM-HUST/extension-manager",
     "manager_main_commit": "cf1ea71e3e2cb81ab06267ef05eddb3e580ea20b",
     "performance_analysis": "external-harness",
-    "performance_analysis_zh": "请求采集、吞吐与延迟复算、Native 配对及 Frontier 导入由专项实验脚本完成；check/status/plan 不构成绩效分析。",
-    "performance_analysis_en": "Specialized experiment scripts collected requests, recomputed throughput and latency, paired Native controls, and imported Frontier records; check/status/plan is not performance analysis.",
+    "performance_analysis_zh": "请求采集、吞吐与延迟复算、Native 配对及 Frontier 导入由专项实验脚本完成。",
+    "performance_analysis_en": "Specialized experiment scripts collected requests, recomputed throughput and latency, paired Native controls, and imported Frontier records.",
     "process_release": "known-defect",
     "process_release_evidence": "https://github.com/vLLM-HUST/extension-manager/pull/8#issuecomment-5844402943"
   },
