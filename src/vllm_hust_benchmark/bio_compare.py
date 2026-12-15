@@ -54,6 +54,26 @@ def receipt(path):
         }
         for p in sorted(path.glob("pair-*/attempt-*/status.json"))
     ]
+    definition = read_document(path / "before/A/identity.json")
+    checked = {c["id"]: c for c in definition["cases"]}
+    for row in result["cases"]:
+        case = checked[row["case"]]
+        row.update(
+            profile=case["profile_id"],
+            task=case["task_id"],
+            scale=case["scale"],
+            plan_sha256=result["plan_sha256"],
+            engine_heads=result["arms"],
+            device=plan["device"],
+            benchmark_head=definition["source"]["benchmark"]["head"],
+            precision=definition["job"]["suite"]["engine_options"]["dtype"],
+            timing_scope="prepared_native_call_to_cpu_output",
+            evidence=[
+                p["path"] + "/" + k + "/" + case["profile_id"]
+                for p in pairs
+                for k in p["order"]
+            ],
+        )
     return plan, result
 
 
@@ -195,7 +215,7 @@ def main(argv=None):
         plan, result = receipt(root)
         save(dest / "summary.json", result)
         save(dest / "matrix.json", result["cases"])
-        save(dest / "conclusion.md", render(plan, result))
+        (dest / "conclusion.md").write_text(render(plan, result), encoding="utf-8")
         print(
             json.dumps(
                 {

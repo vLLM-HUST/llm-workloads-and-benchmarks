@@ -116,6 +116,12 @@ def invoke(arm, argv, log, lock, timeout=1800):
         },
     )
     if code:
+        if "reference" in cmd and "--output" in cmd:
+            evidence = Path(cmd[cmd.index("--output") + 1]) / "comparison.json"
+            if evidence.exists() and not read_document(evidence)["passed"]:
+                raise ValueError(
+                    f"quality_failed: independent reference mismatch at {evidence}"
+                )
         raise RuntimeError(f"Command failed ({code}): {log}")
 
 
@@ -401,6 +407,14 @@ def collect(config, mode, root, n, prerequisites=None, resume=False):
                 "unit": "launch_pair",
             },
         }
+        if mode == "compare":
+            require(
+                prerequisites
+                and plan["identities"] == prerequisites["expected"]
+                and obs["device"] == prerequisites["device"]
+                and n == (8 if prerequisites["primary_log_sd"] > 0.05 else 6),
+                "Changed identity, device or launch budget after qualification",
+            )
         if resume:
             require(
                 read_document(root / "plan.json") == plan,
@@ -421,6 +435,13 @@ def collect(config, mode, root, n, prerequisites=None, resume=False):
         thread.start()
         try:
             sweep(plan, root, lock)
+            require(
+                all(
+                    digest(Path(__file__).with_name(k)) == v
+                    for k, v in plan["code"].items()
+                ),
+                "Collector changed during execution",
+            )
             final = inspect(arms, session / "after", n, lock)
             require(ids == final, "Environment or assets changed during execution")
             require(read_document(root / "plan.json") == plan, "Frozen plan changed")

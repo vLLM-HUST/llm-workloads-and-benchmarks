@@ -268,3 +268,19 @@ def test_failure_report_for_unsealed_experiment(tmp_path):
     receipt = acquire.read_document(tmp_path / "test-report/failure.json")
     assert not receipt["recommend"] and receipt["status"] == "incomplete"
     assert len(receipt["cases"]) == 5 and len(receipt["schedule"]) == 2
+
+
+def test_conclusion_is_plain_markdown(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        cli,
+        "receipt",
+        lambda path: (
+            {"mode": "qualify"},
+            {"cases": [], "complete_pairs": 1, "recommend": False},
+        ),
+    )
+    monkeypatch.setattr(cli, "render", lambda plan, result: "# Paired result\n\nOK\n")
+    cli.main(["report", "--experiment", str(tmp_path / "test")])
+    assert (
+        tmp_path / "test-report/conclusion.md"
+    ).read_text() == "# Paired result\n\nOK\n"

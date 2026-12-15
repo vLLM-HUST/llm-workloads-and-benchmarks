@@ -231,7 +231,9 @@ def render(plan, summary):
     lines = [
         "# " + names[mode],
         "",
-        plan["config"]["hypothesis"],
+        "同一份基线分别安装到两个环境，估计正常波动和运行顺序的影响。"
+        if mode == "calibrate"
+        else plan["config"]["hypothesis"],
         "",
         (
             f"单卡 {plan['device'][1]}，A 为 `{summary['arms']['A'][:12]}`，B 为 `{summary['arms']['B'][:12]}`。"
@@ -307,4 +309,19 @@ def render(plan, summary):
         "峰值来自工作进程分配器，RSS 为请求完成后采样。引擎构造、首调用、窗口间隔、逐对数据及证据相对路径见同目录 `summary.json`。",
         f"冻结计划 SHA-256 为 `{summary['plan_sha256']}`。",
     ]
+    if mode != "qualify":
+        lines += [
+            "",
+            "| 用例 | AB 顺序延迟比 | BA 顺序延迟比 | 对数比标准差 |",
+            "|---|---:|---:|---:|",
+        ]
+        for row in summary["cases"]:
+            lat = row["latency"]
+            lines.append(
+                f"| {row['case']} | {lat['AB']:.4f} | {lat['BA']:.4f} | {lat['log_sd']:.4f} |"
+            )
+        lines += [
+            "",
+            "两种顺序分别汇总，作为顺序影响的诊断。小样本无法分离顺序、时段和主机负载的贡献。",
+        ]
     return "\n".join(lines) + "\n"
