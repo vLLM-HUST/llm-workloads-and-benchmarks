@@ -2,7 +2,7 @@
   "bundle_id": "opset-qwen35-gdn-prepost-20261215",
   "generated_at_utc": "2026-12-14T17:54:38.902199+00:00",
   "file_count": 30,
-  "total_bytes": 153203,
+  "total_bytes": 154445,
   "sealed_raw_dirs": [
     "/root/exp-gdn-prepost-singleop",
     "/root/exp-gdn-prepost-profile",
@@ -13,23 +13,23 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 4920,
-      "sha256": "775653773b9502d04394ae7b6e3faa929d98d928ea3bf63236596bb5006b71b1"
+      "bytes": 6151,
+      "sha256": "fdfffca4aa681f612379fd54d8019d93267fad888568e7ba1dac0e38ddd171bf"
     },
     {
       "path": "summary.json",
-      "bytes": 62493,
-      "sha256": "0198f465843ba65b2a3e5544b44fb142d64c30a1c603059184c3e46367f6078e"
+      "bytes": 62494,
+      "sha256": "51a1d27bd03939b3a7b75c490aa0c506bd1f6b6980e58fa69f7cd9c50815f172"
     },
     {
       "path": "evidence/profile_summary_M8.json",
-      "bytes": 2100,
-      "sha256": "9506f57773dd69f3622f77943b96ab33a7d1b4f644ba11046f106b4a792bf16f"
+      "bytes": 2101,
+      "sha256": "9f830e075e77642264f8a53fdb20955393dc6823e70d8fd5e0b89f5786fe7c6d"
     },
     {
       "path": "evidence/singleop_results.json",
-      "bytes": 8133,
-      "sha256": "74b8a52a89a4a87fc8ec75b5f8737f9a6536341b59bee07cf6b86bcf36a696b6"
+      "bytes": 8134,
+      "sha256": "78591545594add4908b3eaced409b7ade5f852d79cde59e86958cb1092a7f660"
     },
     {
       "path": "evidence/r1/B0/after.txt",
@@ -48,13 +48,13 @@
     },
     {
       "path": "evidence/r1/B0/mmlu200_joint.json",
-      "bytes": 959,
-      "sha256": "568a16ec1292f4cbefc1010d9a59ae470bbd039c46b3870ca5731fb757b8c0f8"
+      "bytes": 960,
+      "sha256": "c0bd4f41e9828d330bc986bb88c058ea9db5c07d0e1042c06971f7e9bfbe1fd6"
     },
     {
       "path": "evidence/r1/B0/server_log_check.json",
-      "bytes": 5835,
-      "sha256": "91227715cd997edd0a6f6861e19db436cb32d487a0710965fd0f9f6169413ba7"
+      "bytes": 5836,
+      "sha256": "539e1876583be0279729f8b05ba6f49a932f4af8f2bd5070d306dd2e02342b6c"
     },
     {
       "path": "evidence/r1/B1/after.txt",
@@ -73,13 +73,13 @@
     },
     {
       "path": "evidence/r1/B1/mmlu200_joint.json",
-      "bytes": 957,
-      "sha256": "fa04e656fb4a9c7becd25ccc63b16b5eeeaf0f06b07565d0d306511ceb3e506c"
+      "bytes": 958,
+      "sha256": "d7d12b7bca6b40241cf65765a29d8d562708a9775f33bc39fe5846ee1a8e1c33"
     },
     {
       "path": "evidence/r1/B1/server_log_check.json",
-      "bytes": 5835,
-      "sha256": "790df119683097bc3fb9ed0b2ee03761dd42c31cefb354f9a399f95f7bafe3de"
+      "bytes": 5836,
+      "sha256": "e062906abf748263fee389439d5b383c473b6b0f274af8e63c0d6b75db650873"
     },
     {
       "path": "evidence/r2/B0/after.txt",
@@ -98,8 +98,8 @@
     },
     {
       "path": "evidence/r2/B0/server_log_check.json",
-      "bytes": 5840,
-      "sha256": "19c8e8bc24f248b8713f642d14eb0c9e94cf5237be781bf3de5a63d377b8d5a5"
+      "bytes": 5841,
+      "sha256": "6ddfcd73fb47a7603df4121412929edb82497ff04512b337e18df7b7d1303ce1"
     },
     {
       "path": "evidence/r2/B1/after.txt",
@@ -118,8 +118,8 @@
     },
     {
       "path": "evidence/r2/B1/server_log_check.json",
-      "bytes": 5840,
-      "sha256": "02c4dd1081581bab22b7e318636a91a8b5711790ce78a016a04eab12714b18d7"
+      "bytes": 5841,
+      "sha256": "d4210a0f5198b45918dc8fe59684d56a19656dd4b420868bf2f6663d1ff2b701"
     },
     {
       "path": "evidence/r3/B0/after.txt",
@@ -138,8 +138,8 @@
     },
     {
       "path": "evidence/r3/B0/server_log_check.json",
-      "bytes": 5840,
-      "sha256": "81ba71e45b2332103d8aa65ab8878d94f5133139ad99db8f8d92b978879a841d"
+      "bytes": 5841,
+      "sha256": "521e2f4cf6808aa121812ae352e0d7e48246014a3c5ca7d774c5b8d326a41f87"
     },
     {
       "path": "evidence/r3/B1/after.txt",
@@ -158,8 +158,8 @@
     },
     {
       "path": "evidence/r3/B1/server_log_check.json",
-      "bytes": 5840,
-      "sha256": "ca9a22f9d122a79e68dd01e8a3d251c262c40f10e46101bf382c2d52b84c01d1"
+      "bytes": 5841,
+      "sha256": "45d3bfaf5c4a08d0e24c4a4e200aa4d35469eceaccaf338b33c434c40f094076"
     }
   ]
 }
