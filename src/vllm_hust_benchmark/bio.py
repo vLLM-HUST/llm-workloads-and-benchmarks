@@ -626,6 +626,16 @@ def verify(output, scientist):
 
 
 def main():
+    if len(sys.argv) > 1 and (
+        sys.argv[1] in {"calibrate", "qualify", "compare", "analyze"}
+        or (
+            sys.argv[1] == "report"
+            and any(flag.split("=", 1)[0] == "--experiment" for flag in sys.argv[2:])
+        )
+    ):
+        from .bio_compare import main as compare_main
+
+        return compare_main()
     if len(sys.argv) > 1 and sys.argv[1] in {
         "list",
         "plan",
