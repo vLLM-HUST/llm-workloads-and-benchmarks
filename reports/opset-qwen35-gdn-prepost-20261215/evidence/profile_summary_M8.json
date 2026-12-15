@@ -1,0 +1,69 @@
+{
+  "M": 8,
+  "B0": {
+    "arm": "B0_native_M8",
+    "iters": 20,
+    "kernels_per_iter": 12.0,
+    "total_device_us_per_iter": 46.222,
+    "kernel_details_csv": "/root/exp-gdn-prepost-profile/B0_native_M8/coder-user-hust-shzhou-5bcb9d77fb-8xx6z_199328_20261214164029584_ascend_pt/ASCEND_PROFILER_OUTPUT/kernel_details.csv",
+    "ops": [
+      {
+        "name": "aclnnCat_ConcatD_ConcatD",
+        "type": "ConcatD",
+        "calls_per_iter": 1.0,
+        "us_per_iter": 18.223000000000003
+      },
+      {
+        "name": "aclnnInplaceCopy_SliceAiCore_Slice",
+        "type": "Slice",
+        "calls_per_iter": 6.0,
+        "us_per_iter": 14.100999999999996
+      },
+      {
+        "name": "aclnnFusedGdnGating_FusedGdnGating_FusedGdnGating",
+        "type": "FusedGdnGating",
+        "calls_per_iter": 1.0,
+        "us_per_iter": 4.582000000000001
+      },
+      {
+        "name": "_layer_norm_fwd_1pass_kernel_npu",
+        "type": "_layer_norm_fwd_1pass_kernel_npu",
+        "calls_per_iter": 1.0,
+        "us_per_iter": 4.127000000000001
+      },
+      {
+        "name": "l2norm_fwd_kernel2",
+        "type": "l2norm_fwd_kernel2",
+        "calls_per_iter": 2.0,
+        "us_per_iter": 4.114000000000001
+      },
+      {
+        "name": "aclnnInplaceCopy_CastAiCore_Cast",
+        "type": "Cast",
+        "calls_per_iter": 1.0,
+        "us_per_iter": 1.075
+      }
+    ]
+  },
+  "B1": {
+    "arm": "B1_fused_M8",
+    "iters": 20,
+    "kernels_per_iter": 2.0,
+    "total_device_us_per_iter": 6.806,
+    "kernel_details_csv": "/root/exp-gdn-prepost-profile/B1_fused_M8/coder-user-hust-shzhou-5bcb9d77fb-8xx6z_199328_20261214164035621_ascend_pt/ASCEND_PROFILER_OUTPUT/kernel_details.csv",
+    "ops": [
+      {
+        "name": "_fused_gdn_post_conv_token_kernel",
+        "type": "_fused_gdn_post_conv_token_kernel",
+        "calls_per_iter": 1.0,
+        "us_per_iter": 3.664
+      },
+      {
+        "name": "_fused_gdn_gated_rmsnorm_token_kernel",
+        "type": "_fused_gdn_gated_rmsnorm_token_kernel",
+        "calls_per_iter": 1.0,
+        "us_per_iter": 3.1419999999999995
+      }
+    ]
+  }
+}

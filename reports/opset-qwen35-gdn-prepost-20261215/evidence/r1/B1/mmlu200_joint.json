@@ -1,0 +1,25 @@
+{
+  "schema": "full-answer-joint/v1",
+  "role": "B1",
+  "total": 200,
+  "completed": 200,
+  "failed": 0,
+  "correct": 143,
+  "truncated": 24,
+  "unparsed": 0,
+  "start": {
+    "monotonic": 2695680.267012074,
+    "wall": 1797263276.753449,
+    "monotonic_after": 2695680.267013814
+  },
+  "end": {
+    "monotonic": 2696850.879966729,
+    "wall": 1797264447.3664026,
+    "monotonic_after": 2696850.879967289
+  },
+  "duration_seconds": 1170.6129546547309,
+  "successful_output_tokens": 703122,
+  "output_tokens_per_second": 600.644301093852,
+  "timing": "Client first submission through full response drain; first nonempty content TTFT; (response end-first content)/(usage output tokens-1) TPOT; includes transport/client instrumentation; no inferred per-token timestamps",
+  "scope": "Same200 responses for quality,latency,utilization and rental-cost analysis; descriptive score comparison, no statistical non-inferiority claim; no effective-FLOPs inference"
+}
