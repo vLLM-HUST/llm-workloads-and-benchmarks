@@ -8,8 +8,8 @@
         "launch_acceptance": "not-reproduced-this-round",
         "configuration_path": "not-evaluated",
         "analysis_integration": "external-harness",
-        "note_en": "Archived wl38 source-entry measurements; not Manager or 0.2.0a1 wheel performance qualification.",
-        "note_zh": "归档 wl38 普通源码入口实测；不授予 Manager 或 0.2.0a1 安装包性能资格。"
+        "note_en": "The archived wl38 run used the source entry point. Manager and the 0.2.0a1 wheel require separate tests.",
+        "note_zh": "wl38 历史测试使用源码入口。Manager 与 0.2.0a1 安装包待单独测试。"
       },
       "default_observation_id": "muxpd:wl38-2wiki-tp2",
       "observations": [
@@ -18,8 +18,8 @@
           "kind": "published-comparisons",
           "setting_label_en": "BF16 TP2+EP · wl38/2wiki-r1.6 · single-pass",
           "setting_label_zh": "BF16 TP2+EP · wl38/2wiki-r1.6 · 单轮",
-          "aggregation_note_en": "161.68 → 199.37 token/s; one single-pass pair, including drain time; quality not evaluated. Separate TP results, not a five-concurrency aggregate.",
-          "aggregation_note_zh": "161.68 → 199.37 token/s；单轮配对，计时含排空；未评估答案质量。TP 分别报告，不是五并发点汇总。",
+          "aggregation_note_en": "161.68 → 199.37 token/s; one single-pass pair, including drain time; quality not evaluated. Results are grouped by TP configuration.",
+          "aggregation_note_zh": "161.68 → 199.37 token/s；单轮配对，计时含排空；未评估答案质量。各 TP 配置分别统计。",
           "comparisons": [
             {
               "metric": "output_tps",
@@ -35,8 +35,8 @@
           "kind": "published-comparisons",
           "setting_label_en": "BF16 TP4+EP · wl38/2wiki-r1.6 · single-pass",
           "setting_label_zh": "BF16 TP4+EP · wl38/2wiki-r1.6 · 单轮",
-          "aggregation_note_en": "174.51 → 187.42 token/s; one single-pass pair, including drain time; quality not evaluated. Separate TP results, not a five-concurrency aggregate.",
-          "aggregation_note_zh": "174.51 → 187.42 token/s；单轮配对，计时含排空；未评估答案质量。TP 分别报告，不是五并发点汇总。",
+          "aggregation_note_en": "174.51 → 187.42 token/s; one single-pass pair, including drain time; quality not evaluated. Results are grouped by TP configuration.",
+          "aggregation_note_zh": "174.51 → 187.42 token/s；单轮配对，计时含排空；未评估答案质量。各 TP 配置分别统计。",
           "comparisons": [
             {
               "metric": "output_tps",
@@ -85,6 +85,75 @@
           "candidate": 470.8495848419581,
           "model_label": "Qwen3-30B-A3B-W8A8",
           "scope": "TP1/DP4 FULL_DECODE_ONLY · frozen 64-request trace · two rounds per session · new word path vs previous MOD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "superload",
+      "url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/de1931ebd96859b84ef6b87c3d42bbdf13604827/reports/superload-sharegpt-20261130/README.md",
+      "ecpa": {
+        "launch_acceptance": "not-reproduced-this-round",
+        "configuration_path": "not-evaluated",
+        "analysis_integration": "external-harness",
+        "note_en": "Historical single-card connector replay and separate TP2 plugin diagnostics. Neither used Manager.",
+        "note_zh": "历史单卡连接器回放与双卡插件诊断独立记录，均未通过 Manager 启动。"
+      },
+      "default_observation_id": "superload:sharegpt-910b2-variable-pages",
+      "observations": [
+        {
+          "id": "superload:sharegpt-910b2-variable-pages",
+          "kind": "published-comparisons",
+          "setting_label_en": "ShareGPT continuation · 1×910B2 · 6 rounds per configuration",
+          "setting_label_zh": "ShareGPT 会话续接 · 单卡 910B2 · 每配置 6 轮",
+          "aggregation_note_en": "44.43 → 49.59 token/s; low-reload TTFT P95 1,678.01 → 523.45 ms.",
+          "aggregation_note_zh": "44.43 → 49.59 token/s；低回载量组首 token P95 1,678.01 → 523.45 ms。",
+          "comparisons": [
+            {
+              "metric": "output_tps",
+              "baseline": 44.42679874216492,
+              "candidate": 49.58813941914185,
+              "model_label": "Qwen2.5-3B-Instruct",
+              "scope": "Fixed two-page FIFO vs 2/8/28-page SuperLoad on vLLM and vLLM-Ascend 0.23.0; BF16 eager, Direct I/O, 378 MiB host buffers, eight requests per round, 16 output tokens each; pooled tokens divided by elapsed time over six rounds per configuration."
+            }
+          ]
+        },
+        {
+          "id": "superload:qwen35-tp2-sharegpt",
+          "kind": "published-comparisons",
+          "diagnostic_only": true,
+          "url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/7cfb433c9efab9339bccc566edbd6c6c8e80dd51/reports/superload-qwen35-tp2-20261213/README.md",
+          "setting_label_en": "Qwen3.5-35B-A3B · 2×910B2 · TP2 · concurrency 4",
+          "setting_label_zh": "Qwen3.5-35B-A3B · 双卡 910B2 · TP2 · 并发 4",
+          "aggregation_note_en": "Two runs per policy in opposite orders. Pooled tokens divided by elapsed time. Concurrent outputs differ, excluded from ranked gains.",
+          "aggregation_note_zh": "两次顺序互换，合并输出 token 总数除以总耗时。并发输出存在差异，不计入增益排名。",
+          "comparisons": [
+            {
+              "metric": "output_tps",
+              "baseline": 11.149224323621201,
+              "candidate": 12.40850890101656,
+              "model_label": "Qwen3.5-35B-A3B",
+              "scope": "TP2 BF16 eager, ShareGPT text windows, 4 requests per round, 16 output tokens each, 12 measured rounds per policy. Longhorn ext4 Direct I/O, fixed 2-page FIFO vs 2/8/28-page SuperLoad, 168 MiB host buffer budget. Diagnostic only."
+            }
+          ]
+        },
+        {
+          "id": "superload:qwen35-tp2-host-cache",
+          "kind": "published-comparisons",
+          "diagnostic_only": true,
+          "url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/e3f2ef94d8be359af2ef643867a1405c90676d89/reports/superload-q35-read-cache-20261213/README.md",
+          "setting_label_zh": "Qwen3.5-35B-A3B · TP2 · 八并发 · 三路读盘与主机全命中",
+          "setting_label_en": "Qwen3.5-35B-A3B · TP2 · concurrency 8 · three readers with and without a warm host cache",
+          "aggregation_note_zh": "相同的 0.4.0 三路读取，未缓存为 22.11，主机全命中为 29.01 token/s。每个 rank 的缓存上限为 2 GiB。并发输出未完全匹配完整预填充，仅作诊断。",
+          "aggregation_note_en": "With three readers in 0.4.0, Direct I/O delivered 22.11 token/s and a fully warm host cache delivered 29.01 token/s. Budget of 2 GiB per rank. Concurrent outputs differed from full prefill. Diagnostic only.",
+          "comparisons": [
+            {
+              "metric": "output_tps",
+              "baseline": 22.11197275515298,
+              "candidate": 29.006059473518352,
+              "model_label": "Qwen3.5-35B-A3B",
+              "scope": "SuperLoad 0.4.0, TP2 BF16 eager, two 910B2s, ShareGPT, 8 simultaneous requests. Three readers, Direct I/O vs fully warm LRU with 2 GiB per rank. Two runs of 24 timed requests with 16 output tokens. Local APC reset each pass. Cache fill excluded. Diagnostic only."
             }
           ]
         }
@@ -432,8 +501,8 @@
     "manager_repository": "https://github.com/vLLM-HUST/extension-manager",
     "manager_main_commit": "cf1ea71e3e2cb81ab06267ef05eddb3e580ea20b",
     "performance_analysis": "external-harness",
-    "performance_analysis_zh": "请求采集、吞吐与延迟复算、Native 配对及 Frontier 导入由专项实验脚本完成；check/status/plan 不构成绩效分析。",
-    "performance_analysis_en": "Specialized experiment scripts collected requests, recomputed throughput and latency, paired Native controls, and imported Frontier records; check/status/plan is not performance analysis.",
+    "performance_analysis_zh": "请求采集、吞吐与延迟复算、Native 配对及 Frontier 导入由专项实验脚本完成。",
+    "performance_analysis_en": "Specialized experiment scripts collected requests, recomputed throughput and latency, paired Native controls, and imported Frontier records.",
     "process_release": "known-defect",
     "process_release_evidence": "https://github.com/vLLM-HUST/extension-manager/pull/8#issuecomment-5844402943"
   },

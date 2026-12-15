@@ -1,0 +1,8 @@
+{
+  "model": "/home/sub4-wy/slicegpt-serving/artifacts/qwen14b-s025-bf16-v1",
+  "dtype": "auto",
+  "chunks": 146,
+  "ppl": 8.734385905285867,
+  "mean_nll": 2.1672676383425826,
+  "eval_seconds": 40.37848973274231
+}

@@ -120,6 +120,7 @@
     "adm": [
       "distributed_pipeline"
     ],
+    "superload": ["repeated_prefix_agent", "request_state_recovery", "latency_slo"],
     "bidkv": [
       "memory_kv_pressure",
       "high_concurrency"
@@ -218,6 +219,11 @@
     "kv-controller": [
       "repeated_prefix_agent",
       "high_concurrency"
+    ],
+    "concur-controller-mod": [
+      "high_concurrency",
+      "repeated_prefix_agent",
+      "memory_kv_pressure"
     ],
     "request-throttling-controller": [
       "high_concurrency",
@@ -322,6 +328,10 @@
     "accepted-state-fusion": [
       "decode_heavy",
       "latency_slo"
+    ],
+    "internlumina-u2": [
+      "decode_heavy",
+      "moe"
     ]
   }
 }

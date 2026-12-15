@@ -1,0 +1,8 @@
+{
+  "model_id": "/home/sub4-wy/slicegpt-serving/artifacts/llama2-7b-s025-v1",
+  "elapsed_time": 22.970990906935185,
+  "num_requests": 200,
+  "total_num_tokens": 101517,
+  "requests_per_second": 8.706633545339043,
+  "tokens_per_second": 4419.356588110918
+}

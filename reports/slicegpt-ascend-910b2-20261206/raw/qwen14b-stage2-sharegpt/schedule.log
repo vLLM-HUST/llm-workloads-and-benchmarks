@@ -1,0 +1,38 @@
+=== 1. Preflight + NPU apply_qk_rope unit check ===
+MOD: /data/shared_upload/workspace-4721f26c-13f6-4816-819f-669593e0f4db/wc-slicegpt-npu/venv/lib/python3.12/site-packages/vllm_hust_slicegpt/models/qwen2.py 225f3ffbb88a0168
+MOD: /data/shared_upload/workspace-4721f26c-13f6-4816-819f-669593e0f4db/wc-slicegpt-npu/venv/lib/python3.12/site-packages/vllm_hust_slicegpt/models/fused_ops.py 2895c78a80f3f345
+=== 2. PPL gate (Stage-2 both ON) ===
+PPL 8.7327 over 146 chunks in 35.5s
+PPL s2=8.732741 ref=8.7327 abs_diff=0.000041
+=== 3. Smoke (Stage-2 both ON) ===
+SMOKE: passed [[16, 15, 15, 11, 15, 15, 15, 11], [220, 16, 15, 15, 15, 15, 15, 15]]
+2026-11-26T03:44:51Z start tput-dense-r1 kind=dense split_qkv=0 direct_attn=0
+Throughput: 1.94 requests/s, 855.88 total tokens/s, 433.45 output tokens/s
+2026-11-26T03:54:21Z start tput-s1-r1 kind=sliced split_qkv=0 direct_attn=0
+Throughput: 2.50 requests/s, 1103.36 total tokens/s, 558.79 output tokens/s
+2026-11-26T04:04:53Z start tput-s2-splitqkv-r1 kind=sliced split_qkv=1 direct_attn=0
+Throughput: 2.56 requests/s, 1131.01 total tokens/s, 572.79 output tokens/s
+2026-11-26T04:15:03Z start tput-s2-directattn-r1 kind=sliced split_qkv=0 direct_attn=1
+Throughput: 2.49 requests/s, 1099.80 total tokens/s, 556.98 output tokens/s
+2026-11-26T04:24:28Z start tput-s2-both-r1 kind=sliced split_qkv=1 direct_attn=1
+Throughput: 2.64 requests/s, 1163.77 total tokens/s, 589.38 output tokens/s
+2026-11-26T04:49:39Z start tput-s2-both-r2 kind=sliced split_qkv=1 direct_attn=1
+Throughput: 2.62 requests/s, 1155.54 total tokens/s, 585.21 output tokens/s
+2026-11-26T04:58:51Z start tput-s2-directattn-r2 kind=sliced split_qkv=0 direct_attn=1
+Throughput: 2.56 requests/s, 1130.35 total tokens/s, 572.45 output tokens/s
+2026-11-26T05:08:44Z start tput-s2-splitqkv-r2 kind=sliced split_qkv=1 direct_attn=0
+Throughput: 2.57 requests/s, 1134.75 total tokens/s, 574.68 output tokens/s
+2026-11-26T05:19:56Z start tput-s1-r2 kind=sliced split_qkv=0 direct_attn=0
+Throughput: 2.45 requests/s, 1082.40 total tokens/s, 548.17 output tokens/s
+2026-11-26T05:29:59Z start tput-dense-r2 kind=dense split_qkv=0 direct_attn=0
+Throughput: 1.92 requests/s, 846.69 total tokens/s, 428.80 output tokens/s
+2026-11-26T05:40:04Z start tput-s2-splitqkv-r3 kind=sliced split_qkv=1 direct_attn=0
+Throughput: 2.62 requests/s, 1155.46 total tokens/s, 585.17 output tokens/s
+2026-11-26T05:49:07Z start tput-dense-r3 kind=dense split_qkv=0 direct_attn=0
+Throughput: 1.86 requests/s, 822.64 total tokens/s, 416.62 output tokens/s
+2026-11-26T05:58:27Z start tput-s2-both-r3 kind=sliced split_qkv=1 direct_attn=1
+Throughput: 2.48 requests/s, 1095.83 total tokens/s, 554.97 output tokens/s
+2026-11-26T06:08:02Z start tput-s2-directattn-r3 kind=sliced split_qkv=0 direct_attn=1
+Throughput: 2.60 requests/s, 1145.25 total tokens/s, 580.00 output tokens/s
+2026-11-26T06:17:52Z start tput-s1-r3 kind=sliced split_qkv=0 direct_attn=0
+Throughput: 2.40 requests/s, 1059.32 total tokens/s, 536.48 output tokens/s

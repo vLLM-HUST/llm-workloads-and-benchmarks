@@ -98,13 +98,16 @@ def aggregate(plan, pairs, usage):
     for key in CORE:
         a, b = ([p["arms"][arm][key] for p in pairs] for arm in "AB")
         latency = estimate(
-            [l["p50_ms"] / r["p50_ms"] for l, r in zip(a, b, strict=True)],
+            [
+                base["p50_ms"] / candidate["p50_ms"]
+                for base, candidate in zip(a, b, strict=True)
+            ],
             plan["bootstrap"],
         )
         rate = estimate(
             [
-                r["rates_per_s"]["jobs"] / l["rates_per_s"]["jobs"]
-                for l, r in zip(a, b, strict=True)
+                candidate["rates_per_s"]["jobs"] / base["rates_per_s"]["jobs"]
+                for base, candidate in zip(a, b, strict=True)
             ],
             plan["bootstrap"],
         )
