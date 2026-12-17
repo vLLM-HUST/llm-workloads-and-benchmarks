@@ -37,7 +37,9 @@ def snapshot(root, folder, mode, jobs, settings):
         path = folder / (family + ".json")
         checked, reg = validate(job, path, settings, weights=True)
         _, cases = validate_suite(path, Path(job["data"]), reg)
-        proof[family] = dict(**checked, sources=source_snapshot(root, reg), cases=cases)
+        proof[family] = checked | dict(
+            sources=source_snapshot(root, reg), case_count=checked["cases"], cases=cases
+        )
     return dict(
         schema="bio.offline.study.v1",
         mode=mode,
