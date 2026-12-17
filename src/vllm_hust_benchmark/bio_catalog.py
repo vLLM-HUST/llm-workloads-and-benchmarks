@@ -15,7 +15,13 @@ CORE = (
     "progen_greedy_short",
     "progen_greedy_long",
 )
+ANALYTICS = {
+    "sequence_prototypes": CORE,
+    "cells": ("scgpt_mixed",),
+    "hyenadna_pooling": ("hyenadna_pool_mixed_long", "hyenadna_pool_short_after_long"),
+}
 SUITES = {
+    "analytics": ANALYTICS,
     "core": {"sequence_prototypes": CORE},
     "smoke": {"sequence_prototypes": (CORE[0], CORE[3])},
     "correctness": None,  # all current device groups, with their own validation gates

@@ -626,6 +626,14 @@ def verify(output, scientist):
 
 
 def main():
+    if sys.argv[1:2] == ["study"]:
+        from .bio_study import main as study_main
+
+        return study_main(sys.argv[2:])
+    if sys.argv[1:2] == ["history"]:
+        from .bio_history import main as history_main
+
+        return history_main(sys.argv[2:])
     if len(sys.argv) > 1 and (
         sys.argv[1] in {"calibrate", "qualify", "compare", "analyze"}
         or (
