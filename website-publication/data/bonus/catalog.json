@@ -228,7 +228,7 @@
       }
     }
   ],
-  "evidence_revision": "ba11043f354689aca6d8e6c6fff9ba0b459320d7",
+  "evidence_revision": "252241645b7e6be645bf2315950d3028c82de3ad",
   "groups": [
     {
       "id": "compatibility",
@@ -296,8 +296,8 @@
         "en": "Tasks and serving"
       },
       "scope": {
-        "zh": "长文问答、代码修复、多轮服务、科学模型表征与图像生成。",
-        "en": "Long-document QA, code repair, multi-turn serving, scientific embeddings and image generation."
+        "zh": "长文问答、代码修复、多轮服务、程序自进化、科学模型表征与图像生成。",
+        "en": "Long-document QA, code repair, multi-turn serving, program evolution, scientific embeddings and image generation."
       },
       "items": [
         {
@@ -420,6 +420,23 @@
             {
               "kind": "showcase",
               "key": "scientist-lightweight-vllm-pages"
+            }
+          ]
+        },
+        {
+          "id": "swarmevolve",
+          "name": {
+            "zh": "SwarmEvolve 程序自进化",
+            "en": "SwarmEvolve program evolution"
+          },
+          "summary": {
+            "zh": "R11 双卡 910B2 上，三项数学任务每组双方各搜索一小时。G4 对比朴素直写，15 组配对取得 12 胜 3 平。收益限于已测程序搜索任务，普通问答仍推荐直答。",
+            "en": "On two Ascend 910B2 devices with R11, G4 won 12 of 15 pairs and tied three across three math tasks with one hour per arm per pair. Direct answers remain preferable for general QA."
+          },
+          "sources": [
+            {
+              "kind": "report",
+              "key": "swarmevolve-r11-20261210"
             }
           ]
         }
