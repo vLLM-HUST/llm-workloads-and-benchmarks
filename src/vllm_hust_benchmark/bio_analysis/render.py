@@ -318,6 +318,38 @@ def history(out, h):
     out.table("用例|发布物|标记|p50 ms|有效调用/s|无效|档案|首个请求文件", rows, True)
 
 
+def findings(out, m):
+    """Use within-study comparisons only. Never upgrade a descriptive ratio to an A/B verdict."""
+    for name, study in m["studies"].items():
+        records = study["matrix"]
+        if study["mode"] == "stability":
+            noisy = [row["case"] for row in records if row["needs_review"]]
+            if noisy:
+                out.text(
+                    f"{name} 中 {len(noisy)} / {len(records)} 项波动需复核。"
+                    + "、".join(noisy)
+                    + " 暂不宜用来判断小幅性能变化。"
+                )
+        else:
+            batches = [row for row in records if row["role"] == "batch"]
+            for family in sorted({r["family"] for r in batches}):
+                points = [r for r in batches if r["family"] == family]
+                uniform = [r for r in points if min(r["by_launch"]) > 1]
+                mixed = [r["case"] for r in points if r["direction"] == "mixed"]
+                message = f"{name} · {family} 有 {len(uniform)} / {len(points)} 档合批在每次启动中均缩短窗口。"
+                if uniform:
+                    best = max(uniform, key=lambda r: r["single_over_batch"])
+                    message += f"其中 {best['case']} 的逐条 / 批量倍率最高，几何平均 {best['single_over_batch']:.3f}。"
+                if mixed:
+                    message += "、".join(mixed) + " 方向不一致。"
+                out.text(message)
+    if m["core"]:
+        worst = max(m["core"]["cases"], key=lambda r: r["gap_fraction"])
+        out.text(
+            f"核心集中 {worst['case']} 的调用间隔占比最高，为 {worst['gap_fraction']:.1%}。该部分已计入窗口吞吐。"
+        )
+
+
 def render(m):
     out = Report()
     live = m["live"]
@@ -329,6 +361,7 @@ def render(m):
         out.text(
             f"实测请求 {live['requests']}，稳态 {live['steady']}，注册判据 {live['checks']}。仅评价离线测量与注册数值一致性，不自动推荐跨版本合入。"
         )
+    findings(out, m)
     if m["core"]:
         campaign(out, m["core"])
     for label, s in m["studies"].items():

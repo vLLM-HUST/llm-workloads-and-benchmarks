@@ -65,6 +65,7 @@ def pack(dest, inputs, expected, attachments):
     paths.update({"reports/" + name: p for name, p in files(dest)})
     paths.update({"proof/" + key: p for key, p in attachments.items()})
     checks = {k: digest(p) for k, p in paths.items()}
+    require(all(checks[k] == v for k, v in expected.items()), "Changed inputs")
     archive = dest / "delivery.tar.zst"
     with tempfile.TemporaryDirectory(dir=dest) as tmp:
         index = Path(tmp) / "bundle.json"
@@ -104,6 +105,11 @@ def publish(root, inputs, dest, package=False, attachments=None):
         write_reports(stage, matrix)
         if package:
             pack(stage, inputs, expected, attachments)
+        else:
+            require(
+                {k: digest(p) for k, p in evidence(inputs)} == expected,
+                "Inputs changed during analysis",
+            )
     return dict(passed=True, live=matrix["live"], directory=str(dest), packaged=package)
 
 

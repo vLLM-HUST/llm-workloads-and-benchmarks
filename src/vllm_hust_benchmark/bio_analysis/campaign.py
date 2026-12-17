@@ -36,6 +36,18 @@ def locate(root, group, record):
 def verify_group(root, plan, job, record):
     path = locate(root, job["group"], record)
     old = record["measurements"]
+    for run in read(path / "manifest.json")["runs"]:
+        child(path, run["directory"])
+    receipt = read(path / "result.json")
+    inventory = {
+        p.relative_to(path).as_posix()
+        for p in path.rglob("*")
+        if p.is_file() and p != path / "result.json"
+    }
+    require(
+        inventory == {r["path"] for r in receipt["evidence"]},
+        "Incomplete evidence index",
+    )
     actual = checked(path, job, record["binding"], False, old["result_sha256"])
     require(
         actual | {"archive": old["archive"]} == old,
@@ -51,7 +63,7 @@ def verify_group(root, plan, job, record):
         "Explicitly invalid output in measured cases",
     )
     require(
-        all(c["passed"] for c in read(path / "result.json")["checks"]),
+        receipt["checks"] and all(c["passed"] for c in receipt["checks"]),
         "Failed group gate",
     )
     require(
@@ -161,12 +173,6 @@ def derive(root, samples=None):
                 "Invalid telemetry clocks",
             )
         cost = list(group_costs(root, raw, manifest, metrics, job, sensors))
-        if sensors:
-            require(
-                any(r["sensors"]["count"] for item in cost for r in item["runs"])
-                or all(r["window_s"] < 0.5 for item in cost for r in item["runs"]),
-                "Sensor records outside campaign",
-            )
         cases.extend(cost)
         counts.update(
             {

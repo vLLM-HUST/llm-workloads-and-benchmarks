@@ -109,6 +109,9 @@ def build(root, inputs):
     hist = connect(inputs.history, lookup) if inputs.history else None
     return dict(
         schema=SCHEMA,
+        evaluator={
+            p.name: digest(p) for p in sorted(Path(__file__).parent.glob("*.py"))
+        },
         scope="offline_descriptive",
         auto_recommend=False,
         quality="registered_numerical_only",

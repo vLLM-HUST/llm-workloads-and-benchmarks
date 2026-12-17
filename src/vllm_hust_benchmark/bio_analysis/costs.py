@@ -90,6 +90,14 @@ def measure(run, rel, native, allrows, c, sensors, raw_required):
     ]
     start = ss[0].get("raw_counts_started_ns", ss[0]["started_ns"])
     incl = (ss[-1]["finished_ns"] - start) / 1e9
+    # A short case can fall entirely between consecutive polls. It is missing,
+    # not zero. Reject sample logs taken outside this measurement session.
+    if sensors:
+        require(
+            sensors[0]["start_ns"] <= start
+            and sensors[-1]["end_ns"] >= ss[-1]["finished_ns"],
+            "Sensor log does not span measured calls",
+        )
     if raw_required or pre:
         require(len(pre) == len(ss) and min(pre) > 0, "Incomplete raw timing")
     if pre:
