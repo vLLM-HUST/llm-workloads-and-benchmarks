@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 16853,
+  "file_count": 16885,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -3256,6 +3256,26 @@
       "entrypoint_count": 1,
       "entrypoints": [
         "reports/official-b0-original-sse-replay-20261125-v1/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/opset-qwen35-gdn-prepost-20261215",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 32,
+      "formats": {
+        ".json": 18,
+        ".md": 1,
+        ".txt": 12,
+        "[no extension]": 1
+      },
+      "entrypoint_count": 4,
+      "entrypoints": [
+        "reports/opset-qwen35-gdn-prepost-20261215/README.md",
+        "reports/opset-qwen35-gdn-prepost-20261215/SHA256SUMS",
+        "reports/opset-qwen35-gdn-prepost-20261215/manifest.json",
+        "reports/opset-qwen35-gdn-prepost-20261215/summary.json"
       ],
       "entrypoints_truncated": false
     },
