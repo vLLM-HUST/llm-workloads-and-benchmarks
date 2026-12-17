@@ -10,6 +10,7 @@ import sys
 import threading
 import time
 
+from .bio_affinity import policy
 from .bio import BENCHMARK_ROOT, configure_scientist, source_snapshot
 from .bio_acquire import hashes, require, sample, save
 from .bio_catalog import digest
@@ -107,6 +108,13 @@ def run_launch(folder, step, plan, env):
         str(folder),
         str(index),
     ]
+    if "affinity" in plan:
+        argv = [
+            "taskset",
+            "-c",
+            ",".join(map(str, plan["affinity"]["selected"])),
+            *argv,
+        ]
     print(name, step["family"], "starting", flush=True)
     stamp = time.perf_counter_ns()
     with (folder / (name + ".log")).open("x") as log:
@@ -157,7 +165,7 @@ def references(folder, plan):
         print("verified", raw.name, flush=True)
 
 
-def collect(root, folder, mode):
+def collect(root, folder, mode, cpus=None):
     from concurrent.futures import ThreadPoolExecutor
 
     settings = {
@@ -169,6 +177,8 @@ def collect(root, folder, mode):
     for key, job in jobs.items():
         save(folder / (key + ".json"), job["suite"])
     plan = snapshot(root, folder, mode, jobs, settings)
+    if cpus:
+        plan["affinity"] = policy(cpus, plan["device"])
     save(folder / "plan.json", plan)
     save(
         folder / "freeze.json",
@@ -206,8 +216,11 @@ def collect(root, folder, mode):
             check=True,
             timeout=3600,
         )
+    final = snapshot(root, folder, mode, jobs, settings)
+    if cpus:
+        final["affinity"] = policy(cpus, final["device"])
     require(
-        plan == snapshot(root, folder, mode, jobs, settings),
+        plan == final,
         "Environment or inputs changed",
     )
     require(
@@ -228,13 +241,19 @@ def main(argv=None):
     )
     parser.add_argument("--experiment", type=Path, required=True)
     parser.add_argument("--destination", type=Path)
+    parser.add_argument(
+        "--cpus",
+        help="Restrict launch subprocesses to a Linux CPU list or auto (local NUMA CPUs)",
+    )
     args = parser.parse_args(argv)
+    if args.cpus is not None and (not args.cpus or args.mode == "replay"):
+        parser.error("--cpus is a collection policy, not a replay override")
     if not args.scientist_root:
         parser.error("Specify --scientist-root")
     root = configure_scientist(args.scientist_root)
     folder = args.experiment.resolve()
     if args.mode != "replay":
-        collect(root, folder, args.mode)
+        collect(root, folder, args.mode, args.cpus)
     from .bio_metrics import rebuild
 
     dest = args.destination or folder.with_name(folder.name + "-report")

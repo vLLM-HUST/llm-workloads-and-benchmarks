@@ -382,6 +382,10 @@ def rebuild(root, folder, dest):
             construct_s=(native["engine_ns"][1] - native["engine_ns"][0]) / 1e9,
             launch_s=(after["finish"] - after["begin"]) / 1e9,
         )
+        if "affinity" in plan:
+            from .bio_affinity import audit_policy
+
+            result["affinity"] = audit_policy(plan, raw, native["worker_initial"], rows)
         for level in step["modes"]:
             result[level] = {}
             for case in step["targets"]:
@@ -409,6 +413,8 @@ def rebuild(root, folder, dest):
         matrix=matrix,
         sensors=telemetry(samples, 0, samples[-1]["end_ns"]),
     )
+    if "affinity" in plan:
+        report["affinity"] = plan["affinity"]
     dest.mkdir(parents=True)
     save(dest / "summary.json", report)
     save(dest / "matrix.json", matrix)

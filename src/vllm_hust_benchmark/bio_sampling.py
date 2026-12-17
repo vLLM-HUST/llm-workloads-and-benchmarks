@@ -6,6 +6,7 @@ from time import perf_counter_ns as clock
 
 from .bio_acquire import require, save
 from .bio_catalog import digest
+from .bio_affinity import watch_worker
 from .bio_design import schedule
 from .bio_registry import read_document
 
@@ -112,7 +113,10 @@ def capture(plan, folder, step, suite, cases, registry):
         runtime = create_runtime(profile, assets, suite["engine_options"], registry)
         native["engine_ns"] = [t0, clock()]
         native["worker_initial"] = runtime.observe(reset=True)
-        with (folder / "requests.jsonl").open("x") as stream:
+        with (
+            watch_worker(folder, native["worker_initial"], "affinity" in plan),
+            (folder / "requests.jsonl").open("x") as stream,
+        ):
             for i, (name, phase, level, rep) in enumerate(schedule(mode, step)):
                 case = catalog[name]
                 identity = identities[name]
