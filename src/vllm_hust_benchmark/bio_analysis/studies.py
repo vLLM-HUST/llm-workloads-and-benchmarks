@@ -163,6 +163,12 @@ def scale(raw, summary):
     return results, probes
 
 
+def binding_warning(launch):
+    """A plugin warning is distinct from observed placement under taskset."""
+    with launch.with_suffix(".log").open("rb") as stream:
+        return any(b"Bind cpus failed" in line for line in stream)
+
+
 def metadata(raw, summary):
     env = read(raw / "plan.json")
     launches = summary["launches"]
@@ -174,6 +180,7 @@ def metadata(raw, summary):
         starts=[
             dict(
                 worker_affinity=r.get("affinity"),
+                plugin_warning=binding_warning(raw / r["trace"]),
                 trace=r["trace"],
                 family=r["family"],
                 engine_first=r["targets"][0],
@@ -227,7 +234,8 @@ def legacy_proof(folder, proof, report):
         )
         require(
             all(expected[k] == v for k, v in result.items())
-            and expected["launch"] == launch["index"],
+            and expected["launch"] == launch["index"]
+            and expected["plugin_warning"] is binding_warning(d),
             "Wrong placement evidence",
         )
         launch["affinity"] = result

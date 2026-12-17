@@ -16,6 +16,7 @@ from vllm_hust_benchmark.bio_analysis import (
     evidence,
     matrix,
     offline,
+    studies,
 )
 from vllm_hust_benchmark.bio_analysis.cli import named, parser
 from vllm_hust_benchmark.bio_analysis.render import render
@@ -53,6 +54,17 @@ def test_samples_must_be_from_same_worker_during_calls():
     ):
         with pytest.raises(ValueError):
             audit_worker([row | change], worker, [5, 6], 11, 13)
+
+
+def test_plugin_binding_log_is_separate_from_placement(tmp_path):
+    launch = tmp_path / "launch-00"
+    log = launch.with_suffix(".log")
+    with pytest.raises(FileNotFoundError):
+        studies.binding_warning(launch)
+    log.write_bytes(b"worker ready\n")
+    assert not studies.binding_warning(launch)
+    log.write_bytes(b"\xff\nWARNING Bind cpus failed in rank0\n")
+    assert studies.binding_warning(launch)
 
 
 def test_no_cross_version_or_duplicate_aggregation():

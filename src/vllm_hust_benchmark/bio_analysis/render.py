@@ -371,9 +371,31 @@ def render(m):
         out.text(
             f"{s['launches']} 次独立启动，{s['requests']} 条请求，{s['checks']} 项参考判据。封存摘要 {s['root_sha256']}。"
         )
+        warned = [r["trace"] for r in s["starts"] if r.get("plugin_warning")]
+        if warned:
+            out.text(
+                f"插件在 {len(warned)} / {s['launches']} 次启动中报告 CPU 绑定失败。"
+                "插件日志与实际 CPU 采样分别记录。"
+            )
         if s.get("affinity"):
             out.text(
                 f"指定 CPU 范围 {s['affinity']['selected']}。工作进程主线程累计 {sum(r['worker_affinity']['samples'] for r in s['starts'])} 个有效样本。不能跨时段归因。"
+            )
+            out.table(
+                "启动|主线程 PID|有效样本|观测到的 CPU|插件绑定失败告警",
+                [
+                    [
+                        r["trace"],
+                        w["pid"],
+                        w["samples"],
+                        ", ".join(map(str, w["observed"])),
+                        {True: "有", False: "未见", None: "未记录"}[
+                            r.get("plugin_warning")
+                        ],
+                    ]
+                    for r in s["starts"]
+                    for w in [r["worker_affinity"]]
+                ],
             )
         (stability if s["mode"] == "stability" else curves)(out, s)
     if m["history"]:
