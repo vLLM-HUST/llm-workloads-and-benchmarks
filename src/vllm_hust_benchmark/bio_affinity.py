@@ -28,7 +28,9 @@ def parse_cpus(text):
 def select_cpus(spec, card, allowed, topology):
     if spec == "auto":
         rows = [
-            r.split() for r in topology.splitlines() if r.split()[:1] == [f"NPU{card}"]
+            fields
+            for line in topology.splitlines()
+            if (fields := line.split())[:1] == [f"NPU{card}"] and "X" in fields[1:-1]
         ]
         require(len(rows) == 1, "No unique CPU affinity in npu-smi topology")
         selected = set(parse_cpus(rows[0][-1])) & set(allowed)
