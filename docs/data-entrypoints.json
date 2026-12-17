@@ -34,7 +34,7 @@
     "website-publication/data/betterscale-qwen-swe.json": "d151b6cd4e578a82dd9f9f3d71e637b58d884532006c11ee811d6764221490d0",
     "website-publication/data/betterscale-results.json": "a00d249ddf7762e425ebfecb61b628a1ad47c51bdbcb36a8ee566d0d3ad67b65",
     "website-publication/data/betterscale-school-runtime-20261016/report.json": "63acbf2f8efd2d4c3488d7a4738f2f9e0c811d8211a528a9f27e04b63f35a07d",
-    "website-publication/data/bonus/catalog.json": "009aa3bfb383ed8f598af9a61923ee872012ed19a4d9c8be901b3a0885591945",
+    "website-publication/data/bonus/catalog.json": "88777925d20b9ec3bb9f9c1ac7ef5765ca2b4a022ee86aa8e924c7d56d4b2c6f",
     "website-publication/data/bonus/internlumina-u2-blue.png": "bc432fff6a3ee3c1b259daa5b6acbf749667b140ad8949d8b853b58f587710b9",
     "website-publication/data/bonus/internlumina-u2-red.png": "424b386d7204238205c0a8c1c08b298a02e36ff5a60fcc64d37ad909d47041f1",
     "website-publication/data/context-tenant-a01-20261115/analysis-v1.json": "0e3947af17badfa7edb244a2ca397c5367480678eeb416bb1c1f886d02c08c5f",
@@ -564,7 +564,7 @@
       "storage_paths": [
         "website-publication/data/bonus/catalog.json"
       ],
-      "sha256": "009aa3bfb383ed8f598af9a61923ee872012ed19a4d9c8be901b3a0885591945",
+      "sha256": "88777925d20b9ec3bb9f9c1ac7ef5765ca2b4a022ee86aa8e924c7d56d4b2c6f",
       "snapshot_publication_status": "not-in-snapshot"
     },
     {
