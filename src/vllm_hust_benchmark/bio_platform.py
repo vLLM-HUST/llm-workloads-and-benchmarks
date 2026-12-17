@@ -40,6 +40,11 @@ def parse(argv):
     )
     parser.add_argument("--pilot", action="store_true")
     parser.add_argument(
+        "--telemetry",
+        action="store_true",
+        help="Record single-device DCMI samples alongside each new run",
+    )
+    parser.add_argument(
         "--archive", type=Path, help="Reverify one full raw archive with review"
     )
     args = parser.parse_args(argv)
@@ -52,6 +57,8 @@ def parse(argv):
     if args.check_assets and args.command != "preflight":
         parser.error("--check-assets is for preflight; run always checks its assets")
     filters = any((args.group, args.suite, args.model, args.task))
+    if args.telemetry and args.command not in ("run", "plan", "preflight"):
+        parser.error("--telemetry must be frozen with a new run")
     if args.command == "resume" and (
         filters or args.pilot or args.assets or args.upstream or args.data_root
     ):
@@ -251,6 +258,7 @@ def main():
             )
             root = root.expanduser().resolve()
             settings = {
+                **({"telemetry": True} if args.telemetry else {}),
                 "selectors": {
                     "suite": args.suite,
                     "groups": args.group,

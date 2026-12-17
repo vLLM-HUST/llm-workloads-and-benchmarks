@@ -267,7 +267,7 @@ def scale(launch_stats):
     return curves
 
 
-def rebuild(root, folder, dest):
+def rebuild(root, folder, dest=None):
     from experiments.benchmark.representative.suite import (
         load_registry,
         resolve_cases,
@@ -275,7 +275,7 @@ def rebuild(root, folder, dest):
     )
 
     require(
-        not dest.exists() and not dest.is_relative_to(folder),
+        dest is None or (not dest.exists() and not dest.is_relative_to(folder)),
         "Choose a new external directory",
     )
     index = read_document(folder / "sealed.json")
@@ -415,6 +415,8 @@ def rebuild(root, folder, dest):
     )
     if "affinity" in plan:
         report["affinity"] = plan["affinity"]
+    if dest is None:
+        return report
     dest.mkdir(parents=True)
     save(dest / "summary.json", report)
     save(dest / "matrix.json", matrix)

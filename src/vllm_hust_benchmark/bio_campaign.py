@@ -269,7 +269,13 @@ def run_groups(plan, out, external, receipt, inspect_job, lock, check_plan):
             if not old and not external:
                 attempt["status"] = group["status"] = "running"
                 publish(out, receipt)
-                invoke(plan, job, folder, archive, "run", lock)
+                if settings.get("telemetry"):
+                    from .bio_study import record_device
+
+                    with record_device(folder):
+                        invoke(plan, job, folder, archive, "run", lock)
+                else:
+                    invoke(plan, job, folder, archive, "run", lock)
             if old and not archive.resolve().is_relative_to((out / name).resolve()):
                 raise ValueError("Resume archive outside the selected group")
             attempt["status"] = group["status"] = "verifying"

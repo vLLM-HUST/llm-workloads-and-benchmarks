@@ -307,8 +307,27 @@ def main(argv=None):
     parser.add_argument("--archives", type=Path, required=True)
     parser.add_argument("--destination", type=Path, required=True)
     parser.add_argument("--pilots", type=Path, action="append", default=[])
+    parser.add_argument(
+        "--with-traces",
+        action="store_true",
+        help="Include portable timing evidence and seal it for analytics",
+    )
     args = parser.parse_args(argv)
     root = configure_scientist(args.scientist_root)
+    if args.with_traces:
+        from .bio_analysis.history import export
+
+        print(
+            json.dumps(
+                export(
+                    root,
+                    args.archives.resolve(),
+                    args.destination,
+                    [p.resolve() for p in args.pilots],
+                )
+            )
+        )
+        return
     print(
         json.dumps(
             historical_matrix(

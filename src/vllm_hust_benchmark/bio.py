@@ -626,6 +626,10 @@ def verify(output, scientist):
 
 
 def main():
+    if sys.argv[1:2] == ["analytics"]:
+        from .bio_analysis.cli import main as analytics_main
+
+        return analytics_main(sys.argv[2:])
     if sys.argv[1:2] == ["study"]:
         from .bio_study import main as study_main
 
@@ -670,7 +674,10 @@ def main():
             from .bio_platform import main as platform_main
 
             return platform_main()
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Also available: list, plan, preflight, resume, review, calibrate, qualify, compare, analyze, study, history, analytics. Use bio-benchmark analytics --help for offline reports and packages.",
+    )
     parser.add_argument("command", choices=["check", "run", "verify", "report"])
     parser.add_argument(
         "--scientist-root",

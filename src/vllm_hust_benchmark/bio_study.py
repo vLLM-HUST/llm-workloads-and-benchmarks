@@ -1,6 +1,8 @@
 """Offline calibration, scaling and replay using the registered engine and reference."""
 
 import argparse
+from contextlib import contextmanager
+from concurrent.futures import ThreadPoolExecutor
 import ctypes
 import json
 import os
@@ -92,6 +94,36 @@ def monitor(stop, folder, device):
                 break
 
 
+@contextmanager
+def record_device(folder):
+    """Attach the same DCMI sampler to a campaign attempt, outside the sealed raw directory."""
+    obs = sample()
+    require(obs["state"] == "idle", "Device not idle for monitored campaign")
+    stop = threading.Event()
+    started = time.perf_counter_ns()
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        task = pool.submit(monitor, stop, folder, obs["device"])
+        try:
+            yield
+        finally:
+            stop.set()
+            task.result()
+    after = sample()
+    require(
+        after["state"] == "idle" and after["device"] == obs["device"],
+        "Device changed or not released",
+    )
+    save(
+        folder / "telemetry.json",
+        dict(
+            start_ns=started,
+            end_ns=time.perf_counter_ns(),
+            device=obs["device"],
+            sha256=digest(folder / "telemetry.jsonl"),
+        ),
+    )
+
+
 def run_launch(folder, step, plan, env):
     index = step["index"]
     name = f"launch-{index:02d}"
@@ -166,7 +198,6 @@ def references(folder, plan):
 
 
 def collect(root, folder, mode, cpus=None):
-    from concurrent.futures import ThreadPoolExecutor
 
     settings = {
         k: str((root / ".local" / v).resolve())
