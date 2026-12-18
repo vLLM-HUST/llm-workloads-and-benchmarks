@@ -435,10 +435,135 @@
           },
           "sources": [
             {
+              "kind": "mod",
+              "key": "swarmevolve"
+            },
+            {
               "kind": "report",
               "key": "swarmevolve-r11-20261210"
             }
-          ]
+          ],
+          "example": {
+            "id": "swarmevolve",
+            "name": "SwarmEvolve G4",
+            "platform": "R11 · 2 × Ascend 910B2 · TP2",
+            "date": "2026-12-10",
+            "samples": [
+              {
+                "image": "swarmevolve-rounds.png",
+                "title": {
+                  "zh": "程序如何逐轮改进",
+                  "en": "Evolution by round"
+                },
+                "description": {
+                  "zh": "第二自相关，种子 45。首轮候选在第 342.55 秒得分 0.9568，约 2.81 秒后成为下一轮父程序。",
+                  "en": "Autocorrelation, seed 45. A candidate scored 0.9568 at 342.55 s and became a parent about 2.81 s later."
+                }
+              },
+              {
+                "image": "swarmevolve-gains.png",
+                "title": {
+                  "zh": "同预算下的均分提升",
+                  "en": "Relative mean score gains"
+                },
+                "description": {
+                  "zh": "每方每次搜索一小时。按各任务最佳程序的均分比较，三项共 12 胜 3 平。",
+                  "en": "One hour per arm. Comparing best program scores across 15 pairs gave 12 wins and three ties."
+                }
+              }
+            ],
+            "responses": [
+              {
+                "title": {
+                  "zh": "第二自相关不等式",
+                  "en": "Autocorrelation"
+                },
+                "prompt": {
+                  "zh": "朴素直写与 G4 均分",
+                  "en": "Mean scores, direct vs G4"
+                },
+                "answer": "0.967323 → 0.997108"
+              },
+              {
+                "title": {
+                  "zh": "Helmholtz 方程",
+                  "en": "Helmholtz"
+                },
+                "prompt": {
+                  "zh": "朴素直写与 G4 均分",
+                  "en": "Mean scores, direct vs G4"
+                },
+                "answer": "0.225247 → 0.385538"
+              },
+              {
+                "title": {
+                  "zh": "凸 14 点",
+                  "en": "Convex-14"
+                },
+                "prompt": {
+                  "zh": "朴素直写与 G4 均分",
+                  "en": "Mean scores, direct vs G4"
+                },
+                "answer": "0.591469 → 0.640254"
+              }
+            ],
+            "verification": {
+              "zh": "模型并行探索多条隐藏状态分支，汇总生成代码。评分器隔离执行并记录结果，下一轮从档案中选出父程序。",
+              "en": "The model explores latent branches and aggregates them into code. An isolated evaluator scores programs for reuse in later rounds."
+            },
+            "notes": [
+              {
+                "title": {
+                  "zh": "逐轮最高分与搜索流程",
+                  "en": "Running best scores and search steps"
+                },
+                "body": {
+                  "zh": "从初始程序开始，分支探索、筛选汇总、隔离评分，再从档案中选择下一轮父程序。第二自相关种子 45 的初始分及第 1 至 9 轮累计最高分依次为 0.955199, 0.956768, 0.969225, 0.969834, 0.969834, 0.969925, 0.982261, 0.988723, 0.998051, 0.998051。",
+                  "en": "Explore branches, select and aggregate, evaluate in isolation, then choose parents from the archive. Autocorrelation seed 45, initial and running best through round 9: 0.955199, 0.956768, 0.969225, 0.969834, 0.969834, 0.969925, 0.982261, 0.988723, 0.998051, 0.998051."
+                }
+              },
+              {
+                "title": {
+                  "zh": "三次同分意味着什么？",
+                  "en": "Why equal scores?"
+                },
+                "body": {
+                  "zh": "Helmholtz 的直写三次都停在初始分。G4 种子 45 和 46 得到同一份最佳程序，47 的代码不同但同分。Convex-14 的主要增益来自种子 46。",
+                  "en": "Direct generation never beat the Helmholtz seed program. G4 seeds 45 and 46 found identical best code. Seed 47 matched its score with different code. Convex-14 gains came mainly from seed 46."
+                }
+              },
+              {
+                "title": {
+                  "zh": "版本与适用范围",
+                  "en": "Versions and scope"
+                },
+                "body": {
+                  "zh": "Convex-14 使用 dev12，每个种子重复三次。另两题使用 dev12+speed2 和任务补丁，每个种子一次。MMLU-Pro Quick 200 直答答对 148 题，G4 答对 120 题，普通问答推荐直答。",
+                  "en": "Convex-14 used dev12 with three repeats per seed. The other tasks used dev12+speed2 with task patches once per seed. Direct answers scored 148/200 vs 120/200 for G4 on MMLU-Pro Quick 200."
+                }
+              },
+              {
+                "title": {
+                  "zh": "安装与预检（需团队工件）",
+                  "en": "Install and check (team artifacts required)"
+                },
+                "body": {
+                  "zh": "用 R11 环境的 Python 执行 python -m pip install --no-deps \"$WHEEL\"，再用以下命令检查任务配置。",
+                  "en": "Install with python -m pip install --no-deps \"$WHEEL\" in the R11 environment. Check the task configuration below."
+                }
+              }
+            ],
+            "environment": "swarmevolve-mod run --r11-installation \"$INSTALL\" --snapshot \"$MODEL\" --devices 0,1 --tasks tasks.json --output r11-plan --check",
+            "source": {
+              "repository": "vLLM-HUST/vllm-hust-swarmevolve",
+              "revision": "957ddadad5e5ee416d1d1e03f355b960edb3cab6",
+              "files": [
+                "docs/inference/install-r11.md",
+                "test-evidence/mod-delivery-20261210/receipts.json"
+              ],
+              "visibility": "private"
+            }
+          }
         }
       ]
     },

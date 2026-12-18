@@ -5034,6 +5034,71 @@
         "requirements_zh": "默认禁用。用独立的上游副本和权重，图像任务另需 AToken。检查兼容性后手动启用，通过 vllm-hust-u2 运行。禁用仅拦截新请求，回退需改用干净的官方副本。不接入 vllm serve。",
         "requirements_en": "Disabled by default. Use a dedicated upstream checkout and weights, plus AToken for images. Check compatibility and enable manually. Run vllm-hust-u2 outside vllm serve. Disabling blocks new requests. Use a clean checkout for rollback."
       }
+    },
+    {
+      "id": "swarmevolve",
+      "name": "SwarmEvolve",
+      "catalog_mark": "SE",
+      "name_en": "SwarmEvolve program evolution",
+      "name_zh": "SwarmEvolve 程序自进化",
+      "artifact_type": "runtime_component",
+      "system_role": "runtime_extension",
+      "integration_contracts": [
+        "Extension Manager · isolated Worker"
+      ],
+      "integration_surfaces": [
+        "swarmevolve-mod run --r11-installation INSTALL"
+      ],
+      "execution_planes": [
+        "offline",
+        "device"
+      ],
+      "deployment_topology": "standalone_process",
+      "delivery_model": "plugin_bundle",
+      "ownership": "hust_owned_subsystem",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-swarmevolve",
+      "repository_visibility": "private",
+      "bonus_url": "./bonus.html#swarmevolve",
+      "public_surface": true,
+      "maintainers": [
+        "Adr1anZheng"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "Adr1anZheng",
+          "name": "Adr1anZheng"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "在隐藏状态中并行探索多种改法，汇总生成代码。评分器隔离运行候选程序，下一轮从已评分的程序中选取父程序。",
+      "summary_en": "Explore changes in parallel in latent space, then aggregate branches into code. An isolated evaluator scores programs for selection in later rounds.",
+      "public_effect_zh": "双卡 R11 上，三项程序搜索任务每组双方各用 1 小时。G4 对比朴素直写取得 12 胜 3 平。普通问答仍推荐原生直答。",
+      "public_effect_en": "With one hour per arm on two devices, G4 won 12 pairs and tied three across three program search tasks. Prefer direct answers for general QA.",
+      "public_effect_status": "functional",
+      "public_effect_url": "./bonus.html#swarmevolve",
+      "evidence_level": "integration_tested",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST R11",
+        "versions": [
+          "SDK 2026.11.26.11",
+          "MOD 0.1.0.dev12+speed2",
+          "CANN 9.1"
+        ],
+        "platforms": [
+          "Linux arm64 · 2 × Ascend 910B2 · TP2"
+        ],
+        "models": [
+          "Qwen3.5-35B-A3B · BF16"
+        ],
+        "python": [
+          "3.12"
+        ],
+        "requirements_zh": "默认关闭。使用 R11 环境安装交付 wheel，以独立进程运行任务文件。退出后不保留 Worker 配置。非默认 HTTP 服务路径。",
+        "requirements_en": "Off by default. Install the delivered wheel in the R11 environment and run task files in isolation outside HTTP serving. Worker settings expire on exit."
+      }
     }
   ]
 }

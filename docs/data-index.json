@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 16889,
+  "file_count": 16891,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -8045,7 +8045,7 @@
       "path": "website-publication/data",
       "category": "publication-source",
       "write_policy": "update-source-validate-publish",
-      "file_count": 314,
+      "file_count": 316,
       "formats": {
         ".csv": 1,
         ".gz": 9,
@@ -8054,7 +8054,7 @@
         ".md": 7,
         ".part-000": 3,
         ".part-001": 1,
-        ".png": 11,
+        ".png": 13,
         ".py": 2,
         ".sha256": 1,
         ".svg": 18,

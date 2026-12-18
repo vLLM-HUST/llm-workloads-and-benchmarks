@@ -732,6 +732,15 @@
       ],
       "lifecycle": "implemented_restricted",
       "evidence": "functionally_validated"
+    },
+    "swarmevolve": {
+      "kind": "runtime_mod",
+      "capability": "execution_optimization",
+      "phases": [
+        "decode"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "functionally_validated"
     }
   }
 }

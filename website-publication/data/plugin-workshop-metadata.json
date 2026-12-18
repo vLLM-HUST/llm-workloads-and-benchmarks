@@ -1344,6 +1344,25 @@
       ],
       "advisors": [],
       "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "swarmevolve": {
+      "repository": "vLLM-HUST/vllm-hust-swarmevolve",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-swarmevolve",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "Adr1anZheng",
+          "name": "Adr1anZheng",
+          "profile_url": "https://github.com/Adr1anZheng",
+          "avatar_url": "https://avatars.githubusercontent.com/u/289145544?v=4"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
     }
   }
 }
