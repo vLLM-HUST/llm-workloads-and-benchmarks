@@ -328,6 +328,10 @@
     "accepted-state-fusion": [
       "decode_heavy",
       "latency_slo"
+    ],
+    "internlumina-u2": [
+      "decode_heavy",
+      "moe"
     ]
   }
 }

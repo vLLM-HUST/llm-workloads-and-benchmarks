@@ -1,14 +1,14 @@
 """Run and audit biological representative-model Benchmarks across repositories."""
 
 import argparse
-from datetime import datetime, timezone
 import json
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tarfile
+from datetime import datetime, timezone
+from pathlib import Path
 
 from vllm_hust_benchmark.bio_report import render_markdown, summarize
 from vllm_hust_benchmark.models import render_parameter_flags
@@ -23,19 +23,40 @@ def configure_scientist(path):
             "The selected scientist checkout has no representative-model driver"
         )
     sys.path.insert(0, str(path))
+    from experiments.benchmark.contracts import ROOT
+
+    if ROOT.resolve() != path:
+        raise ValueError("Imported Scientist driver differs from --scientist-root")
     return path
 
 
 def source_snapshot(scientist, registry=None):
     from experiments.benchmark.contracts import file_digest
     from experiments.benchmark.phase1 import source_manifest
-
     from experiments.benchmark.representative.suite import load_registry
 
     registry = registry or load_registry()
+    scoped = registry.document.get("source_capture") == "registered_dependencies_v1"
+    representative = scientist / "experiments/benchmark/representative"
+    driver_sources = (
+        [
+            representative / name
+            for name in (
+                "__init__.py",
+                "__main__.py",
+                "adapters.py",
+                "native.py",
+                "reference.py",
+                "suite.py",
+                "worker.py",
+            )
+        ]
+        if scoped
+        else representative.glob("*.py")
+    )
     scientist_files = source_manifest()
     for path in [
-        *(scientist / "experiments/benchmark/representative").glob("*.py"),
+        *driver_sources,
         *(scientist / "docs/benchmark").glob("phase2*"),
         scientist / "architectures/transformer/encoder/bio_encoder.py",
         scientist / "architectures/transformer/decoder/progen2.py",
@@ -50,16 +71,28 @@ def source_snapshot(scientist, registry=None):
             scientist_files[str(path.relative_to(scientist))] = file_digest(path)
     benchmark_files = [
         "src/vllm_hust_benchmark/bio.py",
+        "src/vllm_hust_benchmark/bio_catalog.py",
         "src/vllm_hust_benchmark/bio_report.py",
         "src/vllm_hust_benchmark/bio_pair.py",
+        "src/vllm_hust_benchmark/bio_scientific.py",
+        "tests/test_bio_scientific.py",
         "src/vllm_hust_benchmark/models.py",
         "pyproject.toml",
         "tests/test_bio_benchmark.py",
         "docs/BIO_NATIVE_BENCHMARK.zh-CN.md",
         "README.md",
     ]
+    registry_sources = (
+        [
+            registry.source,
+            registry.source.parent / registry.document["asset_manifest"],
+            scientist / "docs/benchmark/registered_suite.schema.json",
+        ]
+        if scoped
+        else (scientist / "docs/benchmark").glob("registered_*")
+    )
     for path in [
-        *(scientist / "docs/benchmark").glob("registered_*"),
+        *registry_sources,
         scientist / "docs/benchmark/native_registry.json",
     ]:
         scientist_files[str(path.relative_to(scientist))] = file_digest(path)
@@ -84,7 +117,7 @@ def source_snapshot(scientist, registry=None):
             raise ValueError(
                 "Registered component source must belong to a selected source checkout"
             )
-    return {
+    snapshot = {
         "registry": registry.identity(),
         "asset_definitions_sha256": file_digest(
             registry.source.parent / registry.document["asset_manifest"]
@@ -106,6 +139,9 @@ def source_snapshot(scientist, registry=None):
             },
         },
     }
+    if scoped:
+        snapshot["source_capture"] = "registered_dependencies_v1"
+    return snapshot
 
 
 def archive_sources(snapshot, scientist, output):
@@ -180,6 +216,29 @@ def run(args, scientist):
                 }
             )
     initial = source_snapshot(scientist, registry)
+    parent = getattr(args, "parent_suite", None)
+    if parent:
+        from .bio_catalog import derive
+        from .bio_registry import read_document
+
+        parent = parent.resolve()
+        if not parent.is_relative_to(scientist):
+            raise ValueError("Parent suite outside selected checkout")
+        parent_key = str(parent.relative_to(scientist))
+        if initial["scientist"]["files"].get(parent_key) != file_digest(parent):
+            raise ValueError("Parent suite is not captured in the source snapshot")
+        if suite != derive(read_document(parent), [c["id"] for c in suite["cases"]]):
+            raise ValueError("Derived suite differs from its registered parent")
+    if initial.get("source_capture") == "registered_dependencies_v1":
+        selected_suite = parent or args.suite.resolve()
+        if (
+            not selected_suite.is_relative_to(scientist)
+            or str(selected_suite.relative_to(scientist))
+            not in initial["scientist"]["files"]
+        ):
+            raise ValueError(
+                "Scoped registry must explicitly capture its selected suite"
+            )
     manifest = {
         "schema_version": 2,
         "registry": registry.identity(),
@@ -195,6 +254,8 @@ def run(args, scientist):
         "scope": "biological native-task representative-model project evaluation",
         "roots": {"scientist": str(scientist), "benchmark": str(BENCHMARK_ROOT)},
     }
+    if parent:
+        manifest["parent_suite"] = {"path": parent_key, "sha256": file_digest(parent)}
     write_json(output / "manifest.json", manifest)
     shutil.copyfile(args.suite, output / "suite.json")
     shutil.copyfile(args.registry, output / "registry.json")
@@ -362,6 +423,9 @@ def run(args, scientist):
         summary = summarize(output)
         write_json(output / "summary.json", summary)
         (output / "report.md").write_text(render_markdown(summary))
+        from .bio_scientific import export_artifacts
+
+        export_artifacts(output, output)
         record(
             "native_numerical_statistics_and_cleanup",
             True,
@@ -439,6 +503,7 @@ def run(args, scientist):
 
 def verify(output, scientist):
     from experiments.benchmark.contracts import file_digest
+
     from vllm_hust_benchmark.bio_report import read_json
 
     result = read_json(output / "result.json")
@@ -504,6 +569,20 @@ def verify(output, scientist):
     from experiments.benchmark.representative.suite import validate_suite
 
     suite, cases = validate_suite(output / "suite.json", output / "data", registry)
+    if "parent_suite" in manifest:
+        from .bio_catalog import derive
+        from .bio_registry import read_document
+
+        parent = manifest["parent_suite"]
+        source = (scientist / parent["path"]).resolve()
+        if (
+            not source.is_relative_to(scientist)
+            or file_digest(source) != parent["sha256"]
+            or manifest["sources"]["scientist"]["files"].get(parent["path"])
+            != parent["sha256"]
+            or derive(read_document(source), [case["id"] for case in cases]) != suite
+        ):
+            raise ValueError("Derived suite provenance differs")
     expected_protocol = dict(suite["protocol"])
     if manifest["pilot"]:
         expected_protocol.update(
@@ -533,6 +612,9 @@ def verify(output, scientist):
     if result["stage"] != (stage + "_pilot" if manifest["pilot"] else stage):
         raise ValueError("Pilot and full-stage identities disagree")
     actual = summarize(output)
+    from .bio_scientific import export_artifacts
+
+    export_artifacts(output, output, check=True)
     if (
         actual != read_json(output / "summary.json")
         or render_markdown(actual) != (output / "report.md").read_text()
@@ -544,15 +626,68 @@ def verify(output, scientist):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] == ["analytics"]:
+        from .bio_analysis.cli import main as analytics_main
+
+        return analytics_main(sys.argv[2:])
+    if sys.argv[1:2] == ["study"]:
+        from .bio_study import main as study_main
+
+        return study_main(sys.argv[2:])
+    if sys.argv[1:2] == ["history"]:
+        from .bio_history import main as history_main
+
+        return history_main(sys.argv[2:])
+    if len(sys.argv) > 1 and (
+        sys.argv[1] in {"calibrate", "qualify", "compare", "analyze"}
+        or (
+            sys.argv[1] == "report"
+            and any(flag.split("=", 1)[0] == "--experiment" for flag in sys.argv[2:])
+        )
+    ):
+        from .bio_compare import main as compare_main
+
+        return compare_main()
+    if len(sys.argv) > 1 and sys.argv[1] in {
+        "list",
+        "plan",
+        "preflight",
+        "resume",
+        "review",
+        "run",
+    }:
+        from .bio_catalog import SUITES
+
+        selectors = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+        selectors.add_argument("--suite")
+        for flag in ("--model", "--task", "--group"):
+            selectors.add_argument(flag)
+        selection, _ = selectors.parse_known_args(sys.argv[2:])
+        if (
+            sys.argv[1] != "run"
+            or selection.suite in SUITES
+            or any(
+                value is not None
+                for value in (selection.model, selection.task, selection.group)
+            )
+        ):
+            from .bio_platform import main as platform_main
+
+            return platform_main()
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Also available: list, plan, preflight, resume, review, calibrate, qualify, compare, analyze, study, history, analytics. Use bio-benchmark analytics --help for offline reports and packages.",
+    )
     parser.add_argument("command", choices=["check", "run", "verify", "report"])
     parser.add_argument(
         "--scientist-root",
         type=Path,
-        default=BENCHMARK_ROOT.parent / "scientist-lightweight-vllm-workspace",
+        default=os.environ.get("BENCHMARK_SCIENTIST_ROOT")
+        or BENCHMARK_ROOT.parent / "scientist-lightweight-vllm-workspace",
     )
     parser.add_argument("--python", type=Path, default=Path(sys.executable))
     parser.add_argument("--suite", type=Path)
+    parser.add_argument("--parent-suite", type=Path)
     parser.add_argument("--registry", type=Path)
     parser.add_argument("--data", type=Path)
     parser.add_argument("--assets", type=Path)
@@ -619,6 +754,9 @@ def main():
         args.destination.mkdir(parents=True, exist_ok=False)
         write_json(args.destination / "summary.json", summary)
         (args.destination / "report.md").write_text(render_markdown(summary))
+        from .bio_scientific import export_artifacts
+
+        export_artifacts(args.output, args.destination)
         passed = True
     print(
         json.dumps(

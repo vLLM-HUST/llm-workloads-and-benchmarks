@@ -1,0 +1,74 @@
+{
+  "status": "completed",
+  "phases": [
+    {
+      "name": "4096-warmup",
+      "start": {
+        "monotonic": 2702375.882616687,
+        "wall": 1797269972.369053,
+        "monotonic_after": 2702375.882617997
+      },
+      "submission_deadline_monotonic": 2702435.882616687,
+      "end": {
+        "monotonic": 2702443.619058543,
+        "wall": 1797270040.1054943,
+        "monotonic_after": 2702443.619059173
+      },
+      "seconds": 60,
+      "requests": 53,
+      "failed": 0
+    },
+    {
+      "name": "4096-formal",
+      "start": {
+        "monotonic": 2702443.619532796,
+        "wall": 1797270040.1059687,
+        "monotonic_after": 2702443.619533506
+      },
+      "submission_deadline_monotonic": 2702743.619532796,
+      "end": {
+        "monotonic": 2702750.312275855,
+        "wall": 1797270346.7987115,
+        "monotonic_after": 2702750.312276255
+      },
+      "seconds": 300,
+      "requests": 256,
+      "failed": 0
+    },
+    {
+      "name": "16384-warmup",
+      "start": {
+        "monotonic": 2702750.313322457,
+        "wall": 1797270346.7997584,
+        "monotonic_after": 2702750.313323247
+      },
+      "submission_deadline_monotonic": 2702810.313322457,
+      "end": {
+        "monotonic": 2702819.013171893,
+        "wall": 1797270415.4996076,
+        "monotonic_after": 2702819.013172353
+      },
+      "seconds": 60,
+      "requests": 30,
+      "failed": 0
+    },
+    {
+      "name": "16384-formal",
+      "start": {
+        "monotonic": 2702819.013582438,
+        "wall": 1797270415.5000181,
+        "monotonic_after": 2702819.013583108
+      },
+      "submission_deadline_monotonic": 2703119.013582438,
+      "end": {
+        "monotonic": 2703126.640314135,
+        "wall": 1797270723.1267498,
+        "monotonic_after": 2703126.640314565
+      },
+      "seconds": 300,
+      "requests": 140,
+      "failed": 0
+    }
+  ],
+  "scope": "C8 closed-loop synthetic stress, separate from dataset quality, fixed-arrival latency and M06 business acceptance"
+}
