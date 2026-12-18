@@ -332,6 +332,9 @@
     "internlumina-u2": [
       "decode_heavy",
       "moe"
+    ],
+    "swarmevolve": [
+      "decode_heavy"
     ]
   }
 }
