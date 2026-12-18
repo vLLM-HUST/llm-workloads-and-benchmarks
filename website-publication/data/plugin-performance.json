@@ -175,6 +175,25 @@
               "scope": "SuperLoad 0.5.0, two 910B2s, TP2 BF16 eager. Dynamic 2,048 vs 128 token boundaries. Bailian synthetic tokens, 126 warmups, 4 waves of 8 new requests with 16 output tokens. APC reset each wave, Direct I/O, 8 GiB per rank. Includes writes. Single pass per setting. Unstable controls and output differences. Diagnostic only."
             }
           ]
+        },
+        {
+          "id": "superload:qwen35-tp2-cost",
+          "kind": "published-comparisons",
+          "diagnostic_only": true,
+          "url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/7ebcdcd37bc5abae63a9cf15f8e3ae2e918c3833/reports/superload-q35-cost-20261218/README.md",
+          "setting_label_zh": "Qwen3.5-35B-A3B · TP2 · 八并发 · 只读前缀的回载成本",
+          "setting_label_en": "Qwen3.5-35B-A3B · TP2 · concurrency 8 · read-only reload costs",
+          "aggregation_note_zh": "只读库四轮交叉复测，每组 256 条观测。加盐重算 27.41、全部回载 25.84、忽略排队的成本策略 28.00、计入排队 27.85 token/s。最后一组相对同轮加盐对照完整输出一致 231/256。仅作诊断。",
+          "aggregation_note_en": "Four read-only rounds, 256 observations per arm. Salted recompute 27.41, all hits 25.84, cost without queue 28.00, cost with queue 27.85 tokens/s. Full outputs in the last arm matched the same-round salted control on 231/256 inputs. Diagnostic only.",
+          "comparisons": [
+            {
+              "metric": "output_tps",
+              "baseline": 25.842803985494598,
+              "candidate": 27.853571827384787,
+              "model_label": "Qwen3.5-35B-A3B",
+              "scope": "SuperLoad 0.6.0, TP2 BF16 eager on two Ascend 910B2s. Always reload vs queue-aware admission. Four rotated rounds of 64 Bailian synthetic inputs, 16 output tokens. Local prefix reset per wave of eight. Read-only Direct I/O, no host cache, fill excluded. Diagnostic only."
+            }
+          ]
         }
       ]
     },
