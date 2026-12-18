@@ -4,13 +4,14 @@ Offline batch completion latency is not TTFT, requests/s is not tokens/s,
 and an unmeasured memory peak is not zero. Preserve absent measurements as null.
 """
 
+import math
 from typing import Any
 
 
 def safe_float(value: Any) -> float | None:
     try:
         return None if value is None else float(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return None
 
 
@@ -20,6 +21,28 @@ def first_measured(payload: dict[str, Any], *keys: str) -> float | None:
         if value is not None:
             return value
     return None
+
+
+def output_rate(raw: dict[str, Any]) -> float | None:
+    """Online output tokens/s only. Never inherit a total, request or ambiguous rate."""
+    value = raw.get("output_throughput")
+    if isinstance(value, bool):
+        return None
+    rate = safe_float(value)
+    if rate is None or not math.isfinite(rate) or rate < 0:
+        return None
+    if "total_output_tokens" in raw and "duration" in raw:
+        count, duration = raw["total_output_tokens"], raw["duration"]
+        if (
+            type(count) is not int
+            or count < 0
+            or type(duration) not in (int, float)
+            or not math.isfinite(duration)
+            or duration <= 0
+            or not math.isclose(rate, count / duration, rel_tol=1e-6)
+        ):
+            return None
+    return rate
 
 
 def derive_metrics_from_benchmark_result(
@@ -46,15 +69,26 @@ def derive_metrics_from_benchmark_result(
         "tbt_ms": first_measured(
             raw, "mean_tpot_ms", "mean_tbt_ms", "tpot_ms", "tbt_ms"
         ),
-        "throughput_tps": first_measured(
-            raw, "output_throughput", "tokens_per_second", "total_token_throughput"
-        ),
+        "throughput_tps": output_rate(raw),
         "peak_mem_mb": int(peak) if peak is not None else None,
         "error_rate": failed / total if total else None,
     }
     if benchmark_type in ("throughput", "latency"):
         metrics["ttft_ms"] = None
         metrics["tbt_ms"] = None
+    if benchmark_type == "throughput":
+        # The offline vllm-bench field is a batch token rate. It cannot
+        # substitute for an online output rate, even if both use tokens/s.
+        batch_rate = raw.get("tokens_per_second")
+        rate = safe_float(batch_rate)
+        metrics["throughput_tps"] = (
+            rate
+            if not isinstance(batch_rate, bool)
+            and rate is not None
+            and math.isfinite(rate)
+            and rate >= 0
+            else None
+        )
     if benchmark_type == "latency":
         metrics["throughput_tps"] = None
         latency = safe_float(raw.get("avg_latency"))

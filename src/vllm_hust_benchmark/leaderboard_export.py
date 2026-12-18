@@ -14,6 +14,7 @@ from vllm_hust_benchmark.metric_semantics import METRIC_CATALOG
 from vllm_hust_benchmark.benchmark_metrics import (
     derive_metrics_from_benchmark_result as _derive_metrics_from_benchmark_result,
     safe_float as _safe_float,
+    output_rate,
 )
 from vllm_hust_benchmark.model_registry import normalize_model_identity_payload
 from vllm_hust_benchmark.model_registry import resolve_model_identity
@@ -191,13 +192,10 @@ def _derive_long_context_constraints(
 ) -> dict[str, Any]:
     completed = int(benchmark_result_payload.get("completed") or 0)
     failed = int(benchmark_result_payload.get("failed") or 0)
-    throughput = _safe_float(
-        benchmark_result_payload.get("output_throughput")
-        or benchmark_result_payload.get("tokens_per_second")
-        or benchmark_result_payload.get("total_token_throughput")
-        or benchmark_result_payload.get("request_throughput")
+    throughput = output_rate(benchmark_result_payload)
+    is_stable = (
+        None if throughput is None else completed > 0 and failed == 0 and throughput > 0
     )
-    is_stable = completed > 0 and failed == 0 and bool(throughput and throughput > 0)
 
     resolved_server_parameters = {}
     if isinstance(same_spec_payload, dict):

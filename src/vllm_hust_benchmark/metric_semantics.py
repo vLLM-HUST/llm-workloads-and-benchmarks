@@ -390,15 +390,43 @@ class MetricCatalog:
                 display_name="Throughput (tok/s)",
                 description="Output throughput in tokens per second",
                 precision=2,
-                aliases=(
-                    "output_throughput",
-                    "tokens_per_second",
-                    "total_token_throughput",
-                    "requests_per_second",
-                    "request_throughput",
-                ),
+                aliases=("output_throughput",),
             )
         )
+        for name, unit, title, description, aliases in (
+            (
+                "total_token_throughput",
+                "tokens/s",
+                "Total throughput",
+                "Input plus output tokens per second, subject to the input counting rule",
+                (),
+            ),
+            (
+                "request_throughput",
+                "requests/s",
+                "Request throughput",
+                "Completed requests per second",
+                ("requests_per_second",),
+            ),
+            (
+                "tokens_per_second",
+                "tokens/s",
+                "Batch token rate",
+                "Offline token rate with workload-specific accounting",
+                (),
+            ),
+        ):
+            self._register(
+                MetricSemantics(
+                    name=name,
+                    role=MetricRole.SECONDARY,
+                    direction=MetricDirection.HIGHER_IS_BETTER,
+                    unit=unit,
+                    display_name=title,
+                    description=description,
+                    aliases=aliases,
+                )
+            )
         self._register(
             MetricSemantics(
                 name="ttft_ms",
