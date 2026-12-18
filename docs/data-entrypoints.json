@@ -241,7 +241,7 @@
     "website-publication/data/optimization-exploration-20261115-v1/tradeoff.json": "660338aad600d2a25f80ca07ce41f0ed2c4aef9a0c8972a811c9f46e85133cfe",
     "website-publication/data/optimization-exploration-20261115-v1/tradeoff.svg": "4efff3e4428c77ffb6820ec1a228c6544287d7a35d207e8a4aea672a4ac0f7d3",
     "website-publication/data/plugin-performance.json": "52174fba55392d0b9466442bf66b95230b0391f1bbe6571ddd7f555c8fbe2af1",
-    "website-publication/data/plugin-workload-navigation.json": "4089f04ca355f5975e354f9dea694b6188a1bae401ccf9936cade04b79f82cff",
+    "website-publication/data/plugin-workload-navigation.json": "4b97d225678202ea59f3dfe735e0339bfcafd3912bb1fb105b2235dc716d1e64",
     "website-publication/data/plugin-workshop-metadata.json": "98e5da4c434667f1b8ab0881976ca83f4f89e5f0d208dbbe67493b3c7e3a7eeb",
     "website-publication/data/qwen35-9b-reference-41-dag.json": "53b0ac2cd821ed562e5ec42825416325a47c38cad5dd99c18bef2dc8d4c93fe0",
     "website-publication/data/qwen35-9b-reference-41.json": "e92e3de4f107614e0a19adc0610dd36986d4189c2339152f55cab9f7de65bc51",
@@ -2397,7 +2397,7 @@
       "storage_paths": [
         "website-publication/data/plugin-workload-navigation.json"
       ],
-      "sha256": "4089f04ca355f5975e354f9dea694b6188a1bae401ccf9936cade04b79f82cff",
+      "sha256": "4b97d225678202ea59f3dfe735e0339bfcafd3912bb1fb105b2235dc716d1e64",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
