@@ -3,6 +3,10 @@
 先读 [agent.md](agent.md)，再用本页定位数据。索引只是导航，不证明实验通过、数据可比或 原件已恢复。不要因为文件位于 benchmark
 就把失败、诊断、估算、历史数据当作正式成绩。
 
+## SuperLoad 0.7.0 双卡选择性写回（2026-12-18）
+
+[Qwen3.5 写入与重放](reports/superload-q35-writeback-20261218/README.md)记录空库首轮、两轮重放、实际读写量和输出差异。
+
 ## SuperLoad 0.6.0 双卡回载成本（2026-12-18）
 
 [Qwen3.5 只读决策](reports/superload-q35-cost-20261218/README.md)记录四条路径的交叉计时、读量和输出差异。

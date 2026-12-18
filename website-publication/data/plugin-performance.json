@@ -194,6 +194,25 @@
               "scope": "SuperLoad 0.6.0, TP2 BF16 eager on two Ascend 910B2s. Always reload vs queue-aware admission. Four rotated rounds of 64 Bailian synthetic inputs, 16 output tokens. Local prefix reset per wave of eight. Read-only Direct I/O, no host cache, fill excluded. Diagnostic only."
             }
           ]
+        },
+        {
+          "id": "superload:qwen35-tp2-writeback",
+          "kind": "published-comparisons",
+          "diagnostic_only": true,
+          "url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/158c8c6e708362f6cbda29f6541c29132f480d45/reports/superload-q35-writeback-20261218/README.md",
+          "setting_label_zh": "Qwen3.5-35B-A3B · TP2 · 八并发 · 从空库开始的选择性写回",
+          "setting_label_en": "Qwen3.5-35B-A3B · TP2 · concurrency 8 · selective writeback from an empty store",
+          "aggregation_note_zh": "双卡 910B2，八并发。64 条合成输入从空库开始，首轮和两轮重放合计吞吐为同步全写 18.30、同步筛选 26.25、异步筛选 27.62 token/s。异步组与组内加盐重算完整输出一致 170/192。仅作诊断。",
+          "aggregation_note_en": "Two 910B2s, concurrency 8. One cold pass and two repeats of 64 synthetic prompts. Aggregate output throughput was 18.30 tokens/s with all writes, 26.25 with selective sync writes and 27.62 with selective async writes. The async group matched its salted control on 170/192 full outputs. Diagnostic only.",
+          "comparisons": [
+            {
+              "metric": "output_tps",
+              "baseline": 26.253614111088382,
+              "candidate": 27.621531668946417,
+              "model_label": "Qwen3.5-35B-A3B",
+              "scope": "SuperLoad 0.7.0, TP2 eager BF16, two Ascend 910B2s. Synchronous vs asynchronous persistence above the same 4096-token admission threshold. One cold pass and two repeats of 64 synthetic inputs, 16 greedy tokens, concurrency 8, APC reset per wave. Separate services. Includes response latency, excludes startup and final shutdown. Diagnostic only."
+            }
+          ]
         }
       ]
     },
