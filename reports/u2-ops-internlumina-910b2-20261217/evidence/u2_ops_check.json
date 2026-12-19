@@ -1,0 +1,22 @@
+{
+  "package_version": "0.1.0",
+  "extension_id": "org.vllm-hust.u2-ops",
+  "schema_version": "0.3",
+  "enabled": false,
+  "selected_operators": [],
+  "registered_operators": [
+    "u2_attn_bsh_gqa",
+    "u2_moe_router_fused",
+    "u2_weight_nz_layout"
+  ],
+  "runner_operators": [
+    "u2_qkv_norm_rope_kvwrite",
+    "u2_block_graph"
+  ],
+  "hardware_gate": {
+    "compatible": true,
+    "soc_name": "Ascend910B2",
+    "cann_version": "9.1.0",
+    "reason": "ok"
+  }
+}

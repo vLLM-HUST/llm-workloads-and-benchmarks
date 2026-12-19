@@ -1,0 +1,585 @@
+{
+  "model_dir": "/root/u2-ops-workspace/models/InternLumina-U2/ascend",
+  "buckets": [
+    4096,
+    8192,
+    16384
+  ],
+  "keep_blocks_list": [
+    24,
+    32
+  ],
+  "min_seq": 8192,
+  "tau": 0.95,
+  "step_ms": {
+    "dense": {
+      "4096": 6.832,
+      "8192": 7.789,
+      "16384": 8.129
+    },
+    "sparse_k24": {
+      "4096": 6.8,
+      "8192": 7.636,
+      "16384": 7.579
+    },
+    "sparse_k32": {
+      "4096": 6.802,
+      "8192": 7.296,
+      "16384": 7.296
+    }
+  },
+  "arms": {
+    "dense_w8a8_adapt095": {
+      "arm": "dense_w8a8_adapt095",
+      "niah_hits": 12,
+      "niah_total": 12,
+      "niah_acc_pct": 100.0,
+      "niah_total_wall_s": 3.7568,
+      "multi_facts_hit": 6,
+      "multi_facts_total": 6,
+      "multi_acc_pct": 100.0,
+      "multi_total_wall_s": 2.0336,
+      "multi_agg_tok_per_s": 188.82,
+      "niah_rows": [
+        {
+          "id": "niah_4k_d15",
+          "target_k": "4K",
+          "depth_frac": 0.15,
+          "prefix_len": 3521,
+          "bucket": 4096,
+          "wall_ms": 83.57,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "AMBER-4821-LYNX</answer>"
+        },
+        {
+          "id": "niah_4k_d50",
+          "target_k": "4K",
+          "depth_frac": 0.5,
+          "prefix_len": 3514,
+          "bucket": 4096,
+          "wall_ms": 84.66,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "BERYL-3109-HAWK</answer>"
+        },
+        {
+          "id": "niah_4k_d85",
+          "target_k": "4K",
+          "depth_frac": 0.85,
+          "prefix_len": 3507,
+          "bucket": 4096,
+          "wall_ms": 85.43,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "CEDAR-7740-WOLF</answer>"
+        },
+        {
+          "id": "niah_8k_d15",
+          "target_k": "8K",
+          "depth_frac": 0.15,
+          "prefix_len": 7507,
+          "bucket": 8192,
+          "wall_ms": 191.62,
+          "gen_tokens": 12,
+          "hit": true,
+          "output_preview": "COBALT-7492-FALCON</answer>"
+        },
+        {
+          "id": "niah_8k_d50",
+          "target_k": "8K",
+          "depth_frac": 0.5,
+          "prefix_len": 7510,
+          "bucket": 8192,
+          "wall_ms": 192.52,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "DUNE-5823-PUMA</answer>"
+        },
+        {
+          "id": "niah_8k_d85",
+          "target_k": "8K",
+          "depth_frac": 0.85,
+          "prefix_len": 7511,
+          "bucket": 8192,
+          "wall_ms": 272.73,
+          "gen_tokens": 9,
+          "hit": true,
+          "output_preview": "EMBER-9041-CRANE</answer>"
+        },
+        {
+          "id": "niah_12k_d15",
+          "target_k": "12K",
+          "depth_frac": 0.15,
+          "prefix_len": 11775,
+          "bucket": 16384,
+          "wall_ms": 391.38,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "FLINT-2618-ORCA</answer>"
+        },
+        {
+          "id": "niah_12k_d50",
+          "target_k": "12K",
+          "depth_frac": 0.5,
+          "prefix_len": 11741,
+          "bucket": 16384,
+          "wall_ms": 381.03,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "GARNET-6357-STAG</answer>"
+        },
+        {
+          "id": "niah_12k_d85",
+          "target_k": "12K",
+          "depth_frac": 0.85,
+          "prefix_len": 11737,
+          "bucket": 16384,
+          "wall_ms": 363.86,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "HELIX-8412-VIPER</answer>"
+        },
+        {
+          "id": "niah_15k_d15",
+          "target_k": "15K",
+          "depth_frac": 0.15,
+          "prefix_len": 14944,
+          "bucket": 16384,
+          "wall_ms": 620.87,
+          "gen_tokens": 13,
+          "hit": true,
+          "output_preview": "IVORY-1935-EAGLE-LE</answer>"
+        },
+        {
+          "id": "niah_15k_d50",
+          "target_k": "15K",
+          "depth_frac": 0.5,
+          "prefix_len": 14940,
+          "bucket": 16384,
+          "wall_ms": 580.98,
+          "gen_tokens": 21,
+          "hit": true,
+          "output_preview": "The official verification code for Cooling Tower Twelve is JASPER-4508-BISON.</answer>"
+        },
+        {
+          "id": "niah_15k_d85",
+          "target_k": "15K",
+          "depth_frac": 0.85,
+          "prefix_len": 14932,
+          "bucket": 16384,
+          "wall_ms": 508.14,
+          "gen_tokens": 13,
+          "hit": true,
+          "output_preview": "KRYPTON-7264-OTTER</answer>"
+        }
+      ],
+      "multi_rows": [
+        {
+          "id": "multi_4k_4blk",
+          "prefix_len": 3447,
+          "bucket": 4096,
+          "max_tokens": 128,
+          "gen_tokens": 128,
+          "wall_ms": 318.54,
+          "tok_per_s": 401.83,
+          "facts_hit": 2,
+          "facts_total": 2,
+          "output_preview": "Valve Unit Alpha: ALPHA-2048  \nValve Unit Beta: BETA-4096  \n\nConfirmation: The official verification code for Valve Unit Alpha is ALPHA-2048 and the official ve"
+        },
+        {
+          "id": "multi_8k_4blk",
+          "prefix_len": 7438,
+          "bucket": 8192,
+          "max_tokens": 128,
+          "gen_tokens": 128,
+          "wall_ms": 520.8,
+          "tok_per_s": 245.78,
+          "facts_hit": 2,
+          "facts_total": 2,
+          "output_preview": "Core Bus Gamma Verification Code: GAMMA-6144\n\nCore Bus Delta Verification Code: DELTA-8192\n\nConfirmation: The verification codes for Core Bus Gamma and Core Bus"
+        },
+        {
+          "id": "multi_14k_4blk",
+          "prefix_len": 14084,
+          "bucket": 16384,
+          "max_tokens": 128,
+          "gen_tokens": 128,
+          "wall_ms": 1194.3,
+          "tok_per_s": 107.18,
+          "facts_hit": 2,
+          "facts_total": 2,
+          "output_preview": "Array Node Sigma: SIGMA-1228\nArray Node Omega: OMEGA-9472\nConfirmation: Array Node Sigma and Array Node Omega have been verified with their respective verificat"
+        }
+      ]
+    },
+    "sparse_k24_w8a8_adapt095": {
+      "arm": "sparse_k24_w8a8_adapt095",
+      "niah_hits": 11,
+      "niah_total": 12,
+      "niah_acc_pct": 91.67,
+      "niah_total_wall_s": 3.0025,
+      "multi_facts_hit": 6,
+      "multi_facts_total": 6,
+      "multi_acc_pct": 100.0,
+      "multi_total_wall_s": 1.6031,
+      "multi_agg_tok_per_s": 239.53,
+      "niah_rows": [
+        {
+          "id": "niah_4k_d15",
+          "target_k": "4K",
+          "depth_frac": 0.15,
+          "prefix_len": 3521,
+          "bucket": 4096,
+          "wall_ms": 83.57,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "AMBER-4821-LYNX</answer>"
+        },
+        {
+          "id": "niah_4k_d50",
+          "target_k": "4K",
+          "depth_frac": 0.5,
+          "prefix_len": 3514,
+          "bucket": 4096,
+          "wall_ms": 83.38,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "BERYL-3109-HAWK</answer>"
+        },
+        {
+          "id": "niah_4k_d85",
+          "target_k": "4K",
+          "depth_frac": 0.85,
+          "prefix_len": 3507,
+          "bucket": 4096,
+          "wall_ms": 83.53,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "CEDAR-7740-WOLF</answer>"
+        },
+        {
+          "id": "niah_8k_d15",
+          "target_k": "8K",
+          "depth_frac": 0.15,
+          "prefix_len": 7507,
+          "bucket": 8192,
+          "wall_ms": 322.44,
+          "gen_tokens": 12,
+          "hit": true,
+          "output_preview": "COBALT-7492-FALCON</answer>"
+        },
+        {
+          "id": "niah_8k_d50",
+          "target_k": "8K",
+          "depth_frac": 0.5,
+          "prefix_len": 7510,
+          "bucket": 8192,
+          "wall_ms": 215.45,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "DUNE-5823-PUMA</answer>"
+        },
+        {
+          "id": "niah_8k_d85",
+          "target_k": "8K",
+          "depth_frac": 0.85,
+          "prefix_len": 7511,
+          "bucket": 8192,
+          "wall_ms": 212.64,
+          "gen_tokens": 9,
+          "hit": true,
+          "output_preview": "EMBER-9041-CRANE</answer>"
+        },
+        {
+          "id": "niah_12k_d15",
+          "target_k": "12K",
+          "depth_frac": 0.15,
+          "prefix_len": 11775,
+          "bucket": 16384,
+          "wall_ms": 296.2,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "FLINT-2618-ORCA</answer>"
+        },
+        {
+          "id": "niah_12k_d50",
+          "target_k": "12K",
+          "depth_frac": 0.5,
+          "prefix_len": 11741,
+          "bucket": 16384,
+          "wall_ms": 276.38,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "GARNET-6357-STAG</answer>"
+        },
+        {
+          "id": "niah_12k_d85",
+          "target_k": "12K",
+          "depth_frac": 0.85,
+          "prefix_len": 11737,
+          "bucket": 16384,
+          "wall_ms": 284.27,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "HELIX-8412-VIPER</answer>"
+        },
+        {
+          "id": "niah_15k_d15",
+          "target_k": "15K",
+          "depth_frac": 0.15,
+          "prefix_len": 14944,
+          "bucket": 16384,
+          "wall_ms": 500.45,
+          "gen_tokens": 10,
+          "hit": false,
+          "output_preview": "IVORY-1935-EAG</answer>"
+        },
+        {
+          "id": "niah_15k_d50",
+          "target_k": "15K",
+          "depth_frac": 0.5,
+          "prefix_len": 14940,
+          "bucket": 16384,
+          "wall_ms": 322.72,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "JASPER-4508-BISON</answer>"
+        },
+        {
+          "id": "niah_15k_d85",
+          "target_k": "15K",
+          "depth_frac": 0.85,
+          "prefix_len": 14932,
+          "bucket": 16384,
+          "wall_ms": 321.48,
+          "gen_tokens": 13,
+          "hit": true,
+          "output_preview": "KRYPTON-7264-OTTER</answer>"
+        }
+      ],
+      "multi_rows": [
+        {
+          "id": "multi_4k_4blk",
+          "prefix_len": 3447,
+          "bucket": 4096,
+          "max_tokens": 128,
+          "gen_tokens": 128,
+          "wall_ms": 313.61,
+          "tok_per_s": 408.15,
+          "facts_hit": 2,
+          "facts_total": 2,
+          "output_preview": "Valve Unit Alpha: ALPHA-2048  \nValve Unit Beta: BETA-4096  \n\nConfirmation: The official verification code for Valve Unit Alpha is ALPHA-2048 and the official ve"
+        },
+        {
+          "id": "multi_8k_4blk",
+          "prefix_len": 7438,
+          "bucket": 8192,
+          "max_tokens": 128,
+          "gen_tokens": 128,
+          "wall_ms": 535.97,
+          "tok_per_s": 238.82,
+          "facts_hit": 2,
+          "facts_total": 2,
+          "output_preview": "Core Bus Gamma Verification Code: GAMMA-6144  \nCore Bus Delta Verification Code: DELTA-8192  \nConfirmation: The official verification codes for Core Bus Gamma a"
+        },
+        {
+          "id": "multi_14k_4blk",
+          "prefix_len": 14084,
+          "bucket": 16384,
+          "max_tokens": 128,
+          "gen_tokens": 128,
+          "wall_ms": 753.56,
+          "tok_per_s": 169.86,
+          "facts_hit": 2,
+          "facts_total": 2,
+          "output_preview": "Array Node Sigma: SIGMA-1228  \nArray Node Omega: OMEGA-9472  \n\nConfirmation: The verification codes for Array Node Sigma and Array Node Omega are SIGMA-1228 and"
+        }
+      ]
+    },
+    "sparse_k32_w8a8_adapt095": {
+      "arm": "sparse_k32_w8a8_adapt095",
+      "niah_hits": 11,
+      "niah_total": 12,
+      "niah_acc_pct": 91.67,
+      "niah_total_wall_s": 2.9602,
+      "multi_facts_hit": 6,
+      "multi_facts_total": 6,
+      "multi_acc_pct": 100.0,
+      "multi_total_wall_s": 1.7789,
+      "multi_agg_tok_per_s": 215.87,
+      "niah_rows": [
+        {
+          "id": "niah_4k_d15",
+          "target_k": "4K",
+          "depth_frac": 0.15,
+          "prefix_len": 3521,
+          "bucket": 4096,
+          "wall_ms": 83.48,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "AMBER-4821-LYNX</answer>"
+        },
+        {
+          "id": "niah_4k_d50",
+          "target_k": "4K",
+          "depth_frac": 0.5,
+          "prefix_len": 3514,
+          "bucket": 4096,
+          "wall_ms": 83.06,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "BERYL-3109-HAWK</answer>"
+        },
+        {
+          "id": "niah_4k_d85",
+          "target_k": "4K",
+          "depth_frac": 0.85,
+          "prefix_len": 3507,
+          "bucket": 4096,
+          "wall_ms": 83.5,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "CEDAR-7740-WOLF</answer>"
+        },
+        {
+          "id": "niah_8k_d15",
+          "target_k": "8K",
+          "depth_frac": 0.15,
+          "prefix_len": 7507,
+          "bucket": 8192,
+          "wall_ms": 221.78,
+          "gen_tokens": 12,
+          "hit": true,
+          "output_preview": "COBALT-7492-FALCON</answer>"
+        },
+        {
+          "id": "niah_8k_d50",
+          "target_k": "8K",
+          "depth_frac": 0.5,
+          "prefix_len": 7510,
+          "bucket": 8192,
+          "wall_ms": 219.47,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "DUNE-5823-PUMA</answer>"
+        },
+        {
+          "id": "niah_8k_d85",
+          "target_k": "8K",
+          "depth_frac": 0.85,
+          "prefix_len": 7511,
+          "bucket": 8192,
+          "wall_ms": 288.16,
+          "gen_tokens": 9,
+          "hit": true,
+          "output_preview": "EMBER-9041-CRANE</answer>"
+        },
+        {
+          "id": "niah_12k_d15",
+          "target_k": "12K",
+          "depth_frac": 0.15,
+          "prefix_len": 11775,
+          "bucket": 16384,
+          "wall_ms": 301.97,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "FLINT-2618-ORCA</answer>"
+        },
+        {
+          "id": "niah_12k_d50",
+          "target_k": "12K",
+          "depth_frac": 0.5,
+          "prefix_len": 11741,
+          "bucket": 16384,
+          "wall_ms": 355.93,
+          "gen_tokens": 22,
+          "hit": true,
+          "output_preview": "The official verification code for Photonics Vault Nine is GARNET-6357-STAG.</answer>"
+        },
+        {
+          "id": "niah_12k_d85",
+          "target_k": "12K",
+          "depth_frac": 0.85,
+          "prefix_len": 11737,
+          "bucket": 16384,
+          "wall_ms": 294.53,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "HELIX-8412-VIPER</answer>"
+        },
+        {
+          "id": "niah_15k_d15",
+          "target_k": "15K",
+          "depth_frac": 0.15,
+          "prefix_len": 14944,
+          "bucket": 16384,
+          "wall_ms": 358.65,
+          "gen_tokens": 10,
+          "hit": false,
+          "output_preview": "IVORY-1935-EAG</answer>"
+        },
+        {
+          "id": "niah_15k_d50",
+          "target_k": "15K",
+          "depth_frac": 0.5,
+          "prefix_len": 14940,
+          "bucket": 16384,
+          "wall_ms": 334.36,
+          "gen_tokens": 11,
+          "hit": true,
+          "output_preview": "JASPER-4508-BISON</answer>"
+        },
+        {
+          "id": "niah_15k_d85",
+          "target_k": "15K",
+          "depth_frac": 0.85,
+          "prefix_len": 14932,
+          "bucket": 16384,
+          "wall_ms": 335.35,
+          "gen_tokens": 13,
+          "hit": true,
+          "output_preview": "KRYPTON-7264-OTTER</answer>"
+        }
+      ],
+      "multi_rows": [
+        {
+          "id": "multi_4k_4blk",
+          "prefix_len": 3447,
+          "bucket": 4096,
+          "max_tokens": 128,
+          "gen_tokens": 128,
+          "wall_ms": 313.72,
+          "tok_per_s": 408.01,
+          "facts_hit": 2,
+          "facts_total": 2,
+          "output_preview": "Valve Unit Alpha: ALPHA-2048  \nValve Unit Beta: BETA-4096  \n\nConfirmation: The official verification code for Valve Unit Alpha is ALPHA-2048 and the official ve"
+        },
+        {
+          "id": "multi_8k_4blk",
+          "prefix_len": 7438,
+          "bucket": 8192,
+          "max_tokens": 128,
+          "gen_tokens": 128,
+          "wall_ms": 506.61,
+          "tok_per_s": 252.66,
+          "facts_hit": 2,
+          "facts_total": 2,
+          "output_preview": "Core Bus Gamma: GAMMA-6144  \nCore Bus Delta: DELTA-8192  \n\nConfirmation: The official verification codes for Core Bus Gamma and Core Bus Delta are GAMMA-6144 an"
+        },
+        {
+          "id": "multi_14k_4blk",
+          "prefix_len": 14084,
+          "bucket": 16384,
+          "max_tokens": 128,
+          "gen_tokens": 128,
+          "wall_ms": 958.52,
+          "tok_per_s": 133.54,
+          "facts_hit": 2,
+          "facts_total": 2,
+          "output_preview": "Array Node Sigma: SIGMA-1228  \nArray Node Omega: OMEGA-9472  \n\nConfirmation: The official verification code for Array Node Sigma is SIGMA-1228, and for Array No"
+        }
+      ]
+    }
+  }
+}
