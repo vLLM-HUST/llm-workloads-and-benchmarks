@@ -459,9 +459,14 @@ def test_public_withdrawal_covers_profiles_and_catalog_without_hiding_baselines(
         "const sources = [\n'https://example.org/profile/core_contributors.json',\n"
         "'./data/core_contributors.json',\n];\n"
     )
+    (source / "CHANGELOG.md").write_text("A、郁硕、B")
     records = {
-        "members": [{"login": "machuanhu", "avatar_url": "old"}, {"login": "keep"}],
-        "count": 2,
+        "members": [
+            {"login": "machuanhu", "avatar_url": "old"},
+            {"login": "Miracle0x0", "avatar_url": "hidden"},
+            {"login": "keep"},
+        ],
+        "count": 3,
     }
     (data / "members.json").write_text(json.dumps(records))
     (data / "directory.json").write_text(
@@ -490,6 +495,7 @@ def test_public_withdrawal_covers_profiles_and_catalog_without_hiding_baselines(
     )
     assert '"other": "keep"' in (out / "assets/plugins-page.js").read_text()
     directory = (out / "assets/contributors-page.js").read_text()
+    assert (out / "CHANGELOG.md").read_text() == "A、B"
     assert "example.org" not in directory
     assert "./data/core_contributors.json" in directory
     assert json.loads((out / "data/members.json").read_bytes()) == {

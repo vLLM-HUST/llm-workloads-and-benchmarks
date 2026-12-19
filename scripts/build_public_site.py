@@ -24,6 +24,7 @@ PUBLIC_ENGINE_HISTORY_SHA256 = "0a8aa523215b36760eed4daf3d3d36ecf7c3d8c3ce764c0d
 # Keep the source rosters and experiment records intact.
 WITHDRAWN_TEAM = re.compile(
     r"王雄|郁硕|马川湖|Xiong Wang|Shuo Yu|Chuanhu Ma|Yushuo-star|machuanhu|"
+    r"Miracle0x0|张隽翊|Junyi Zhang|"
     r"vllm-hust-unified-comm\b|unified[-_ ]?communication\b|(?<![-\w])UnifiedComm\b|layered[-_ ]prefill|qos[-_ ]scheduler|"
     r"统一通信|分层预填充|QoS 调度器",
     re.I,
@@ -960,6 +961,8 @@ def build(source, destination, policy_revision):
         if suffix == ".md" and PROJECT.search(raw.decode("utf-8", errors="replace")):
             text = raw.decode("utf-8")
             # Preserve neighboring projects in shared, line-wrapped audit prose.
+            if name == "CHANGELOG.md":
+                text = text.replace("、郁硕、", "、")
             if name == "docs/PLUGIN-MAINTENANCE-AUDIT-20260926.md":
                 text = (
                     text.replace(
