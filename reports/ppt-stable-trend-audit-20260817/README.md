@@ -84,12 +84,12 @@ lineage。网站横轴只能按 core 检查点排序，不能声称 是完整系
 
 | 能力 PR | 能力含义 | C1 | C2 | C3 | hardened current candidate | | ----------- |
 ------------------------------------------ | :-: | :-: | :-: | :------------------------: | | Core
-#42 | GroupCoordinator 集合通信接入 | ✓ | ✓ | ✓ | ✓ | | Core #124 | KV cache tiering residency/lifecycle |
-— | — | ✓ | ✓ | | Core #173 | prefix-aware routing integration | — | — | — | ✓ | | Core #220 | KV
-transfer instrumentation/layout capture | — | — | — | ✓ | | Core #236 | KV-recovery observer
-sidecars | — | — | — | ✓ | | Ascend #151 | AddRmsNormBias runtime-capability gate | ✓ | ✓ | — | ✓ |
-| Ascend #153 | mapped-host gather path | — | — | — | ✓ | | Ascend #216 | KV-recovery first-compute
-observation | — | — | — | ✓ |
+#42 | unified_comm + GroupCoordinator | ✓ | ✓ | ✓ | ✓ | | Core #124 | KV cache tiering
+residency/lifecycle | — | — | ✓ | ✓ | | Core #173 | prefix-aware routing integration | — | — | — | ✓
+| | Core #220 | KV transfer instrumentation/layout capture | — | — | — | ✓ | | Core #236 |
+KV-recovery observer sidecars | — | — | — | ✓ | | Ascend #151 | AddRmsNormBias runtime-capability
+gate | ✓ | ✓ | — | ✓ | | Ascend #153 | mapped-host gather path | — | — | — | ✓ | | Ascend #216 |
+KV-recovery first-compute observation | — | — | — | ✓ |
 
 这里的 `hardened current candidate` 是审计时的 main pair：core `43341b177dbaa8c7f04662f71e885ee7dfe22704` +
 plugin `0a46364814eedd3314f04eff3490c3ab422438bd`。GitHub ancestry 审计确认该 pair 覆盖表中所有 PR， 但 snapshot

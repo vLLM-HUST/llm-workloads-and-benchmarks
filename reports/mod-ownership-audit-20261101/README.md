@@ -1,7 +1,7 @@
 # MOD ownership audit — 2026-11-01
 
-The original audit covered 44 catalog components across 43 canonical repositories. This public
-summary lists 41 components. Repository declarations, assigned project tasks, confirmed organization
+Reviewed all 44 catalog components with named maintainers across 43 canonical repositories,
+including hidden entries. Repository declarations, assigned project tasks, confirmed organization
 identities and current user corrections were compared. Commit counts were used only as supporting
 evidence, never as an ownership rule.
 
@@ -16,8 +16,10 @@ Corrections:
 - Use confirmed names for 彭浩然 (Tkhkrnx), 毛言粲 (yancanmao), and 张书豪 (ShuhaoZhangTony) across the
   remaining affected cards. These are display-name corrections, not ownership transfers.
 
-The audit used confirmed public names and advisor relationships from the organization directory.
-Existing metrics, measurements, visibility and historical authorship remain unchanged.
+Organization identity reference:
+[people.json](https://github.com/vLLM-HUST/.github/blob/main/profile/people.json). Only confirmed
+public names and advisor relationships were used. Existing metrics, measurements, visibility and
+historical authorship remain unchanged.
 
 | Component | Current maintainers | Repository evidence | Decision | |---|---|---|---| |
 state-scheduler | ShuhaoZhangTony | private source README.md; private source task #23 | Retained; no
@@ -103,6 +105,12 @@ conflicting current owner found | | simllm-migration | GuMorming |
 [MOD_METADATA.json](https://github.com/vLLM-HUST/vllm-ascend-simllm-hust/blob/b649015ec385cab3a345daf26169155a21ad0548/MOD_METADATA.json);
 [README.md](https://github.com/vLLM-HUST/vllm-ascend-simllm-hust/blob/b649015ec385cab3a345daf26169155a21ad0548/README.md);
 [task #7](https://github.com/vLLM-HUST/vllm-ascend-simllm-hust/issues/7) | Retained; no conflicting
+current owner found | | unified-communication-migration | machuanhu |
+[MAINTAINERS.md](https://github.com/vLLM-HUST/vllm-hust-unified-comm/blob/b4d6475498e94792e570e34277f5a4edf8b1c244/MAINTAINERS.md);
+[.github/CODEOWNERS](https://github.com/vLLM-HUST/vllm-hust-unified-comm/blob/b4d6475498e94792e570e34277f5a4edf8b1c244/.github/CODEOWNERS);
+[MOD_METADATA.json](https://github.com/vLLM-HUST/vllm-hust-unified-comm/blob/b4d6475498e94792e570e34277f5a4edf8b1c244/MOD_METADATA.json);
+[README.md](https://github.com/vLLM-HUST/vllm-hust-unified-comm/blob/b4d6475498e94792e570e34277f5a4edf8b1c244/README.md);
+[task #2](https://github.com/vLLM-HUST/vllm-hust-unified-comm/issues/2) | Retained; no conflicting
 current owner found | | split-batch-full-graph-migration | Raing5Days, ilnnfover |
 [.github/MAINTAINERS.md](https://github.com/vLLM-HUST/vllm-ascend-split-batch-hust/blob/d9af5a1f4643f747b1313f9cffc17429db15a8fe/.github/MAINTAINERS.md);
 [.github/CODEOWNERS](https://github.com/vLLM-HUST/vllm-ascend-split-batch-hust/blob/d9af5a1f4643f747b1313f9cffc17429db15a8fe/.github/CODEOWNERS);
@@ -116,6 +124,12 @@ Remygred |
 [MOD_METADATA.json](https://github.com/vLLM-HUST/vllm-hust-kv-transfer-observability/blob/c4f41c3864ee3bf3415466ba7a8e3436ff1e0924/MOD_METADATA.json);
 [README.md](https://github.com/vLLM-HUST/vllm-hust-kv-transfer-observability/blob/c4f41c3864ee3bf3415466ba7a8e3436ff1e0924/README.md);
 [task #2](https://github.com/vLLM-HUST/vllm-hust-kv-transfer-observability/issues/2) | Retained; no
+conflicting current owner found | | layered-prefill-migration | Yushuo-star |
+[MAINTAINERS.md](https://github.com/vLLM-HUST/vllm-ascend-layered-prefill-hust/blob/80aa107dbe4d6c5e659a380618b9c17599abf87f/MAINTAINERS.md);
+[.github/CODEOWNERS](https://github.com/vLLM-HUST/vllm-ascend-layered-prefill-hust/blob/80aa107dbe4d6c5e659a380618b9c17599abf87f/.github/CODEOWNERS);
+[MOD_METADATA.json](https://github.com/vLLM-HUST/vllm-ascend-layered-prefill-hust/blob/80aa107dbe4d6c5e659a380618b9c17599abf87f/MOD_METADATA.json);
+[README.md](https://github.com/vLLM-HUST/vllm-ascend-layered-prefill-hust/blob/80aa107dbe4d6c5e659a380618b9c17599abf87f/README.md);
+[task #2](https://github.com/vLLM-HUST/vllm-ascend-layered-prefill-hust/issues/2) | Retained; no
 conflicting current owner found | | activation-sparsity-migration | llxler |
 [MAINTAINERS.md](https://github.com/vLLM-HUST/vllm-hust-activation-sparsity/blob/77f151d1f6851933230fad0da1289fc666be1f0f/MAINTAINERS.md);
 [.github/CODEOWNERS](https://github.com/vLLM-HUST/vllm-hust-activation-sparsity/blob/77f151d1f6851933230fad0da1289fc666be1f0f/.github/CODEOWNERS);
@@ -128,7 +142,13 @@ conflicting current owner found | | pipeline-microbatch-migration | xsun2001 |
 [MOD_METADATA.json](https://github.com/vLLM-HUST/vllm-hust-pipeline-microbatch/blob/4fe263f159faf7687316a6a334ac064791754764/MOD_METADATA.json);
 [README.md](https://github.com/vLLM-HUST/vllm-hust-pipeline-microbatch/blob/4fe263f159faf7687316a6a334ac064791754764/README.md);
 [task #7](https://github.com/vLLM-HUST/vllm-hust-pipeline-microbatch/issues/7) | Retained; no
-conflicting current owner found | | request-lifecycle-profiler | Remygred |
+conflicting current owner found | | qos-scheduler-migration | Yushuo-star |
+[MAINTAINERS.md](https://github.com/vLLM-HUST/vllm-hust-qos-scheduler/blob/bedd62c5aae0dc6b93277da5aac2d743868a5d93/MAINTAINERS.md);
+[.github/CODEOWNERS](https://github.com/vLLM-HUST/vllm-hust-qos-scheduler/blob/bedd62c5aae0dc6b93277da5aac2d743868a5d93/.github/CODEOWNERS);
+[MOD_METADATA.json](https://github.com/vLLM-HUST/vllm-hust-qos-scheduler/blob/bedd62c5aae0dc6b93277da5aac2d743868a5d93/MOD_METADATA.json);
+[README.md](https://github.com/vLLM-HUST/vllm-hust-qos-scheduler/blob/bedd62c5aae0dc6b93277da5aac2d743868a5d93/README.md);
+[task #2](https://github.com/vLLM-HUST/vllm-hust-qos-scheduler/issues/2) | Retained; no conflicting
+current owner found | | request-lifecycle-profiler | Remygred |
 [MOD_METADATA.json](https://github.com/vLLM-HUST/vllm-hust-request-lifecycle-profiler/blob/9d43beb935210c7835c4124ab6845e005feb5518/MOD_METADATA.json);
 [README.md](https://github.com/vLLM-HUST/vllm-hust-request-lifecycle-profiler/blob/9d43beb935210c7835c4124ab6845e005feb5518/README.md)
 | Retained; no conflicting current owner found | | tricard-clm-lifecycle | xiehanlong834-gif |
