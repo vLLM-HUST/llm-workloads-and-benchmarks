@@ -3,6 +3,10 @@
 先读 [agent.md](agent.md)，再用本页定位数据。索引只是导航，不证明实验通过、数据可比或 原件已恢复。不要因为文件位于 benchmark
 就把失败、诊断、估算、历史数据当作正式成绩。
 
+## KV 到达控制诊断（2026-11-24）
+
+[Token-30 配对清单和恢复步骤](reports/kv-arrival-token30-20261124/README.md)保留两次输出不一致的请求及匹配对照，仅用于复放诊断。
+
 ## SuperLoad 0.8.0 双卡解码漂移（2026-12-20）
 
 [Qwen3.5 解码与 GDN 对照](reports/superload-q35-decode-20261220/README.md)记录首处分叉、同批请求干预、算子复放与逐层摘要。
