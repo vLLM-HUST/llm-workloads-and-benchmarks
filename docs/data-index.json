@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17035,
+  "file_count": 17040,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -1941,6 +1941,26 @@
       "entrypoint_count": 1,
       "entrypoints": [
         "reports/evaluation-entry-20261115/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/exact-chunk-20261220",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 5,
+      "formats": {
+        ".json": 1,
+        ".md": 1,
+        ".py": 1,
+        ".svg": 1,
+        "[no extension]": 1
+      },
+      "entrypoint_count": 3,
+      "entrypoints": [
+        "reports/exact-chunk-20261220/README.md",
+        "reports/exact-chunk-20261220/SHA256SUMS",
+        "reports/exact-chunk-20261220/summary.json"
       ],
       "entrypoints_truncated": false
     },

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 424" width="960" height="424" role="img">
+<title>Exact Chunk | Historical development comparisons</title>
+<rect width="960" height="424" rx="16" fill="#f3f7fa"/>
+<g font-family="Arial, sans-serif" fill="#13293f">
+<text x="30" y="40" font-size="24" font-weight="bold">Exact Chunk  /  Qwen3.5-35B-A3B</text>
+<text x="930" y="39" font-size="16" text-anchor="end">2 x Ascend 910B2  |  TP2  |  MTP4  |  C8</text>
+<path d="M30 59 H930 M30 239 H930" stroke="#cad8e1"/>
+<text x="30" y="88" font-size="18" font-weight="bold">Wall time saved  /  fixed output</text>
+<text x="30" y="268" font-size="18" font-weight="bold">Mean TTFT reduction  /  natural replay, variable output</text>
+<text x="30" y="127" fill="#006f64" font-size="16" font-weight="bold">R19</text>
+<text x="86" y="127" font-size="18">Terminal  /  same capture, dispatch off</text>
+<rect x="451" y="111" width="360.74" height="20" rx="4" fill="#006f64"/>
+<text x="825.74" y="128" font-size="20" font-weight="bold" fill="#006f64">21.22%</text>
+<text x="30" y="168" fill="#006f64" font-size="16" font-weight="bold">R19</text>
+<text x="86" y="168" font-size="18">Terminal  /  decode-only service</text>
+<rect x="451" y="152" width="197.35" height="20" rx="4" fill="#006f64"/>
+<text x="662.35" y="169" font-size="20" font-weight="bold" fill="#006f64">11.61%</text>
+<text x="30" y="209" fill="#006f64" font-size="16" font-weight="bold">R20</text>
+<text x="86" y="209" font-size="18">Long batch  /  GDN vs GDN + EC</text>
+<rect x="451" y="193" width="226.49" height="20" rx="4" fill="#006f64"/>
+<text x="691.49" y="210" font-size="20" font-weight="bold" fill="#006f64">13.32%</text>
+<text x="30" y="307" fill="#245daf" font-size="16" font-weight="bold">R20</text>
+<text x="86" y="307" font-size="18">SWE-bench Pro  /  native vs EC</text>
+<rect x="451" y="291" width="163.33" height="20" rx="4" fill="#245daf"/>
+<text x="628.33" y="308" font-size="20" font-weight="bold" fill="#245daf">9.61%</text>
+<text x="30" y="348" fill="#245daf" font-size="16" font-weight="bold">R20</text>
+<text x="86" y="348" font-size="18">Terminal-Bench  /  native vs EC</text>
+<rect x="451" y="332" width="146.99" height="20" rx="4" fill="#245daf"/>
+<text x="611.99" y="349" font-size="20" font-weight="bold" fill="#245daf">8.65%</text>
+<text x="30" y="396" font-size="16" fill="#425b72">R19 prototype  /  R20 wheel 0.2.0    ·    Excludes startup    ·    Development results only</text>
+</g>
+</svg>

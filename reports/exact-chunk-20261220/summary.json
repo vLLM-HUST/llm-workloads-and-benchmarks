@@ -1,0 +1,165 @@
+{
+  "schema": "exact-chunk-development-v1",
+  "date": "2026-12-20",
+  "qualification": "unqualified",
+  "target": "Qwen3.5-35B-A3B BF16",
+  "runtime": {
+    "vllm": "5df63a7203cdb9328d824a27b682e77c7b9928be",
+    "vllm-ascend": "24487f4f48ee99cf45d86d1c504e645549b8c1ef"
+  },
+  "ec_020_wheel_sha256": "00abe77c9fe12adfecabdf48aa33106111afe96cd614fde82de9197fdbc2d6f7",
+  "r19_terminal_s": [
+    {
+      "decode_only": 6.62889158539474,
+      "captured_off": 7.632824830710888,
+      "ec": 5.993338622152805
+    },
+    {
+      "decode_only": 6.325967740267515,
+      "captured_off": 6.594677850604057,
+      "ec": 5.376617284491658
+    },
+    {
+      "decode_only": 6.622278107330203,
+      "captured_off": 7.876807613298297,
+      "ec": 6.026457717642188
+    },
+    {
+      "decode_only": 7.097963178530335,
+      "captured_off": 8.167972810566425,
+      "ec": 6.501076839864254
+    },
+    {
+      "decode_only": 6.619264950975776,
+      "captured_off": 7.674135671928525,
+      "ec": 5.974738784134388
+    },
+    {
+      "decode_only": 8.53285176306963,
+      "captured_off": 8.983753327280283,
+      "ec": 7.09925757534802
+    }
+  ],
+  "r19_stack_s": [
+    {
+      "off": 7.75698796287179,
+      "on": 6.408909514546394
+    },
+    {
+      "off": 7.73403700068593,
+      "on": 6.370852680876851
+    },
+    {
+      "off": 7.663583226501942,
+      "on": 6.378361424431205
+    },
+    {
+      "off": 7.68627211637795,
+      "on": 6.385822484269738
+    }
+  ],
+  "r20_gdn_s": [
+    {
+      "gdn": 7.73713855445385,
+      "gdn_ec": 6.615843992680311
+    },
+    {
+      "gdn": 7.671608325093985,
+      "gdn_ec": 6.739976057782769
+    }
+  ],
+  "r20_replay": {
+    "native": [
+      {
+        "kind": "swe",
+        "index": 0,
+        "planned": 64,
+        "successful": 64,
+        "output_tokens": 8172,
+        "truncated": 2,
+        "wall_s": 56.897271698340774,
+        "ttft_s": 1.7138488614291418,
+        "tpot_ms": 49.342105286435306
+      },
+      {
+        "kind": "terminal",
+        "index": 0,
+        "planned": 48,
+        "successful": 48,
+        "output_tokens": 13994,
+        "truncated": 3,
+        "wall_s": 58.08400159701705,
+        "ttft_s": 1.7534898870314162,
+        "tpot_ms": 33.238942431687384
+      },
+      {
+        "kind": "swe",
+        "index": 1,
+        "planned": 64,
+        "successful": 64,
+        "output_tokens": 6298,
+        "truncated": 1,
+        "wall_s": 52.998858926817775,
+        "ttft_s": 1.8371828850067686,
+        "tpot_ms": 50.722679128466716
+      },
+      {
+        "kind": "terminal",
+        "index": 1,
+        "planned": 48,
+        "successful": 48,
+        "output_tokens": 16812,
+        "truncated": 4,
+        "wall_s": 61.107974871993065,
+        "ttft_s": 1.8080383824029316,
+        "tpot_ms": 29.665598945747202
+      }
+    ],
+    "ec": [
+      {
+        "kind": "swe",
+        "index": 0,
+        "planned": 64,
+        "successful": 64,
+        "output_tokens": 8187,
+        "truncated": 2,
+        "wall_s": 53.22740997374058,
+        "ttft_s": 1.6141078452346846,
+        "tpot_ms": 44.69364808328383
+      },
+      {
+        "kind": "terminal",
+        "index": 0,
+        "planned": 48,
+        "successful": 48,
+        "output_tokens": 13377,
+        "truncated": 2,
+        "wall_s": 53.02438326366246,
+        "ttft_s": 1.5833695366357763,
+        "tpot_ms": 30.209215498827508
+      },
+      {
+        "kind": "swe",
+        "index": 1,
+        "planned": 64,
+        "successful": 64,
+        "output_tokens": 8191,
+        "truncated": 2,
+        "wall_s": 52.12348410859704,
+        "ttft_s": 1.59575161660905,
+        "tpot_ms": 43.318606959808
+      },
+      {
+        "kind": "terminal",
+        "index": 1,
+        "planned": 48,
+        "successful": 48,
+        "output_tokens": 14246,
+        "truncated": 3,
+        "wall_s": 57.02921988256276,
+        "ttft_s": 1.6702142597253744,
+        "tpot_ms": 30.632227676372725
+      }
+    ]
+  }
+}
