@@ -741,6 +741,25 @@
       ],
       "lifecycle": "implemented_restricted",
       "evidence": "functionally_validated"
+    },
+    "specbudget": {
+      "kind": "runtime_mod",
+      "capability": "decoding",
+      "phases": [
+        "decode"
+      ],
+      "lifecycle": "qualification_pending",
+      "evidence": "measured_not_beneficial"
+    },
+    "colonels-moe": {
+      "kind": "runtime_mod",
+      "capability": "operators_attention",
+      "phases": [
+        "prefill",
+        "decode"
+      ],
+      "lifecycle": "qualification_pending",
+      "evidence": "host_integration_missing"
     }
   }
 }

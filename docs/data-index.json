@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 16893,
+  "file_count": 16968,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -4713,6 +4713,20 @@
       "entrypoints_truncated": false
     },
     {
+      "path": "reports/specbudget-website-814",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 1,
+      "formats": {
+        ".md": 1
+      },
+      "entrypoint_count": 1,
+      "entrypoints": [
+        "reports/specbudget-website-814/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
       "path": "reports/sr-exploration-20261120",
       "category": "reports-and-evidence",
       "write_policy": "preserve-raw-version-analysis",
@@ -4774,6 +4788,34 @@
       "entrypoints_truncated": false
     },
     {
+      "path": "reports/superload-q35-cost-20261218",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 1,
+      "formats": {
+        ".md": 1
+      },
+      "entrypoint_count": 1,
+      "entrypoints": [
+        "reports/superload-q35-cost-20261218/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/superload-q35-decode-20261220",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 1,
+      "formats": {
+        ".md": 1
+      },
+      "entrypoint_count": 1,
+      "entrypoints": [
+        "reports/superload-q35-decode-20261220/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
       "path": "reports/superload-q35-dynamic-20261213",
       "category": "reports-and-evidence",
       "write_policy": "preserve-raw-version-analysis",
@@ -4788,6 +4830,20 @@
       "entrypoints_truncated": false
     },
     {
+      "path": "reports/superload-q35-mixed-20261219",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 1,
+      "formats": {
+        ".md": 1
+      },
+      "entrypoint_count": 1,
+      "entrypoints": [
+        "reports/superload-q35-mixed-20261219/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
       "path": "reports/superload-q35-read-cache-20261213",
       "category": "reports-and-evidence",
       "write_policy": "preserve-raw-version-analysis",
@@ -4798,6 +4854,20 @@
       "entrypoint_count": 1,
       "entrypoints": [
         "reports/superload-q35-read-cache-20261213/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/superload-q35-writeback-20261218",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 1,
+      "formats": {
+        ".md": 1
+      },
+      "entrypoint_count": 1,
+      "entrypoints": [
+        "reports/superload-q35-writeback-20261218/README.md"
       ],
       "entrypoints_truncated": false
     },
@@ -6079,11 +6149,11 @@
       "path": "scripts",
       "category": "helpers",
       "write_policy": "edit-code-with-tests",
-      "file_count": 556,
+      "file_count": 626,
       "formats": {
         ".env": 1,
         ".md": 1,
-        ".py": 527,
+        ".py": 597,
         ".sh": 27
       },
       "entrypoint_count": 0,

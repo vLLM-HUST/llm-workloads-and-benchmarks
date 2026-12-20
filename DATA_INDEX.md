@@ -3,6 +3,22 @@
 先读 [agent.md](agent.md)，再用本页定位数据。索引只是导航，不证明实验通过、数据可比或 原件已恢复。不要因为文件位于 benchmark
 就把失败、诊断、估算、历史数据当作正式成绩。
 
+## SuperLoad 0.8.0 双卡解码漂移（2026-12-20）
+
+[Qwen3.5 解码与 GDN 对照](reports/superload-q35-decode-20261220/README.md)记录首处分叉、同批请求干预、算子复放与逐层摘要。
+
+## SuperLoad 0.8.0 双卡混合预填充（2026-12-19）
+
+[Qwen3.5 混合回载与重算](reports/superload-q35-mixed-20261219/README.md)记录实际混排步、吞吐、逐请求输出与 GDN 末态误差。
+
+## SuperLoad 0.7.0 双卡选择性写回（2026-12-18）
+
+[Qwen3.5 写入与重放](reports/superload-q35-writeback-20261218/README.md)记录空库首轮、两轮重放、实际读写量和输出差异。
+
+## SuperLoad 0.6.0 双卡回载成本（2026-12-18）
+
+[Qwen3.5 只读决策](reports/superload-q35-cost-20261218/README.md)记录四条路径的交叉计时、读量和输出差异。
+
 ## SuperLoad 0.5.1 双卡 Qwen3.5 动态前缀（2026-12-13）
 
 [短前缀、动态写入与二次出现才写入](reports/superload-q35-dynamic-20261213/README.md)分开列出百炼匿名块回放、只读交叉复测、ShareGPT

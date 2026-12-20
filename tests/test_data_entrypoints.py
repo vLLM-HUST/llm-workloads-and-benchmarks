@@ -196,6 +196,31 @@ def test_upstream_forks_share_the_foundation_repository_domain():
     }
 
 
+def test_public_organization_runtime_bundles_have_workload_navigation():
+    """Catch missing workshop mappings before the website advances its data lock."""
+    publication = index.ROOT / "website-publication/data"
+    catalog = json.loads((publication / "ecosystem.json").read_text(encoding="utf-8"))
+    navigation = json.loads(
+        (publication / "plugin-workload-navigation.json").read_text(encoding="utf-8")
+    )
+    bundles = {
+        item["id"]
+        for item in catalog["components"]
+        if item["artifact_type"] == "runtime_component"
+        and item["delivery_model"] == "plugin_bundle"
+        and item["repository_relationship"] == "organization_native"
+        and item.get("public_surface", True) is not False
+        and (item.get("canonical_repository") or "").startswith(
+            "https://github.com/vLLM-HUST/"
+        )
+    }
+    mappings = navigation["plugins"]
+    assert bundles <= mappings.keys()
+    for component in bundles:
+        traits = mappings[component]
+        assert traits and set(traits) <= navigation["traits"].keys(), component
+
+
 def test_state_scheduler_is_delisted_from_public_catalogs():
     publication = index.ROOT / "website-publication/data"
     ecosystem = json.loads((publication / "ecosystem.json").read_text())
