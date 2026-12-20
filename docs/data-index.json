@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17017,
+  "file_count": 17035,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -1941,6 +1941,38 @@
       "entrypoint_count": 1,
       "entrypoints": [
         "reports/evaluation-entry-20261115/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/fia-gdn35-20261216",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 18,
+      "formats": {
+        ".md": 1,
+        ".part-000": 1,
+        ".part-001": 1,
+        ".part-002": 1,
+        ".part-003": 1,
+        ".part-004": 1,
+        ".part-005": 1,
+        ".part-006": 1,
+        ".part-007": 1,
+        ".part-008": 1,
+        ".part-009": 1,
+        ".part-010": 1,
+        ".part-011": 1,
+        ".part-012": 1,
+        ".part-013": 1,
+        ".part-014": 1,
+        ".sha256": 1,
+        "[no extension]": 1
+      },
+      "entrypoint_count": 2,
+      "entrypoints": [
+        "reports/fia-gdn35-20261216/README.md",
+        "reports/fia-gdn35-20261216/SHA256SUMS"
       ],
       "entrypoints_truncated": false
     },
