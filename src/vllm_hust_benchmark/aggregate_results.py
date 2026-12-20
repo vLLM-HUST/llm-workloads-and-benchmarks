@@ -543,6 +543,30 @@ def compute_canonical_aggregate(
             f"Must be one of: {sorted(VALID_OUTLIER_HANDLING)}"
         )
 
+    # A repeat_group label alone does not bind the measurement to one engine and workload.
+    if any(
+        (entry.get("metrics") or {}).get("throughput_tps") is not None
+        for entry in entries
+    ):
+        for field, key in (
+            ("workload", "name"),
+            ("model", "canonical_id"),
+            ("model", "precision"),
+            ("hardware", "chip_model"),
+            ("hardware", "chip_count"),
+            ("cluster", "node_count"),
+            ("same_spec", "resolved_spec_hash"),
+            ("same_spec", "spec_id"),
+            ("same_spec", "scenario"),
+            ("same_spec", "node_count"),
+        ):
+            identifiers = {(entry.get(field) or {}).get(key) for entry in entries}
+            if len(identifiers) > 1:
+                raise ValueError(f"Inconsistent throughput repeat group: {field}.{key}")
+        for field in ("engine", "engine_version"):
+            if len({entry.get(field) for entry in entries}) > 1:
+                raise ValueError(f"Inconsistent throughput repeat group: {field}")
+
     # Collect metric values
     metric_values = _collect_metric_values(entries)
     if not metric_values:
@@ -635,6 +659,9 @@ def apply_aggregate_to_entry(
     entry = dict(entry)
     metrics = dict(entry.get("metrics", {}) or {})
     agg_metrics = aggregate.get("metrics", {})
+    # A single representative's rate cannot fill a missing group statistic.
+    if "throughput_tps" in metrics and "throughput_tps" not in agg_metrics:
+        metrics["throughput_tps"] = None
 
     for metric_name, agg_value in agg_metrics.items():
         if isinstance(agg_value, dict) and "value" in agg_value:

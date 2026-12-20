@@ -120,8 +120,13 @@ def check_outputs(directory, suite, cases, rows, native, registry=None):
         case = cases[row["case_id"]]
         identity = native["inputs"][row["case_id"]]
         if (
-            "sequences" in case and identity["sequences"] != case["sequences"]
-        ) or identity["source_samples"] != case["samples"]:
+            ("sequences" in case and identity["sequences"] != case["sequences"])
+            or (
+                "scientific_inputs" in case
+                and identity.get("scientific_inputs") != case["scientific_inputs"]
+            )
+            or identity["source_samples"] != case["samples"]
+        ):
             raise ValueError("Recorded input differs from the frozen dataset windows")
         actual = materialize(row["output"], actual_arrays)
         if work_counts(case, identity, actual, registry) != row["work"]:
@@ -432,6 +437,11 @@ def summarize(root, *, numeric=True):
         from .bio_pair import paired_results
 
         result["pairs"] = paired_results(root, manifest, suite, cases)
+    from .bio_scientific import summarize_scientific
+
+    scientific = summarize_scientific(root, manifest)
+    if scientific is not None:
+        result["scientific_outputs"] = scientific
     return result
 
 
@@ -455,6 +465,10 @@ def render_markdown(summary):
         from .bio_pair import paired_markdown
 
         lines.extend(paired_markdown(summary["pairs"]))
+    if "scientific_outputs" in summary:
+        from .bio_scientific import scientific_markdown
+
+        lines.extend(scientific_markdown(summary["scientific_outputs"]))
     iteration_cases = [
         case for case in summary["cases"] if "observed_iterations" in case["work"]
     ]

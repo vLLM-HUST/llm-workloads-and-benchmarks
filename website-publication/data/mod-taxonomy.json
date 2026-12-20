@@ -56,7 +56,7 @@
       "capability": "kv_management",
       "phases": ["state_lifecycle"],
       "lifecycle": "implemented_restricted",
-      "evidence": "historical_scoped_positive_current_unqualified"
+      "evidence": "measured_inconclusive"
     },
     "bidkv": {
       "kind": "runtime_mod",
@@ -722,6 +722,25 @@
       ],
       "lifecycle": "qualification_pending",
       "evidence": "measured"
+    },
+    "internlumina-u2": {
+      "kind": "runtime_mod",
+      "capability": "execution_optimization",
+      "phases": [
+        "offline_preparation",
+        "decode"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "functionally_validated"
+    },
+    "swarmevolve": {
+      "kind": "runtime_mod",
+      "capability": "execution_optimization",
+      "phases": [
+        "decode"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "functionally_validated"
     }
   }
 }

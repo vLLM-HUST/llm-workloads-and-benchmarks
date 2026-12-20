@@ -34,6 +34,11 @@
     "website-publication/data/betterscale-qwen-swe.json": "d151b6cd4e578a82dd9f9f3d71e637b58d884532006c11ee811d6764221490d0",
     "website-publication/data/betterscale-results.json": "a00d249ddf7762e425ebfecb61b628a1ad47c51bdbcb36a8ee566d0d3ad67b65",
     "website-publication/data/betterscale-school-runtime-20261016/report.json": "63acbf2f8efd2d4c3488d7a4738f2f9e0c811d8211a528a9f27e04b63f35a07d",
+    "website-publication/data/bonus/catalog.json": "f8cca825beadd68db7c004d6bec714f774df60a4137dfea59aaea71748421ab5",
+    "website-publication/data/bonus/internlumina-u2-blue.png": "bc432fff6a3ee3c1b259daa5b6acbf749667b140ad8949d8b853b58f587710b9",
+    "website-publication/data/bonus/internlumina-u2-red.png": "424b386d7204238205c0a8c1c08b298a02e36ff5a60fcc64d37ad909d47041f1",
+    "website-publication/data/bonus/swarmevolve-gains.png": "9bc1964f426cca3821fe83a5913d6533e3ed7ab08113f98202bf0c7492823b7b",
+    "website-publication/data/bonus/swarmevolve-rounds.png": "c28f7f6a630674e13a0f32a443e2554ada34b0258d330d6b154ce4755e3dd2c9",
     "website-publication/data/context-tenant-a01-20261115/analysis-v1.json": "0e3947af17badfa7edb244a2ca397c5367480678eeb416bb1c1f886d02c08c5f",
     "website-publication/data/context-tenant-a01-20261115/paired-overview.svg": "1f4ed731535486671904f3605ad69e06a955d2d94bf0ba12e9af57bd4b1eddf4",
     "website-publication/data/context-tenant-a01-20261115/protocol-v1.json": "3d5b3344e219080322872a0fd20357551fb519a9ebc648cf3659773a667b1d5c",
@@ -78,7 +83,7 @@
     "website-publication/data/dataset_validation_qwen35_tp2_matrix.json": "8ac9f3d688d8543a75f3de70e69d3009a21ea48d1f1ed784be15f2fc2f8c4aa4",
     "website-publication/data/dataset_validation_v1.b0.json": "806660ab87d26bd426bcaddacc30e9bc030028f57c0ea62b23c8560eb7298584",
     "website-publication/data/dataset_validation_v1.empty.json": "c2ee55aa22a212142b7b313d2b178acf8c4bf8ba713a1d98b87e34914fe10ef5",
-    "website-publication/data/ecosystem.json": "4eb87e0d3dbbe1af78b724cf215a7e5ce18a4acbc1b42686fd0d017442ba3852",
+    "website-publication/data/ecosystem.json": "b85b0c907d76e233ccf6a4fbf3ac94017c542681a76cc7e07256d23b90137848",
     "website-publication/data/engine-release-history-v1.json": "0a8aa523215b36760eed4daf3d3d36ecf7c3d8c3ce764c0d9c104780a139db16",
     "website-publication/data/examples/frontier-submission/README.md": "fd9b6dd05694594a5473e604932e646569c5937bc76678a8710d62e019590311",
     "website-publication/data/examples/frontier-submission/evidence.json": "54b69199c24872c6638263a3afefd60a5dc167c93e6648d6b00c98884670e086",
@@ -217,7 +222,7 @@
     "website-publication/data/mmlu-pro-20261012/report.json": "7b0a955d6554b891685bdfb332fa72ca05564a4acf35e47ba3732a29682aff54",
     "website-publication/data/mmlu-pro-20261012/runtime.json": "21f361a4b395522e77c1650619bd3d2f401c5f598c6dab34e2c57fa478f6b453",
     "website-publication/data/mod-result-bindings.json": "42ed70e28e073da261bd5bf113e86bf5fbcbd0a303f366d675247db8298ec4df",
-    "website-publication/data/mod-taxonomy.json": "a40d30c1b625e7e51e2d825d2bf4b7f2069b786fcdbbde9bd5d9195969db6703",
+    "website-publication/data/mod-taxonomy.json": "64d7e2e77e2118ed6c931cbbf1bf1583f9dcb86104736389d2b1321196ffcb13",
     "website-publication/data/mod-test-evidence.json": "75b7b0fa12155d3776e8c30097621a630cfb632d201192a7da474915dd8c976b",
     "website-publication/data/news.json": "a3f6d7879ef9ed47aadeb94bf511f043965333013031643ec5c08a6c9a3b0e2a",
     "website-publication/data/official-b0-023-c8-20261121-v1/observations.json": "269121dbff72665503f29ccb66616789e63fecf8da44a3cab7c377473c05e15f",
@@ -235,9 +240,9 @@
     "website-publication/data/optimization-exploration-20261115-v1/provenance.json": "2929a9a0ac2869e6ef61546261d22d8e86c653d1bca24a06ffb5dc773f0b53ac",
     "website-publication/data/optimization-exploration-20261115-v1/tradeoff.json": "660338aad600d2a25f80ca07ce41f0ed2c4aef9a0c8972a811c9f46e85133cfe",
     "website-publication/data/optimization-exploration-20261115-v1/tradeoff.svg": "4efff3e4428c77ffb6820ec1a228c6544287d7a35d207e8a4aea672a4ac0f7d3",
-    "website-publication/data/plugin-performance.json": "fca810fd58b4c34d6131ec7a72adeaae0d8c621f5bd3481a5fcb30cc82fa11cf",
-    "website-publication/data/plugin-workload-navigation.json": "7847c3e142a3b5b65680000601b528a5bf0e5de16dd3e64ec7df2a26b636a4d5",
-    "website-publication/data/plugin-workshop-metadata.json": "dfd41eb1054068e1ba32cadd3b815d5b686130fd3e3535fb32019cb278446189",
+    "website-publication/data/plugin-performance.json": "670e6d20efc4216171cc5c624b93ee018e2a1906e03ecbc7ef1db9084c53f37d",
+    "website-publication/data/plugin-workload-navigation.json": "4b97d225678202ea59f3dfe735e0339bfcafd3912bb1fb105b2235dc716d1e64",
+    "website-publication/data/plugin-workshop-metadata.json": "98e5da4c434667f1b8ab0881976ca83f4f89e5f0d208dbbe67493b3c7e3a7eeb",
     "website-publication/data/qwen35-9b-reference-41-dag.json": "53b0ac2cd821ed562e5ec42825416325a47c38cad5dd99c18bef2dc8d4c93fe0",
     "website-publication/data/qwen35-9b-reference-41.json": "e92e3de4f107614e0a19adc0610dd36986d4189c2339152f55cab9f7de65bc51",
     "website-publication/data/r10-35b-paired-full-20261125/acceptance.json": "10453cce812b734e1ce64b857d25bfa0a29df8906d614079999668f9003ec176",
@@ -553,6 +558,51 @@
         "website-publication/data/betterscale-school-runtime-20261016/report.json"
       ],
       "sha256": "63acbf2f8efd2d4c3488d7a4738f2f9e0c811d8211a528a9f27e04b63f35a07d",
+      "snapshot_publication_status": "not-in-snapshot"
+    },
+    {
+      "website_path": "data/bonus/catalog.json",
+      "benchmark_path": "website-publication/data/bonus/catalog.json",
+      "storage_paths": [
+        "website-publication/data/bonus/catalog.json"
+      ],
+      "sha256": "f8cca825beadd68db7c004d6bec714f774df60a4137dfea59aaea71748421ab5",
+      "snapshot_publication_status": "not-in-snapshot"
+    },
+    {
+      "website_path": "data/bonus/internlumina-u2-blue.png",
+      "benchmark_path": "website-publication/data/bonus/internlumina-u2-blue.png",
+      "storage_paths": [
+        "website-publication/data/bonus/internlumina-u2-blue.png"
+      ],
+      "sha256": "bc432fff6a3ee3c1b259daa5b6acbf749667b140ad8949d8b853b58f587710b9",
+      "snapshot_publication_status": "not-in-snapshot"
+    },
+    {
+      "website_path": "data/bonus/internlumina-u2-red.png",
+      "benchmark_path": "website-publication/data/bonus/internlumina-u2-red.png",
+      "storage_paths": [
+        "website-publication/data/bonus/internlumina-u2-red.png"
+      ],
+      "sha256": "424b386d7204238205c0a8c1c08b298a02e36ff5a60fcc64d37ad909d47041f1",
+      "snapshot_publication_status": "not-in-snapshot"
+    },
+    {
+      "website_path": "data/bonus/swarmevolve-gains.png",
+      "benchmark_path": "website-publication/data/bonus/swarmevolve-gains.png",
+      "storage_paths": [
+        "website-publication/data/bonus/swarmevolve-gains.png"
+      ],
+      "sha256": "9bc1964f426cca3821fe83a5913d6533e3ed7ab08113f98202bf0c7492823b7b",
+      "snapshot_publication_status": "not-in-snapshot"
+    },
+    {
+      "website_path": "data/bonus/swarmevolve-rounds.png",
+      "benchmark_path": "website-publication/data/bonus/swarmevolve-rounds.png",
+      "storage_paths": [
+        "website-publication/data/bonus/swarmevolve-rounds.png"
+      ],
+      "sha256": "c28f7f6a630674e13a0f32a443e2554ada34b0258d330d6b154ce4755e3dd2c9",
       "snapshot_publication_status": "not-in-snapshot"
     },
     {
@@ -957,7 +1007,7 @@
       "storage_paths": [
         "website-publication/data/ecosystem.json"
       ],
-      "sha256": "4eb87e0d3dbbe1af78b724cf215a7e5ce18a4acbc1b42686fd0d017442ba3852",
+      "sha256": "b85b0c907d76e233ccf6a4fbf3ac94017c542681a76cc7e07256d23b90137848",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -2176,7 +2226,7 @@
       "storage_paths": [
         "website-publication/data/mod-taxonomy.json"
       ],
-      "sha256": "a40d30c1b625e7e51e2d825d2bf4b7f2069b786fcdbbde9bd5d9195969db6703",
+      "sha256": "64d7e2e77e2118ed6c931cbbf1bf1583f9dcb86104736389d2b1321196ffcb13",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -2338,7 +2388,7 @@
       "storage_paths": [
         "website-publication/data/plugin-performance.json"
       ],
-      "sha256": "fca810fd58b4c34d6131ec7a72adeaae0d8c621f5bd3481a5fcb30cc82fa11cf",
+      "sha256": "670e6d20efc4216171cc5c624b93ee018e2a1906e03ecbc7ef1db9084c53f37d",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -2347,7 +2397,7 @@
       "storage_paths": [
         "website-publication/data/plugin-workload-navigation.json"
       ],
-      "sha256": "7847c3e142a3b5b65680000601b528a5bf0e5de16dd3e64ec7df2a26b636a4d5",
+      "sha256": "4b97d225678202ea59f3dfe735e0339bfcafd3912bb1fb105b2235dc716d1e64",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -2356,7 +2406,7 @@
       "storage_paths": [
         "website-publication/data/plugin-workshop-metadata.json"
       ],
-      "sha256": "dfd41eb1054068e1ba32cadd3b815d5b686130fd3e3535fb32019cb278446189",
+      "sha256": "98e5da4c434667f1b8ab0881976ca83f4f89e5f0d208dbbe67493b3c7e3a7eeb",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -3188,6 +3238,14 @@
         "website:betterscale.html"
       ],
       "benchmark_path": "website-publication/data/betterscale-results.json",
+      "resolution": "mapped"
+    },
+    {
+      "target": "./data/bonus/catalog.json",
+      "consumers": [
+        "website-publication/data/ecosystem.json"
+      ],
+      "benchmark_path": "website-publication/data/bonus/catalog.json",
       "resolution": "mapped"
     },
     {
@@ -7854,6 +7912,13 @@
       "resolution": "literal-external-link-not-fetched"
     },
     {
+      "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/158c8c6e708362f6cbda29f6541c29132f480d45/reports/superload-q35-writeback-20261218/README.md",
+      "consumers": [
+        "website-publication/data/plugin-performance.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
       "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/15ad285b06f40a9f89ddf63b95bd80ecce17e5d8/reports/vllm-hust-midterm-20261019/中期测试报告.md",
       "consumers": [
         "website-publication/data/midterm-v066.json",
@@ -8007,6 +8072,14 @@
       "consumers": [
         "website-publication/data/midterm-v094.json",
         "website-publication/data/report-history-v1.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
+      "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/4029e50c4cc02769d812ee72af1e67f0ee3fdd49/reports/superload-q35-mixed-20261219/README.md",
+      "consumers": [
+        "website-publication/data/ecosystem.json",
+        "website-publication/data/plugin-performance.json"
       ],
       "resolution": "literal-external-link-not-fetched"
     },
@@ -8954,6 +9027,20 @@
       "resolution": "literal-external-link-not-fetched"
     },
     {
+      "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/7cfb433c9efab9339bccc566edbd6c6c8e80dd51/reports/superload-qwen35-tp2-20261213/README.md",
+      "consumers": [
+        "website-publication/data/plugin-performance.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
+      "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/7ebcdcd37bc5abae63a9cf15f8e3ae2e918c3833/reports/superload-q35-cost-20261218/README.md",
+      "consumers": [
+        "website-publication/data/plugin-performance.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
       "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/802cc5ca4a9da1e1e95f333d5dd2a3a4a53cbb63/reports/independent-inference-optimizations-20261113/graph-coverage/README.md",
       "consumers": [
         "website-publication/data/r10-mod-followup-20261123/summary.json"
@@ -9256,7 +9343,6 @@
     {
       "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/de1931ebd96859b84ef6b87c3d42bbdf13604827/reports/superload-sharegpt-20261130/README.md",
       "consumers": [
-        "website-publication/data/ecosystem.json",
         "website-publication/data/plugin-performance.json"
       ],
       "resolution": "literal-external-link-not-fetched"
@@ -9273,6 +9359,13 @@
       "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/e2481edfeb341e856ac11705336f8e872f423a23/website-publication/data/r10-parallel-components-20261124/summary.json#L5",
       "consumers": [
         "website-publication/data/ecosystem.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
+      "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/e3f2ef94d8be359af2ef643867a1405c90676d89/reports/superload-q35-read-cache-20261213/README.md",
+      "consumers": [
+        "website-publication/data/plugin-performance.json"
       ],
       "resolution": "literal-external-link-not-fetched"
     },
@@ -9459,6 +9552,13 @@
       "consumers": [
         "website-publication/data/midterm-v071.json",
         "website-publication/data/report-history-v1.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
+      "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/f3fd9c0372b269b54b7a6776f43f664679ca988c/reports/superload-q35-dynamic-20261213/README.md",
+      "consumers": [
+        "website-publication/data/plugin-performance.json"
       ],
       "resolution": "literal-external-link-not-fetched"
     },
@@ -10492,6 +10592,14 @@
       "resolution": "literal-external-link-not-fetched"
     },
     {
+      "target": "https://github.com/vLLM-HUST/vllm-hust-internlumina-u2",
+      "consumers": [
+        "website-publication/data/ecosystem.json",
+        "website-publication/data/plugin-workshop-metadata.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
       "target": "https://github.com/vLLM-HUST/vllm-hust-knorm",
       "consumers": [
         "website-publication/data/ecosystem.json",
@@ -10878,6 +10986,14 @@
       "target": "https://github.com/vLLM-HUST/vllm-hust-slicegpt/commit/6acf19d9cbb3ed6caa3f5e6341b1da41941f9f2e",
       "consumers": [
         "website-publication/data/core_contributors.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
+      "target": "https://github.com/vLLM-HUST/vllm-hust-swarmevolve",
+      "consumers": [
+        "website-publication/data/ecosystem.json",
+        "website-publication/data/plugin-workshop-metadata.json"
       ],
       "resolution": "literal-external-link-not-fetched"
     },
@@ -22629,8 +22745,8 @@
     }
   ],
   "counts": {
-    "publication_bindings": 307,
-    "references": 1509,
+    "publication_bindings": 312,
+    "references": 1518,
     "releases": 33,
     "assets": 478
   }

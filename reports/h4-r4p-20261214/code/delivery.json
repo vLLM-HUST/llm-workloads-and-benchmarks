@@ -1,0 +1,29 @@
+{
+  "base": "8cf18bfddf40de4c92a79a88654c558fdba4987a",
+  "files": {
+    "src/vllm_hust_ext/capability_declaration.py": "c800f92aecb921e4446cd4a650832a602b5b37ccb43135c18b34057633b99fec",
+    "src/vllm_hust_ext/cli.py": "5c51a74fad68e05aa5700a52deb73124b2cfcde4c2983d85075899d60c5652c6",
+    "src/vllm_hust_ext/config.py": "7bc56e83f975c6aef0e6826420b9fe06cbba01276eb0f6242a9a9d5c0f11cfc0",
+    "src/vllm_hust_ext/discovery.py": "ff9e5e86ea8adce5440c6cbbeb03a51d699c5181a0d96b89fcacae02780f2170",
+    "src/vllm_hust_ext/providers/__init__.py": "0d2dfcf60a3ad858737edf710f526a1dd4c8c6387d5f8181a34040aac9a66fba",
+    "tests/test_launch_optimization.py": "3db93a8c9789592bc753bf92f743b559d6c19965368aca808e92e4517234cf8c",
+    "tests/test_r4p_preflight.py": "5f684f156bf6a99525402269353805be1d669bb2abe0bbfb17f7a7f4a7f91f1f",
+    "tools/h4_native_scan/README.md": "db501a1c301ca591b52faa740497d03ca5153738dde1d1cc102cf163c9a01063",
+    "tools/h4_native_scan/pin.py": "490f02aaa83f21e2e068f16692b182934aac7333339c52ab55c9b83d91a53f32",
+    "tools/h4_native_scan/scan.c": "b64bbe15a4b4bec7ad7f28ea3aa87a0fb83a6e19f839f431d2b29b02abbda763",
+    "tools/h4_native_scan/verify.py": "0ea44d6a0a400447195e6380bf2455eb74344a84772885f5e98fa1f920a11c87"
+  },
+  "local_test": {
+    "bound_wheel": "aded671217b6c72a59bbdbed0d3b5f23a7c542abf3f8b7f1a3baccc642e4cc3e",
+    "checked_bytecode": 45,
+    "native_site_members": 95,
+    "openssl": "libcrypto.so.3",
+    "python": "3.14.4",
+    "scanner": "d5f7cb502ce68137eac0782391179d0ef25e17b078ec0310bb495b936e92944d",
+    "system": "Linux x86_64",
+    "toolchain": "GCC 15.2.0",
+    "wheel_builder": "uv 0.13.9"
+  },
+  "patch_bytes": 51061,
+  "patch_sha256": "c1bc2d7b74852d4c37981005d003c393d14c21c0b7404fbb762b6039510a23ce"
+}

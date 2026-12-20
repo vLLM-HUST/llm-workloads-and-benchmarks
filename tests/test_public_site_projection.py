@@ -431,3 +431,82 @@ def test_current_r8_reference_preserves_certificate_and_denominator_bytes(tmp_pa
         == current["arms"]["B1"]["efficiency_lower_percent"]
     )
     assert current["milestone_met"] is True and current["final_numeric_met"] is False
+
+
+def test_public_withdrawal_covers_profiles_and_catalog_without_hiding_baselines(
+    tmp_path,
+):
+    source = tmp_path / "site"
+    data = source / "data"
+    data.mkdir(parents=True)
+    (source / "assets").mkdir()
+    for page in ("index", "dataset-introductions", "leaderboard-runs"):
+        (source / f"{page}.html").write_text("<main>Results</main>")
+    (source / "assets/site.js").write_text("// shared\n")
+    (source / "plugins.html").write_text(
+        '<template id="keep">Neighbor</template>'
+        '<template id="community-layered-prefill-migration">'
+        '<a href="https://github.com/Yushuo-star">Profile</a></template>'
+    )
+    (source / "contributors.html").write_text(
+        "<dt>Other</dt><dd>Neighbor</dd><dt>UnifiedComm</dt><dd>Credit</dd>"
+        "<li>王雄</li><li>Another lead</li>"
+    )
+    (source / "assets/plugins-page.js").write_text(
+        'const bundles = {\n"qos-scheduler-migration": "old",\n"other": "keep"\n};\n'
+    )
+    (source / "assets/contributors-page.js").write_text(
+        "const sources = [\n'https://example.org/profile/core_contributors.json',\n"
+        "'./data/core_contributors.json',\n];\n"
+    )
+    (source / "CHANGELOG.md").write_text("A、郁硕、B")
+    records = {
+        "members": [
+            {"login": "machuanhu", "avatar_url": "old"},
+            {"login": "Miracle0x0", "avatar_url": "hidden"},
+            {"login": "keep"},
+        ],
+        "count": 3,
+    }
+    (data / "members.json").write_text(json.dumps(records))
+    (data / "directory.json").write_text(
+        json.dumps(
+            {
+                "advisors": [{"name_zh": "王雄"}],
+                "participants": [{"advisor_zh": "王雄"}, {"name": "Neighbor"}],
+                "plugins": {"qos-scheduler-migration": {}, "keep": {}},
+                "targets": [{"name": "unified-comm-online"}],
+                "repos": ["vllm-hust-unified-comm", "keep"],
+                "active_repos": 2,
+            }
+        )
+    )
+    (data / "benchmark-source-manifest.json").write_text('{"files": []}')
+    before = snapshot(source)
+    out = tmp_path / "public"
+    projection.build(source, out, "test")
+    projection.validate(out)
+    assert snapshot(source) == before
+    assert (
+        out / "plugins.html"
+    ).read_text() == '<template id="keep">Neighbor</template>'
+    assert (out / "contributors.html").read_text() == (
+        "<dt>Other</dt><dd>Neighbor</dd><li>Another lead</li>"
+    )
+    assert '"other": "keep"' in (out / "assets/plugins-page.js").read_text()
+    directory = (out / "assets/contributors-page.js").read_text()
+    assert (out / "CHANGELOG.md").read_text() == "A、B"
+    assert "example.org" not in directory
+    assert "./data/core_contributors.json" in directory
+    assert json.loads((out / "data/members.json").read_bytes()) == {
+        "members": [{"login": "keep"}],
+        "count": 1,
+    }
+    assert json.loads((out / "data/directory.json").read_bytes()) == {
+        "advisors": [],
+        "participants": [{"name": "Neighbor"}],
+        "plugins": {"keep": {}},
+        "targets": [{"name": "unified-comm-online"}],
+        "repos": ["keep"],
+        "active_repos": 1,
+    }

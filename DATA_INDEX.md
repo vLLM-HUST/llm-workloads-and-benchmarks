@@ -3,6 +3,36 @@
 先读 [agent.md](agent.md)，再用本页定位数据。索引只是导航，不证明实验通过、数据可比或 原件已恢复。不要因为文件位于 benchmark
 就把失败、诊断、估算、历史数据当作正式成绩。
 
+## SuperLoad 0.8.0 双卡解码漂移（2026-12-20）
+
+[Qwen3.5 解码与 GDN 对照](reports/superload-q35-decode-20261220/README.md)记录首处分叉、同批请求干预、算子复放与逐层摘要。
+
+## SuperLoad 0.8.0 双卡混合预填充（2026-12-19）
+
+[Qwen3.5 混合回载与重算](reports/superload-q35-mixed-20261219/README.md)记录实际混排步、吞吐、逐请求输出与 GDN 末态误差。
+
+## SuperLoad 0.7.0 双卡选择性写回（2026-12-18）
+
+[Qwen3.5 写入与重放](reports/superload-q35-writeback-20261218/README.md)记录空库首轮、两轮重放、实际读写量和输出差异。
+
+## SuperLoad 0.6.0 双卡回载成本（2026-12-18）
+
+[Qwen3.5 只读决策](reports/superload-q35-cost-20261218/README.md)记录四条路径的交叉计时、读量和输出差异。
+
+## SuperLoad 0.5.1 双卡 Qwen3.5 动态前缀（2026-12-13）
+
+[短前缀、动态写入与二次出现才写入](reports/superload-q35-dynamic-20261213/README.md)分开列出百炼匿名块回放、只读交叉复测、ShareGPT
+串行读回和离线覆盖推算。
+
+## SuperLoad 0.4.0 双卡 Qwen3.5 回载优化（2026-12-13）
+
+[三路读取、主机缓存和分组放行](reports/superload-q35-read-cache-20261213/README.md)分别列出四并发、八并发、按计划到达、输出差异和静态种子覆盖上界。
+
+## SuperLoad 双卡 Qwen3.5 前缀回载（2026-12-13）
+
+[双 910B2、TP2、BF16 实测](reports/superload-qwen35-tp2-20261213/README.md)收录 Direct I/O
+顺序互换、原生预填充与显存命中、预热 Buffered I/O 和独立串行逐字节核验。
+
 ## SliceGPT 昇腾 910B2 完整栈实机验收与评测（2026-12-06）
 
 [910B2 服务验收门、Stage-2 消融、在线延迟与 Llama/BF16 实测](reports/slicegpt-ascend-910b2-20261206/README.md) 收录
@@ -425,3 +455,7 @@ JSON 的自动 F/T 预检拒绝，F 为空。候选身份、原失败与完整�
 
 [双 910B2 冻结负载与逐请求配对汇总](reports/r12-prefill-checkpoint-20261201/README.md)收录原版 R11、dev5、dev7 及两次 dev8
 实测，含命中与未命中分组、冷前缀尾延迟和输出一致性。
+
+## H4 启动诊断（2026-12-14）
+
+[双卡配对与脱敏复算](reports/h4-r4p-20261214/README.md)收录 CPU 探针、两组非正式配对、超时记录与复核脚本。

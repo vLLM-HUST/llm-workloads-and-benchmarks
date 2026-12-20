@@ -1,0 +1,1110 @@
+{
+  "bundle_id": "opset-qwen35-gdn-prepost-20261215",
+  "generated_at_utc": "2026-12-14T17:54:38.902199+00:00",
+  "optimization_id": "qwen35-gdn-prepost-fusion",
+  "model": "Qwen3.5-35B-A3B",
+  "hardware": {
+    "accelerator": "2x Huawei Ascend 910B2 (64GB HBM)",
+    "physical_cards": [
+      4,
+      7
+    ],
+    "logical_devices": "ASCEND_RT_VISIBLE_DEVICES=0,1",
+    "tensor_parallel_size": 2,
+    "graph_mode": "FULL_AND_PIECEWISE",
+    "cudagraph_capture_sizes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "provenance": {
+    "vllm_commit": "0fc695fc6d1d82e9a5ac6835ac8e4e1c83703665",
+    "vllm_ascend_commit": "5cb98caaadeff42b5b62b996e34bb2aaa29d20fd",
+    "cann_version": "9.1.0",
+    "torch_version": "2.10.0+cpu",
+    "torch_npu_version": "2.10.0.post4",
+    "triton_ascend_version": "3.2.2"
+  },
+  "gate1_singleop": {
+    "optimization_id": "qwen35-gdn-prepost-fusion",
+    "vector_cores": 48,
+    "correctness": [
+      {
+        "dtype": "bfloat16",
+        "shapes": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          15,
+          16,
+          31,
+          32,
+          64,
+          127,
+          128,
+          512,
+          2048
+        ],
+        "max_abs_diff": {
+          "q": 0.0,
+          "k": 0.0,
+          "v": 0.0,
+          "g": 0.0,
+          "beta": 0.0,
+          "y": 0.0
+        },
+        "passed": true
+      },
+      {
+        "dtype": "float16",
+        "shapes": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          15,
+          16,
+          31,
+          32,
+          64,
+          127,
+          128,
+          512,
+          2048
+        ],
+        "max_abs_diff": {
+          "q": 0.0,
+          "k": 0.0,
+          "v": 0.0,
+          "g": 0.0,
+          "beta": 0.0,
+          "y": 0.0
+        },
+        "passed": true
+      }
+    ],
+    "graph_mode": [
+      {
+        "M": 1,
+        "native_us_mean": 30.090603201339643,
+        "native_us_std": 0.0134554588749884,
+        "fused_us_mean": 9.43015057904025,
+        "fused_us_std": 0.13269222288032553,
+        "speedup": 3.1908931834259326,
+        "saved_30_layers_ms": 0.6198135786689819,
+        "native_samples_us": [
+          30.100512085482478,
+          30.07528488524258,
+          30.096012633293867
+        ],
+        "fused_samples_us": [
+          9.50425979681313,
+          9.509234223514795,
+          9.276957716792822
+        ]
+      },
+      {
+        "M": 2,
+        "native_us_mean": 38.69562060572207,
+        "native_us_std": 0.011948747271222533,
+        "fused_us_mean": 9.848756793265542,
+        "fused_us_std": 0.09472320279722161,
+        "speedup": 3.928985294081143,
+        "saved_30_layers_ms": 0.8654059143736957,
+        "native_samples_us": [
+          38.69397914968431,
+          38.70830521918833,
+          38.68457744829357
+        ],
+        "fused_samples_us": [
+          9.85261402092874,
+          9.752163896337152,
+          9.941492462530732
+        ]
+      },
+      {
+        "M": 4,
+        "native_us_mean": 40.90265564930936,
+        "native_us_std": 0.01700569958988668,
+        "fused_us_mean": 9.92139296916624,
+        "fused_us_std": 0.08916544303481275,
+        "speedup": 4.122672670705299,
+        "saved_30_layers_ms": 0.9294378804042935,
+        "native_samples_us": [
+          40.89784692041576,
+          40.921547915786505,
+          40.88857211172581
+        ],
+        "fused_samples_us": [
+          9.999345056712627,
+          9.94066707789898,
+          9.82416677288711
+        ]
+      },
+      {
+        "M": 8,
+        "native_us_mean": 48.94383018836379,
+        "native_us_std": 0.020748840367344572,
+        "fused_us_mean": 10.218757670372725,
+        "fused_us_std": 0.02718211184681769,
+        "speedup": 4.789606698499837,
+        "saved_30_layers_ms": 1.161752175539732,
+        "native_samples_us": [
+          48.920930130407214,
+          48.949180636554956,
+          48.9613797981292
+        ],
+        "fused_samples_us": [
+          10.250050108879805,
+          10.205222060903907,
+          10.201000841334462
+        ]
+      },
+      {
+        "M": 16,
+        "native_us_mean": 48.75330991732577,
+        "native_us_std": 0.016119397052774487,
+        "fused_us_mean": 13.01186236863335,
+        "fused_us_std": 0.02807884712533338,
+        "speedup": 3.746835659348154,
+        "saved_30_layers_ms": 1.0722434264607725,
+        "native_samples_us": [
+          48.77190222032368,
+          48.74477512203157,
+          48.74325240962207
+        ],
+        "fused_samples_us": [
+          13.043904909864068,
+          12.991554103791714,
+          13.000128092244267
+        ]
+      },
+      {
+        "M": 32,
+        "native_us_mean": 58.058658226703606,
+        "native_us_std": 0.0029378380034512995,
+        "fused_us_mean": 20.43195767328143,
+        "fused_us_std": 0.018836825868452613,
+        "speedup": 2.841561203047423,
+        "saved_30_layers_ms": 1.1288010166026652,
+        "native_samples_us": [
+          58.058585273101926,
+          58.06163186207414,
+          58.05575754493475
+        ],
+        "fused_samples_us": [
+          20.42170031927526,
+          20.453697070479393,
+          20.42047563008964
+        ]
+      },
+      {
+        "M": 64,
+        "native_us_mean": 69.09318190688889,
+        "native_us_std": 0.009967954392551734,
+        "fused_us_mean": 26.89393237233162,
+        "fused_us_std": 0.004304479469091732,
+        "speedup": 2.569099265601326,
+        "saved_30_layers_ms": 1.2659774860367181,
+        "native_samples_us": [
+          69.08172275871038,
+          69.09984746016562,
+          69.09797550179064
+        ],
+        "fused_samples_us": [
+          26.88942477107048,
+          26.897999923676252,
+          26.894372422248125
+        ]
+      },
+      {
+        "M": 128,
+        "native_us_mean": 74.72448322611551,
+        "native_us_std": 0.02738838616624322,
+        "fused_us_mean": 28.452537953853607,
+        "fused_us_std": 0.0030138263056684006,
+        "speedup": 2.6262853369112134,
+        "saved_30_layers_ms": 1.3881583581678572,
+        "native_samples_us": [
+          74.71026037819684,
+          74.75605700165033,
+          74.70713229849935
+        ],
+        "fused_samples_us": [
+          28.45517941750586,
+          28.449255041778088,
+          28.453179402276874
+        ]
+      },
+      {
+        "M": 512,
+        "native_us_mean": 96.63216148813565,
+        "native_us_std": 0.020959350958495337,
+        "fused_us_mean": 40.52385843048493,
+        "fused_us_std": 0.02252748234290637,
+        "speedup": 2.384574550172697,
+        "saved_30_layers_ms": 1.6832490917295218,
+        "native_samples_us": [
+          96.6080860234797,
+          96.6463377699256,
+          96.64206067100167
+        ],
+        "fused_samples_us": [
+          40.49836774356663,
+          40.532114217057824,
+          40.541093330830336
+        ]
+      },
+      {
+        "M": 2048,
+        "native_us_mean": 143.44355712334314,
+        "native_us_std": 0.13655604152787024,
+        "fused_us_mean": 90.55194212123752,
+        "fused_us_std": 0.008345344297837573,
+        "speedup": 1.5841024914881503,
+        "saved_30_layers_ms": 1.5867484500631688,
+        "native_samples_us": [
+          143.33937200717628,
+          143.59815162606537,
+          143.3931477367878
+        ],
+        "fused_samples_us": [
+          90.55319242179394,
+          90.55959177203476,
+          90.54304216988385
+        ]
+      }
+    ],
+    "eager_mode": [
+      {
+        "M": 1,
+        "native_us_mean": 1147.964377887547,
+        "fused_us_mean": 544.5969011634588,
+        "speedup": 2.1079157362722296,
+        "saved_30_layers_ms": 18.101024301722646
+      },
+      {
+        "M": 2,
+        "native_us_mean": 1341.4244555557768,
+        "fused_us_mean": 557.987696180741,
+        "speedup": 2.4040394882134972,
+        "saved_30_layers_ms": 23.503102781251076
+      },
+      {
+        "M": 4,
+        "native_us_mean": 1366.4307127085824,
+        "fused_us_mean": 554.7498702071607,
+        "speedup": 2.4631474220955023,
+        "saved_30_layers_ms": 24.35042527504265
+      },
+      {
+        "M": 8,
+        "native_us_mean": 1377.5412637429934,
+        "fused_us_mean": 555.388565796117,
+        "speedup": 2.4803198131534607,
+        "saved_30_layers_ms": 24.664580938406292
+      },
+      {
+        "M": 16,
+        "native_us_mean": 1370.049506270637,
+        "fused_us_mean": 553.8608537365993,
+        "speedup": 2.4736348435309243,
+        "saved_30_layers_ms": 24.48565957602113
+      },
+      {
+        "M": 32,
+        "native_us_mean": 1377.7521594117086,
+        "fused_us_mean": 555.3836685915788,
+        "speedup": 2.480721413551121,
+        "saved_30_layers_ms": 24.67105472460389
+      },
+      {
+        "M": 64,
+        "native_us_mean": 1368.5236847959459,
+        "fused_us_mean": 557.7148675608138,
+        "speedup": 2.453805276486951,
+        "saved_30_layers_ms": 24.32426451705396
+      },
+      {
+        "M": 128,
+        "native_us_mean": 1376.3548231994112,
+        "fused_us_mean": 566.8132783224186,
+        "speedup": 2.428233204544837,
+        "saved_30_layers_ms": 24.286246346309778
+      },
+      {
+        "M": 512,
+        "native_us_mean": 1333.384954680999,
+        "fused_us_mean": 539.7272831760347,
+        "speedup": 2.4704790664549545,
+        "saved_30_layers_ms": 23.80973014514893
+      },
+      {
+        "M": 2048,
+        "native_us_mean": 1344.9872688700755,
+        "fused_us_mean": 548.4601071414849,
+        "speedup": 2.452297352819341,
+        "saved_30_layers_ms": 23.89581485185772
+      }
+    ]
+  },
+  "gate4_profiler_M8": {
+    "M": 8,
+    "B0": {
+      "arm": "B0_native_M8",
+      "iters": 20,
+      "kernels_per_iter": 12.0,
+      "total_device_us_per_iter": 46.222,
+      "kernel_details_csv": "/root/exp-gdn-prepost-profile/B0_native_M8/coder-user-hust-shzhou-5bcb9d77fb-8xx6z_199328_20261214164029584_ascend_pt/ASCEND_PROFILER_OUTPUT/kernel_details.csv",
+      "ops": [
+        {
+          "name": "aclnnCat_ConcatD_ConcatD",
+          "type": "ConcatD",
+          "calls_per_iter": 1.0,
+          "us_per_iter": 18.223000000000003
+        },
+        {
+          "name": "aclnnInplaceCopy_SliceAiCore_Slice",
+          "type": "Slice",
+          "calls_per_iter": 6.0,
+          "us_per_iter": 14.100999999999996
+        },
+        {
+          "name": "aclnnFusedGdnGating_FusedGdnGating_FusedGdnGating",
+          "type": "FusedGdnGating",
+          "calls_per_iter": 1.0,
+          "us_per_iter": 4.582000000000001
+        },
+        {
+          "name": "_layer_norm_fwd_1pass_kernel_npu",
+          "type": "_layer_norm_fwd_1pass_kernel_npu",
+          "calls_per_iter": 1.0,
+          "us_per_iter": 4.127000000000001
+        },
+        {
+          "name": "l2norm_fwd_kernel2",
+          "type": "l2norm_fwd_kernel2",
+          "calls_per_iter": 2.0,
+          "us_per_iter": 4.114000000000001
+        },
+        {
+          "name": "aclnnInplaceCopy_CastAiCore_Cast",
+          "type": "Cast",
+          "calls_per_iter": 1.0,
+          "us_per_iter": 1.075
+        }
+      ]
+    },
+    "B1": {
+      "arm": "B1_fused_M8",
+      "iters": 20,
+      "kernels_per_iter": 2.0,
+      "total_device_us_per_iter": 6.806,
+      "kernel_details_csv": "/root/exp-gdn-prepost-profile/B1_fused_M8/coder-user-hust-shzhou-5bcb9d77fb-8xx6z_199328_20261214164035621_ascend_pt/ASCEND_PROFILER_OUTPUT/kernel_details.csv",
+      "ops": [
+        {
+          "name": "_fused_gdn_post_conv_token_kernel",
+          "type": "_fused_gdn_post_conv_token_kernel",
+          "calls_per_iter": 1.0,
+          "us_per_iter": 3.664
+        },
+        {
+          "name": "_fused_gdn_gated_rmsnorm_token_kernel",
+          "type": "_fused_gdn_gated_rmsnorm_token_kernel",
+          "calls_per_iter": 1.0,
+          "us_per_iter": 3.1419999999999995
+        }
+      ]
+    }
+  },
+  "gate3_e2e_rounds": [
+    {
+      "id": "r1",
+      "order": "B0->B1",
+      "raw_dir": "/root/exp-gdn-prepost-small",
+      "phases": {
+        "4096-formal": {
+          "B0": {
+            "requests": 224,
+            "failed": 0,
+            "duration_s": 303.299,
+            "rps": 0.7385,
+            "output_tokens": 57344,
+            "output_tps": 189.07,
+            "ttft_mean_ms": 1494.06,
+            "ttft_p50_ms": 1668.54,
+            "ttft_p95_ms": 1733.59,
+            "tpot_mean_ms": 36.6,
+            "tpot_p50_ms": 36.42,
+            "tpot_p95_ms": 39.35,
+            "e2e_mean_ms": 10827.44,
+            "e2e_p95_ms": 11471.48
+          },
+          "B1": {
+            "requests": 255,
+            "failed": 0,
+            "duration_s": 308.265,
+            "rps": 0.8272,
+            "output_tokens": 65280,
+            "output_tps": 211.77,
+            "ttft_mean_ms": 1262.2,
+            "ttft_p50_ms": 1324.39,
+            "ttft_p95_ms": 1716.62,
+            "tpot_mean_ms": 32.84,
+            "tpot_p50_ms": 32.58,
+            "tpot_p95_ms": 35.58,
+            "e2e_mean_ms": 9636.57,
+            "e2e_p95_ms": 10252.85
+          },
+          "eta_B0_tps_pct": 112.01,
+          "eta_B0_req_pct": 113.84,
+          "ttft_mean_delta_pct": -15.52,
+          "tpot_mean_delta_pct": -10.27,
+          "e2e_mean_delta_pct": -11.0
+        },
+        "16384-formal": {
+          "B0": {
+            "requests": 120,
+            "failed": 0,
+            "duration_s": 309.09,
+            "rps": 0.3882,
+            "output_tokens": 30720,
+            "output_tps": 99.39,
+            "ttft_mean_ms": 3682.36,
+            "ttft_p50_ms": 3393.46,
+            "ttft_p95_ms": 4370.34,
+            "tpot_mean_ms": 66.28,
+            "tpot_p50_ms": 67.21,
+            "tpot_p95_ms": 71.88,
+            "e2e_mean_ms": 20583.22,
+            "e2e_p95_ms": 21248.64
+          },
+          "B1": {
+            "requests": 138,
+            "failed": 0,
+            "duration_s": 307.285,
+            "rps": 0.4491,
+            "output_tokens": 35328,
+            "output_tps": 114.97,
+            "ttft_mean_ms": 2964.05,
+            "ttft_p50_ms": 2775.56,
+            "ttft_p95_ms": 3200.58,
+            "tpot_mean_ms": 57.23,
+            "tpot_p50_ms": 57.66,
+            "tpot_p95_ms": 61.7,
+            "e2e_mean_ms": 17557.43,
+            "e2e_p95_ms": 18412.05
+          },
+          "eta_B0_tps_pct": 115.68,
+          "eta_B0_req_pct": 115.0,
+          "ttft_mean_delta_pct": -19.51,
+          "tpot_mean_delta_pct": -13.65,
+          "e2e_mean_delta_pct": -14.7
+        }
+      },
+      "server_checks": {
+        "B0": {
+          "exists": true,
+          "graph_mode_lines": [
+            "(APIServer pid=16726) INFO 12-14 14:53:44 [api_utils.py:273] non-default args: {'host': '127.0.0.1', 'port': 18461, 'model': '/models/Qwen3.5-35B-A3B', 'dtype': 'bfloat16', 'seed': 20261023, 'max_model_len': 32768, 'served_model_name': ['qwen3.5-35b'], 'tensor_parallel_size': 2, 'block_size': 128, 'gpu_memory_utilization': 0.85, 'enable_prefix_caching': False, 'limit_mm_per_prompt': {'image': 0, 'video': 0}, 'cudagraph_metrics': True, 'max_num_batched_tokens': 4096, 'max_num_seqs': 32, 'enable_chunked_prefill': True, 'async_scheduling': False, 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 32], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'additional_config': {'enable_cpu_binding': False}}",
+            "(EngineCore pid=18026) INFO 12-14 14:54:30 [core.py:113] Initializing a V1 LLM engine (v0.23.0) with config: model='/models/Qwen3.5-35B-A3B', speculative_config=None, tokenizer='/models/Qwen3.5-35B-A3B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=True, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=20261023, served_model_name=qwen3.5-35b, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::qwen_gdn_attention_core', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update', 'vllm::mla_forward', 'vllm::dsa_forward'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 32], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 32, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, moe_backend='auto', linear_backend='auto')",
+            "(APIServer pid=16726) INFO 12-14 14:58:22 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE",
+            "(APIServer pid=16726) INFO 12-14 14:58:32 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE",
+            "(APIServer pid=16726) INFO 12-14 14:58:42 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE"
+          ],
+          "plugin_lines": []
+        },
+        "B1": {
+          "exists": true,
+          "graph_mode_lines": [
+            "(APIServer pid=82151) INFO 12-14 15:31:42 [api_utils.py:273] non-default args: {'host': '127.0.0.1', 'port': 18462, 'model': '/models/Qwen3.5-35B-A3B', 'dtype': 'bfloat16', 'seed': 20261023, 'max_model_len': 32768, 'served_model_name': ['qwen3.5-35b'], 'tensor_parallel_size': 2, 'block_size': 128, 'gpu_memory_utilization': 0.85, 'enable_prefix_caching': False, 'limit_mm_per_prompt': {'image': 0, 'video': 0}, 'cudagraph_metrics': True, 'max_num_batched_tokens': 4096, 'max_num_seqs': 32, 'enable_chunked_prefill': True, 'async_scheduling': False, 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 32], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'additional_config': {'enable_cpu_binding': False}}",
+            "(EngineCore pid=83712) INFO 12-14 15:32:29 [core.py:113] Initializing a V1 LLM engine (v0.23.0) with config: model='/models/Qwen3.5-35B-A3B', speculative_config=None, tokenizer='/models/Qwen3.5-35B-A3B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=True, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=20261023, served_model_name=qwen3.5-35b, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::qwen_gdn_attention_core', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update', 'vllm::mla_forward', 'vllm::dsa_forward'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 32], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 32, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, moe_backend='auto', linear_backend='auto')",
+            "(APIServer pid=82151) INFO 12-14 15:35:34 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE",
+            "(APIServer pid=82151) INFO 12-14 15:35:44 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE",
+            "(APIServer pid=82151) INFO 12-14 15:35:54 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE"
+          ],
+          "plugin_lines": []
+        }
+      }
+    },
+    {
+      "id": "r2",
+      "order": "B1->B0",
+      "raw_dir": "/root/exp-gdn-prepost-formal/r2",
+      "phases": {
+        "4096-formal": {
+          "B0": {
+            "requests": 224,
+            "failed": 0,
+            "duration_s": 301.26,
+            "rps": 0.7435,
+            "output_tokens": 57344,
+            "output_tps": 190.35,
+            "ttft_mean_ms": 1583.97,
+            "ttft_p50_ms": 1695.23,
+            "ttft_p95_ms": 2142.54,
+            "tpot_mean_ms": 35.97,
+            "tpot_p50_ms": 35.86,
+            "tpot_p95_ms": 38.7,
+            "e2e_mean_ms": 10755.91,
+            "e2e_p95_ms": 11310.88
+          },
+          "B1": {
+            "requests": 256,
+            "failed": 0,
+            "duration_s": 303.71,
+            "rps": 0.8429,
+            "output_tokens": 65536,
+            "output_tps": 215.79,
+            "ttft_mean_ms": 1201.65,
+            "ttft_p50_ms": 1304.23,
+            "ttft_p95_ms": 1398.18,
+            "tpot_mean_ms": 32.5,
+            "tpot_p50_ms": 32.31,
+            "tpot_p95_ms": 34.4,
+            "e2e_mean_ms": 9488.03,
+            "e2e_p95_ms": 10026.8
+          },
+          "eta_B0_tps_pct": 113.36,
+          "eta_B0_req_pct": 114.29,
+          "ttft_mean_delta_pct": -24.14,
+          "tpot_mean_delta_pct": -9.65,
+          "e2e_mean_delta_pct": -11.79
+        },
+        "16384-formal": {
+          "B0": {
+            "requests": 117,
+            "failed": 0,
+            "duration_s": 310.388,
+            "rps": 0.3769,
+            "output_tokens": 29952,
+            "output_tps": 96.5,
+            "ttft_mean_ms": 3846.24,
+            "ttft_p50_ms": 3598.22,
+            "ttft_p95_ms": 4571.69,
+            "tpot_mean_ms": 67.31,
+            "tpot_p50_ms": 68.81,
+            "tpot_p95_ms": 73.52,
+            "e2e_mean_ms": 21009.39,
+            "e2e_p95_ms": 21902.57
+          },
+          "B1": {
+            "requests": 140,
+            "failed": 0,
+            "duration_s": 308.144,
+            "rps": 0.4543,
+            "output_tokens": 35840,
+            "output_tps": 116.31,
+            "ttft_mean_ms": 2861.11,
+            "ttft_p50_ms": 2676.14,
+            "ttft_p95_ms": 3098.09,
+            "tpot_mean_ms": 57.07,
+            "tpot_p50_ms": 57.75,
+            "tpot_p95_ms": 61.17,
+            "e2e_mean_ms": 17415.16,
+            "e2e_p95_ms": 18102.1
+          },
+          "eta_B0_tps_pct": 120.53,
+          "eta_B0_req_pct": 119.66,
+          "ttft_mean_delta_pct": -25.61,
+          "tpot_mean_delta_pct": -15.21,
+          "e2e_mean_delta_pct": -17.11
+        }
+      },
+      "server_checks": {
+        "B0": {
+          "exists": true,
+          "graph_mode_lines": [
+            "(APIServer pid=232523) INFO 12-14 16:58:49 [api_utils.py:273] non-default args: {'host': '127.0.0.1', 'port': 18463, 'model': '/models/Qwen3.5-35B-A3B', 'dtype': 'bfloat16', 'seed': 20261023, 'max_model_len': 32768, 'served_model_name': ['qwen3.5-35b'], 'tensor_parallel_size': 2, 'block_size': 128, 'gpu_memory_utilization': 0.85, 'enable_prefix_caching': False, 'limit_mm_per_prompt': {'image': 0, 'video': 0}, 'cudagraph_metrics': True, 'max_num_batched_tokens': 4096, 'max_num_seqs': 32, 'enable_chunked_prefill': True, 'async_scheduling': False, 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 32], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'additional_config': {'enable_cpu_binding': False}}",
+            "(EngineCore pid=233957) INFO 12-14 16:59:35 [core.py:113] Initializing a V1 LLM engine (v0.23.0) with config: model='/models/Qwen3.5-35B-A3B', speculative_config=None, tokenizer='/models/Qwen3.5-35B-A3B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=True, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=20261023, served_model_name=qwen3.5-35b, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::qwen_gdn_attention_core', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update', 'vllm::mla_forward', 'vllm::dsa_forward'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 32], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 32, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, moe_backend='auto', linear_backend='auto')",
+            "(APIServer pid=232523) INFO 12-14 17:03:56 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE",
+            "(APIServer pid=232523) INFO 12-14 17:04:06 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE",
+            "(APIServer pid=232523) INFO 12-14 17:04:16 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE"
+          ],
+          "plugin_lines": []
+        },
+        "B1": {
+          "exists": true,
+          "graph_mode_lines": [
+            "(APIServer pid=202705) INFO 12-14 16:41:42 [api_utils.py:273] non-default args: {'host': '127.0.0.1', 'port': 18463, 'model': '/models/Qwen3.5-35B-A3B', 'dtype': 'bfloat16', 'seed': 20261023, 'max_model_len': 32768, 'served_model_name': ['qwen3.5-35b'], 'tensor_parallel_size': 2, 'block_size': 128, 'gpu_memory_utilization': 0.85, 'enable_prefix_caching': False, 'limit_mm_per_prompt': {'image': 0, 'video': 0}, 'cudagraph_metrics': True, 'max_num_batched_tokens': 4096, 'max_num_seqs': 32, 'enable_chunked_prefill': True, 'async_scheduling': False, 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 32], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'additional_config': {'enable_cpu_binding': False}}",
+            "(EngineCore pid=204013) INFO 12-14 16:42:30 [core.py:113] Initializing a V1 LLM engine (v0.23.0) with config: model='/models/Qwen3.5-35B-A3B', speculative_config=None, tokenizer='/models/Qwen3.5-35B-A3B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=True, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=20261023, served_model_name=qwen3.5-35b, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::qwen_gdn_attention_core', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update', 'vllm::mla_forward', 'vllm::dsa_forward'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 32], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 32, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, moe_backend='auto', linear_backend='auto')",
+            "(APIServer pid=202705) INFO 12-14 16:46:01 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE",
+            "(APIServer pid=202705) INFO 12-14 16:46:11 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE",
+            "(APIServer pid=202705) INFO 12-14 16:46:21 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE"
+          ],
+          "plugin_lines": []
+        }
+      }
+    },
+    {
+      "id": "r3",
+      "order": "B0->B1",
+      "raw_dir": "/root/exp-gdn-prepost-formal/r3",
+      "phases": {
+        "4096-formal": {
+          "B0": {
+            "requests": 232,
+            "failed": 0,
+            "duration_s": 306.068,
+            "rps": 0.758,
+            "output_tokens": 59392,
+            "output_tps": 194.05,
+            "ttft_mean_ms": 1509.84,
+            "ttft_p50_ms": 1651.02,
+            "ttft_p95_ms": 1776.01,
+            "tpot_mean_ms": 35.45,
+            "tpot_p50_ms": 35.34,
+            "tpot_p95_ms": 37.79,
+            "e2e_mean_ms": 10550.55,
+            "e2e_p95_ms": 11251.67
+          },
+          "B1": {
+            "requests": 256,
+            "failed": 0,
+            "duration_s": 306.693,
+            "rps": 0.8347,
+            "output_tokens": 65536,
+            "output_tps": 213.69,
+            "ttft_mean_ms": 1236.79,
+            "ttft_p50_ms": 1336.76,
+            "ttft_p95_ms": 1402.71,
+            "tpot_mean_ms": 32.72,
+            "tpot_p50_ms": 32.59,
+            "tpot_p95_ms": 34.74,
+            "e2e_mean_ms": 9581.05,
+            "e2e_p95_ms": 9878.01
+          },
+          "eta_B0_tps_pct": 110.12,
+          "eta_B0_req_pct": 110.34,
+          "ttft_mean_delta_pct": -18.08,
+          "tpot_mean_delta_pct": -7.7,
+          "e2e_mean_delta_pct": -9.19
+        },
+        "16384-formal": {
+          "B0": {
+            "requests": 120,
+            "failed": 0,
+            "duration_s": 304.206,
+            "rps": 0.3945,
+            "output_tokens": 30720,
+            "output_tps": 100.98,
+            "ttft_mean_ms": 3600.71,
+            "ttft_p50_ms": 3344.27,
+            "ttft_p95_ms": 4099.4,
+            "tpot_mean_ms": 65.32,
+            "tpot_p50_ms": 66.09,
+            "tpot_p95_ms": 70.83,
+            "e2e_mean_ms": 20258.36,
+            "e2e_p95_ms": 20815.87
+          },
+          "B1": {
+            "requests": 140,
+            "failed": 0,
+            "duration_s": 307.627,
+            "rps": 0.4551,
+            "output_tokens": 35840,
+            "output_tps": 116.5,
+            "ttft_mean_ms": 2925.11,
+            "ttft_p50_ms": 2710.74,
+            "ttft_p95_ms": 3109.73,
+            "tpot_mean_ms": 56.73,
+            "tpot_p50_ms": 57.4,
+            "tpot_p95_ms": 61.12,
+            "e2e_mean_ms": 17390.84,
+            "e2e_p95_ms": 17996.65
+          },
+          "eta_B0_tps_pct": 115.37,
+          "eta_B0_req_pct": 116.67,
+          "ttft_mean_delta_pct": -18.76,
+          "tpot_mean_delta_pct": -13.15,
+          "e2e_mean_delta_pct": -14.15
+        }
+      },
+      "server_checks": {
+        "B0": {
+          "exists": true,
+          "graph_mode_lines": [
+            "(APIServer pid=264344) INFO 12-14 17:17:06 [api_utils.py:273] non-default args: {'host': '127.0.0.1', 'port': 18464, 'model': '/models/Qwen3.5-35B-A3B', 'dtype': 'bfloat16', 'seed': 20261023, 'max_model_len': 32768, 'served_model_name': ['qwen3.5-35b'], 'tensor_parallel_size': 2, 'block_size': 128, 'gpu_memory_utilization': 0.85, 'enable_prefix_caching': False, 'limit_mm_per_prompt': {'image': 0, 'video': 0}, 'cudagraph_metrics': True, 'max_num_batched_tokens': 4096, 'max_num_seqs': 32, 'enable_chunked_prefill': True, 'async_scheduling': False, 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 32], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'additional_config': {'enable_cpu_binding': False}}",
+            "(EngineCore pid=265740) INFO 12-14 17:17:52 [core.py:113] Initializing a V1 LLM engine (v0.23.0) with config: model='/models/Qwen3.5-35B-A3B', speculative_config=None, tokenizer='/models/Qwen3.5-35B-A3B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=True, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=20261023, served_model_name=qwen3.5-35b, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::qwen_gdn_attention_core', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update', 'vllm::mla_forward', 'vllm::dsa_forward'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 32], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 32, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, moe_backend='auto', linear_backend='auto')",
+            "(APIServer pid=264344) INFO 12-14 17:22:12 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE",
+            "(APIServer pid=264344) INFO 12-14 17:22:22 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE",
+            "(APIServer pid=264344) INFO 12-14 17:22:32 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE"
+          ],
+          "plugin_lines": []
+        },
+        "B1": {
+          "exists": true,
+          "graph_mode_lines": [
+            "(APIServer pid=294810) INFO 12-14 17:34:51 [api_utils.py:273] non-default args: {'host': '127.0.0.1', 'port': 18464, 'model': '/models/Qwen3.5-35B-A3B', 'dtype': 'bfloat16', 'seed': 20261023, 'max_model_len': 32768, 'served_model_name': ['qwen3.5-35b'], 'tensor_parallel_size': 2, 'block_size': 128, 'gpu_memory_utilization': 0.85, 'enable_prefix_caching': False, 'limit_mm_per_prompt': {'image': 0, 'video': 0}, 'cudagraph_metrics': True, 'max_num_batched_tokens': 4096, 'max_num_seqs': 32, 'enable_chunked_prefill': True, 'async_scheduling': False, 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 32], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'additional_config': {'enable_cpu_binding': False}}",
+            "(EngineCore pid=296255) INFO 12-14 17:35:37 [core.py:113] Initializing a V1 LLM engine (v0.23.0) with config: model='/models/Qwen3.5-35B-A3B', speculative_config=None, tokenizer='/models/Qwen3.5-35B-A3B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=True, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=20261023, served_model_name=qwen3.5-35b, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::qwen_gdn_attention_core', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update', 'vllm::mla_forward', 'vllm::dsa_forward'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 32], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 32, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, moe_backend='auto', linear_backend='auto')",
+            "(APIServer pid=294810) INFO 12-14 17:39:37 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE",
+            "(APIServer pid=294810) INFO 12-14 17:39:47 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE",
+            "(APIServer pid=294810) INFO 12-14 17:39:57 [cuda_graph.py:123] - Mode: FULL_AND_PIECEWISE"
+          ],
+          "plugin_lines": []
+        }
+      }
+    }
+  ],
+  "gate3_e2e_aggregate": {
+    "4096-formal": {
+      "B0": {
+        "requests": {
+          "values": [
+            224,
+            224,
+            232
+          ],
+          "mean": 226.67,
+          "std": 4.62
+        },
+        "output_tps": {
+          "values": [
+            189.07,
+            190.35,
+            194.05
+          ],
+          "mean": 191.16,
+          "std": 2.59
+        },
+        "ttft_mean_ms": {
+          "values": [
+            1494.06,
+            1583.97,
+            1509.84
+          ],
+          "mean": 1529.29,
+          "std": 48.01
+        },
+        "ttft_p95_ms": {
+          "values": [
+            1733.59,
+            2142.54,
+            1776.01
+          ],
+          "mean": 1884.05,
+          "std": 224.86
+        },
+        "tpot_mean_ms": {
+          "values": [
+            36.6,
+            35.97,
+            35.45
+          ],
+          "mean": 36.01,
+          "std": 0.58
+        },
+        "tpot_p95_ms": {
+          "values": [
+            39.35,
+            38.7,
+            37.79
+          ],
+          "mean": 38.61,
+          "std": 0.78
+        },
+        "e2e_mean_ms": {
+          "values": [
+            10827.44,
+            10755.91,
+            10550.55
+          ],
+          "mean": 10711.3,
+          "std": 143.73
+        }
+      },
+      "B1": {
+        "requests": {
+          "values": [
+            255,
+            256,
+            256
+          ],
+          "mean": 255.67,
+          "std": 0.58
+        },
+        "output_tps": {
+          "values": [
+            211.77,
+            215.79,
+            213.69
+          ],
+          "mean": 213.75,
+          "std": 2.01
+        },
+        "ttft_mean_ms": {
+          "values": [
+            1262.2,
+            1201.65,
+            1236.79
+          ],
+          "mean": 1233.55,
+          "std": 30.41
+        },
+        "ttft_p95_ms": {
+          "values": [
+            1716.62,
+            1398.18,
+            1402.71
+          ],
+          "mean": 1505.84,
+          "std": 182.56
+        },
+        "tpot_mean_ms": {
+          "values": [
+            32.84,
+            32.5,
+            32.72
+          ],
+          "mean": 32.69,
+          "std": 0.17
+        },
+        "tpot_p95_ms": {
+          "values": [
+            35.58,
+            34.4,
+            34.74
+          ],
+          "mean": 34.91,
+          "std": 0.61
+        },
+        "e2e_mean_ms": {
+          "values": [
+            9636.57,
+            9488.03,
+            9581.05
+          ],
+          "mean": 9568.55,
+          "std": 75.05
+        }
+      },
+      "eta_B0_tps_pct": {
+        "values": [
+          112.01,
+          113.36,
+          110.12
+        ],
+        "mean": 111.83,
+        "std": 1.63
+      },
+      "eta_B0_req_pct": {
+        "values": [
+          113.84,
+          114.29,
+          110.34
+        ],
+        "mean": 112.82,
+        "std": 2.16
+      },
+      "eta_B0_tps_from_means_pct": 111.82,
+      "ttft_mean_reduction_pct": 19.34,
+      "tpot_mean_reduction_pct": 9.22,
+      "e2e_mean_reduction_pct": 10.67
+    },
+    "16384-formal": {
+      "B0": {
+        "requests": {
+          "values": [
+            120,
+            117,
+            120
+          ],
+          "mean": 119,
+          "std": 1.73
+        },
+        "output_tps": {
+          "values": [
+            99.39,
+            96.5,
+            100.98
+          ],
+          "mean": 98.96,
+          "std": 2.27
+        },
+        "ttft_mean_ms": {
+          "values": [
+            3682.36,
+            3846.24,
+            3600.71
+          ],
+          "mean": 3709.77,
+          "std": 125.04
+        },
+        "ttft_p95_ms": {
+          "values": [
+            4370.34,
+            4571.69,
+            4099.4
+          ],
+          "mean": 4347.14,
+          "std": 237.0
+        },
+        "tpot_mean_ms": {
+          "values": [
+            66.28,
+            67.31,
+            65.32
+          ],
+          "mean": 66.3,
+          "std": 1.0
+        },
+        "tpot_p95_ms": {
+          "values": [
+            71.88,
+            73.52,
+            70.83
+          ],
+          "mean": 72.08,
+          "std": 1.36
+        },
+        "e2e_mean_ms": {
+          "values": [
+            20583.22,
+            21009.39,
+            20258.36
+          ],
+          "mean": 20616.99,
+          "std": 376.65
+        }
+      },
+      "B1": {
+        "requests": {
+          "values": [
+            138,
+            140,
+            140
+          ],
+          "mean": 139.33,
+          "std": 1.15
+        },
+        "output_tps": {
+          "values": [
+            114.97,
+            116.31,
+            116.5
+          ],
+          "mean": 115.93,
+          "std": 0.83
+        },
+        "ttft_mean_ms": {
+          "values": [
+            2964.05,
+            2861.11,
+            2925.11
+          ],
+          "mean": 2916.76,
+          "std": 51.98
+        },
+        "ttft_p95_ms": {
+          "values": [
+            3200.58,
+            3098.09,
+            3109.73
+          ],
+          "mean": 3136.13,
+          "std": 56.12
+        },
+        "tpot_mean_ms": {
+          "values": [
+            57.23,
+            57.07,
+            56.73
+          ],
+          "mean": 57.01,
+          "std": 0.26
+        },
+        "tpot_p95_ms": {
+          "values": [
+            61.7,
+            61.17,
+            61.12
+          ],
+          "mean": 61.33,
+          "std": 0.32
+        },
+        "e2e_mean_ms": {
+          "values": [
+            17557.43,
+            17415.16,
+            17390.84
+          ],
+          "mean": 17454.48,
+          "std": 89.99
+        }
+      },
+      "eta_B0_tps_pct": {
+        "values": [
+          115.68,
+          120.53,
+          115.37
+        ],
+        "mean": 117.19,
+        "std": 2.89
+      },
+      "eta_B0_req_pct": {
+        "values": [
+          115.0,
+          119.66,
+          116.67
+        ],
+        "mean": 117.11,
+        "std": 2.36
+      },
+      "eta_B0_tps_from_means_pct": 117.15,
+      "ttft_mean_reduction_pct": 21.38,
+      "tpot_mean_reduction_pct": 14.02,
+      "e2e_mean_reduction_pct": 15.34
+    }
+  },
+  "mmlu_fixed200_r1": {
+    "B0": {
+      "total": 200,
+      "completed": 200,
+      "failed": 0,
+      "correct": 143,
+      "accuracy_pct": 71.5,
+      "truncated": 21,
+      "unparsed": 0,
+      "duration_s": 1157.4,
+      "output_tokens": 685644,
+      "output_tps": 592.4,
+      "ttft_mean_ms": 444498.61,
+      "tpot_mean_ms": 48.82,
+      "tpot_p50_ms": 49.44,
+      "tpot_p95_ms": 50.55
+    },
+    "B1": {
+      "total": 200,
+      "completed": 200,
+      "failed": 0,
+      "correct": 143,
+      "accuracy_pct": 71.5,
+      "truncated": 24,
+      "unparsed": 0,
+      "duration_s": 1170.61,
+      "output_tokens": 703122,
+      "output_tps": 600.64,
+      "ttft_mean_ms": 432204.16,
+      "tpot_mean_ms": 47.38,
+      "tpot_p50_ms": 47.81,
+      "tpot_p95_ms": 49.11
+    },
+    "paired": {
+      "both_correct": 120,
+      "both_wrong": 34,
+      "B0_only_correct": 23,
+      "B1_only_correct": 23,
+      "accuracy_delta_pct": 0.0,
+      "eta_B0_tps_pct": 101.39
+    }
+  }
+}
