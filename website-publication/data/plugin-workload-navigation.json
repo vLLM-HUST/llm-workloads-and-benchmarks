@@ -335,6 +335,13 @@
     ],
     "swarmevolve": [
       "decode_heavy"
+    ],
+    "specbudget": [
+      "decode_heavy",
+      "memory_kv_pressure"
+    ],
+    "colonels-moe": [
+      "moe"
     ]
   }
 }
