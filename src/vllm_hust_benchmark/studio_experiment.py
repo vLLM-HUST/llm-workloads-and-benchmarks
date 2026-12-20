@@ -124,7 +124,7 @@ def prepare(args):
     return header, requests, budget, contract, quality
 
 
-def summarize(directory, header, run, contract, arm, quality, captured):
+def summarize(directory, header, run, contract, arm, quality, captured, study=None):
     state = inspect_run(directory)
     require(
         state["state"] == "recorded"
@@ -200,6 +200,8 @@ def summarize(directory, header, run, contract, arm, quality, captured):
         report["score"] = score(
             doc, dict(run_id=doc["run_id"], rows=captured), quality[2], quality[1]
         )
+    if study:
+        report["study"] = study
     data = canonical(report)
     with (directory / "studio-report.json").open("xb") as stream:
         tr.durable(stream, dict(payload=data.decode(), sha256=sha(data)))
@@ -213,9 +215,21 @@ def summarize(directory, header, run, contract, arm, quality, captured):
 
 def execute(args):
     h, requests, budget, contract, quality = prepare(args)
-    confirm = digest(
-        ["studio-experiment/1", h, contract, args.arm, str(args.output.absolute())]
-    )
+    from . import studio_receipt
+
+    study = studio_receipt.validate_tag(getattr(args, "record_id", None))
+    offer = getattr(args, "offer_return", False)
+    require(not offer or study is not None)
+    binding = [
+        "studio-experiment/1",
+        h,
+        contract,
+        args.arm,
+        str(args.output.absolute()),
+    ]
+    if study:
+        binding.extend([study, offer])
+    confirm = digest(binding)
     require(not args.output.exists())
     if not args.send:
         require(args.confirm is None)
@@ -232,9 +246,13 @@ def execute(args):
     captured = [] if quality else None
     run = asyncio.run(tr._run(h, requests, budget, args.output, digest(h), captured))
     try:
-        return summarize(
-            args.output.resolve(), h, run, contract, args.arm, quality, captured
+        result = summarize(
+            args.output.resolve(), h, run, contract, args.arm, quality, captured, study
         )
+        sharing = studio_receipt.finish(args.output, study, offer)
+        if study:
+            result.update(record_id=study, receipt_status=sharing)
+        return result
     finally:
         if captured is not None:
             captured.clear()
@@ -265,6 +283,15 @@ def main():
     p.add_argument("--arm", choices=("off", "on"), required=True)
     p.add_argument("--score", action="store_true")
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument(
+        "--record-id",
+        help="Browser-generated experiment identifier; never a credential",
+    )
+    p.add_argument(
+        "--offer-return",
+        action="store_true",
+        help="Ask on an interactive terminal after saving, default no",
+    )
     p.add_argument("--send", action="store_true")
     p.add_argument("--confirm")
     args = p.parse_args()
