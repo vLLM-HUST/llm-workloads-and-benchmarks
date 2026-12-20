@@ -17,10 +17,20 @@ from pathlib import Path
 PUBLIC_ENGINE_HISTORY_PATH = "data/engine-release-history-v1.json"
 PUBLIC_FIXED_B0_PATH = "data/fixed-b0-original018-v1.json"
 PUBLIC_FIXED_B0_SHA256 = "8b5bbddb6ae681513f8476e02f27ec5333a486a51a45848ac01092b310f27d4d"  # pragma: allowlist secret -- fixed public B0 observations
-PUBLIC_ENGINE_HISTORY_SHA256 = "646ced40e206edc3f7566a1249cf8ba0bd5640bd013e4868dbde849e80f4633b"  # pragma: allowlist secret -- fixed public release catalog
+PUBLIC_ENGINE_HISTORY_SHA256 = "0a8aa523215b36760eed4daf3d3d36ecf7c3d8c3ce764c0d9c104780a139db16"  # pragma: allowlist secret -- fixed public release catalog
 
 
+# Public withdrawal applies to the team, its catalog IDs and repository aliases.
+# Keep the source rosters and experiment records intact.
+WITHDRAWN_TEAM = re.compile(
+    r"王雄|郁硕|马川湖|Xiong Wang|Shuo Yu|Chuanhu Ma|Yushuo-star|machuanhu|"
+    r"Miracle0x0|张隽翊|Junyi Zhang|"
+    r"vllm-hust-unified-comm\b|unified[-_ ]?communication\b|(?<![-\w])UnifiedComm\b|layered[-_ ]prefill|qos[-_ ]scheduler|"
+    r"统一通信|分层预填充|QoS 调度器",
+    re.I,
+)
 PROJECT = re.compile(
+    WITHDRAWN_TEAM.pattern + "|"
     r"betterscale|traceloom|gennova|latchmoe|tricard|"
     r"prefix-cache-routing-reliability|prefix[ _-]routing|pr173-dev4|"
     r"ascend-adaptive-quantized|adaptive[ _-]+quantized[ _-]+kv|"
@@ -448,8 +458,8 @@ PUBLIC_MOD_PREVIEWS = {
             "delivery_model": "python_distribution",
             "ownership": "original_contributor_maintained",
             "evidence_level": "hardware_verified",
-            "public_effect_en": "Bounded startup and functional checks cover A6000 PP4/TP1. The tested setup reduced available KV capacity and produced one answer mismatch; it does not establish a general speed or quality gain.",
-            "public_effect_zh": "已有 A6000 PP4/TP1 的有限启动与功能检查。该配置可用 KV 容量下降，且出现一次回答不一致；尚不能据此确认普遍的速度或质量收益。",
+            "public_effect_en": "Bounded startup and functional checks cover A6000 PP4/TP1. The tested setup reduced available KV capacity and produced one answer mismatch.",
+            "public_effect_zh": "已有 A6000 PP4/TP1 的有限启动与功能检查。该配置可用 KV 容量下降，且出现一次回答不一致。",
             "public_effect_status": "preview",
             "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-cuda-mtp#readme",
         },
@@ -641,6 +651,13 @@ def matches(value):
 def target_record(value):
     if not isinstance(value, dict):
         return False
+    # Remove the whole profile, including avatar, links and role, even when the
+    # only identifying field is the account or the supervising advisor.
+    if any(
+        WITHDRAWN_TEAM.search(str(value.get(key, "")))
+        for key in ("login", "github_login", "advisor_zh", "advisor")
+    ):
+        return True
     # Withhold the whole measured comparison if its evidence belongs to a
     # withdrawn work. Removing just the evidence URL corrupts its provenance.
     if ("metrics" in value or "configuration" in value) and matches(value):
@@ -678,6 +695,12 @@ def project_json(value, removed_ids, record=False, retained_runs=()):
             )
             if child is not DROP:
                 result[key] = child
+        if (
+            "active_repos" in result
+            and isinstance(result.get("repos"), list)
+            and len(result["repos"]) != len(value["repos"])
+        ):
+            result["active_repos"] = len(result["repos"])
         return result
     if isinstance(value, list):
         result = []
@@ -745,6 +768,15 @@ def prune_frontier(data, removed_ids):
 
 
 def clean_html(text):
+    for script in ("contributors-page", "plugins-page"):
+        text = text.replace(f"assets/{script}.js?v=", f"assets/{script}.js?v=public2-")
+    # Drop complete bilingual fragments before removing individual profile links.
+    text = re.sub(
+        r"<template\b[^>]*>.*?</template>|<dt>.*?</dt>\s*<dd>.*?</dd>|<li>[^<]*</li>",
+        lambda m: "" if WITHDRAWN_TEAM.search(m[0]) else m[0],
+        text,
+        flags=re.S,
+    )
     # Remove links/images whose destination belongs to a withdrawn project.
     text = re.sub(
         r"<a\b[^>]*>.*?</a>", lambda m: "" if matches(m[0]) else m[0], text, flags=re.S
@@ -759,7 +791,19 @@ def clean_html(text):
 
 
 def clean_javascript(path, text):
+    if path == "assets/contributors-page.js":
+        # Only the local snapshot has passed the public visibility policy.
+        text = "".join(
+            line
+            for line in text.splitlines(keepends=True)
+            if "/profile/core_contributors.json" not in line
+        )
     if path == "assets/plugins-page.js":
+        text = "".join(
+            line
+            for line in text.splitlines(keepends=True)
+            if not WITHDRAWN_TEAM.search(line)
+        )
         for start, end in [
             ("    traceloom: {", '    "clm-lifecycle": {'),
             ('    "tricard-clm-lifecycle": {', "    betterscale: {"),
@@ -916,6 +960,28 @@ def build(source, destination, policy_revision):
                 continue
         if suffix == ".md" and PROJECT.search(raw.decode("utf-8", errors="replace")):
             text = raw.decode("utf-8")
+            # Preserve neighboring projects in shared, line-wrapped audit prose.
+            if name == "CHANGELOG.md":
+                text = text.replace("、郁硕、", "、")
+            if name == "docs/PLUGIN-MAINTENANCE-AUDIT-20260926.md":
+                text = (
+                    text.replace(
+                        "Unified Communication, Layered\n> Prefill, Activation Sparsity, and QoS Scheduler remain archived because their subsequent merged\n> PRs only standardize or link metadata; none adds",
+                        "Activation Sparsity remains archived because its updates do not add",
+                    )
+                    .replace(
+                        "Five entries are temporarily delisted from the plugin homepage: SimLLM, Unified Communication,\nLayered Prefill, Activation Sparsity, and QoS Scheduler.",
+                        "Two entries were temporarily delisted from the plugin homepage: SimLLM and Activation Sparsity.",
+                    )
+                    .replace(
+                        "the five delisted repositories", "the delisted repositories"
+                    )
+                )
+            if name == "docs/RESEARCH_OPPORTUNITIES.md":
+                text = re.sub(r"(?ms)^## A16\. .*?(?=^## A17\.)", "", text)
+                text = text.replace("A5、A16、A17", "A5、A17").replace(
+                    "1. A16 统一执行抽象\n", ""
+                )
             first_heading = next(
                 (line for line in text.splitlines() if line.startswith("# ")), ""
             )
@@ -981,6 +1047,8 @@ def build(source, destination, policy_revision):
             continue
         add_betterscale_card(name, projected, original)
         publish_mod_previews(name, projected, original)
+        if name == "data/members.json":
+            projected["count"] = len(projected["members"])
         out = (
             raw
             if projected == original
@@ -1041,6 +1109,12 @@ def validate(destination):
         raw = (destination / entry["website_path"]).read_bytes()
         assert hashlib.sha256(raw).hexdigest() == entry["sha256"], entry["website_path"]
         assert len(raw) == entry["bytes"], entry["website_path"]
+    directory = destination / "assets/contributors-page.js"
+    if directory.exists():
+        assert "/profile/core_contributors.json" not in directory.read_text()
+    for path in destination.rglob("*"):
+        if path.suffix.lower() in {".html", ".js", ".md"} and path.is_file():
+            assert not WITHDRAWN_TEAM.search(path.read_text(encoding="utf-8")), path
     for path in (destination / "data").rglob("*.json"):
         if path.name == "benchmark-source-manifest.json":
             continue

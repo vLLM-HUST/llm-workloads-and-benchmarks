@@ -1,0 +1,57 @@
+{
+  "schema": "slicegpt-serving-smoke/1",
+  "result": "passed",
+  "observation_kind": "front_end_generation_smoke",
+  "runtime_effective": null,
+  "host": "coder-user-hust-wc2-68cbc975dc-ssbsc",
+  "front_end_pid": 123183,
+  "vllm": "0.29.1.post1.dev298+g3e67bc6b5",
+  "runtime": "0.1.0a1",
+  "artifact": {
+    "schema_version": "slicegpt-artifact/1",
+    "producer": {
+      "name": "vllm-hust-slicegpt",
+      "version": "0.1.0a1",
+      "legacy_source_commit": "19b61cb8b95c9e9c2feb3dfab49cb5bc8f2623ee"
+    },
+    "base_model": {
+      "id": "meta-llama/Llama-2-7b-hf",
+      "revision": "01c7f73d771dfac7d292323805ebc428287df4f9",
+      "license": "llama2"
+    },
+    "original_hidden_size": 4096,
+    "calibration": {
+      "status": "not-recorded",
+      "note": "No calibration evidence supplied; no accuracy claim is made"
+    },
+    "weights": {
+      "model.safetensors": "eaf71b76aa9f44acee02c0008f9dcac7853dfb9be36a812cc55d7cb6bf56ad42"
+    }
+  },
+  "requested_architecture": [
+    "SliceGPTLlamaForCausalLM"
+  ],
+  "generated_token_ids": [
+    [
+      29889,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    [
+      26077,
+      338,
+      263,
+      4509,
+      310,
+      278,
+      3942,
+      29889
+    ]
+  ],
+  "note": "No owning-worker observer proof or quality/performance claim is made"
+}

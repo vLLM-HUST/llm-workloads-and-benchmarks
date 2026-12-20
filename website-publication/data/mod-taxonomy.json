@@ -40,7 +40,7 @@
         "decode"
       ],
       "lifecycle": "implemented_restricted",
-      "evidence": "qualified_restricted"
+      "evidence": "functionally_validated"
     },
     "vspec": {
       "kind": "runtime_mod",
@@ -50,6 +50,13 @@
       ],
       "lifecycle": "qualification_pending",
       "evidence": "hardware_validation_pending"
+    },
+    "superload": {
+      "kind": "connector_mod",
+      "capability": "kv_management",
+      "phases": ["state_lifecycle"],
+      "lifecycle": "implemented_restricted",
+      "evidence": "measured_inconclusive"
     },
     "bidkv": {
       "kind": "runtime_mod",
@@ -355,6 +362,15 @@
       ],
       "lifecycle": "implemented_restricted",
       "evidence": "measured_mixed"
+    },
+    "concur-controller-mod": {
+      "kind": "control_plane",
+      "capability": "scheduling_routing",
+      "phases": [
+        "request_admission"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "measured_beneficial"
     },
     "request-throttling-controller": {
       "kind": "control_plane",
@@ -706,6 +722,44 @@
       ],
       "lifecycle": "qualification_pending",
       "evidence": "measured"
+    },
+    "internlumina-u2": {
+      "kind": "runtime_mod",
+      "capability": "execution_optimization",
+      "phases": [
+        "offline_preparation",
+        "decode"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "functionally_validated"
+    },
+    "swarmevolve": {
+      "kind": "runtime_mod",
+      "capability": "execution_optimization",
+      "phases": [
+        "decode"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "functionally_validated"
+    },
+    "specbudget": {
+      "kind": "runtime_mod",
+      "capability": "decoding",
+      "phases": [
+        "decode"
+      ],
+      "lifecycle": "qualification_pending",
+      "evidence": "measured_not_beneficial"
+    },
+    "colonels-moe": {
+      "kind": "runtime_mod",
+      "capability": "operators_attention",
+      "phases": [
+        "prefill",
+        "decode"
+      ],
+      "lifecycle": "qualification_pending",
+      "evidence": "host_integration_missing"
     }
   }
 }

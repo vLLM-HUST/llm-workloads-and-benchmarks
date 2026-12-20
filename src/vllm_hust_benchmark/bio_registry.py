@@ -198,7 +198,13 @@ class Registry:
                 len(
                     next(
                         case[key]
-                        for key in ("cells", "sequences", "structures", "alignments")
+                        for key in (
+                            "cells",
+                            "sequences",
+                            "structures",
+                            "alignments",
+                            "scientific_inputs",
+                        )
                         if key in case
                     )
                 )
