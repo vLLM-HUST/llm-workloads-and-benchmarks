@@ -11,6 +11,10 @@ from .studio_results import digest, plan_row
 
 
 def expand(inputs, events, selection):
+    return _expand(inputs, events, selection, longwriter=False)
+
+
+def _expand(inputs, events, selection, *, longwriter):
     require(len(inputs) == len(selection) == 16 and len(events) == 48)
     for i, (row, entry) in enumerate(zip(inputs, selection, strict=True)):
         require(
@@ -23,7 +27,8 @@ def expand(inputs, events, selection):
         require(
             isinstance(ids, list)
             and all(type(x) is int and 0 <= x < 2**32 for x in ids)
-            and ids[:3] == [151644, 872, 198]
+            and ids[:2] == [151644, 872]
+            and (longwriter or ids[2:3] == [198])
             and ids[-5:] == [151645, 198, 151644, 77091, 198]
             and len(ids) == entry["n"]
             and digest(ids) == entry["sha256"]
