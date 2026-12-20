@@ -32,19 +32,19 @@ def report():
         activation_verified=False,
         rows=[
             [20, 0, 1, 1000001, 2000001, 3000001, 2, 0, "ok"],
-            [10, 20, None, None, None, None, 0, None, "not_sent"],
+            [10, 20, 100, None, None, 200, 0, None, "error"],
         ],
         score={
             "planned": 2,
             "correct_fraction": 0.5,
-            "outcomes": {"correct": 1, "not_sent": 1},
+            "outcomes": {"correct": 1, "error": 1},
         },
         private_note="not-shared",
     )
 
 
-def write(path):
-    raw = sr.canonical(report())
+def write(path, data=None):
+    raw = sr.canonical(data or report())
     (path / "studio-report.json").write_bytes(
         sr.canonical(dict(payload=raw.decode(), sha256=sha256(raw).hexdigest()))
     )
@@ -78,6 +78,7 @@ def test_no_io_without_interactive_explicit_opt_in(tmp_path):
         assert sha256(doc["receipt"].encode()).hexdigest() == doc["digest"]
     assert len(calls) == 1
     row = calls[0]
+    assert row["version"] == row["finished"] == row["submitted"] == 2
     assert row["success"] == row["correct"] == 1 and row["planned"] == 2
     assert row["ttft_ms"] == 1 and row["tail_ms"] == 3 and row["tpot_ms"] == 1
     assert "rows" not in row and "not-shared" not in str(row)
@@ -124,3 +125,40 @@ def test_one_transfer_and_no_run_retry(tmp_path):
     )
     assert (tmp_path / "studio-report.json").is_file()
     assert (tmp_path / "studio-record.json").is_file()
+
+
+@pytest.mark.parametrize("group", [None, "baseline.requests.jsonl"])
+def test_baseline_does_not_require_an_optimization(tmp_path, group):
+    write(tmp_path, dict(report(), mod="baseline", group=group))
+    sent = []
+    assert (
+        sr.finish(
+            tmp_path,
+            "1" * 32,
+            True,
+            terminal=Terminal("y"),
+            send=lambda r: sent.append(r) or True,
+        )
+        == "saved"
+    )
+    assert sent[0]["group"] == group and sent[0]["mod"] == "baseline"
+    assert sent[0]["finished"] == sent[0]["planned"] == 2
+    assert sent[0]["success"] == 1
+
+
+def test_stopped_batch_remains_local_even_when_terminal_would_say_yes(tmp_path):
+    data = report()
+    data["rows"][1] = [10, 20, None, None, None, None, 0, None, "not_sent"]
+    data["score"]["outcomes"] = {"correct": 1, "not_sent": 1}
+    write(tmp_path, data)
+    prompt = Terminal("y")
+    sent = []
+    assert (
+        sr.finish(tmp_path, "1" * 32, True, terminal=prompt, send=sent.append)
+        == "local"
+    )
+    assert prompt.tell() == 0 and not sent
+    envelope = json.loads((tmp_path / "studio-record.json").read_text())
+    row = json.loads(envelope["receipt"])
+    assert row["finished"] == row["submitted"] == 1 < row["planned"]
+    assert (tmp_path / "studio-report.json").exists()

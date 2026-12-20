@@ -43,6 +43,15 @@ def summary(report, study=None):
     require(all(len(r) == 9 and r[8] in STATES for r in rows))
     ok = [r for r in rows if r[8] == "ok"]
     sent = [r for r in rows if r[2] is not None]
+    finished = [
+        r
+        for r in sent
+        if r[8] != "not_sent"
+        and type(r[2]) is int
+        and type(r[5]) is int
+        and 0 <= r[2] <= r[5]
+    ]
+    require(len(finished) == len(sent) and len(ok) <= len(sent))
     span = max((r[5] for r in sent), default=0) - min((r[2] for r in sent), default=0)
     output = sum(r[6] for r in ok)
     score = report.get("score")
@@ -55,7 +64,9 @@ def summary(report, study=None):
             and score["correct_fraction"] == correct / len(rows)
         )
     result = {
-        "version": 1,
+        "version": 2,
+        "submitted": len(sent),
+        "finished": len(finished),
         "study": validate_tag(study) or report["run"],
         "run": report["run"],
         "config": report["config"],
@@ -170,6 +181,12 @@ def finish(directory, study, offer, *, terminal=None, send=hand_off):
         "已保存 studio-record.json。如需详细比较，请保留同目录的 studio-report.json。",
         file=sys.stderr,
     )
+    if data["finished"] != data["planned"] or not data["elapsed_ns"]:
+        print(
+            "本批次有未发送的请求或缺少有效耗时。报告留在服务器，仅供本地核对。",
+            file=sys.stderr,
+        )
+        return "local"
     try:
         if not offer or not stream.isatty():
             return "local"
