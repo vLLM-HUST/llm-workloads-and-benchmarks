@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 16984,
+  "file_count": 16988,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -2535,6 +2535,24 @@
       "entrypoint_count": 1,
       "entrypoints": [
         "reports/kv-arrival-guarded-retest-20261021/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/kv-arrival-token30-20261124",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 4,
+      "formats": {
+        ".gz": 1,
+        ".md": 1,
+        ".sha256": 1,
+        "[no extension]": 1
+      },
+      "entrypoint_count": 2,
+      "entrypoints": [
+        "reports/kv-arrival-token30-20261124/README.md",
+        "reports/kv-arrival-token30-20261124/SHA256SUMS"
       ],
       "entrypoints_truncated": false
     },
