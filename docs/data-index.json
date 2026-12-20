@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 16964,
+  "file_count": 16965,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -4798,6 +4798,20 @@
       "entrypoint_count": 1,
       "entrypoints": [
         "reports/superload-q35-dynamic-20261213/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/superload-q35-mixed-20261219",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 1,
+      "formats": {
+        ".md": 1
+      },
+      "entrypoint_count": 1,
+      "entrypoints": [
+        "reports/superload-q35-mixed-20261219/README.md"
       ],
       "entrypoints_truncated": false
     },
