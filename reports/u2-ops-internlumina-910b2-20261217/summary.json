@@ -1,0 +1,208 @@
+{
+  "report_id": "u2-ops-internlumina-910b2-20261217",
+  "date": "2026-12-17",
+  "package": {
+    "name": "vllm-hust-u2-ops",
+    "version": "0.1.0",
+    "extension_id": "org.vllm-hust.u2-ops",
+    "manifest_schema": "0.3",
+    "pypi_url": "https://pypi.org/project/vllm-hust-u2-ops/0.1.0/",
+    "pypi_org": "https://pypi.org/org/vllm-hust/",
+    "wheel": "vllm_hust_u2_ops-0.1.0-cp312-cp312-manylinux_2_34_aarch64.whl",
+    "wheel_sha256": "0cf1f593e9d6fba3c17377a79f1f3258d3c88df3855411f272962b5d77f72412",
+    "source_protected": true,
+    "bundled_ascendc_so": true,
+    "default_enabled": false
+  },
+  "environment": {
+    "hardware": "1x Ascend 910B2 (64 GiB HBM, TP=1)",
+    "cann": "9.1.0",
+    "engine_baseline": "vllm-hust-engine full-answer-b1-20261126-r11",
+    "vllm": "0.28.1.post1.dev89+gf18cf80.empty",
+    "vllm_ascend": "0.25.1rc2.dev140+hust.20260903.4.g4cf02d6ba",
+    "vllm_hust_ext": "0.3.1.dev1",
+    "vllm_hust_internlumina": "0.2.0",
+    "torch": "2.13.0+cpu",
+    "torch_npu": "2.13.0rc1",
+    "python": "3.12.13",
+    "model": "InternLumina-U2 (llada2_moe, BF16, 16.9B total / 1.4B active, 20 layers, 256 routed experts, max_position_embeddings=16384)"
+  },
+  "online_serving_12task_sse": {
+    "b0_offline_blockkv_ref": {
+      "total_wall_s": 142.968,
+      "agg_tok_per_s": 8.18
+    },
+    "bf16_lossless_mod": {
+      "total_wall_s": 14.7,
+      "agg_tok_per_s": 79.46,
+      "mean_ttft_s": 0.377,
+      "http_regression": "24/24 passed (6/6 paired exact_ids=True, 7.79x-32.32x)",
+      "evidence": "evidence/u2_ops_workload_sse.json"
+    },
+    "bf16_adapt095": {
+      "total_wall_s": 7.011,
+      "agg_tok_per_s": 166.59,
+      "mean_ttft_s": 0.184,
+      "avg_steps_per_block": 11.95,
+      "exact_match_vs_bf16": "12/12",
+      "evidence": "evidence/adaptive_workload_sse.json"
+    },
+    "w8a8_dynamic_adapt095": {
+      "total_wall_s": 5.499,
+      "agg_tok_per_s": 222.58,
+      "peak_task_tok_per_s": 390.01,
+      "mean_ttft_s": 0.153,
+      "hbm_peak_gib": 16.61,
+      "hbm_saved_gib": 14.69,
+      "evidence": "evidence/w8a8_adapt_workload_sse.json"
+    }
+  },
+  "quality_gate_60task": {
+    "composition": "42 TIGER-Lab/MMLU-Pro (14 categories x 3) + 10 GSM8K (max_tokens=512) + 8 HumanEval (subprocess unit tests)",
+    "bf16_fixed32": {
+      "passed": 31,
+      "total": 60,
+      "acc_pct": 51.67,
+      "retention_pct": 100.0,
+      "agg_tok_per_s": 90.39
+    },
+    "bf16_adapt095": {
+      "passed": 31,
+      "total": 60,
+      "acc_pct": 51.67,
+      "retention_pct": 100.0,
+      "agg_tok_per_s": 167.23
+    },
+    "w8a8_fixed32": {
+      "passed": 32,
+      "total": 60,
+      "acc_pct": 53.33,
+      "retention_pct": 103.23,
+      "meets_99pct_gate": true,
+      "agg_tok_per_s": 115.31
+    },
+    "w8a8_adapt095": {
+      "passed": 32,
+      "total": 60,
+      "acc_pct": 53.33,
+      "retention_pct": 103.23,
+      "meets_99pct_gate": true,
+      "agg_tok_per_s": 216.14
+    },
+    "evidence": "evidence/workload_suite_summary.json"
+  },
+  "perf_matrix_18cell": {
+    "grid": "2 entropy tiers x 3 prefix tiers (64/512/1280) x 3 block counts (1/4/8), 2 repeats/cell",
+    "bf16_fixed32": {
+      "total_wall_s": 26.706,
+      "agg_tok_per_s": 92.79,
+      "low_entropy_tps": 93.48,
+      "high_entropy_tps": 92.12
+    },
+    "bf16_adapt095": {
+      "total_wall_s": 16.777,
+      "agg_tok_per_s": 147.7,
+      "low_entropy_tps": 218.69,
+      "high_entropy_tps": 111.91
+    },
+    "w8a8_fixed32": {
+      "total_wall_s": 21.259,
+      "agg_tok_per_s": 116.47,
+      "low_entropy_tps": 116.35,
+      "high_entropy_tps": 116.58
+    },
+    "w8a8_adapt095": {
+      "total_wall_s": 13.992,
+      "agg_tok_per_s": 176.95,
+      "low_entropy_tps": 252.44,
+      "high_entropy_tps": 136.73
+    },
+    "evidence": "evidence/workload_suite_summary.json"
+  },
+  "long_context_4k_16k_block_sparse": {
+    "min_seq_len": 8192,
+    "step_ms_16384": {
+      "dense": 8.129,
+      "sparse_k24": 7.579,
+      "sparse_k32": 7.296
+    },
+    "niah_12task": {
+      "dense": {
+        "hits": 12,
+        "total": 12,
+        "wall_s": 3.757
+      },
+      "sparse_k24": {
+        "hits": 11,
+        "total": 12,
+        "wall_s": 3.003,
+        "speedup_12k": "1.28x-1.38x",
+        "speedup_15k": "1.24x-1.80x"
+      },
+      "sparse_k32": {
+        "hits": 11,
+        "total": 12,
+        "wall_s": 2.96,
+        "speedup_15k": "1.52x-1.74x"
+      }
+    },
+    "multi_block_14k_128tok": {
+      "dense": {
+        "wall_ms": 1194.3,
+        "tok_per_s": 107.2,
+        "facts": "2/2"
+      },
+      "sparse_k24": {
+        "wall_ms": 753.6,
+        "tok_per_s": 169.9,
+        "speedup": 1.58,
+        "facts": "2/2"
+      },
+      "sparse_k32": {
+        "wall_ms": 958.5,
+        "tok_per_s": 133.5,
+        "speedup": 1.25,
+        "facts": "2/2"
+      }
+    },
+    "online_vllm_serve_16384_paired": {
+      "kv_buckets": [4096, 8192, 16384],
+      "worker_blocks_in_graph": "40/40 (0 fallbacks, ascendc backend)",
+      "niah_12task_dense": {
+        "hits": 12,
+        "total": 12,
+        "wall_s": 4.3
+      },
+      "niah_12task_sparse_k24": {
+        "hits": 12,
+        "total": 12,
+        "wall_s": 3.259,
+        "overall_speedup": 1.32,
+        "speedup_12k": "1.27x-1.48x (3/3)",
+        "speedup_15k": "1.48x-1.58x (3/3)",
+        "speedup_12k_15k_agg": 1.47
+      },
+      "multi_14k_4blk": {
+        "dense_wall_ms": 864.38,
+        "sparse_wall_ms": 793.55,
+        "wall_speedup": 1.089,
+        "dense_ttft_ms": 646.01,
+        "sparse_ttft_ms": 547.13,
+        "ttft_speedup": 1.181,
+        "dense_facts": "2/2",
+        "sparse_facts": "1/2 (SIGMA-1228 drifted to SIGMA-1234)"
+      }
+    },
+    "evidence": [
+      "evidence/step1_profile.json",
+      "evidence/long_context_summary_v2.json",
+      "evidence/serve_long_context_paired.json"
+    ]
+  },
+  "scope_and_limits": [
+    "Qualified on single-NPU Ascend 910B2 (TP=1, --max-num-seqs 1, greedy temperature=0, block_length=32, steps=32); out-of-scope requests fall back to Eager.",
+    "TP=2 multi-NPU and multimodal image generation are outside v0.1.0 scope.",
+    "Online vllm serve verified both on 2048 window (24-HTTP + 12-SSE across BF16, adapt0.95, W8A8+adapt0.95) and 16384 window (4K-15K paired Dense vs Sparse SSE with 40/40 blocks in NPUGraph and 0 fallbacks).",
+    "At 8K length, sparse selection overhead is near break-even (best benefit at >=12K); on online multi_14k_4blk under k=24, one of two codes drifted (SIGMA-1228 -> SIGMA-1234)."
+  ]
+}

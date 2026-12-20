@@ -1,0 +1,554 @@
+{
+  "bf16_model_gib": 30.303,
+  "bf16_peak_gib": 31.303,
+  "w8a8_model_gib": 16.3,
+  "w8a8_peak_gib": 16.607,
+  "w8a8_in_graph_step_ms_bucket544": 8.01,
+  "speedup_fixed32_w8a8_vs_bf16": 1.25,
+  "speedup_adapt095_w8a8_vs_bf16_adapt095": 1.26,
+  "speedup_w8a8_adapt095_vs_bf16_fixed32": 2.73,
+  "arms": {
+    "bf16_nz_fixed32": {
+      "arm": "bf16_nz_fixed32",
+      "confidence_threshold": null,
+      "quality_passed": 11,
+      "tasks_total": 12,
+      "exact_vs_bf16": 12,
+      "total_tokens": 1167,
+      "total_wall_s": 14.4295,
+      "aggregate_tok_per_s": 80.88,
+      "failed_ids": [
+        "gsm8k_house_flip"
+      ],
+      "tasks": [
+        {
+          "id": "compat_short_math",
+          "tier": "compat_regression",
+          "tokens": 2,
+          "mean_wall_s": 0.3388,
+          "tok_per_s": 5.9,
+          "quality_ok": true,
+          "quality_detail": "number(['4'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "compat_capital_qa",
+          "tier": "compat_regression",
+          "tokens": 2,
+          "mean_wall_s": 0.3297,
+          "tok_per_s": 6.07,
+          "quality_ok": true,
+          "quality_detail": "any(['Paris'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "compat_lookup_40",
+          "tier": "compat_regression",
+          "tokens": 4,
+          "mean_wall_s": 0.3525,
+          "tok_per_s": 11.35,
+          "quality_ok": true,
+          "quality_detail": "number(['456'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "compat_two_blocks",
+          "tier": "compat_regression",
+          "tokens": 41,
+          "mean_wall_s": 0.5914,
+          "tok_per_s": 69.32,
+          "quality_ok": true,
+          "quality_detail": "all(['one', 'ten', 'twenty'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "compat_zh_retrieval",
+          "tier": "compat_regression",
+          "tokens": 11,
+          "mean_wall_s": 0.3554,
+          "tok_per_s": 30.95,
+          "quality_ok": true,
+          "quality_detail": "number(['352'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "gsm8k_fruit_cost",
+          "tier": "gsm8k_reasoning",
+          "tokens": 241,
+          "mean_wall_s": 2.7288,
+          "tok_per_s": 88.32,
+          "quality_ok": true,
+          "quality_detail": "number(['14'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "gsm8k_janet_ducks",
+          "tier": "gsm8k_reasoning",
+          "tokens": 218,
+          "mean_wall_s": 2.4543,
+          "tok_per_s": 88.82,
+          "quality_ok": true,
+          "quality_detail": "number(['18'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "gsm8k_house_flip",
+          "tier": "gsm8k_reasoning",
+          "tokens": 256,
+          "mean_wall_s": 2.7192,
+          "tok_per_s": 94.15,
+          "quality_ok": false,
+          "quality_detail": "number(['70,000', '70000'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "code_merge_intervals",
+          "tier": "humaneval_code",
+          "tokens": 106,
+          "mean_wall_s": 1.2944,
+          "tok_per_s": 81.89,
+          "quality_ok": true,
+          "quality_detail": "passed_3_tests",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "code_sum_even",
+          "tier": "humaneval_code",
+          "tokens": 30,
+          "mean_wall_s": 0.3914,
+          "tok_per_s": 76.64,
+          "quality_ok": true,
+          "quality_detail": "passed_3_tests",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "long_arch_910b2",
+          "tier": "long_context_multi_block",
+          "tokens": 128,
+          "mean_wall_s": 1.4411,
+          "tok_per_s": 88.82,
+          "quality_ok": true,
+          "quality_detail": "all(['Cube', 'Vector', '1:2'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "long_kv_900_multi",
+          "tier": "long_context_multi_block",
+          "tokens": 128,
+          "mean_wall_s": 1.4324,
+          "tok_per_s": 89.36,
+          "quality_ok": true,
+          "quality_detail": "all(['KV', 'FRACTAL_NZ', 'bucket'])",
+          "exact_vs_bf16": true
+        }
+      ]
+    },
+    "bf16_nz_adapt095": {
+      "arm": "bf16_nz_adapt095",
+      "confidence_threshold": 0.95,
+      "quality_passed": 11,
+      "tasks_total": 12,
+      "exact_vs_bf16": 12,
+      "total_tokens": 1167,
+      "total_wall_s": 6.6845,
+      "aggregate_tok_per_s": 174.58,
+      "failed_ids": [
+        "gsm8k_house_flip"
+      ],
+      "tasks": [
+        {
+          "id": "compat_short_math",
+          "tier": "compat_regression",
+          "tokens": 2,
+          "mean_wall_s": 0.0831,
+          "tok_per_s": 24.08,
+          "quality_ok": true,
+          "quality_detail": "number(['4'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "compat_capital_qa",
+          "tier": "compat_regression",
+          "tokens": 2,
+          "mean_wall_s": 0.0823,
+          "tok_per_s": 24.29,
+          "quality_ok": true,
+          "quality_detail": "any(['Paris'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "compat_lookup_40",
+          "tier": "compat_regression",
+          "tokens": 4,
+          "mean_wall_s": 0.0924,
+          "tok_per_s": 43.28,
+          "quality_ok": true,
+          "quality_detail": "number(['456'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "compat_two_blocks",
+          "tier": "compat_regression",
+          "tokens": 41,
+          "mean_wall_s": 0.1398,
+          "tok_per_s": 293.17,
+          "quality_ok": true,
+          "quality_detail": "all(['one', 'ten', 'twenty'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "compat_zh_retrieval",
+          "tier": "compat_regression",
+          "tokens": 11,
+          "mean_wall_s": 0.1992,
+          "tok_per_s": 55.21,
+          "quality_ok": true,
+          "quality_detail": "number(['352'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "gsm8k_fruit_cost",
+          "tier": "gsm8k_reasoning",
+          "tokens": 241,
+          "mean_wall_s": 1.1142,
+          "tok_per_s": 216.31,
+          "quality_ok": true,
+          "quality_detail": "number(['14'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "gsm8k_janet_ducks",
+          "tier": "gsm8k_reasoning",
+          "tokens": 218,
+          "mean_wall_s": 1.3339,
+          "tok_per_s": 163.43,
+          "quality_ok": true,
+          "quality_detail": "number(['18'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "gsm8k_house_flip",
+          "tier": "gsm8k_reasoning",
+          "tokens": 256,
+          "mean_wall_s": 1.2235,
+          "tok_per_s": 209.24,
+          "quality_ok": false,
+          "quality_detail": "number(['70,000', '70000'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "code_merge_intervals",
+          "tier": "humaneval_code",
+          "tokens": 106,
+          "mean_wall_s": 0.3816,
+          "tok_per_s": 277.78,
+          "quality_ok": true,
+          "quality_detail": "passed_3_tests",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "code_sum_even",
+          "tier": "humaneval_code",
+          "tokens": 30,
+          "mean_wall_s": 0.1426,
+          "tok_per_s": 210.41,
+          "quality_ok": true,
+          "quality_detail": "passed_3_tests",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "long_arch_910b2",
+          "tier": "long_context_multi_block",
+          "tokens": 128,
+          "mean_wall_s": 0.9277,
+          "tok_per_s": 137.97,
+          "quality_ok": true,
+          "quality_detail": "all(['Cube', 'Vector', '1:2'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "long_kv_900_multi",
+          "tier": "long_context_multi_block",
+          "tokens": 128,
+          "mean_wall_s": 0.9642,
+          "tok_per_s": 132.75,
+          "quality_ok": true,
+          "quality_detail": "all(['KV', 'FRACTAL_NZ', 'bucket'])",
+          "exact_vs_bf16": true
+        }
+      ]
+    },
+    "w8a8_moe_nz_fixed32": {
+      "arm": "w8a8_moe_nz_fixed32",
+      "confidence_threshold": null,
+      "quality_passed": 10,
+      "tasks_total": 12,
+      "exact_vs_bf16": 6,
+      "total_tokens": 1200,
+      "total_wall_s": 11.525,
+      "aggregate_tok_per_s": 104.12,
+      "failed_ids": [
+        "gsm8k_fruit_cost",
+        "gsm8k_house_flip"
+      ],
+      "tasks": [
+        {
+          "id": "compat_short_math",
+          "tier": "compat_regression",
+          "tokens": 2,
+          "mean_wall_s": 0.2684,
+          "tok_per_s": 7.45,
+          "quality_ok": true,
+          "quality_detail": "number(['4'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "compat_capital_qa",
+          "tier": "compat_regression",
+          "tokens": 2,
+          "mean_wall_s": 0.2671,
+          "tok_per_s": 7.49,
+          "quality_ok": true,
+          "quality_detail": "any(['Paris'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "compat_lookup_40",
+          "tier": "compat_regression",
+          "tokens": 4,
+          "mean_wall_s": 0.2848,
+          "tok_per_s": 14.05,
+          "quality_ok": true,
+          "quality_detail": "number(['456'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "compat_two_blocks",
+          "tier": "compat_regression",
+          "tokens": 41,
+          "mean_wall_s": 0.4885,
+          "tok_per_s": 83.93,
+          "quality_ok": true,
+          "quality_detail": "all(['one', 'ten', 'twenty'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "compat_zh_retrieval",
+          "tier": "compat_regression",
+          "tokens": 11,
+          "mean_wall_s": 0.2827,
+          "tok_per_s": 38.9,
+          "quality_ok": true,
+          "quality_detail": "number(['352'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "gsm8k_fruit_cost",
+          "tier": "gsm8k_reasoning",
+          "tokens": 256,
+          "mean_wall_s": 2.1482,
+          "tok_per_s": 119.17,
+          "quality_ok": false,
+          "quality_detail": "number(['14'])",
+          "exact_vs_bf16": false
+        },
+        {
+          "id": "gsm8k_janet_ducks",
+          "tier": "gsm8k_reasoning",
+          "tokens": 231,
+          "mean_wall_s": 2.1509,
+          "tok_per_s": 107.39,
+          "quality_ok": true,
+          "quality_detail": "number(['18'])",
+          "exact_vs_bf16": false
+        },
+        {
+          "id": "gsm8k_house_flip",
+          "tier": "gsm8k_reasoning",
+          "tokens": 256,
+          "mean_wall_s": 2.1159,
+          "tok_per_s": 120.99,
+          "quality_ok": false,
+          "quality_detail": "number(['70,000', '70000'])",
+          "exact_vs_bf16": false
+        },
+        {
+          "id": "code_merge_intervals",
+          "tier": "humaneval_code",
+          "tokens": 111,
+          "mean_wall_s": 1.0183,
+          "tok_per_s": 109.01,
+          "quality_ok": true,
+          "quality_detail": "passed_3_tests",
+          "exact_vs_bf16": false
+        },
+        {
+          "id": "code_sum_even",
+          "tier": "humaneval_code",
+          "tokens": 30,
+          "mean_wall_s": 0.2889,
+          "tok_per_s": 103.84,
+          "quality_ok": true,
+          "quality_detail": "passed_3_tests",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "long_arch_910b2",
+          "tier": "long_context_multi_block",
+          "tokens": 128,
+          "mean_wall_s": 1.1065,
+          "tok_per_s": 115.68,
+          "quality_ok": true,
+          "quality_detail": "all(['Cube', 'Vector', '1:2'])",
+          "exact_vs_bf16": false
+        },
+        {
+          "id": "long_kv_900_multi",
+          "tier": "long_context_multi_block",
+          "tokens": 128,
+          "mean_wall_s": 1.1047,
+          "tok_per_s": 115.87,
+          "quality_ok": true,
+          "quality_detail": "all(['KV', 'FRACTAL_NZ', 'bucket'])",
+          "exact_vs_bf16": false
+        }
+      ]
+    },
+    "w8a8_moe_nz_adapt095": {
+      "arm": "w8a8_moe_nz_adapt095",
+      "confidence_threshold": 0.95,
+      "quality_passed": 10,
+      "tasks_total": 12,
+      "exact_vs_bf16": 6,
+      "total_tokens": 1200,
+      "total_wall_s": 5.2857,
+      "aggregate_tok_per_s": 227.03,
+      "failed_ids": [
+        "gsm8k_fruit_cost",
+        "gsm8k_house_flip"
+      ],
+      "tasks": [
+        {
+          "id": "compat_short_math",
+          "tier": "compat_regression",
+          "tokens": 2,
+          "mean_wall_s": 0.0635,
+          "tok_per_s": 31.51,
+          "quality_ok": true,
+          "quality_detail": "number(['4'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "compat_capital_qa",
+          "tier": "compat_regression",
+          "tokens": 2,
+          "mean_wall_s": 0.0626,
+          "tok_per_s": 31.95,
+          "quality_ok": true,
+          "quality_detail": "any(['Paris'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "compat_lookup_40",
+          "tier": "compat_regression",
+          "tokens": 4,
+          "mean_wall_s": 0.07,
+          "tok_per_s": 57.17,
+          "quality_ok": true,
+          "quality_detail": "number(['456'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "compat_two_blocks",
+          "tier": "compat_regression",
+          "tokens": 41,
+          "mean_wall_s": 0.119,
+          "tok_per_s": 344.68,
+          "quality_ok": true,
+          "quality_detail": "all(['one', 'ten', 'twenty'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "compat_zh_retrieval",
+          "tier": "compat_regression",
+          "tokens": 11,
+          "mean_wall_s": 0.1587,
+          "tok_per_s": 69.32,
+          "quality_ok": true,
+          "quality_detail": "number(['352'])",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "gsm8k_fruit_cost",
+          "tier": "gsm8k_reasoning",
+          "tokens": 256,
+          "mean_wall_s": 0.803,
+          "tok_per_s": 318.81,
+          "quality_ok": false,
+          "quality_detail": "number(['14'])",
+          "exact_vs_bf16": false
+        },
+        {
+          "id": "gsm8k_janet_ducks",
+          "tier": "gsm8k_reasoning",
+          "tokens": 231,
+          "mean_wall_s": 1.122,
+          "tok_per_s": 205.89,
+          "quality_ok": true,
+          "quality_detail": "number(['18'])",
+          "exact_vs_bf16": false
+        },
+        {
+          "id": "gsm8k_house_flip",
+          "tier": "gsm8k_reasoning",
+          "tokens": 256,
+          "mean_wall_s": 0.9566,
+          "tok_per_s": 267.62,
+          "quality_ok": false,
+          "quality_detail": "number(['70,000', '70000'])",
+          "exact_vs_bf16": false
+        },
+        {
+          "id": "code_merge_intervals",
+          "tier": "humaneval_code",
+          "tokens": 111,
+          "mean_wall_s": 0.2857,
+          "tok_per_s": 388.49,
+          "quality_ok": true,
+          "quality_detail": "passed_3_tests",
+          "exact_vs_bf16": false
+        },
+        {
+          "id": "code_sum_even",
+          "tier": "humaneval_code",
+          "tokens": 30,
+          "mean_wall_s": 0.1075,
+          "tok_per_s": 279.15,
+          "quality_ok": true,
+          "quality_detail": "passed_3_tests",
+          "exact_vs_bf16": true
+        },
+        {
+          "id": "long_arch_910b2",
+          "tier": "long_context_multi_block",
+          "tokens": 128,
+          "mean_wall_s": 0.7987,
+          "tok_per_s": 160.26,
+          "quality_ok": true,
+          "quality_detail": "all(['Cube', 'Vector', '1:2'])",
+          "exact_vs_bf16": false
+        },
+        {
+          "id": "long_kv_900_multi",
+          "tier": "long_context_multi_block",
+          "tokens": 128,
+          "mean_wall_s": 0.7386,
+          "tok_per_s": 173.3,
+          "quality_ok": true,
+          "quality_detail": "all(['KV', 'FRACTAL_NZ', 'bucket'])",
+          "exact_vs_bf16": false
+        }
+      ]
+    }
+  }
+}

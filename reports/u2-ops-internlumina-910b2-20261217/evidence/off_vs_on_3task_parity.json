@@ -1,0 +1,38 @@
+{
+  "code_merge_intervals": {
+    "off_elapsed_s": 14.82,
+    "on_elapsed_s": 1.3163,
+    "speedup": 11.26,
+    "off_ok": false,
+    "on_ok": false,
+    "off_detail": "test_0_mismatch:got=[(1, 6), [8, 10], [15, 18]],exp=[[1, 6], [8, 10], [15, 18]]",
+    "exact_ids": false,
+    "exact_text": false,
+    "off_tokens": 111,
+    "on_tokens": 110
+  },
+  "long_kv_900_multi": {
+    "off_elapsed_s": 56.961,
+    "on_elapsed_s": 1.4573,
+    "speedup": 39.09,
+    "off_ok": true,
+    "on_ok": false,
+    "off_detail": "all(['KV', 'FRACTAL_NZ', 'bucket'])",
+    "exact_ids": false,
+    "exact_text": false,
+    "off_tokens": 128,
+    "on_tokens": 128
+  },
+  "gsm8k_fruit_cost": {
+    "off_elapsed_s": 42.599,
+    "on_elapsed_s": 2.8263,
+    "speedup": 15.07,
+    "off_ok": false,
+    "on_ok": false,
+    "off_detail": "number(['14'])",
+    "exact_ids": true,
+    "exact_text": true,
+    "off_tokens": 256,
+    "on_tokens": 256
+  }
+}
