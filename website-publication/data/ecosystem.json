@@ -5148,7 +5148,7 @@
       "public_effect_en": "On two Ascend 910B2 devices, a single run per arm with fresh restarts and eight concurrent 2,782-token prompts took 15 s at weight 0 and 18 s at weight 1. The accepted/draft ratio fell from 45.8% to 14.1%. KV headroom was not measured.",
       "public_effect_zh": "双卡昇腾 910B2，8 路并发，每条输入 2782 token。两组分别重启后各测一次，权重从 0 调至 1 时，总耗时从 15 秒增至 18 秒，接受的 token 占草稿 token 的比例从 45.8% 降至 14.1%。未测量 KV 余量。",
       "public_effect_status": "not-beneficial-in-tested-cell",
-      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-specbudget/blob/5b587aa91516405aa28a3c0cad3cc9751fd6ff1c/docs/npu-adapt-report-vllm031.md",
+      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/d90be86b6ffd9b8c12087a3ca0d28da2ebeae624/reports/specbudget-website-814/README.md",
       "functional_compatibility": {
         "status": "passed",
         "scope": "Qwen2.5-14B target + Qwen2.5-7B draft · Ascend 2x910B2 · enable_adaptive_verification=true"
