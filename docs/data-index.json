@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 16965,
+  "file_count": 16966,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -4784,6 +4784,20 @@
       "entrypoint_count": 1,
       "entrypoints": [
         "reports/superload-q35-cost-20261218/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/superload-q35-decode-20261220",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 1,
+      "formats": {
+        ".md": 1
+      },
+      "entrypoint_count": 1,
+      "entrypoints": [
+        "reports/superload-q35-decode-20261220/README.md"
       ],
       "entrypoints_truncated": false
     },
