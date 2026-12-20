@@ -5102,6 +5102,158 @@
         "requirements_zh": "默认关闭。使用 R11 环境安装交付 wheel，以独立进程运行任务文件。退出后不保留 Worker 配置。非默认 HTTP 服务路径。",
         "requirements_en": "Off by default. Install the delivered wheel in the R11 environment and run task files in isolation outside HTTP serving. Worker settings expire on exit."
       }
+    },
+    {
+      "id": "specbudget",
+      "name": "SpecBudget",
+      "name_en": "SpecBudget",
+      "name_zh": "SpecBudget",
+      "artifact_type": "runtime_component",
+      "system_role": "decoding_mechanism",
+      "integration_contracts": [
+        "vllm_hust.extension_manifest.v0.3-experimental",
+        "vllm.speculative-decode.verification-budget.v1"
+      ],
+      "integration_surfaces": [
+        "vllm.general_plugins",
+        "vllm.v1.worker.worker_base.load_general_plugins",
+        "AdaptiveVerificationManager.get_num_tokens"
+      ],
+      "execution_planes": [
+        "worker"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "python_distribution",
+      "ownership": "original_contributor_maintained",
+      "repository_relationship": "organization_native",
+      "repository_visibility": "private",
+      "maturity": "incubating",
+      "maintainers": [
+        "xiehanlong834-gif"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "xiehanlong834-gif",
+          "name": "谢汉龙"
+        }
+      ],
+      "advisors": [
+        {
+          "name_zh": "张书豪",
+          "name_en": "Shuhao Zhang",
+          "relationship": "internal"
+        }
+      ],
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-specbudget",
+      "upstream_repository": null,
+      "summary_en": "Default-off worker-side plugin that adds a KV-pressure shadow price to the host adaptive-verification cost model. It never exceeds the upstream budget and is bit-identical to the host decision when VLLM_HUST_SPECBUDGET_WEIGHT=0.",
+      "summary_zh": "默认关闭的 worker 侧插件，在宿主自适应验证的成本模型里加一项 KV 压力影子价格；预算永不大于上游，且 VLLM_HUST_SPECBUDGET_WEIGHT=0 时与宿主决策逐位相同。",
+      "public_effect_en": "On two Ascend 910B2 devices, a single run per arm with fresh restarts and eight concurrent 2,782-token prompts took 15 s at weight 0 and 18 s at weight 1. The accepted/draft ratio fell from 45.8% to 14.1%. KV headroom was not measured.",
+      "public_effect_zh": "双卡昇腾 910B2，8 路并发，每条输入 2782 token。两组分别重启后各测一次，权重从 0 调至 1 时，总耗时从 15 秒增至 18 秒，接受的 token 占草稿 token 的比例从 45.8% 降至 14.1%。未测量 KV 余量。",
+      "public_effect_status": "not-beneficial-in-tested-cell",
+      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/d90be86b6ffd9b8c12087a3ca0d28da2ebeae624/reports/specbudget-website-814/README.md",
+      "functional_compatibility": {
+        "status": "passed",
+        "scope": "Qwen2.5-14B target + Qwen2.5-7B draft · Ascend 2x910B2 · enable_adaptive_verification=true"
+      },
+      "effectiveness_qualifications": [
+        {
+          "status": "not-beneficial-in-tested-cell",
+          "scope": "8 x 2782-token concurrent prompts at weight=1.0; KV-rich cells untested"
+        }
+      ],
+      "runtime_state_dimensions": [
+        "installed",
+        "configured",
+        "enabled",
+        "runtimeEffective"
+      ],
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST",
+        "versions": [
+          "vllm-hust-specbudget 0.1.0 (PyPI)",
+          "host vllm-hust 0.31.1.post1.dev1+g186a081",
+          "ECPA manifest 0.3"
+        ],
+        "platforms": [
+          "Ascend NPU · 2x910B2 · adaptive verification enabled"
+        ],
+        "models": [
+          "Qwen2.5-14B target + Qwen2.5-7B draft — end-to-end serving verified"
+        ],
+        "python": [
+          ">=3.10"
+        ],
+        "requirements_en": "Enable adaptive verification on the host. Weight 0 preserves the host decision. To verify runtime use, check that specbudget.status() reports decided > 0 and fallbacks = 0.",
+        "requirements_zh": "宿主须开启自适应验证。默认权重 0 保留宿主决策。核验运行时生效需检查 specbudget.status() 中 decided 大于 0 且 fallbacks 为 0。"
+      },
+      "evidence_level": "hardware_verified",
+      "performance_claims": []
+    },
+    {
+      "id": "colonels-moe",
+      "name": "Colonels MoE 910B",
+      "name_en": "Colonels MoE 910B",
+      "name_zh": "Colonels MoE 910B（存储层次感知融合专家执行）",
+      "artifact_type": "runtime_component",
+      "system_role": "operator_fusion",
+      "integration_contracts": [
+        "vllm_hust.extension_manifest.v0.3-experimental",
+        "vllm.moe.expert-execution-policy.v1"
+      ],
+      "integration_surfaces": [
+        "vllm.general_plugins",
+        "vllm_hust.extension_bundles"
+      ],
+      "execution_planes": [
+        "worker"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "plugin_bundle",
+      "ownership": "original_contributor_maintained",
+      "repository_relationship": "organization_native",
+      "repository_visibility": "private",
+      "maturity": "incubating",
+      "maintainers": [
+        "xiehanlong834-gif"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "xiehanlong834-gif",
+          "name": "谢汉龙"
+        }
+      ],
+      "advisors": [
+        {
+          "name_zh": "张书豪",
+          "name_en": "Shuhao Zhang",
+          "relationship": "internal"
+        }
+      ],
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-colonels-moe",
+      "upstream_repository": null,
+      "summary_en": "This default-off Ascend 910B2 MoE plugin uses expert row counts, intermediate width and the buffer budget to select a bounded-slot pipeline, segmented accumulation or full write-back. It includes PyTorch references for all three paths.",
+      "summary_zh": "面向昇腾 910B2 的 MoE 插件，默认关闭。根据每个专家的行数、中间维度和临时缓冲区预算，选择有界槽位流水、分段累加或全量写回。三条路径均提供 PyTorch 参考实现。",
+      "public_effect_en": "CPU tests compare the G, R and S paths against an FP32 reference. R11 lacks a per-expert execution hook, so enabling the plugin reports host_hook_unavailable. NPU performance remains unverified.",
+      "public_effect_zh": "已在 CPU 上对照 FP32 参考实现检查 G、R、S 三条路径的数值等价性。R11 缺少逐专家执行钩子，启用后返回 host_hook_unavailable。尚无 NPU 性能结论。",
+      "public_effect_status": "preview",
+      "compatibility": {
+        "status": "inspect_only",
+        "host": "vLLM-HUST project environment",
+        "versions": [
+          "0.28.1.post1.dev143+gf18cf803c.empty"
+        ],
+        "platforms": [
+          "Ascend 910B2",
+          "CPU"
+        ],
+        "requirements_en": "Default VLLM_HUST_COLONELS_MOE=0 leaves the host untouched. R11 exposes no per-expert execution hook, so enabling the plugin only probes for it and reports host_hook_unavailable; operation and performance qualification are pending.",
+        "requirements_zh": "默认 VLLM_HUST_COLONELS_MOE=0 不改宿主；R11 没有暴露每专家执行钩子，启用后仅做探测并如实报 host_hook_unavailable；运行与性能资格待验证。"
+      },
+      "evidence_level": "cpu_smoke",
+      "performance_claims": [],
+      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-colonels-moe/blob/0297e3685292bf3e732061c032a05e3894918d4f/docs/MECHANISM.md"
     }
   ]
 }
