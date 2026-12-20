@@ -1,0 +1,80 @@
+{
+  "schema": "vllm-hust-report-manifest/v1",
+  "report_id": "u2-ops-internlumina-910b2-20261217",
+  "created_at": "2026-12-17",
+  "package": "vllm-hust-u2-ops==0.1.0",
+  "model": "InternLumina-U2",
+  "hardware": "1xAscend910B2",
+  "files": [
+    {
+      "path": "evidence/adaptive_workload_sse.json",
+      "bytes": 26361,
+      "sha256": "fa879e6ad0ab422631e2cfc473134902297f4da4aa07411043fd936c7757dd62"
+    },
+    {
+      "path": "evidence/gsm8k_512_check.json",
+      "bytes": 4114,
+      "sha256": "fd7edc7c26ade8f93a11785b5e5a43cdac727efe22ae0c28d7aadadead094cc0"
+    },
+    {
+      "path": "evidence/long_context_summary_v2.json",
+      "bytes": 17053,
+      "sha256": "f00b43f6ff8ae5a742a91ea61f32e0c6300d411914d3642ffc15776291d8a73b"
+    },
+    {
+      "path": "evidence/off_vs_on_3task_parity.json",
+      "bytes": 924,
+      "sha256": "6339e9aee23a7ec12495d431f7f217e273a61d30186d8e29b1dc4749332bfc26"
+    },
+    {
+      "path": "evidence/pilot_sweep.json",
+      "bytes": 39011,
+      "sha256": "bb40d1b7699c15d5bcd8df19f93834cee3a87ecb9ad6a8131f9ec57d8ae5484b"
+    },
+    {
+      "path": "evidence/serve_long_context_paired.json",
+      "bytes": 7282,
+      "sha256": "f1ac64a9519e899f147ef88125b3abb327be51de026d1217cac59214728fefa9"
+    },
+    {
+      "path": "evidence/step1_profile.json",
+      "bytes": 2424,
+      "sha256": "4aa1b493b7b95e598d6c4ee80528cf2b03ef5a67cb24f3ab8f77f3000258092f"
+    },
+    {
+      "path": "evidence/u2_ops_check.json",
+      "bytes": 470,
+      "sha256": "459bb64ebd7f4b3ea8f970554be7eba17b9d4067310f6bcca3a037c9f90d51e1"
+    },
+    {
+      "path": "evidence/u2_ops_workload_sse.json",
+      "bytes": 26350,
+      "sha256": "404505095978d0360177ff27747ed5183a9ef23e68d644dfc6b69d9ab08a71b2"
+    },
+    {
+      "path": "evidence/w8a8_adapt_workload_sse.json",
+      "bytes": 27222,
+      "sha256": "49c6e62617711d9b785ed265057a13f96d6abd69a31df875cea2b8c560b010f0"
+    },
+    {
+      "path": "evidence/w8a8_pilot_summary.json",
+      "bytes": 16124,
+      "sha256": "5b602877cd76cc6efabdd63a8bf3a9de24d08968048a3943430a14b6cde2e08b"
+    },
+    {
+      "path": "evidence/workload_suite_summary.json",
+      "bytes": 123080,
+      "sha256": "6b5eaa683ed3b256d2460f49ba077e2e99cc1e10881f00d114a92da0f7797d73"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10398,
+      "sha256": "3c96ed42267c36b53fff8a774a1b173d3933d604ab4e3cbee51083c0b443a14b"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 6485,
+      "sha256": "3775cc9997a0f578ffa5eb1fadb77a372e554bb83616fe6434c4407623c65911"
+    }
+  ]
+}

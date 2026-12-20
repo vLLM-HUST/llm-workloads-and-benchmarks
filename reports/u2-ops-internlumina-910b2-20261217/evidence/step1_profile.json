@@ -1,0 +1,88 @@
+{
+  "prefill": [
+    {
+      "seq_len": 3986,
+      "prefix_len": 3954,
+      "total_ms": 106.46,
+      "qkv_ms": 21.06,
+      "attn_ms": 28.94,
+      "dense_moe_ms": 49.94,
+      "attn_pct": 27.18
+    },
+    {
+      "seq_len": 8036,
+      "prefix_len": 8004,
+      "total_ms": 203.9,
+      "qkv_ms": 32.79,
+      "attn_ms": 86.78,
+      "dense_moe_ms": 75.89,
+      "attn_pct": 42.56
+    },
+    {
+      "seq_len": 13481,
+      "prefix_len": 13449,
+      "total_ms": 377.72,
+      "qkv_ms": 29.73,
+      "attn_ms": 224.4,
+      "dense_moe_ms": 112.81,
+      "attn_pct": 59.41
+    }
+  ],
+  "niah_14k_dense_decoded": "The exact secret authorization passphrase for Observatory Sector Seven is \"Sector-7\".</answer></answer></answer></answer></answer></answer></answer></answer></answer></answer></answer></answer></answer></answer></answer></answer>",
+  "niah_14k_dense_hit": false,
+  "sparsity_14k": {
+    "8": {
+      "keep_blocks": 8,
+      "keep_tokens": 1024,
+      "density_pct": 7.6,
+      "oracle_mass_pct": 75.72,
+      "mean_per_head_pct": 68.65,
+      "quest_per_head_pct": 71.82,
+      "quest_per_kvhead_pct": 71.33,
+      "quest_shared_pct": 71.06,
+      "reuse_s0_on_s15_pct": 71.46,
+      "reuse_s4_on_s15_pct": 71.66,
+      "jaccard_s0_vs_s15": 0.913
+    },
+    "16": {
+      "keep_blocks": 16,
+      "keep_tokens": 2048,
+      "density_pct": 15.2,
+      "oracle_mass_pct": 86.95,
+      "mean_per_head_pct": 74.86,
+      "quest_per_head_pct": 81.58,
+      "quest_per_kvhead_pct": 80.74,
+      "quest_shared_pct": 79.64,
+      "reuse_s0_on_s15_pct": 80.99,
+      "reuse_s4_on_s15_pct": 81.19,
+      "jaccard_s0_vs_s15": 0.866
+    },
+    "24": {
+      "keep_blocks": 24,
+      "keep_tokens": 3072,
+      "density_pct": 22.9,
+      "oracle_mass_pct": 91.31,
+      "mean_per_head_pct": 79.37,
+      "quest_per_head_pct": 86.87,
+      "quest_per_kvhead_pct": 86.37,
+      "quest_shared_pct": 85.39,
+      "reuse_s0_on_s15_pct": 86.48,
+      "reuse_s4_on_s15_pct": 86.64,
+      "jaccard_s0_vs_s15": 0.878
+    },
+    "32": {
+      "keep_blocks": 32,
+      "keep_tokens": 4096,
+      "density_pct": 30.5,
+      "oracle_mass_pct": 94.01,
+      "mean_per_head_pct": 82.9,
+      "quest_per_head_pct": 90.67,
+      "quest_per_kvhead_pct": 89.97,
+      "quest_shared_pct": 89.27,
+      "reuse_s0_on_s15_pct": 90.18,
+      "reuse_s4_on_s15_pct": 90.39,
+      "jaccard_s0_vs_s15": 0.902
+    }
+  },
+  "num_full_blocks": 105
+}

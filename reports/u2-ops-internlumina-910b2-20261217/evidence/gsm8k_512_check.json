@@ -1,0 +1,98 @@
+{
+  "bf16": {
+    "fixed32": {
+      "gsm8k_fruit_cost": {
+        "tokens": 241,
+        "wall_s": 2.951,
+        "tps": 81.68,
+        "ok": true,
+        "tail": "sets of oranges = 2 sets * $3/set = $6.\n\n3. **Total Cost:**\n   - Total cost = Cost of apples + Cost of oranges\n   - Total cost = $8 + $6 = $14.\n\nAlice spends $14 in total.</answer>"
+      },
+      "gsm8k_janet_ducks": {
+        "tokens": 218,
+        "wall_s": 2.498,
+        "tps": 87.27,
+        "ok": true,
+        "tail": "s she sells. 16 - 7 = 9 eggs.\n\nStep 4: Multiply the number of eggs sold by the price per egg. 9 eggs * $2 per egg = $18.\n\nJanet makes $18 every day at the farmers' market.</answer>"
+      },
+      "gsm8k_house_flip": {
+        "tokens": 342,
+        "wall_s": 3.761,
+        "tps": 90.92,
+        "ok": true,
+        "tail": "tep 3: Subtract the total cost from the increased value to find the profit.\nProfit = New value - Total cost = $200,000 - $130,000 = $70,000\n\nJosh made a profit of $70,000.</answer>"
+      }
+    },
+    "adapt095": {
+      "gsm8k_fruit_cost": {
+        "tokens": 241,
+        "wall_s": 1.129,
+        "tps": 213.45,
+        "ok": true,
+        "tail": "sets of oranges = 2 sets * $3/set = $6.\n\n3. **Total Cost:**\n   - Total cost = Cost of apples + Cost of oranges\n   - Total cost = $8 + $6 = $14.\n\nAlice spends $14 in total.</answer>"
+      },
+      "gsm8k_janet_ducks": {
+        "tokens": 218,
+        "wall_s": 1.363,
+        "tps": 159.99,
+        "ok": true,
+        "tail": "s she sells. 16 - 7 = 9 eggs.\n\nStep 4: Multiply the number of eggs sold by the price per egg. 9 eggs * $2 per egg = $18.\n\nJanet makes $18 every day at the farmers' market.</answer>"
+      },
+      "gsm8k_house_flip": {
+        "tokens": 342,
+        "wall_s": 1.546,
+        "tps": 221.21,
+        "ok": true,
+        "tail": "tep 3: Subtract the total cost from the increased value to find the profit.\nProfit = New value - Total cost = $200,000 - $130,000 = $70,000\n\nJosh made a profit of $70,000.</answer>"
+      }
+    }
+  },
+  "w8a8": {
+    "fixed32": {
+      "gsm8k_fruit_cost": {
+        "tokens": 372,
+        "wall_s": 3.24,
+        "tps": 114.8,
+        "ok": true,
+        "tail": "\n   - Add the total cost of apples and oranges:\n     \\[\n     \\text{Total cost} = 8 + 6 = 14 \\text{ dollars}\n     \\]\n\nTherefore, Alice spends a total of \\boxed{14} dollars.</answer>"
+      },
+      "gsm8k_janet_ducks": {
+        "tokens": 231,
+        "wall_s": 2.172,
+        "tps": 106.36,
+        "ok": true,
+        "tail": ": Janet sells each egg for $2. So, the total amount she makes every day at the farmers' market is 9 eggs * $2/egg = $18.\n\nJanet makes $18 every day at the farmers' market.</answer>"
+      },
+      "gsm8k_house_flip": {
+        "tokens": 333,
+        "wall_s": 2.919,
+        "tps": 114.09,
+        "ok": true,
+        "tail": "000\n\nStep 3: Subtract the total cost from the new value to find the profit.\nProfit = New value - Total cost = $200,000 - $130,000 = $70,000\n\nJosh made a profit of $70,000.</answer>"
+      }
+    },
+    "adapt095": {
+      "gsm8k_fruit_cost": {
+        "tokens": 372,
+        "wall_s": 1.145,
+        "tps": 324.76,
+        "ok": true,
+        "tail": "\n   - Add the total cost of apples and oranges:\n     \\[\n     \\text{Total cost} = 8 + 6 = 14 \\text{ dollars}\n     \\]\n\nTherefore, Alice spends a total of \\boxed{14} dollars.</answer>"
+      },
+      "gsm8k_janet_ducks": {
+        "tokens": 231,
+        "wall_s": 1.139,
+        "tps": 202.87,
+        "ok": true,
+        "tail": ": Janet sells each egg for $2. So, the total amount she makes every day at the farmers' market is 9 eggs * $2/egg = $18.\n\nJanet makes $18 every day at the farmers' market.</answer>"
+      },
+      "gsm8k_house_flip": {
+        "tokens": 333,
+        "wall_s": 1.115,
+        "tps": 298.67,
+        "ok": true,
+        "tail": "000\n\nStep 3: Subtract the total cost from the new value to find the profit.\nProfit = New value - Total cost = $200,000 - $130,000 = $70,000\n\nJosh made a profit of $70,000.</answer>"
+      }
+    }
+  }
+}
