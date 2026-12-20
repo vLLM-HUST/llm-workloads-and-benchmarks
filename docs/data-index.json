@@ -2544,9 +2544,9 @@
       "write_policy": "preserve-raw-version-analysis",
       "file_count": 4,
       "formats": {
-        ".json": 1,
+        ".gz": 1,
         ".md": 1,
-        ".py": 1,
+        ".sha256": 1,
         "[no extension]": 1
       },
       "entrypoint_count": 2,
