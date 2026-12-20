@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import sys
 
-from . import studio_transport as tr
+from . import studio_transport as tr, studio_replay as replay
 from .studio_decisions import inspect_group, input_binding
 from .studio_plan import read, decode, require, canonical, LIMIT
 from .studio_registered_plan import verify
@@ -26,6 +26,9 @@ def prepare(args):
     manifest = decode(raw)
     budget = tr.Budget(**{k: getattr(args, k) for k in tr.Budget.__annotations__})
     opts = dict(cache_usage=True, journal_batch=1, event_times=True)
+    mapping = getattr(args, "routes_json", None)
+    require(mapping is None or (args.config and not args.receipt))
+    schema = None
     if args.receipt:
         require(not args.file)
         receipt = decode(read(args.receipt.absolute(), 65536))
@@ -46,41 +49,40 @@ def prepare(args):
             )
             require(prefix_pair.validate(root)["valid"])
             cid = digest(manifest["spec"])
-        if manifest.get("schema") == "studio-offer-windows/1":
+        schema = manifest.get("schema")
+        if schema == "studio-offer-windows/1":
+            require(mapping is None and args.config)
             require(name.endswith(".plan.jsonl"))
-            header, requests = tr.prepare_offer(
-                root, cid, name.removesuffix(".plan.jsonl"), budget, **opts
-            )
+            if manifest["origin"]["source"] == "MMLU_PRO":
+                header, requests = tr.prepare_offer(
+                    root, cid, name.removesuffix(".plan.jsonl"), budget, **opts
+                )
+            else:
+                require(not args.score)
+                roster, rows = replay.offer(root, manifest, name, cid, sha(raw))
+                header, requests = tr._serialize(root, roster, rows, budget, **opts)
         else:
             require(name.endswith(".requests.jsonl"))
-            _, roster = inspect_group(root, cid, sha(raw), pin)
-            require(roster is not None)
+            receipt, roster = inspect_group(root, cid, sha(raw), pin)
             payload = read(root / name, LIMIT)
             require(sha(payload) == pin)
             rows = [decode(line) for line in payload.splitlines()]
-            # Only independent token requests. Never drop required adapter, routing or batching controls.
-            allowed = {
-                "prompt_token_ids",
-                "id",
-                "request_id",
-                "arrival_ms",
-                "scheduled_ms",
-                "max_tokens",
-                "max_new_tokens",
-                "input_tokens",
-                "parent_id",
-                "pool_ordinal",
-                "source_row",
-                "group",
-                "visit",
-                "temperature",
-                "source",
-                "input_id",
-            }
-            require(
-                all(set(r) <= allowed and r.get("temperature", 0) == 0 for r in rows)
+            if roster is None:
+                require(args.config and mapping is None)
+                image_plan = replay.single_image(manifest, receipt, rows)
+                roster = dict(
+                    config_id=cid,
+                    manifest_sha256=sha(raw),
+                    group_sha256=pin,
+                    plan=image_plan,
+                    plan_sha256=digest(image_plan),
+                )
+                models = None
+            else:
+                models = replay.prepare_rows(manifest, rows, roster, mapping)
+            header, requests = tr._serialize(
+                root, roster, rows, budget, models=models, **opts
             )
-            header, requests = tr._serialize(root, roster, rows, budget, **opts)
     plan = header["workload"]["plan"]
     require(
         plan
@@ -89,6 +91,8 @@ def prepare(args):
     require(all(0 < p["input_tokens"] <= args.context - p["max_tokens"] for p in plan))
     require(re.fullmatch("[0-9a-f]{64}", args.tokenizer_sha256))
     vocab = input_binding(manifest)["tokenizer_sha256"]
+    if schema == "studio-offer-windows/1":
+        vocab = replay.TOKENIZER["sha256"]
     require(vocab is None or args.tokenizer_sha256 == vocab)
     require(re.fullmatch(r"[a-zA-Z0-9_.-]{1,100}", args.environment))
     if args.mod != "baseline":
@@ -97,7 +101,7 @@ def prepare(args):
         require(
             args.mod in sources() and sources()[args.mod]["visibility"] != "unverified"
         )
-        from llm_serving_workloads.studio.trial_selection import RULES
+        from llm_serving_workloads.studio.mod_matches import RULES
 
         require(args.mod in RULES)
     require(args.arm == "off" or args.mod != "baseline")
@@ -112,6 +116,8 @@ def prepare(args):
         context=args.context,
         model_sha256=header["budget"]["model"],
         tokenizer_sha256=args.tokenizer_sha256,
+        group=args.file,
+        routes_sha256=digest(decode(mapping.encode())) if mapping else None,
         mod=args.mod,
         quality=quality[0] if quality else None,
     )
@@ -167,6 +173,18 @@ def summarize(directory, header, run, contract, arm, quality, captured):
         arm=arm,
         mod=contract["mod"],
         conditions=digest([header, contract]),
+        group=contract["group"],
+        environment=digest(
+            [
+                header["budget"],
+                {
+                    k: v
+                    for k, v in contract.items()
+                    if k not in ("mod", "group", "quality")
+                },
+            ]
+        ),
+        inputs=digest([header["prompt_sha256"], header["wire_sha256"]]),
         result_sha256=state["sha256"],
         journal_sha256=sha(read(directory / "journal.jsonl", LIMIT)),
         responses=digest([x["event"]["output_sha256"] for x in doc["rows"]]),
@@ -230,6 +248,10 @@ def main():
     src.add_argument("--receipt", type=Path)
     src.add_argument("--prefix-manifest")
     p.add_argument("--file")
+    p.add_argument(
+        "--routes-json",
+        help="Local JSON object mapping logical routes to distinct served model aliases",
+    )
     for key in tr.Budget.__annotations__:
         p.add_argument(
             "--" + key.replace("_", "-"),

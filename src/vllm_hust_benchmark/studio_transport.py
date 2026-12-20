@@ -155,7 +155,9 @@ def prepare_offer(
     return header, requests
 
 
-def _serialize(root, roster, rows, budget, cache_usage, event_times, journal_batch):
+def _serialize(
+    root, roster, rows, budget, cache_usage, event_times, journal_batch, *, models=None
+):
     budget.validate(roster["plan"])
     routes = [
         "/v1/chat/completions" if "image" in row else "/v1/completions" for row in rows
@@ -165,7 +167,7 @@ def _serialize(root, roster, rows, budget, cache_usage, event_times, journal_bat
     requests, fingerprints, size = [], [], 0
     for row, planned in zip(rows, roster["plan"], strict=True):
         data = dict(
-            model=budget.model,
+            model=budget.model if models is None else models[len(requests)],
             temperature=0,
             n=1,
             stream=True,
@@ -538,7 +540,7 @@ async def _run(header, requests, budget, output, confirmation, captured):
                 request_id = f"{run_id}-{index}"
                 start = headers_at = None
                 stream = TokenStream(
-                    tokens, p["max_tokens"], budget.model, event_times=timed
+                    tokens, p["max_tokens"], decode(body)["model"], event_times=timed
                 )
                 cached = None
                 reason, fields = None, dict(status="not_sent")
