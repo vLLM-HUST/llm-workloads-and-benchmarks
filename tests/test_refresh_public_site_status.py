@@ -160,3 +160,35 @@ def test_json_reader_does_not_retry_missing_records(monkeypatch):
     with pytest.raises(HTTPError):
         MODULE.read_json("https://example.org")
     assert len(calls) == 1
+
+
+@pytest.mark.parametrize(
+    "source",
+    ["vLLM-HUST/vllm-hust-benchmark", "vLLM-HUST/llm-workloads-and-benchmarks"],
+)
+def test_refresh_reads_current_repository_for_both_snapshot_names(source):
+    canonical = "vLLM-HUST/llm-workloads-and-benchmarks"
+    old = json.loads(
+        (ROOT / "website-publication/data/issues.json").read_text(encoding="utf-8")
+    )
+    old["source_repo"] = source
+
+    def read(url):
+        assert url.startswith(f"https://api.github.com/repos/{canonical}/")
+        return issue_reader(url)
+
+    updated = MODULE.refresh_issues(old, read, NOW)
+    assert updated["source_repo"] == canonical
+    assert old["source_repo"] == source
+    versions = MODULE.refresh_versions({}, repository_reader, NOW)
+    assert [p["name"] for p in versions["packages"]].count(canonical.split("/")[1]) == 1
+    assert all(p["name"] != "vllm-hust-benchmark" for p in versions["packages"])
+
+
+def test_refresh_rejects_unrelated_issue_source_before_lookup():
+    with pytest.raises(ValueError, match="Unexpected issue source"):
+        MODULE.refresh_issues(
+            {"source_repo": "other/llm-workloads-and-benchmarks"},
+            lambda url: pytest.fail(url),
+            NOW,
+        )
