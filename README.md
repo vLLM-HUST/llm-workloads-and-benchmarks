@@ -927,3 +927,7 @@ Qwen3.5-35B-A3B 配对参考： 快速预留 2–3 小时，全量预留 12–16
 15阶段由封存原件重新核验，新增推理0阶段；保留原日期、失败父批次与负结果。 五项范围已执行完成；HLE/Frontier评分未决及真实trace的16K输入覆盖限制仍阻止整体验收。
 
 生信原生任务的版本化注册、五类驱动接口及新增模型操作见 [接入指南](docs/BIO_ONBOARDING.zh-CN.md)。
+
+### 工作台的本地构造摘要
+
+`python -m vllm_hust_benchmark.studio_plan "$STUDIO_DIR/plan" --receipt "$STUDIO_DIR/receipt.json" --profile` 对工作台公开材料池的计划做独立回读，在标准输出返回 studio-local-profile/1。按来源统计输入长度、频数和滑动窗口峰值，只描述计划。请在服务器本地保存，不提交材料、密钥或个人配置。默认不执行推理、不回传。每次真实实验后，studio-record.json 是精简记录，studio-report.json 用于详细对照。回传需要单独选择。开关标签不证明实现生效。

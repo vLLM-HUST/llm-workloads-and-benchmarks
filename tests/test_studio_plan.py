@@ -59,6 +59,12 @@ def test_read_and_reject(tmp_path):
         ),
     )
     assert plan.inspect(tmp_path, receipt)["total_input"] == 4
+    private = plan.inspect(tmp_path, receipt, profile=True)
+    assert private["lengths"] == {"A": [(2, 2)]}
+    assert private["peaks"][-1]["requests"] == 1
+    assert not {"rows", "prompt_token_ids", "spec", "payload"} & private.keys()
+    with pytest.raises(ValueError):
+        plan.inspect(tmp_path, dict(receipt, config_id="0" * 64), profile=True)
     with pytest.raises(ValueError):
         plan.inspect(
             tmp_path, dict(receipt, plan=dict(receipt["plan"], total_input=True))

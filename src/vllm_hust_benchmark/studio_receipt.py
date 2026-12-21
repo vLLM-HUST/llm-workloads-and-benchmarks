@@ -1,5 +1,6 @@
 """Local experiment receipts and an optional, user-approved browser hand-off."""
 
+from decimal import Decimal, ROUND_HALF_UP
 import hashlib
 import http.client
 import json
@@ -28,7 +29,11 @@ def validate_tag(tag):
 def _quantile(values, fraction):
     values = sorted(values)
     if values:
-        return round(values[math.ceil(fraction * len(values)) - 1] / 1_000_000, 4)
+        # Match JS Number.toFixed(4) on the exact same binary64 milliseconds.
+        ms = values[math.ceil(fraction * len(values)) - 1] / 1_000_000
+        return float(
+            Decimal.from_float(ms).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)
+        )
     return None
 
 
@@ -41,6 +46,14 @@ def summary(report, study=None):
     rows = report["rows"]
     require(0 < len(rows) <= 5000)
     require(all(len(r) == 9 and r[8] in STATES for r in rows))
+    for row in rows:
+        require((row[8] == "not_sent") == (row[2] is None))
+        if row[8] == "ok":
+            require(all(type(row[i]) is int for i in (2, 3, 5, 6)))
+            require(0 <= row[2] <= row[3] <= row[5] and row[6] >= 0)
+            require(
+                row[4] is None or (type(row[4]) is int and row[3] <= row[4] <= row[5])
+            )
     ok = [r for r in rows if r[8] == "ok"]
     sent = [r for r in rows if r[2] is not None]
     finished = [

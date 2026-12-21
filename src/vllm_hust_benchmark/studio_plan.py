@@ -237,10 +237,11 @@ def check_sharing(spec, receipt, rendering, payload, total, peak):
     )
 
 
-def inspect(root, receipt):
+def inspect(root, receipt, *, profile=False):
     """The receipt must come from the trusted build, outside the plan directory."""
     root = root.resolve()
     if receipt.get("schema") == "studio-flores-release/1":
+        require(not profile)
         from .studio_release import inspect_release
 
         return inspect_release(root, receipt, read(root / "manifest.json", 131072))
@@ -415,6 +416,21 @@ def inspect(root, receipt):
 
         require("sharing" in rendering)
         rendering["spacing"] = check_arm(payload, spec, receipt)
+    if profile:
+        # Only validated aggregates leave this function. Do not copy the spec,
+        # user text, content hashes of individual prompts, paths or row IDs.
+        histograms = {key: Counter() for key in sources}
+        for (_, key), size in zip(order_seen, sizes, strict=True):
+            histograms[key][size] += 1
+        return dict(
+            schema="studio-local-profile/1",
+            config_id=receipt["config_id"],
+            manifest_sha256=receipt["manifest_sha256"],
+            count=n,
+            lengths={k: sorted(v.items()) for k, v in histograms.items()},
+            peaks=peaks,
+            runtime="not_executed",
+        )
     return dict(
         stage="planned_inputs_only",
         runtime="not_executed",
@@ -433,9 +449,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--receipt", required=True, type=Path)
+    parser.add_argument(
+        "--profile",
+        action="store_true",
+        help="Emit validated pool length histograms and burst statistics only",
+    )
     args = parser.parse_args()
     try:
-        result = inspect(args.directory, decode(read(args.receipt.resolve(), 65536)))
+        result = inspect(
+            args.directory,
+            decode(read(args.receipt.resolve(), 65536)),
+            profile=args.profile,
+        )
     except (
         ValueError,
         OSError,
