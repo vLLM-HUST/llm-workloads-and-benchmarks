@@ -930,9 +930,13 @@ Qwen3.5-35B-A3B 配对参考： 快速预留 2–3 小时，全量预留 12–16
 
 ### 工作台的本地构造摘要
 
-`python -m vllm_hust_benchmark.studio_plan "$STUDIO_DIR/plan" --receipt "$STUDIO_DIR/receipt.json" --profile` 对工作台公开材料池的计划做独立回读，在标准输出返回 studio-local-profile/1。按来源统计输入长度、频数和滑动窗口峰值，只描述计划。请在服务器本地保存，不提交材料、密钥或个人配置。默认不执行推理、不回传。每次真实实验后，studio-record.json 是精简记录，studio-report.json 用于详细对照。回传需要单独选择。开关标签不证明实现生效。
+`python -m vllm_hust_benchmark.studio_plan "$STUDIO_DIR/plan" --receipt "$STUDIO_DIR/receipt.json" --profile`
+对工作台公开材料池的计划做独立回读，在标准输出返回
+studio-local-profile/1。按来源统计输入长度、频数和滑动窗口峰值，只描述计划。请在服务器本地保存，不提交材料、密钥或个人配置。默认不执行推理、不回传。每次真实实验后，studio-record.json
+是精简记录，studio-report.json 用于详细对照。回传需要单独选择。开关标签不证明实现生效。
 
-工作台的 `--profile` 还检查匿名相对时序、来源配额和配对后的输入长度顺序，只导出汇总值。模型实测不在此步骤中。未登记为通用请求的工作负载，在配套工作台环境完成材料构造后，可运行以下命令进行离线结构检查。
+工作台的 `--profile`
+还检查匿名相对时序、来源配额和配对后的输入长度顺序，只导出汇总值。模型实测不在此步骤中。未登记为通用请求的工作负载，在配套工作台环境完成材料构造后，可运行以下命令进行离线结构检查。
 
 ```bash
 python -I -m vllm_hust_benchmark.studio_registered_plan "$CONFIG_ID" "$work/plan" --inspect-groups
