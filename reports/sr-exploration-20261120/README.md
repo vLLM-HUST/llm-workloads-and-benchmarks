@@ -235,3 +235,8 @@ Graph Coverage 同卡十题吞吐 +15.42%，P95 TTFT -10.24%，P95 TPOT -9.31%�
 
 [共享前缀和单请求回放](../shared-kv-replay-20261221/README.md)记录旧版 Qwen3-0.6B 的固定输出对照。MultiFieldQA-en
 质量回退，未准入。
+
+## AoH 固定五项配对（2026-12-20）
+
+[双卡整模型开关对照](../aoh-fixed-five-20261220/README.md)使用全局头与局部窗口，五批求解合计节时 41.15%。三项计分均下降，HLE
+裁判大量截断，Terminal 平均 TPOT 回退。未建立质量非劣或默认启用资格。

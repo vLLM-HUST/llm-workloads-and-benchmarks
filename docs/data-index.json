@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17046,
+  "file_count": 17053,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -1446,6 +1446,27 @@
       "entrypoint_count": 1,
       "entrypoints": [
         "reports/acceptance-gaps-20261029/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/aoh-fixed-five-20261220",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 7,
+      "formats": {
+        ".csv": 1,
+        ".json": 2,
+        ".md": 1,
+        ".py": 1,
+        ".svg": 1,
+        "[no extension]": 1
+      },
+      "entrypoint_count": 3,
+      "entrypoints": [
+        "reports/aoh-fixed-five-20261220/README.md",
+        "reports/aoh-fixed-five-20261220/SHA256SUMS",
+        "reports/aoh-fixed-five-20261220/summary.json"
       ],
       "entrypoints_truncated": false
     },

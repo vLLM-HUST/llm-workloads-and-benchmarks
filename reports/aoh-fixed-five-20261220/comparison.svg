@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="342" viewBox="0 0 960 342" role="img">
+<title>AoH vs B0 | Output throughput and paired accuracy changes</title>
+<rect width="960" height="342" fill="#f5f8fc" rx="14"/>
+<g font-family="Arial, sans-serif" fill="#163351" font-size="16">
+<text x="24" y="35" font-size="21" font-weight="bold">AoH   /   Qwen3.5-35B-A3B</text>
+<text x="932" y="34" text-anchor="end">2 × Ascend 910B2     •     BF16     •     2026-12-20</text>
+<text x="142" y="75">Output throughput change (%)</text>
+<text x="524" y="75">Accuracy change (pp)  ·  95% paired interval</text>
+<path d="M142 88 V290 M746 88 V208" stroke="#8b9daf" stroke-dasharray="4 3"/>
+<text x="24" y="115">MMLU-Pro</text>
+<rect x="142" y="101" width="89.77" height="18" rx="2" fill="#087c7d"/>
+<text x="241.77" y="115">+27.62%</text>
+<path d="M575.00 110 H836.00" stroke="#a74a1c" stroke-width="3"/>
+<circle cx="701.00" cy="110" r="6" fill="#a74a1c"/>
+<text x="922" y="115" text-anchor="end">-2.50</text>
+<text x="24" y="157">HLE</text>
+<rect x="142" y="143" width="252.88" height="18" rx="2" fill="#087c7d"/>
+<text x="404.88" y="157">+77.81%</text>
+<path d="M602.00 152 H773.00" stroke="#a74a1c" stroke-width="3"/>
+<circle cx="692.00" cy="152" r="6" fill="#a74a1c"/>
+<text x="922" y="157" text-anchor="end">-3.00</text>
+<text x="24" y="199">Frontier</text>
+<rect x="142" y="185" width="276.93" height="18" rx="2" fill="#087c7d"/>
+<text x="428.93" y="199">+85.21%</text>
+<path d="M554.75 194 H779.75" stroke="#a74a1c" stroke-width="3"/>
+<circle cx="667.25" cy="194" r="6" fill="#a74a1c"/>
+<text x="922" y="199" text-anchor="end">-4.38</text>
+<text x="24" y="241">SWE</text>
+<rect x="142" y="227" width="105.83" height="18" rx="2" fill="#087c7d"/>
+<text x="257.83" y="241">+32.56%</text>
+<text x="554" y="241" fill="#52647a">Inference replay only</text>
+<text x="24" y="283">Terminal</text>
+<rect x="142" y="269" width="3.43" height="18" rx="2" fill="#087c7d"/>
+<text x="155.43" y="283">+1.06%</text>
+<text x="554" y="283" fill="#52647a">Inference replay only</text>
+<text x="746" y="230" text-anchor="middle" font-size="13">0</text>
+<text x="24" y="323" font-size="15">Fixed denominators. Unresolved HLE grades (B0 / AoH) = 115 / 117 of 200. Output lengths vary by arm.</text>
+</g></svg>
