@@ -579,7 +579,7 @@
       "public_effect_en": "Qwen3.5-35B-A3B. Two 910B2s, concurrency 4. One ShareGPT replay measured 13.39 vs 11.80 tokens/s and P95 TTFT of 1.66 vs 1.99 s for SuperLoad vs LMCache. All 24 first tokens and 18 full outputs matched. Diagnostic only.",
       "public_effect_zh": "Qwen3.5-35B-A3B，双卡 910B2，4 并发。一次 ShareGPT 回放中，SuperLoad 与 LMCache 的吞吐为 13.39 和 11.80 token/s，首 token P95 为 1.66 和 1.99 秒。24 对首 token 均一致，18 对完整输出一致。仅作诊断。",
       "public_effect_status": "measured",
-      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/916fdd3524dfca7a92d5417e54b71bda5b27e219/reports/superload-q35-sharegpt-20261221/README.md",
+      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/854810c6a304739670896a5c91c0d856f1414caf/reports/superload-q35-sharegpt-20261221/README.md",
       "compatibility": {
         "status": "experimental",
         "host": "vLLM V1 KV connector on Ascend",

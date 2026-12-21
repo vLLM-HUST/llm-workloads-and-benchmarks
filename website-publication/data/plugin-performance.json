@@ -237,7 +237,7 @@
           "id": "superload:qwen35-tp2-sharegpt-lmcache",
           "kind": "published-comparisons",
           "diagnostic_only": true,
-          "url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/916fdd3524dfca7a92d5417e54b71bda5b27e219/reports/superload-q35-sharegpt-20261221/README.md",
+          "url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/854810c6a304739670896a5c91c0d856f1414caf/reports/superload-q35-sharegpt-20261221/README.md",
           "setting_label_zh": "Qwen3.5-35B-A3B · TP2 · ShareGPT · 预建快照 · LMCache 对照",
           "setting_label_en": "Qwen3.5-35B-A3B · TP2 · ShareGPT · prebuilt snapshots vs LMCache",
           "aggregation_note_zh": "双卡 910B2，4 并发。一次 ShareGPT 回放中，SuperLoad 与 LMCache 的吞吐为 13.39 和 11.80 token/s，首 token P95 为 1.66 和 1.99 秒。24 对首 token 均一致，18 对完整输出一致。仅作诊断。",

@@ -83,7 +83,7 @@
     "website-publication/data/dataset_validation_qwen35_tp2_matrix.json": "8ac9f3d688d8543a75f3de70e69d3009a21ea48d1f1ed784be15f2fc2f8c4aa4",
     "website-publication/data/dataset_validation_v1.b0.json": "806660ab87d26bd426bcaddacc30e9bc030028f57c0ea62b23c8560eb7298584",
     "website-publication/data/dataset_validation_v1.empty.json": "c2ee55aa22a212142b7b313d2b178acf8c4bf8ba713a1d98b87e34914fe10ef5",
-    "website-publication/data/ecosystem.json": "653a59b9d4860be31255819eea0cb2e686deedb062d395f79a49010e5c65ff12",
+    "website-publication/data/ecosystem.json": "f5368d06a45f20d522b8bc2f785d313396b94d92b80eefd30e4c0ad805194e32",
     "website-publication/data/engine-release-history-v1.json": "0a8aa523215b36760eed4daf3d3d36ecf7c3d8c3ce764c0d9c104780a139db16",
     "website-publication/data/examples/frontier-submission/README.md": "fd9b6dd05694594a5473e604932e646569c5937bc76678a8710d62e019590311",
     "website-publication/data/examples/frontier-submission/evidence.json": "54b69199c24872c6638263a3afefd60a5dc167c93e6648d6b00c98884670e086",
@@ -240,7 +240,7 @@
     "website-publication/data/optimization-exploration-20261115-v1/provenance.json": "2929a9a0ac2869e6ef61546261d22d8e86c653d1bca24a06ffb5dc773f0b53ac",
     "website-publication/data/optimization-exploration-20261115-v1/tradeoff.json": "660338aad600d2a25f80ca07ce41f0ed2c4aef9a0c8972a811c9f46e85133cfe",
     "website-publication/data/optimization-exploration-20261115-v1/tradeoff.svg": "4efff3e4428c77ffb6820ec1a228c6544287d7a35d207e8a4aea672a4ac0f7d3",
-    "website-publication/data/plugin-performance.json": "a719bcfb24eeb2d464338ee344f435c4eae4103bca2322c17846730451f9e732",
+    "website-publication/data/plugin-performance.json": "e32d200694c1f48f0bc422ba3bff545c98f94b4686f8cff50ff68ee77806425c",
     "website-publication/data/plugin-workload-navigation.json": "21ea9ceb44e385ed298de0196feb56cbb3c2d1982bfbe3d5fb44d841da85bea2",
     "website-publication/data/plugin-workshop-metadata.json": "cc0f6e91f1738e773fa24263c4e34de7826ced88f05727d4e26912f3414872e6",
     "website-publication/data/qwen35-9b-reference-41-dag.json": "53b0ac2cd821ed562e5ec42825416325a47c38cad5dd99c18bef2dc8d4c93fe0",
@@ -1007,7 +1007,7 @@
       "storage_paths": [
         "website-publication/data/ecosystem.json"
       ],
-      "sha256": "653a59b9d4860be31255819eea0cb2e686deedb062d395f79a49010e5c65ff12",
+      "sha256": "f5368d06a45f20d522b8bc2f785d313396b94d92b80eefd30e4c0ad805194e32",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -2388,7 +2388,7 @@
       "storage_paths": [
         "website-publication/data/plugin-performance.json"
       ],
-      "sha256": "a719bcfb24eeb2d464338ee344f435c4eae4103bca2322c17846730451f9e732",
+      "sha256": "e32d200694c1f48f0bc422ba3bff545c98f94b4686f8cff50ff68ee77806425c",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -9141,6 +9141,14 @@
       "resolution": "literal-external-link-not-fetched"
     },
     {
+      "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/854810c6a304739670896a5c91c0d856f1414caf/reports/superload-q35-sharegpt-20261221/README.md",
+      "consumers": [
+        "website-publication/data/ecosystem.json",
+        "website-publication/data/plugin-performance.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
       "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/85ef2f3cd2d13e558499952b097929b6fa85c504/reports/controller-milestone-20261113/README.md#instance-controller",
       "consumers": [
         "website-publication/data/ecosystem.json"
@@ -9167,14 +9175,6 @@
       "consumers": [
         "website-publication/data/midterm-v056.json",
         "website-publication/data/report-history-v1.json"
-      ],
-      "resolution": "literal-external-link-not-fetched"
-    },
-    {
-      "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/916fdd3524dfca7a92d5417e54b71bda5b27e219/reports/superload-q35-sharegpt-20261221/README.md",
-      "consumers": [
-        "website-publication/data/ecosystem.json",
-        "website-publication/data/plugin-performance.json"
       ],
       "resolution": "literal-external-link-not-fetched"
     },
