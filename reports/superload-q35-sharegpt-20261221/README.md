@@ -7,13 +7,13 @@
 两种系统均在两张昇腾 910B2 上运行 Qwen3.5-35B-A3B，使用 TP2、BF16、eager 模式、vLLM-Ascend 0.23 和 2,048-token
 混合缓存逻辑块。外部快照位于 Longhorn ext4，两种系统均使用 Direct I/O。SuperLoad 使用递进式分块和每卡三个 28 MiB 暂存缓冲区。LMCache 0.5.9 使用
 Ascend MP 模式和原生文件系统 L2 后端，配置 4 GiB L1 暂存及 168 MiB 在途读取字节上限，测试配置在写入和预取后释放 L1 缓存对象。
-[版本和配置](https://github.com/KimmoZAG/SuperLoad/blob/1db977ea63e3f021a6de8bd2e62a1615f8f90ad9/macro/results/qwen35-tp2%2Bsharegpt/identity.json)
+[版本和配置](https://github.com/KimmoZAG/SuperLoad/blob/7b6b244fdb15bda033c3ef20e68abbd2a3981a70/macro/results/qwen35-tp2%2Bsharegpt/identity.json)
 
 从 ShareGPT 截取 28 条互异文本窗口，为两种系统分别预建对应的快照。每轮同时提交两个 2,048-token 前缀请求和两个 6,144-token 前缀请求，每条在前缀后追加 64
 个原文 token，贪心生成 16 个 token。两种系统各跑一轮计划，排除建库和首批四条预热请求。六个计时批次共 24 条请求。
 [公开数据](https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered/blob/main/ShareGPT_V3_unfiltered_cleaned_split.json)
 ·
-[ShareGPT 回放协议](https://github.com/KimmoZAG/SuperLoad/blob/1db977ea63e3f021a6de8bd2e62a1615f8f90ad9/macro/qwen35.md)
+[ShareGPT 回放协议](https://github.com/KimmoZAG/SuperLoad/blob/7b6b244fdb15bda033c3ef20e68abbd2a3981a70/macro/qwen35.md)
 
 | 系统      | 首 token P95（秒） | 生成吞吐（token/s） | 完整响应 P95（秒） | 平均 TTFT（秒） | 平均完整响应延迟（秒） | 2,048-token TTFT P95（秒） | 6,144-token TTFT P95（秒） |
 | --------- | -----------------: | ------------------: | -----------------: | --------------: | ---------------------: | -------------------------: | -------------------------: |
@@ -30,19 +30,19 @@ SuperLoad 的两卡事件记录了每条请求的外部回载。LMCache 在建�
 ## 数据与复算
 
 [原始归档提交](https://github.com/KimmoZAG/SuperLoad/commit/dc9521cb0d6aa9334f289961f7448ff2301b94c7)
-保留了运行标识、原始测量和汇总。[配对核验](https://github.com/KimmoZAG/SuperLoad/blob/1db977ea63e3f021a6de8bd2e62a1615f8f90ad9/macro/results/qwen35-tp2%2Bsharegpt/audit.json)记录三个文件的
+保留了运行标识、原始测量和汇总。[配对核验](https://github.com/KimmoZAG/SuperLoad/blob/7b6b244fdb15bda033c3ef20e68abbd2a3981a70/macro/results/qwen35-tp2%2Bsharegpt/audit.json)记录三个文件的
 SHA-256、分组计数和差异记录号。
-具体版本和可复核范围见[版本溯源](https://github.com/KimmoZAG/SuperLoad/blob/1db977ea63e3f021a6de8bd2e62a1615f8f90ad9/macro/results/qwen35-tp2%2Bsharegpt/provenance.md)。
+具体版本和可复核范围见[版本溯源](https://github.com/KimmoZAG/SuperLoad/blob/7b6b244fdb15bda033c3ef20e68abbd2a3981a70/macro/results/qwen35-tp2%2Bsharegpt/provenance.md)。
 
-[汇总 JSON](https://github.com/KimmoZAG/SuperLoad/blob/1db977ea63e3f021a6de8bd2e62a1615f8f90ad9/macro/results/qwen35-tp2%2Bsharegpt/summary.json)保存未四舍五入的指标。[逐请求数据 ZIP](https://github.com/KimmoZAG/SuperLoad/blob/1db977ea63e3f021a6de8bd2e62a1615f8f90ad9/macro/results/qwen35-tp2%2Bsharegpt/matched-replays.zip)包含两种系统的预热及计时记录，以及
+[汇总 JSON](https://github.com/KimmoZAG/SuperLoad/blob/7b6b244fdb15bda033c3ef20e68abbd2a3981a70/macro/results/qwen35-tp2%2Bsharegpt/summary.json)保存未四舍五入的指标。[逐请求数据 ZIP](https://github.com/KimmoZAG/SuperLoad/blob/7b6b244fdb15bda033c3ef20e68abbd2a3981a70/macro/results/qwen35-tp2%2Bsharegpt/matched-replays.zip)包含两种系统的预热及计时记录，以及
 SuperLoad
-的双卡回载事件。[运行标识](https://github.com/KimmoZAG/SuperLoad/blob/1db977ea63e3f021a6de8bd2e62a1615f8f90ad9/macro/results/qwen35-tp2%2Bsharegpt/identity.json)记录模型、数据集、计划、软件版本、缓存配置和
+的双卡回载事件。[运行标识](https://github.com/KimmoZAG/SuperLoad/blob/7b6b244fdb15bda033c3ef20e68abbd2a3981a70/macro/results/qwen35-tp2%2Bsharegpt/identity.json)记录模型、数据集、计划、软件版本、缓存配置和
 LMCache 命中计数。请求记录保留输入及输出摘要。
 
 TTFT 从客户端提交请求计至收到首个输出 token，完整响应延迟计至响应结束。P95 取排序后第 `ceil(0.95 × N)` 项。两档前缀各有 12 条计时请求。生成吞吐为 384 个输出
 token 除以六个计时批次的总耗时。
 
-在[研究仓对应版本](https://github.com/KimmoZAG/SuperLoad/tree/1db977ea63e3f021a6de8bd2e62a1615f8f90ad9)的根目录执行以下命令，逐条核对两套回放、SuperLoad
+在[研究仓对应版本](https://github.com/KimmoZAG/SuperLoad/tree/7b6b244fdb15bda033c3ef20e68abbd2a3981a70)的根目录执行以下命令，逐条核对两套回放、SuperLoad
 的双卡回载量以及归档的 LMCache 命中计数，并复算表中的指标。
 
 ```bash
@@ -50,4 +50,7 @@ python3 -m macro.qwen35_sharegpt_results
 python3 -m macro.qwen35_sharegpt_audit
 ```
 
-核验范围及分组统计见上方链接。归档记录了原始插件提交和 wheel 摘要，公开源码与该构建的对应关系尚待确认。
+记录的[SuperLoad 0.8.0 插件提交](https://github.com/vLLM-HUST/SuperLoad/commit/de5c271e5cffd82827c7148e053bb0fd47ffa034)已在维护仓主线核对，
+[复跑指南](https://github.com/vLLM-HUST/SuperLoad/blob/778f4f9eb8f2ffc3913aeb1753bbbd42c02702bf/docs/qwen35-tp2.md)也指定该版本。
+[源码清单](https://github.com/KimmoZAG/SuperLoad/blob/7b6b244fdb15bda033c3ef20e68abbd2a3981a70/macro/results/qwen35-tp2%2Bsharegpt/source.json)记录构建配置及包内
+33 个文件的摘要。 重建 wheel 中这 33 个文件与该 Git 提交逐字节相同。原始构建未随实验归档，保留其 SHA-256，尚未直接核验原包。
