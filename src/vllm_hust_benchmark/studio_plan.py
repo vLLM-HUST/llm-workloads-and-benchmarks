@@ -468,6 +468,8 @@ def inspect(root, receipt, *, profile=False):
     else:
         require(order_seen == original)
     plan = receipt["plan"]
+    if slots is not None:
+        require(plan["timing"] == "relative_slots" and plan["rate_rps"] is None)
     require(
         plan["origin"] == "synthetic"
         and inputs.hexdigest() == plan["inputs_and_settings_sha256"]
