@@ -69,7 +69,8 @@
       "public_effect_en": "Extension discovery, validation and activation are included in the frozen engine stack.",
       "public_effect_zh": "扩展发现、校验与统一启用已接入冻结引擎。",
       "public_effect_url": "https://vllm-hust.sage.org.ai/engine.html#composition",
-      "public_effect_status": "functional"
+      "public_effect_status": "functional",
+      "repository_visibility": "private"
     },
     {
       "id": "vllm-production-stack",
@@ -347,7 +348,8 @@
       "upstream_repository": "https://github.com/novitalabs/pegaflow",
       "summary_en": "PegaFlow is an external KV-state service developed by the upstream PPIO / Novita AI team. It persists and reloads KV state across serving instances through an operator-managed service; the HUST adaptation adds Ascend/NPU device transfer, host IPC, and vLLM integration paths. The project is incubating. The verified profile uses Qwen3.5-35B-A3B BF16 on Ascend 910B2 with TP2/PP1. Service capacity testing is pending.",
       "summary_zh": "PegaFlow 是派欧云团队开发的外部 KV 状态服务，通过独立运维的服务在推理实例之间保存和恢复 KV 状态；HUST 适配补充了昇腾/NPU 设备传输、主机 IPC 与 vLLM 集成路径。项目处于孵化阶段，验证配置为 Ascend 910B2、Qwen3.5-35B-A3B BF16、TP2/PP1，服务容量待测。",
-      "evidence_level": "performance_verified"
+      "evidence_level": "performance_verified",
+      "repository_visibility": "private"
     },
     {
       "id": "pegaflow-vllm-connectors",
@@ -434,7 +436,8 @@
       },
       "evidence_level": "performance_verified",
       "name_en": "PegaFlow KV Transfer",
-      "name_zh": "PegaFlow KV 传输"
+      "name_zh": "PegaFlow KV 传输",
+      "repository_visibility": "private"
     },
     {
       "id": "adm",
@@ -598,7 +601,8 @@
         "requirements_en": "Use SuperLoadConnector for dense single-device KV. The experimental SuperLoadHybridConnector requires aligned prefix caching, TP2, text-only eager decoding and a separate prefix store per rank. Dynamic short prefixes require SuperLoadHybridScheduler and synchronous scheduling. No graph, LoRA or speculative decoding.",
         "requirements_zh": "单卡标准 KV 使用 SuperLoadConnector。实验性 SuperLoadHybridConnector 要求 TP2、对齐的混合前缀缓存、纯文本 eager 解码和分 rank 前缀库。动态短前缀另需 SuperLoadHybridScheduler 和同步调度。不支持图模式、LoRA 或投机解码。"
       },
-      "evidence_level": "performance_verified"
+      "evidence_level": "performance_verified",
+      "repository_visibility": "private"
     },
     {
       "id": "bidkv",
@@ -698,7 +702,8 @@
           "login": "cybber695",
           "name": "陈彦博"
         }
-      ]
+      ],
+      "repository_visibility": "private"
     },
     {
       "id": "diffspec",
@@ -2080,7 +2085,8 @@
           "login": "Remygred",
           "name": "刘世峰"
         }
-      ]
+      ],
+      "repository_visibility": "private"
     },
     {
       "id": "layered-prefill-migration",
@@ -2416,7 +2422,8 @@
           "name_en": "Shuhao Zhang",
           "relationship": "internal"
         }
-      ]
+      ],
+      "repository_visibility": "private"
     },
     {
       "id": "tricard-clm-lifecycle",
@@ -2742,7 +2749,8 @@
           "name_en": "Shuhao Zhang",
           "relationship": "internal"
         }
-      ]
+      ],
+      "repository_visibility": "private"
     },
     {
       "id": "vllm-hust-benchmark",
@@ -3383,7 +3391,8 @@
           "login": "keridone",
           "name": "周升晖"
         }
-      ]
+      ],
+      "repository_visibility": "private"
     },
     {
       "id": "traceloom",
@@ -4142,7 +4151,7 @@
         "CubeLander"
       ],
       "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-prefill-microflow",
-      "repository_visibility": "public",
+      "repository_visibility": "private",
       "upstream_repository": null,
       "summary_en": "Default-off BetterScale companion MOD that slices GDN and FA prefill execution into microflows for controlled ablation and qualification. The frozen B1 r6 profile enables the school028 GDN and FlashAttention path from 0.1.0.dev0. The R10 FA output-gate fusion matched the reference bit for bit for numeric BF16 outputs and classified the same non-numeric encodings. Grouped graph replay was roughly flat at 8 rows, around 4% slower at 54 rows and around 9% slower at 4096 rows. The component screen did not qualify the change for integration.",
       "summary_zh": "BetterScale 的默认关闭联合扩展 MOD，将 GDN 与 FA 的 Prefill 执行切分为 microflow，用于独立安装、消融与资格验收。B1 r6 冻结组合启用了 0.1.0.dev0 的 school028 GDN 与 FlashAttention 路径。 冻结 R10 的 FA 输出门控融合的 BF16 数值输出逐位一致，非数值编码的分类也一致。分组图回放中，8 行接近持平，54 行慢约 4%，4096 行慢约 9%。组件筛选未达到集成条件。",
@@ -4523,7 +4532,7 @@
       "integration_contracts": [],
       "maturity": "experimental",
       "public_surface": true,
-      "repository_visibility": "public",
+      "repository_visibility": "private",
       "summary_en": "Mapped-host memory KV offload adaptation for Ascend. The package supports installation and inspection while host integration and device validation are pending.",
       "summary_zh": "昇腾映射主机内存的 KV 卸载适配。目前可安装和检查，等待宿主接入和设备验证。",
       "canonical_repository": "https://github.com/vLLM-HUST/vllm-ascend-mapped-kv-offload-hust",
@@ -4567,7 +4576,7 @@
       "integration_contracts": [],
       "maturity": "experimental",
       "public_surface": true,
-      "repository_visibility": "public",
+      "repository_visibility": "private",
       "summary_en": "Research workspace for scheduler policies, baseline ports and observability. Host-independent policy code has tests. vLLM runtime integration is pending.",
       "summary_zh": "调度策略、基线迁移和观测研究工作区。宿主无关的策略代码已有测试，vLLM 运行接入待完成。",
       "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-scheduler-policy-lab",
