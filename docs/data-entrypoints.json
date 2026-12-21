@@ -137,7 +137,7 @@
     "website-publication/data/hle-verified-20261015/revision-table.md.gz": "d4cfbc1ff54ef0b0acb5e0c911091d4c8544bb29a582173e060dfe49eef31259",
     "website-publication/data/hle-verified-20261015/runtime.json": "3c88d68e1232b3e64090fc9e992b2a4ab871e9219117125468a479552fa9eadb",
     "website-publication/data/instance-controller-scaling-v1.json": "e88fcf26dca1a9e11a1e327b384491d85a0ff58e0cc18de8d8aa34576fc9388b",
-    "website-publication/data/issues.json": "45f115c8a04f501b344689d4e1e7e66eed0382d14dbe1beefc2889291a8e1aaa",
+    "website-publication/data/issues.json": "e5fd3c7b27434fe76f6f44eb6fdd4ed59bd1bed748df17c25867c0aa121d0018",
     "website-publication/data/kv-controller-routing-v1.json": "e0473ff211820b0287526ae88ef73381d95edb516b63a1da5098f3ac96eb9db5",
     "website-publication/data/last_updated.json": "d9ba5d226f36ccd8648e0a2782cc08c2d3dd37c6631a9a2a955be849cdd1b6eb",
     "website-publication/data/leaderboard_910c_native_evidence.json": "a6ad7bcc7f3be5ab5d97e98abb7efb1a97ebf1710e8a70288bf38d8516fe4606",
@@ -323,7 +323,7 @@
     "website-publication/data/traceloom-capture.json": "9b81293cd00543a4ae014c82a84785428c2fa73155f86b13e0e42fddd3bd7225",
     "website-publication/data/traceloom-story.json": "8fc1710595ece7655ce66d9a60f5ad9cfc843d91019bddeecdeae99bc1ca09c4",
     "website-publication/data/validate_schema.py": "201c9b73fd4c70ca8937c764c896989ebf2f638fbc16bb5759b24afdeacc9f88",
-    "website-publication/data/version_meta.json": "527551015d5722d81536862f56a2cc218b1a4dc91afca58b24d4d359b5008722"
+    "website-publication/data/version_meta.json": "8074fb15322f7498a2ec5f675149241c2e81304ed358bd0657ea951b4a1b6e9d"
   },
   "publication_bindings": [
     {
@@ -1493,7 +1493,7 @@
       "storage_paths": [
         "website-publication/data/issues.json"
       ],
-      "sha256": "45f115c8a04f501b344689d4e1e7e66eed0382d14dbe1beefc2889291a8e1aaa",
+      "sha256": "e5fd3c7b27434fe76f6f44eb6fdd4ed59bd1bed748df17c25867c0aa121d0018",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -3135,7 +3135,7 @@
       "storage_paths": [
         "website-publication/data/version_meta.json"
       ],
-      "sha256": "527551015d5722d81536862f56a2cc218b1a4dc91afca58b24d4d359b5008722",
+      "sha256": "8074fb15322f7498a2ec5f675149241c2e81304ed358bd0657ea951b4a1b6e9d",
       "snapshot_publication_status": "changed-since-snapshot"
     }
   ],
@@ -7130,6 +7130,41 @@
       "resolution": "literal-external-link-not-fetched"
     },
     {
+      "target": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks",
+      "consumers": [
+        "website-publication/data/version_meta.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
+      "target": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/commit/e8aeb8cc72b8fc27a3998d474f89296e19fed203",
+      "consumers": [
+        "website-publication/data/version_meta.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
+      "target": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/pull/150",
+      "consumers": [
+        "website-publication/data/issues.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
+      "target": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/pull/152",
+      "consumers": [
+        "website-publication/data/issues.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
+      "target": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/pull/154",
+      "consumers": [
+        "website-publication/data/issues.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
       "target": "https://github.com/vLLM-HUST/mooncake-hust",
       "consumers": [
         "website-publication/data/ecosystem.json",
@@ -7774,7 +7809,6 @@
         "website-publication/data/ecosystem.json",
         "website-publication/data/leaderboard_frontier.json.publication.json",
         "website-publication/data/repository-portfolio.json",
-        "website-publication/data/version_meta.json",
         "website:assets/achievements-page.js",
         "website:ecosystem-archive.html",
         "website:index.html",
@@ -9738,13 +9772,6 @@
       "resolution": "literal-external-link-not-fetched"
     },
     {
-      "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/commit/a9598f74a4dad857e9cce6a55821bce2ef1347db",
-      "consumers": [
-        "website-publication/data/version_meta.json"
-      ],
-      "resolution": "literal-external-link-not-fetched"
-    },
-    {
       "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/issues",
       "consumers": [
         "website:issues.html"
@@ -10121,7 +10148,7 @@
       "resolution": "literal-external-link-not-fetched"
     },
     {
-      "target": "https://github.com/vLLM-HUST/vllm-hust-dev-hub/commit/4581ec361b7afaf6b7a7b374dfca0b6bd00d9ea6",
+      "target": "https://github.com/vLLM-HUST/vllm-hust-dev-hub/commit/0f51e7a1f4ffe9137520cfb909c5f3f7c9ce6298",
       "consumers": [
         "website-publication/data/version_meta.json"
       ],
@@ -11500,7 +11527,7 @@
       "resolution": "literal-external-link-not-fetched"
     },
     {
-      "target": "https://github.com/vLLM-HUST/vllm-hust-workstation/commit/a671dd39e715c5e0f5a349a93921c6801e4f2482",
+      "target": "https://github.com/vLLM-HUST/vllm-hust-workstation/commit/1c4610943da083eaf699bea95bb38b1edb389732",
       "consumers": [
         "website-publication/data/version_meta.json"
       ],
@@ -22776,7 +22803,7 @@
   ],
   "counts": {
     "publication_bindings": 312,
-    "references": 1522,
+    "references": 1526,
     "releases": 33,
     "assets": 478
   }

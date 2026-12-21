@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-04T03:23:09Z",
-  "source_repo": "vLLM-HUST/vllm-hust-benchmark",
+  "last_updated": "2026-12-21T09:18:06Z",
+  "source_repo": "vLLM-HUST/llm-workloads-and-benchmarks",
   "issues": [
     {
       "number": 135,
@@ -22,7 +22,7 @@
         "draft": false,
         "head_branch": "feat/issue-135-readiness-slo-matrix",
         "title": "feat(issue-135): readiness SLO matrix schema, validator, aggregator a…",
-        "url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/pull/154",
+        "url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/pull/154",
         "merged_at": "2026-08-10T01:56:25Z",
         "updated_at": "2026-08-10T01:56:27Z"
       },
@@ -123,7 +123,7 @@
         "draft": false,
         "head_branch": "feat/issue-134-formal-evidence",
         "title": "feat(issue-134): formal KV capacity scan evidence and preempt timeline analysis",
-        "url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/pull/152",
+        "url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/pull/152",
         "merged_at": "2026-08-10T07:45:11Z",
         "updated_at": "2026-08-10T07:45:13Z"
       },
@@ -264,7 +264,7 @@
         "draft": false,
         "head_branch": "feat/issue-127-watchdog-docker-ownership",
         "title": "feat(infra): enforce watchdog ownership for Docker NPU jobs",
-        "url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/pull/150",
+        "url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/pull/150",
         "merged_at": "2026-08-10T02:05:17Z",
         "updated_at": "2026-08-10T02:05:18Z"
       },
