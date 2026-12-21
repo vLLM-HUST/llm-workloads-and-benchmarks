@@ -576,10 +576,10 @@
       "upstream_repository": "https://github.com/KimmoZAG/SuperLoad",
       "summary_en": "SuperLoad reloads cached KV prefixes from storage to Ascend HBM through a vLLM V1 connector. Separate bounded read and H2D stages prioritize requests with less KV to reload.",
       "summary_zh": "SuperLoad 通过 vLLM V1 连接器把存储中的前缀 KV 回载到昇腾 HBM。它在两个有界阶段分别执行读取和 H2D 拷贝，优先推进已到达的低回载量请求。",
-      "public_effect_en": "Qwen3.5-35B-A3B. Two 910B2s, concurrency 8. Across 128 requests, shared matched its own salted control on 109 full 16-token outputs and single on 121. Throughput was 28.02 and 18.86 tokens/s respectively. Diagnostic only.",
-      "public_effect_zh": "Qwen3.5-35B-A3B，双卡 910B2，八并发。两遍共 128 条，shared 和 single 与各自加盐重算的 16 token 完整一致数分别为 109 和 121，吞吐分别为 28.02 和 18.86 token/s。仅作诊断。",
+      "public_effect_en": "Qwen3.5-35B-A3B. Two 910B2s, concurrency 4. One ShareGPT replay measured 13.39 vs 11.80 tokens/s and P95 TTFT of 1.66 vs 1.99 s for SuperLoad vs LMCache. All 24 first tokens and 18 full outputs matched. Diagnostic only.",
+      "public_effect_zh": "Qwen3.5-35B-A3B，双卡 910B2，4 并发。一次 ShareGPT 回放中，SuperLoad 与 LMCache 的吞吐为 13.39 和 11.80 token/s，首 token P95 为 1.66 和 1.99 秒。24 对首 token 均一致，18 对完整输出一致。仅作诊断。",
       "public_effect_status": "measured",
-      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/4029e50c4cc02769d812ee72af1e67f0ee3fdd49/reports/superload-q35-mixed-20261219/README.md",
+      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/916fdd3524dfca7a92d5417e54b71bda5b27e219/reports/superload-q35-sharegpt-20261221/README.md",
       "compatibility": {
         "status": "experimental",
         "host": "vLLM V1 KV connector on Ascend",

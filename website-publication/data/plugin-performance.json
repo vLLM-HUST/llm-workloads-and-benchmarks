@@ -232,6 +232,25 @@
               "scope": "SuperLoad 0.8.0 scheduling trial on two Ascend 910B2s, TP2 eager BF16. Shared vs one prefill per step, decode can overlap. Same sealed store and process. Two passes of 64 synthetic prompts, 16 greedy tokens per request, concurrency 8, APC reset per wave. Excludes warmup, targeted probes and salted controls. Diagnostic only."
             }
           ]
+        },
+        {
+          "id": "superload:qwen35-tp2-sharegpt-lmcache",
+          "kind": "published-comparisons",
+          "diagnostic_only": true,
+          "url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/916fdd3524dfca7a92d5417e54b71bda5b27e219/reports/superload-q35-sharegpt-20261221/README.md",
+          "setting_label_zh": "Qwen3.5-35B-A3B · TP2 · ShareGPT · 预建快照 · LMCache 对照",
+          "setting_label_en": "Qwen3.5-35B-A3B · TP2 · ShareGPT · prebuilt snapshots vs LMCache",
+          "aggregation_note_zh": "双卡 910B2，4 并发。一次 ShareGPT 回放中，SuperLoad 与 LMCache 的吞吐为 13.39 和 11.80 token/s，首 token P95 为 1.66 和 1.99 秒。24 对首 token 均一致，18 对完整输出一致。仅作诊断。",
+          "aggregation_note_en": "Two 910B2s, concurrency 4. One ShareGPT replay measured 13.39 vs 11.80 tokens/s and P95 TTFT of 1.66 vs 1.99 s for SuperLoad vs LMCache. All 24 first tokens and 18 full outputs matched. Diagnostic only.",
+          "comparisons": [
+            {
+              "metric": "output_tps",
+              "baseline": 11.79824227152573,
+              "candidate": 13.38535532476887,
+              "model_label": "Qwen3.5-35B-A3B",
+              "scope": "LMCache 0.5.9 (MP, filesystem L2) vs SuperLoad 0.8.0, TP2 BF16 eager on two Ascend 910B2s. ShareGPT, 2048/6144-token prefixes plus 64 tokens, Longhorn Direct I/O. One pass per system, six timed waves of four after warmup. 384 generated tokens divided by total elapsed wave time. Prebuilt cache, unequal outputs, diagnostic only."
+            }
+          ]
         }
       ]
     },

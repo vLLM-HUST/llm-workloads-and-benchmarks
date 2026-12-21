@@ -3,6 +3,10 @@
 先读 [agent.md](agent.md)，再用本页定位数据。索引只是导航，不证明实验通过、数据可比或 原件已恢复。不要因为文件位于 benchmark
 就把失败、诊断、估算、历史数据当作正式成绩。
 
+## SuperLoad 与 LMCache 双卡回载（2026-12-21）
+
+[Qwen3.5 ShareGPT 配对回放](reports/superload-q35-sharegpt-20261221/README.md)记录吞吐、分前缀首 token 延迟和输出一致性。
+
 ## AoH 双卡固定五项配对（2026-12-20）
 
 [完整评测和离线复算](reports/aoh-fixed-five-20261220/README.md)记录同宿主插件开关对照、质量回退和裁判未决，保留两项轨迹的输出量变化。
