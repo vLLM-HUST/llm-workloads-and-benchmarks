@@ -55,6 +55,39 @@ def clock(spec, count):
 
 
 def expected_events(spec, counts):
+    mix = spec.get("mix", {})
+    if "timeline" in mix:
+        names = spec["pool"].split("+")
+        slots = mix["timeline"]
+        require(set(mix) == {"timeline", "options", "unit", "values"})
+        require(mix["unit"] == "count" and mix["values"] == counts)
+        require(type(slots) is list and 1 <= len(slots) == spec["count"] <= 256)
+        require(spec["timing"] == "uniform" and spec["rate_rps"] == 1)
+        require(set(mix["options"]) == set(names))
+        events = []
+        for slot in slots:
+            require(
+                type(slot) is list
+                and len(slot) == 3
+                and all(type(v) is int for v in slot)
+            )
+            at, index, target = slot
+            require(0 <= index < len(names) and 0 <= at <= 604800000)
+            require(at >= events[-1][0] if events else at == 0)
+            name = names[index]
+            limits = mix["options"][name]
+            require(set(limits) == {"min_input_tokens", "max_input_tokens"})
+            require(all(type(v) is int for v in limits.values()))
+            require(
+                1
+                <= limits["min_input_tokens"]
+                <= target
+                <= limits["max_input_tokens"]
+                <= 32768 - spec["max_new_tokens"]
+            )
+            events.append((at, name))
+        require(Counter(name for _, name in events) == counts)
+        return events
     shared = {}
     events = []
     for name in spec["pool"].split("+"):
@@ -237,6 +270,61 @@ def check_sharing(spec, receipt, rendering, payload, total, peak):
     )
 
 
+def profile_factors(times, sizes, source_order, prefixes, caps, slots=None):
+    """Aggregate the verified order. Never export prompt tokens or per-request times."""
+    active = deque()
+    short = long = near = across = 0
+    by_source = Counter()
+    seen = set()
+    revisits = 0
+    for at, n, key, prefix in zip(times, sizes, source_order, prefixes, strict=True):
+        if prefix is not None:
+            revisits += prefix in seen
+            seen.add(prefix)
+        while active and at - active[0][0] >= 1000:
+            _, large, src = active.popleft()
+            by_source[src, large] -= 1
+            long -= large
+            short -= not large
+        large = n > 4096
+        pairs = short if large else long
+        near += pairs
+        across += pairs - by_source[key, not large]
+        by_source[key, large] += 1
+        active.append((at, large, key))
+        long += large
+        short += not large
+    result = dict(
+        mixed_pairs_1s=near,
+        cross_source_pairs_1s=across,
+        repeated_first32=revisits,
+        eligible_first32=sum(v is not None for v in prefixes),
+        max_output_budget=max(caps),
+    )
+    if slots is not None:
+        targets = [r[2] for r in slots]
+        errors = [abs(x - y) for x, y in zip(sizes, targets, strict=True)]
+        windows = Counter()
+        observed = Counter()
+        for at, x, y in zip(times, targets, sizes, strict=True):
+            windows[at // 1000] += x
+            observed[at // 1000] += y
+        result["fidelity"] = dict(
+            aligned=len(slots),
+            mean_absolute_tokens=sum(errors) / len(errors),
+            max_absolute_tokens=max(errors),
+            target_tokens=sum(targets),
+            window_absolute_tokens=sum(
+                abs(v - observed[k]) for k, v in windows.items()
+            ),
+            peak_overlap=any(
+                v == max(windows.values()) and observed[k] == max(observed.values())
+                for k, v in windows.items()
+            ),
+        )
+    return result
+
+
 def inspect(root, receipt, *, profile=False):
     """The receipt must come from the trusted build, outside the plan directory."""
     root = root.resolve()
@@ -295,6 +383,7 @@ def inspect(root, receipt, *, profile=False):
     )
     totals = defaultdict(Counter)
     times, sizes, names, order_seen = [], [], set(), []
+    caps, prefixes = [], []
     observed_media = set()
     pool = spec["pool"]
     sources = pool.split("+")
@@ -343,6 +432,11 @@ def inspect(root, receipt, *, profile=False):
         order_seen.append((at, source))
         times.append(at)
         sizes.append(size)
+        if profile:
+            caps.append(cap)
+            prefixes.append(
+                tuple(ids[:32]) if size >= 32 and "image" not in row else None
+            )
     require(len(times) == n and observed_media == media and set(totals) == set(sources))
     counts = {k: v["requests"] for k, v in totals.items()}
     if "mix" in spec:
@@ -354,6 +448,16 @@ def inspect(root, receipt, *, profile=False):
             quotas[source] += 1
         require(counts == quotas == m["selected_source_counts"])
     original = expected_events(spec, counts)
+    slots = spec.get("mix", {}).get("timeline")
+    if slots is not None:
+        require(not media)
+        for source in sources:
+            points = sorted(
+                (slot[2], n)
+                for slot, (_, key), n in zip(slots, order_seen, sizes, strict=True)
+                if key == source
+            )
+            require([n for _, n in points] == sorted(n for _, n in points))
     intervention = {}
     if "revisit" in spec.get("mix", {}):
         from .studio_revisit_grid import check_clock
@@ -428,6 +532,9 @@ def inspect(root, receipt, *, profile=False):
             manifest_sha256=receipt["manifest_sha256"],
             count=n,
             lengths={k: sorted(v.items()) for k, v in histograms.items()},
+            factors=profile_factors(
+                times, sizes, [name for _, name in order_seen], prefixes, caps, slots
+            ),
             peaks=peaks,
             runtime="not_executed",
         )

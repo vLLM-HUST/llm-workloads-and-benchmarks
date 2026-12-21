@@ -124,3 +124,68 @@ def test_single_grid():
     ):
         with pytest.raises(ValueError):
             plan.single_image_grid(dict(row, **fields))
+
+
+def test_private_clock_and_aggregate_only_fidelity():
+    spec = dict(
+        pool="A+B",
+        count=3,
+        timing="uniform",
+        rate_rps=1,
+        max_new_tokens=50,
+        mix=dict(
+            unit="count",
+            values={"A": 2, "B": 1},
+            timeline=[[0, 0, 100], [999, 1, 6000], [1999, 0, 80]],
+            options={
+                "A": dict(min_input_tokens=1, max_input_tokens=512),
+                "B": dict(min_input_tokens=4097, max_input_tokens=9000),
+            },
+        ),
+    )
+    assert plan.expected_events(spec, spec["mix"]["values"]) == [
+        (0, "A"),
+        (999, "B"),
+        (1999, "A"),
+    ]
+    f = plan.profile_factors(
+        [0, 999, 1999],
+        [80, 6000, 100],
+        ["A", "B", "A"],
+        [(1,) * 32, (2,) * 32, (1,) * 32],
+        [50] * 3,
+        spec["mix"]["timeline"],
+    )
+    assert f["mixed_pairs_1s"] == f["cross_source_pairs_1s"] == 1
+    assert f["repeated_first32"] == 1 and f["fidelity"]["window_absolute_tokens"] == 40
+    assert f["fidelity"]["max_absolute_tokens"] == 20 and "timeline" not in f
+    for bad in (
+        [[42, 0, 100], [999, 1, 6000], [1999, 0, 80]],
+        [[0, 0, 100], [999, 0, 6000], [1999, 0, 80]],
+    ):
+        spec["mix"]["timeline"] = bad
+        with pytest.raises(ValueError):
+            plan.expected_events(spec, spec["mix"]["values"])
+
+
+def test_cold_input_inspection_verifies_group_hash_before_parsing(
+    tmp_path, monkeypatch
+):
+    from vllm_hust_benchmark import studio_registered_plan as reg
+
+    path = tmp_path / "evaluation.requests.jsonl"
+    raw = b"[0,0,5,[1]]\n[1,1,9,[2]]\n"
+    path.write_bytes(raw)
+    manifest = plan.canonical(
+        dict(spec=dict(mode="cold_pair"), files_sha256={path.name: digest(raw)})
+    )
+    (tmp_path / "manifest.json").write_bytes(manifest)
+    monkeypatch.setattr(
+        reg, "verify", lambda cid, root: {"manifest_sha256": digest(manifest)}
+    )
+    doc = reg.inspect_groups("x", tmp_path)
+    assert doc["groups"][path.name]["facts"]["input_tokens"] == 14
+    assert not doc["executed"] and not doc["scored"] and not doc["ranking_eligible"]
+    path.write_bytes(raw.replace(b"9", b"8"))
+    with pytest.raises(ValueError):
+        reg.inspect_groups("x", tmp_path)
