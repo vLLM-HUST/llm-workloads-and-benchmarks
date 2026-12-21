@@ -124,7 +124,9 @@ def prepare(args):
     return header, requests, budget, contract, quality
 
 
-def summarize(directory, header, run, contract, arm, quality, captured, study=None):
+def summarize(
+    directory, header, run, contract, arm, quality, captured, study=None, goal=None
+):
     state = inspect_run(directory)
     require(
         state["state"] == "recorded"
@@ -200,6 +202,8 @@ def summarize(directory, header, run, contract, arm, quality, captured, study=No
         report["score"] = score(
             doc, dict(run_id=doc["run_id"], rows=captured), quality[2], quality[1]
         )
+    if goal:
+        report["goal"] = goal
     if study:
         report["study"] = study
     data = canonical(report)
@@ -220,6 +224,9 @@ def execute(args):
     study = studio_receipt.validate_tag(getattr(args, "record_id", None))
     offer = getattr(args, "offer_return", False)
     require(not offer or study is not None)
+    goal = studio_receipt.validate_goal(getattr(args, "goal", None))
+    if goal and goal.startswith("correct:"):
+        require(bool(quality))
     binding = [
         "studio-experiment/1",
         h,
@@ -229,6 +236,8 @@ def execute(args):
     ]
     if study:
         binding.extend([study, offer])
+    if goal:
+        binding.append({"goal": goal})
     confirm = digest(binding)
     require(not args.output.exists())
     if not args.send:
@@ -240,6 +249,7 @@ def execute(args):
             arm=args.arm,
             mod=args.mod,
             confirm=confirm,
+            **({"goal": goal} if goal else {}),
             activation_verified=False,
         )
     require(args.confirm == confirm)
@@ -247,7 +257,15 @@ def execute(args):
     run = asyncio.run(tr._run(h, requests, budget, args.output, digest(h), captured))
     try:
         result = summarize(
-            args.output.resolve(), h, run, contract, args.arm, quality, captured, study
+            args.output.resolve(),
+            h,
+            run,
+            contract,
+            args.arm,
+            quality,
+            captured,
+            study,
+            goal,
         )
         sharing = studio_receipt.finish(args.output, study, offer)
         if study:
@@ -283,6 +301,9 @@ def main():
     p.add_argument("--arm", choices=("off", "on"), required=True)
     p.add_argument("--score", action="store_true")
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument(
+        "--goal", help="Optional absolute run target, e.g. success:100 or ttft:500"
+    )
     p.add_argument(
         "--record-id",
         help="Browser-generated experiment identifier; never a credential",

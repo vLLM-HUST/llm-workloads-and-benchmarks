@@ -32,7 +32,17 @@ def preflight(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize(
     "change",
-    ["arm", "output", "existing", "mod", "context", "missing", "record", "offer"],
+    [
+        "arm",
+        "output",
+        "existing",
+        "mod",
+        "context",
+        "missing",
+        "record",
+        "offer",
+        "goal",
+    ],
 )
 def test_changed_preflight_blocks_dispatch(preflight, change):
     args, contract, dispatch = preflight
@@ -44,6 +54,8 @@ def test_changed_preflight_blocks_dispatch(preflight, change):
         args.output.mkdir()
     elif change == "record":
         args.record_id = "1" * 32
+    elif change == "goal":
+        args.goal = "ttft:250"
     elif change == "offer":
         args.offer_return = True
     elif change == "missing":

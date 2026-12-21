@@ -177,3 +177,12 @@ def test_impossible_timing_cannot_be_submitted_as_success():
     data["rows"][0][3] = data["rows"][0][5] + 1
     with pytest.raises(ValueError):
         sr.summary(data)
+
+
+def test_optional_run_goal():
+    assert "goal" not in sr.summary(report())
+    for goal in ("correct:50", "ttft:200", "throughput:1", "tail:30", "success:100"):
+        assert sr.summary(dict(report(), goal=goal))["goal"] == goal
+    for goal in ("success:101", "correct:0", "tail:-1", "ttft:1.2", "unknown:50", True):
+        with pytest.raises(ValueError):
+            sr.summary(dict(report(), goal=goal))

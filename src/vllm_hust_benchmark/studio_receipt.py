@@ -26,6 +26,21 @@ def validate_tag(tag):
     return tag
 
 
+def validate_goal(goal):
+    if goal is None:
+        return None
+    require(
+        isinstance(goal, str)
+        and re.fullmatch(
+            r"(success|correct|ttft|throughput|tail):[1-9][0-9]{0,8}", goal
+        )
+        is not None
+    )
+    metric, threshold = goal.split(":")
+    require(metric not in {"success", "correct"} or int(threshold) <= 100)
+    return goal
+
+
 def _quantile(values, fraction):
     values = sorted(values)
     if values:
@@ -76,7 +91,9 @@ def summary(report, study=None):
             score["planned"] == len(rows)
             and score["correct_fraction"] == correct / len(rows)
         )
+    goal = validate_goal(report.get("goal"))
     result = {
+        **({"goal": goal} if goal else {}),
         "version": 2,
         "submitted": len(sent),
         "finished": len(finished),
@@ -205,7 +222,7 @@ def finish(directory, study, offer, *, terminal=None, send=hand_off):
             return "local"
         print(
             "是否回传本次摘要到研报站，供本人和指定审核人查看？"
-            "只发送配置、运行和环境摘要标识、组别、MOD、计数与性能质量统计。"
+            "只发送配置、运行和环境摘要标识、组别、MOD、目标阈值、计数与性能质量统计。"
             "不含原文、逐请求明细或密钥。[y/N] ",
             end="",
             file=sys.stderr,
