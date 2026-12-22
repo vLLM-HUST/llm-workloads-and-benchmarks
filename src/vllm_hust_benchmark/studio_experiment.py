@@ -189,6 +189,15 @@ def summarize(
                 e["status"],
             ]
         )
+    comparison_header = header
+    if "service_pair" in contract:
+        # Only compare an explicitly paired batch. Preserve actual endpoint and
+        # approval in the raw journal; do not pool unrelated ports or studies.
+        peers = contract["service_pair"]
+        require(study and header["budget"]["port"] in peers)
+        comparison_header = dict(
+            header, budget=dict(header["budget"], port=[study, peers])
+        )
     report = dict(
         schema="studio-experiment/1",
         config=work["config_id"],
@@ -196,11 +205,11 @@ def summarize(
         run=doc["run_id"],
         arm=arm,
         mod=contract["mod"],
-        conditions=digest([header, contract]),
+        conditions=digest([comparison_header, contract]),
         group=contract["group"],
         environment=digest(
             [
-                header["budget"],
+                comparison_header["budget"],
                 {
                     k: v
                     for k, v in contract.items()
