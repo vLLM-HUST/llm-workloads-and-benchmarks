@@ -61,15 +61,26 @@ def summary(report, study=None):
     rows = report["rows"]
     require(0 < len(rows) <= 5000)
     require(all(len(r) == 9 and r[8] in STATES for r in rows))
+    diagnostic = "diagnostic" in report
+    accepted = {"ok", "truncated"} if diagnostic else {"ok"}
+    if diagnostic:
+        require(report["diagnostic"] == "prefill-1" and report.get("score") is None)
     for row in rows:
         require((row[8] == "not_sent") == (row[2] is None))
-        if row[8] == "ok":
+        if row[8] in accepted:
+            if diagnostic:
+                require(
+                    type(row[0]) is int
+                    and row[0] > 0
+                    and row[6] == 1
+                    and row[4] == row[3]
+                )
             require(all(type(row[i]) is int for i in (2, 3, 5, 6)))
             require(0 <= row[2] <= row[3] <= row[5] and row[6] >= 0)
             require(
                 row[4] is None or (type(row[4]) is int and row[3] <= row[4] <= row[5])
             )
-    ok = [r for r in rows if r[8] == "ok"]
+    ok = [r for r in rows if r[8] in accepted]
     sent = [r for r in rows if r[2] is not None]
     finished = [
         r
@@ -120,6 +131,14 @@ def summary(report, study=None):
         "output_tokens": output,
         "elapsed_ns": span,
     }
+    if diagnostic:
+        require(not goal or goal.startswith(("ttft:", "tail:", "success:")))
+        result.update(
+            version=3,
+            diagnostic="prefill-1",
+            at_limit=sum(row[8] == "truncated" for row in ok),
+            input_tokens=sum(row[0] for row in ok),
+        )
     require(re.fullmatch("[a-z0-9-]{1,128}", result["mod"]))
     require(
         result["group"] is None
