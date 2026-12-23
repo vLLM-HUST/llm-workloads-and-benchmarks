@@ -372,11 +372,14 @@ def summary(plan, windows, sha, pin):
             reasons.append("isolated." + group + "." + control["status"])
         if verdict(mixed, settings) != "passed" or mixed["starved"]:
             reasons.append("mixed." + group + ".not_isolated")
+        comparable = "invalid_load" not in (control["status"], picks["mixed"]["status"])
         diagnostics[group] = dict(
+            control_status=control["status"],
+            load_comparable=comparable,
             alone=a,
             mixed=mixed,
             p95_ratio=mixed["p95_ms"] / a["p95_ms"]
-            if a["p95_ms"] and mixed["p95_ms"]
+            if comparable and a["p95_ms"] and mixed["p95_ms"]
             else None,
         )
     burst = picks["burst"]["totals"]

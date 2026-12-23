@@ -244,3 +244,15 @@ def test_bad_inputs_never_publish(tmp_path):
     ]
     assert main(args) == main(args + ["--at-ns", "1", "--require-eligible"]) == 2
     assert not out.exists()
+
+
+def test_late_control_does_not_certify_group_comparison():
+    plan, w = scenario("/generate")
+    w[14]["status"] = "invalid_load"
+    result = summary(plan, w, "s", "p")
+    assert result["groups"]["long"]["p95_ratio"] is None
+    assert result["groups"]["short"]["p95_ratio"] == 1
+    w[15]["status"] = "invalid_load"
+    assert all(
+        g["p95_ratio"] is None for g in summary(plan, w, "s", "p")["groups"].values()
+    )
