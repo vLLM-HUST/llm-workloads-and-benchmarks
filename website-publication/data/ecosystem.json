@@ -7086,7 +7086,7 @@
       "evidence_level": "integration_tested",
       "compatibility": {
         "status": "experimental",
-        "host": "vLLM-HUST · Bio-vLLM",
+        "host": "vLLM-HUST",
         "versions": [
           "scientist-lightweight-vllm 0.0.1"
         ],
