@@ -5263,6 +5263,195 @@
       "evidence_level": "cpu_smoke",
       "performance_claims": [],
       "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-colonels-moe/blob/0297e3685292bf3e732061c032a05e3894918d4f/docs/MECHANISM.md"
+    },
+    {
+      "id": "internlumina-u2-text",
+      "name": "InternLumina-U2 Text Adapter",
+      "catalog_mark": "U2T",
+      "name_en": "InternLumina-U2 Text Adapter",
+      "name_zh": "InternLumina-U2 文本适配器",
+      "artifact_type": "runtime_component",
+      "system_role": "runtime_extension",
+      "integration_contracts": [
+        "vllm.general_plugins",
+        "vllm.worker-class.v1"
+      ],
+      "integration_surfaces": [
+        "ModelRegistry · llada2_moe",
+        "hust_internlumina.worker.InternLuminaWorker",
+        "vllm serve · OpenAI API"
+      ],
+      "execution_planes": [
+        "worker",
+        "device"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "python_distribution",
+      "ownership": "hust_owned_subsystem",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-internlumina",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "MingqiWang-coder"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "MingqiWang-coder",
+          "name": "王明琪"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "在 vLLM-HUST R11 上提供 Lumina 文本服务。通过 vllm serve 支持对话、流式输出和取消请求。基础 Worker 在每轮去噪时重算完整上下文。",
+      "summary_en": "Serve Lumina text on vLLM-HUST R11 through vllm serve with chat, streaming and cancellation. The base worker recomputes the full context at each denoising step.",
+      "evidence_level": "integration_tested",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST Engine R11 · InternLumina-U2",
+        "versions": [
+          "vllm-hust-internlumina 0.2.0"
+        ],
+        "platforms": [
+          "Linux aarch64 · 1 × Ascend 910B2"
+        ],
+        "models": [
+          "InternLumina-U2 · llada2_moe · BF16"
+        ],
+        "python": [
+          "3.12"
+        ],
+        "requirements_zh": "只处理文本。指定 InternLuminaWorker，TP/PP/DP 均为 1，--max-num-seqs 1，额外请求排队。启用 eager 模式，关闭异步调度和前缀缓存。",
+        "requirements_en": "Text only. Select InternLuminaWorker with TP/PP/DP=1 and --max-num-seqs 1. Extra requests queue. Use eager execution with asynchronous scheduling and prefix caching disabled."
+      }
+    },
+    {
+      "id": "u2-block-kv",
+      "name": "Block KV · InternLumina-U2 Cache",
+      "catalog_mark": "BKV",
+      "name_en": "Block KV · InternLumina-U2 Cache",
+      "name_zh": "Block KV · InternLumina-U2 块内缓存",
+      "artifact_type": "runtime_component",
+      "system_role": "runtime_extension",
+      "integration_contracts": [
+        "vllm.worker-class.v1"
+      ],
+      "integration_surfaces": [
+        "hust_u2_block_kv.worker.BlockKVWorker",
+        "HUST_U2_KV_MODE=block"
+      ],
+      "execution_planes": [
+        "worker",
+        "device"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "python_distribution",
+      "ownership": "hust_owned_subsystem",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-u2-block-kv",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "MingqiWang-coder",
+        "CubeLander"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "MingqiWang-coder",
+          "name": "王明琪"
+        },
+        {
+          "login": "CubeLander",
+          "name": "田景远"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "在同一扩散块的多轮去噪中复用固定前缀的 KV，只更新变化的尾部。切换块时释放缓存，请求间互不共享。",
+      "summary_en": "Reuse fixed prefix KV across denoising steps within one diffusion block. Update the active tail and discard the cache at block boundaries. Requests never share a cache.",
+      "evidence_level": "integration_tested",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST Engine R11 · InternLumina-U2",
+        "versions": [
+          "vllm-hust-u2-block-kv 0.1.0",
+          "vllm-hust-internlumina 0.2.0"
+        ],
+        "platforms": [
+          "Linux aarch64 · 1 × Ascend 910B2"
+        ],
+        "models": [
+          "InternLumina-U2 · llada2_moe · BF16"
+        ],
+        "python": [
+          "3.12"
+        ],
+        "requirements_zh": "依赖 R11 文本适配器。指定 BlockKVWorker 并设置 HUST_U2_KV_MODE=block。默认 off，回退时切回基础 Worker 并重启服务。",
+        "requirements_en": "Requires the R11 text adapter. Select BlockKVWorker and set HUST_U2_KV_MODE=block. Default is off. Restart with the base worker to revert."
+      }
+    },
+    {
+      "id": "u2-ops",
+      "name": "U2 Ops · InternLumina-U2 Operators and Graphs",
+      "catalog_mark": "U2O",
+      "name_en": "U2 Ops · InternLumina-U2 Operators and Graphs",
+      "name_zh": "U2 Ops · InternLumina-U2 算子与动态图",
+      "artifact_type": "runtime_component",
+      "system_role": "runtime_extension",
+      "integration_contracts": [
+        "vllm_hust.extension_manifest.v0.3",
+        "vllm.worker-class.v1"
+      ],
+      "integration_surfaces": [
+        "org.vllm-hust.u2-ops",
+        "hust_u2_ops.worker.U2OpsWorker",
+        "HUST_U2_OPS_ENABLE=1"
+      ],
+      "execution_planes": [
+        "worker",
+        "device"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "plugin_bundle",
+      "ownership": "hust_owned_subsystem",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-u2-ops",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "Raing5Days"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "Raing5Days",
+          "name": "吴天宇"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "为 R11 上的 Lumina 文本推理提供融合 QKV、MoE 路由和 NPU 图重放。可按负载单独配置量化与稀疏注意力。",
+      "summary_en": "Use fused QKV, MoE routing and NPU graph replay for Lumina text on R11. Quantization and sparse attention have separate workload-specific switches.",
+      "evidence_level": "integration_tested",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST Engine R11 · InternLumina-U2",
+        "versions": [
+          "vllm-hust-u2-ops 0.2.0",
+          "vllm-hust-internlumina 0.2.0",
+          "vllm-hust-ext >=0.3.1.dev1"
+        ],
+        "platforms": [
+          "Linux aarch64 · 1 × Ascend 910B2"
+        ],
+        "models": [
+          "InternLumina-U2 · llada2_moe · BF16"
+        ],
+        "python": [
+          "3.12"
+        ],
+        "requirements_zh": "依赖文本适配器与扩展管理器。默认关闭。指定 U2OpsWorker 并设置 HUST_U2_OPS_ENABLE=1。回退时关闭开关并重启基础 Worker。0.1.0 的归档结果仅适用于该版本。",
+        "requirements_en": "Requires the text adapter and Extension Manager. Off by default. Select U2OpsWorker and set HUST_U2_OPS_ENABLE=1. Disable and restart the base worker to revert. Archived 0.1.0 results apply only to that version."
+      }
     }
   ]
 }
