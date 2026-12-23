@@ -55,8 +55,8 @@
         }
       ],
       "verification": {
-        "zh": "0.2.0 在单张 910B2 上通过常驻副本和 CLI 复验了四类任务。离线文生图也完成了三条提示分两批返回的测试。上方图文样例与下方耗时对照保留自 2026-12-12 的历史记录（c1d076b5）。",
-        "en": "Version 0.2.0 passed all four tasks on one 910B2 in both resident and CLI modes. Offline generation returned three images in two batches. The examples above and timings below come from the December 12, 2026 record (c1d076b5)."
+        "zh": "0.3.0 安装包已在单张 910B2 上复验常驻 HTTP 服务、四类 CLI 请求和离线文生图合批。服务吞吐和延迟待测。上方图文样例和下方热态耗时来自 2026-12-12 的历史记录（c1d076b5）。",
+        "en": "The 0.3.0 wheel passed resident HTTP, four CLI tasks and offline image batches on one 910B2. Service throughput and latency remain unmeasured. The examples and warm timings come from the December 12, 2026 record (c1d076b5)."
       },
       "timing": {
         "title": {
@@ -198,8 +198,8 @@
             "en": "Running and checking the MOD"
           },
           "body": {
-            "zh": "在独立 Python 3.12 环境准备官方 Ascend 权重和干净的 7fa4d2c 源码副本。图像任务另需 Apple AToken。运行 vllm-hust-u2-prepare，确认管理器报告 compatible 和 configured 后手动启用。通过 vllm-hust-u2 --graph --verify 启动任务。红杯样例需检查输出图像、96 轮设备步进和 192 次分支计算。",
-            "en": "Use an isolated Python 3.12 environment, official Ascend weights and a clean checkout at 7fa4d2c. Images need Apple AToken. Run vllm-hust-u2-prepare and confirm compatible and configured before manual activation. Run tasks with vllm-hust-u2 --graph --verify. Check the output image, 96 device rounds and 192 decoder branch calls for the red mug."
+            "zh": "在独立 Python 3.12 环境安装 0.3.0 wheel，准备模型权重和图像任务的 AToken 权重。安装包已内置运行所需源码，无需另行下载源码或执行 prepare。检查兼容性并手动启用后，用 vllm-hust-u2 serve 启动常驻服务。",
+            "en": "Install the 0.3.0 wheel in an isolated Python 3.12 environment. Provide model weights and AToken weights for images. The wheel bundles the runtime, so no upstream checkout or prepare step is needed. Check compatibility, enable the MOD and start vllm-hust-u2 serve."
           }
         },
         {
@@ -218,8 +218,8 @@
             "en": "Limits and rollback"
           },
           "body": {
-            "zh": "MOD 默认关闭。停用前先停止接收请求，排空并关闭常驻副本。禁用不会中断在途批次，也不会撤销源码补丁。恢复官方实现需使用干净副本。BF16 舍入和批宽变化可能影响采样。",
-            "en": "Disabled by default. Stop new traffic, drain and close the replica before disabling. Disabling leaves in-flight batches and source patches intact. Use a clean checkout to restore upstream. BF16 rounding and batch width may affect sampling."
+            "zh": "服务默认仅监听本机，未提供鉴权。停用前先停止接收新请求，排空并关闭副本。BF16 舍入和批宽变化可能影响采样。",
+            "en": "The service listens on localhost by default and has no built-in authentication. Stop accepting requests, drain and close the replica before disabling. BF16 rounding and batch width can affect sampling."
           }
         }
       ],
@@ -227,7 +227,7 @@
       "upstream": "https://github.com/InternLM/InternLumina-U2/tree/7fa4d2c24831824f23a91745600de7fd8601434d",
       "source": {
         "repository": "vLLM-HUST/vllm-hust-internlumina-u2",
-        "revision": "a1217ac68a058cc2000d4fb395b4a5106bf2d8fa",
+        "revision": "904fdafa09d04d64e8953380a723973f61315f2b",
         "files": [
           "README.md#performance",
           "VERIFICATION.md",

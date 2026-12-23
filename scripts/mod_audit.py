@@ -28,6 +28,7 @@ import posixpath
 import re
 import subprocess
 import sys
+import traceback
 import zipfile
 import zlib
 from pathlib import Path
@@ -452,7 +453,7 @@ def process(state, rows, catalog):
         matches = [
             x
             for x in cards
-            if x.get("canonical_repository", "").lower()
+            if (x.get("canonical_repository") or "").lower()
             == f"https://github.com/{ORG}/{name}".lower()
         ]
         public = [
@@ -462,6 +463,17 @@ def process(state, rows, catalog):
             and x.get("repository_visibility")
             == ("private" if row["private"] else "public")
         ]
+        # A reviewed standalone task can be published while this scan is queued.
+        # A matching immutable source pin supersedes a generated observation.
+        if len(public) == 1 and any(
+            record.get("id") == public[0]["id"]
+            and record.get("source", {}).get("revision") == head
+            and record["source"].get("repository") == f"{ORG}/{name}"
+            for record in catalog["bonus/catalog"]["entries"]
+        ):
+            old[name] = row.copy()
+            pending.pop(name, None)
+            continue
         paths = changed_files(name, prev and prev["revision"], head)
         if paths is not None and name in (SOURCE, SITE):
             paths = [
@@ -645,6 +657,12 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as err:  # noqa: BLE001 - never echo private API payloads
+        lines = [
+            str(f.lineno)
+            for f in traceback.extract_tb(err.__traceback__)
+            if f.filename == __file__
+        ]
+        print("Audit source lines: " + ", ".join(lines))
         print(
             "::error::Catalog scan incomplete; previous snapshot retained. Category: "
             + type(err).__name__

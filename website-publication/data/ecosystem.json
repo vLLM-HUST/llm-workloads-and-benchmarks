@@ -5019,7 +5019,8 @@
         "vllm-hust-u2 --graph · t2i / edit / under / text",
         "vllm_hust_u2.replica.Replica · start / generate / close",
         "vllm_hust_u2.serve:build · Ray Serve",
-        "vllm-hust-u2 --graph --batch-size · t2i"
+        "vllm-hust-u2 --graph --batch-size · t2i",
+        "vllm-hust-u2 serve · internlumina-u2.http"
       ],
       "execution_planes": [
         "offline",
@@ -5046,10 +5047,10 @@
         }
       ],
       "advisors": [],
-      "summary_zh": "在一张昇腾 910B2 上生成和编辑图像、看图问答、生成文本。0.2.0 新增常驻副本，可合并配置相同的请求，另支持离线文生图合批和单请求 CLI。",
-      "summary_en": "Generate and edit images, answer visual questions and generate text on one Ascend 910B2. Version 0.2.0 adds a resident replica that batches compatible requests. Offline image batches and the single-request CLI are also available.",
-      "public_effect_zh": "0.2.0 的常驻副本和 CLI 均已在单卡复验四类任务。Ray Serve 仅通过本地模拟。旧版红杯样例的热态耗时从约 29.1 秒降至 10.62 秒，不能据此推算常驻服务的请求延迟。",
-      "public_effect_en": "The 0.2.0 resident replica and CLI passed all four tasks on one device. Ray Serve was tested only in local simulation. Historical red mug generation fell from about 29.1 s to 10.62 s after warmup. This does not measure resident service latency.",
+      "summary_zh": "在一张昇腾 910B2 上生成和编辑图像、看图问答、生成文本。0.3.0 内置运行所需源码，提供常驻 HTTP 服务，保留 Python 副本、离线合批和 CLI。",
+      "summary_en": "Generate and edit images, answer visual questions and generate text on one Ascend 910B2. Version 0.3.0 bundles the runtime and adds a resident HTTP service alongside Python replicas, offline batches and the CLI.",
+      "public_effect_zh": "0.3.0 已在单卡复验常驻 HTTP 服务和 CLI 的四类任务。旧版红杯样例的热态耗时从约 29.1 秒降至 10.62 秒。新版服务延迟和吞吐待测。",
+      "public_effect_en": "The 0.3.0 HTTP service and CLI passed all four tasks on one device. Historical red mug generation fell from about 29.1 s to 10.62 s after warmup. Service latency and throughput remain unmeasured.",
       "public_effect_status": "functional",
       "public_effect_url": "./data/bonus/catalog.json",
       "evidence_level": "integration_tested",
@@ -5057,8 +5058,8 @@
         "status": "experimental",
         "host": "torch-npu · runtime_bridge",
         "versions": [
-          "MOD 0.2.0 · Extension Manager 0.3.1.dev1 (b544e54)",
-          "InternLumina-U2 7fa4d2c · CANN/OPP 9.1.1",
+          "MOD 0.3.0 · Extension Manager 0.3.1.dev1 · aiohttp >=3.12,<4",
+          "InternLumina-U2 · CANN/OPP 9.1.1",
           "torch 2.10.0 · torch-npu 2.10.0.post4 · Triton-Ascend 3.2.2"
         ],
         "platforms": [
@@ -5070,8 +5071,8 @@
         "python": [
           "3.12"
         ],
-        "requirements_zh": "默认关闭。准备独立上游副本与权重，图像任务另需 AToken。检查兼容性后手动启用。每个常驻副本独占一张卡，停用前先排空并关闭副本。回退需使用干净的官方副本。不接入 vllm serve。",
-        "requirements_en": "Off by default. Prepare a dedicated upstream checkout and weights, plus AToken for images. Check compatibility and enable manually. Reserve one device per resident replica. Drain and close it before disabling. Restore upstream from a clean checkout. Runs outside vllm serve."
+        "requirements_zh": "安装 wheel，另备模型权重，图像请求还需 AToken。无需外部源码和 prepare。默认关闭，启用后用 vllm-hust-u2 serve 启动。每个副本独占一张卡，停用前先排空并关闭副本。不接入 vllm serve。",
+        "requirements_en": "Install the wheel and provide weights, plus AToken for images. No external checkout or prepare step is required. Disabled by default. After activation, use vllm-hust-u2 serve. Reserve one device per replica. Drain and close it before disabling. Runs outside vllm serve."
       }
     },
     {

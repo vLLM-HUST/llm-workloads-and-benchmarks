@@ -115,6 +115,14 @@ class CloudAudit(unittest.TestCase):
         )
         self.assertNotIn("sample", self.state["repos"])
 
+    def test_withheld_repository_does_not_block_unrelated_changes(self):
+        self.doc["ecosystem"]["components"].append(
+            {"id": "withheld", "canonical_repository": None}
+        )
+        self.rows["sample"]["revision"] = "e" * 40
+        self.assertEqual(self.run_scan(["README.md"]), 0)
+        self.assertEqual(self.state["repos"]["sample"], self.rows["sample"])
+
     def test_changed_source_and_documentation(self):
         row = {
             "id": "sample",
@@ -162,6 +170,26 @@ class CloudAudit(unittest.TestCase):
         )
         self.assertNotIn("source_observation", cards[0])
         self.assertEqual(cards[1]["source_observation"]["revision"], "a" * 40)
+
+    def test_existing_pinned_task_is_not_republished(self):
+        self.doc["ecosystem"]["components"].append(
+            {
+                "id": "sample",
+                "public_surface": True,
+                "canonical_repository": "https://github.com/vLLM-HUST/sample",
+                "repository_visibility": "private",
+            }
+        )
+        self.rows["sample"]["revision"] = "c" * 40
+        self.doc["bonus/catalog"]["entries"].append(
+            {
+                "id": "sample",
+                "source": {"repository": "vLLM-HUST/sample", "revision": "c" * 40},
+            }
+        )
+        self.assertEqual(self.run_scan(["new.py", "pyproject.toml"]), 0)
+        self.assertNotIn("source_observation", self.doc["ecosystem"]["components"][0])
+        self.assertEqual(self.rows["sample"], self.state["repos"]["sample"])
 
     def test_registry_and_checks(self):
         self.assertEqual(self.run_scan(registry=["one", "new"]), 1)
