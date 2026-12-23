@@ -420,12 +420,12 @@
         {
           "id": "scientist-vllm",
           "name": {
-            "zh": "Scientist-vLLM 科学模型表征",
-            "en": "Scientist-vLLM scientific embeddings"
+            "zh": "Scientist-vLLM · 科学模型适配",
+            "en": "Scientist-vLLM model adapters"
           },
           "summary": {
-            "zh": "面向科学模型的原生推理与离线表征提取。项目也使用 Bio-vLLM 名称，依托独立的科学推理运行时。",
-            "en": "Native inference and offline embeddings for scientific models. Also known as Bio-vLLM, this MOD uses a dedicated scientific runtime."
+            "zh": "Bio-vLLM 是基于 vLLM-HUST 的科学模型推理引擎。这里收录其中的模型适配，支持原生推理与离线表征提取。",
+            "en": "Bio-vLLM is an inference engine for scientific models built on vLLM-HUST. This entry covers its model adapters for native inference and offline embeddings."
           },
           "sources": [
             {
@@ -443,10 +443,10 @@
             "platform": "Bio-vLLM · 1 × Ascend 910B2",
             "date": "2026-12-23",
             "verification": {
-              "zh": "独立项目在单张 910B2 上验证了 ESM-2 150M 的原生任务和 SpliceBERT 的离线表征提取。ProtBERT 通过离线多进程验证，进程内首次调用的开销仍超标。",
-              "en": "The separate Bio-vLLM project checked ESM-2 150M native tasks and offline SpliceBERT embeddings on one 910B2. ProtBERT passed offline multiprocessing checks but exceeded the first-call overhead limit in process."
+              "zh": "Bio-vLLM 在单张 910B2 上验证了 ESM-2 150M 的原生任务和 SpliceBERT 的离线表征提取。ProtBERT 通过离线多进程验证，进程内首次调用的开销仍超标。",
+              "en": "Bio-vLLM checked ESM-2 150M native tasks and offline SpliceBERT embeddings on one 910B2. ProtBERT passed offline multiprocessing checks but exceeded the first-call overhead limit in process."
             },
-            "environment": "Bio-vLLM · scientist-lightweight-vllm 0.0.1",
+            "environment": "vLLM-HUST · Bio-vLLM · scientist-lightweight-vllm 0.0.1",
             "source": {
               "repository": "vLLM-HUST/scientist-lightweight-vllm",
               "revision": "cf062a0366b8063919b3d64d73331c39a384bcad",
