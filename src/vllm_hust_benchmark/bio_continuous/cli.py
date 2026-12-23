@@ -89,7 +89,7 @@ def run(a):
         len(attempts) == 1 and not (attempts[0] / "result.json").exists(),
         "Attempt not active",
     )
-    save(attempts[0].with_suffix(".cancel"), dict(operator=a.operator, reason=a.reason))
+    save(attempts[0] / "evidence.cancel", dict(operator=a.operator, reason=a.reason))
     return {"cancel_requested": a.token}
 
 

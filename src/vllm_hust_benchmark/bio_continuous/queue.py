@@ -48,6 +48,15 @@ def inspect(folder, ref, job, pin, index):
         "Attempt identity changed",
     )
     require(result["evidence"] == seal(folder / "evidence"), "Evidence digest changed")
+    if "intent" in result:
+        require(
+            digest(folder / "intent.json") == result["intent"], "Edited group intent"
+        )
+        cancel = folder / "evidence.cancel"
+        require(
+            result.get("interrupt") == (read(cancel) if cancel.exists() else None),
+            "Edited cancellation",
+        )
     return result
 
 
@@ -156,6 +165,12 @@ def attempt(queue, pin, plan, slot, job, seq, run, approval):
         directory = guard(plan["binding"]) if job["device"] else None
         with mutex(directory / "lock") if directory else nullcontext():
             require(approved(queue, pin, plan) == approval, "Authorization changed")
+            if directory:
+                require(
+                    not (directory / "pending.json").exists()
+                    and not (directory / "active.json").exists(),
+                    "Unresolved device cleanup",
+                )
             check_runtime(plan)
             record.update(started_ns=time.time_ns(), status="failed")
             result = launch(plan, job, work, token, record, directory)
@@ -168,6 +183,9 @@ def attempt(queue, pin, plan, slot, job, seq, run, approval):
     except Exception as exc:
         record["error"] = f"{type(exc).__name__}: {exc}"
     record.update(ended_ns=time.time_ns(), evidence=seal(work))
+    if (folder / "evidence.cancel").exists():
+        record["interrupt"] = read(folder / "evidence.cancel")
+    record["intent"] = digest(folder / "intent.json")
     save(folder / "result.json", record)
     ref = dict(
         name=name,
