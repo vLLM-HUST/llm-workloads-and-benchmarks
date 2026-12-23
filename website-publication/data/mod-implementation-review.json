@@ -1,0 +1,395 @@
+{
+  "scope_zh": "2026-12-23 默认分支实现核查。只检查代码、安装入口和适用限制，未复跑设备测试。条目不代表稳定版启用或性能验收。",
+  "scope_en": "Source review of default branches on 2026-12-23. No device retest, release activation or performance qualification.",
+  "components": {
+    "quantized-allreduce": {
+      "revision": "2efad7692f049892445d3c9f27ed5149c7110bfb",
+      "entry_points": [
+        "org.vllm-hust.quantized-allreduce",
+        "VLLM_HUST_QAR_ENABLE",
+        "VLLM_HUST_QAR_KILL_SWITCH"
+      ],
+      "host": "vLLM-HUST R10 · HCCL",
+      "versions": [
+        "0.1.0.dev4",
+        "vLLM 0.28.1.post1.dev143+gf18cf803c.empty"
+      ],
+      "scope_zh": "仅限固定 R10 通信栈的 TP SUM。默认关闭，需计入尺度同步和转换开销。",
+      "scope_en": "Limited to TP SUM on the pinned R10 stack. Off by default. Include scale synchronization and conversion costs."
+    },
+    "qwen35-interns2-ops": {
+      "revision": "61bba6805cbc5fb16d1adfa5e95ca923143e0824",
+      "entry_points": [
+        "org.vllm-hust.qwen35-interns2-ops",
+        "hust_qwen35_interns2_ops",
+        "HUST_Q35_OPS_ENABLE",
+        "HUST_Q35_OPS_LIST"
+      ],
+      "host": "vLLM-HUST · Ascend",
+      "versions": [
+        "0.2.0",
+        "vLLM >=0.28.1.post1.dev89,<0.29"
+      ],
+      "scope_zh": "默认关闭。按模型逐项检查算子支持范围，不能把一个模型的结果外推到其他模型。",
+      "scope_en": "Off by default. Check operator support per model. Results do not transfer between models."
+    },
+    "vocab-communication": {
+      "revision": "71e5b35af283bcfc2aed82bf7c0d740cd56d5a6a",
+      "entry_points": [
+        "org.vllm-hust.vocab-communication",
+        "hust_vocab_target",
+        "HUST_VOCAB_TARGET"
+      ],
+      "host": "vLLM-HUST R11",
+      "versions": [
+        "0.1.0",
+        "vLLM 0.28.1.post1.dev143"
+      ],
+      "scope_zh": "限 R11 双卡贪心验证，仍需本地词表投影。首轮未证实稳定收益。",
+      "scope_en": "R11 TP2 greedy verification only. Local projection is still required. Initial results did not establish a stable gain."
+    },
+    "rsi-agent": {
+      "revision": "373a30a9b8284a996b2ff13e0fe9ef3de99f55d6",
+      "entry_points": [
+        "org.vllm-hust.rsi-agent",
+        "VLLM_HUST_RSI_AGENT_ENABLE",
+        "org.vllm-hust.rsi-microflow-fa",
+        "RSI_MICROFLOW_FA_ENABLE"
+      ],
+      "host": "vLLM-HUST · RSI",
+      "versions": [
+        "RSI 1.0.0",
+        "Microflow FA · vLLM 0.28.1.post1.dev143"
+      ],
+      "scope_zh": "FA 路径需要固定版本的外部组件和独立配置，只能在冷启动时绑定。",
+      "scope_en": "The FA path needs a separately pinned external component and explicit configuration at cold start."
+    },
+    "exact-chunk": {
+      "revision": "7f8e58005cf7f026f4b067b8ee8d52212af7ee57",
+      "entry_points": [
+        "org.vllm-hust.exact-chunk",
+        "hust_exact_chunk",
+        "HUST_EXACT_CHUNK"
+      ],
+      "host": "vLLM 0.32.0 · vLLM-Ascend",
+      "versions": [
+        "0.2.1rc1",
+        "Core 5df63a72 · Ascend 24487f4f"
+      ],
+      "scope_zh": "要求指定的上游 vLLM 和 Ascend 构建，默认关闭。",
+      "scope_en": "Requires the pinned upstream vLLM and Ascend builds. Off by default."
+    },
+    "ascend-fia-decode-replay": {
+      "revision": "35f44e820810855dcf22ce2e88493884d31b53c6",
+      "entry_points": [
+        "org.vllm-hust.ascend-fia-decode-replay",
+        "ascend_fia_decode_replay",
+        "VLLM_HUST_FIA_DECODE_REPLAY_ENABLE"
+      ],
+      "host": "vLLM Ascend · Qwen3",
+      "versions": [
+        "0.1.0",
+        "vLLM 0.23.0 · Core 0fc695fc · Ascend 5cb98caa"
+      ],
+      "scope_zh": "仅限单卡、128 词元 KV 页和 FULL_DECODE_ONLY。关闭推测解码，启动时核对宿主方法。",
+      "scope_en": "Single rank, 128-token KV pages and FULL_DECODE_ONLY only. Disable speculation. Host methods are checked at startup."
+    },
+    "fg-910b2": {
+      "revision": "35f44e820810855dcf22ce2e88493884d31b53c6",
+      "entry_points": [
+        "org.vllm-hust.fg-910b2",
+        "hust_fg",
+        "HUST_FG_ENABLE"
+      ],
+      "host": "vLLM-HUST · vllm-ascend-hust",
+      "versions": [
+        "hust-fg-910b2 0.1.0",
+        "Core bad323ac · Ascend c21c18ab"
+      ],
+      "scope_zh": "需固定版本和宿主补丁，在隔离进程启动。",
+      "scope_en": "Requires the pinned host patch and an isolated process."
+    },
+    "ahead-vllm": {
+      "revision": "b964b0c6f42a4636b000b0d3058f8fddc3a87f2c",
+      "entry_points": [
+        "ahead_engine",
+        "ahead_endpoint",
+        "ahead_vllm.plugin:register",
+        "ahead_vllm.plugin:endpoint",
+        "ahead2 · ahead-vllm 0.2.0"
+      ],
+      "host": "vLLM · AHEAD vendor patches",
+      "versions": [
+        "ahead-vllm",
+        "AHEAD-2 · ahead-vllm 0.2.0 · vLLM 0.36 dev"
+      ],
+      "scope_zh": "两代实现共用包名和入口。选择匹配的一套引擎补丁和路由器，分环境安装。",
+      "scope_en": "Both generations use the same package and entry names. Use separate environments with matching engine patches and routers.",
+      "ahead2_revision": "f8e066873fccd66be38ee104d12fcc7ef5b961e1"
+    },
+    "freshkv-policy": {
+      "revision": "dccea79f7c9125d69a18a86e4720928579851025",
+      "entry_points": [
+        "freshkv_policy.plugin",
+        "freshkv_policy.ledger"
+      ],
+      "host": "Python · FreshKV policy API",
+      "versions": [
+        "freshkv-policy 0.1.0"
+      ],
+      "scope_zh": "独立策略包只管理逻辑状态。实际 KV 驻留和回收需要引擎接入。",
+      "scope_en": "The standalone policy manages logical state. Physical KV retention and eviction require engine integration."
+    },
+    "diescope": {
+      "revision": "02e33b3e071bf769a7e49f2b947b79cf8ff93d91",
+      "entry_points": [
+        "DieScope",
+        "extract_pmu.py",
+        "model.mjs"
+      ],
+      "host": "Offline · Ascend PMU",
+      "versions": [
+        "DieScope · 02e33b3e0"
+      ],
+      "scope_zh": "输入为兼容的 PMU 采样数据。工具不注入引擎，不能单凭空闲区间判断瓶颈。",
+      "scope_en": "Requires compatible PMU samples. No engine injection. Idle intervals alone do not establish a bottleneck."
+    },
+    "ascend-runtime-manager": {
+      "revision": "09e5b6ce2e90d044a54fc9c804afde89a28aa5ae",
+      "entry_points": [
+        "hust-ascend-manager doctor",
+        "hust-ascend-manager runtime check"
+      ],
+      "host": "vLLM-HUST · Ascend",
+      "versions": [
+        "hust-ascend-manager 0.1.0"
+      ],
+      "scope_zh": "诊断和安装修复分开执行。检查通过只说明环境就绪。",
+      "scope_en": "Diagnostics and repair are separate actions. A successful check only establishes runtime readiness."
+    },
+    "lmcache-ascend-connector": {
+      "revision": "212912a90da4a65b693eca9ab20fb42f782b1abc",
+      "entry_points": [
+        "LMCacheAscendConnectorV1Dynamic",
+        "lmcache_ascend.integration.vllm.lmcache_ascend_connector_v1"
+      ],
+      "host": "vLLM Ascend · LMCache",
+      "versions": [
+        "LMCache-Ascend · 212912a90"
+      ],
+      "scope_zh": "需安装匹配的 LMCache 与 Ascend 后端。这里仅收录连接器，未做 HUST 发布版验收。",
+      "scope_en": "Requires matching LMCache and Ascend installations. Only the connector is listed. No HUST release qualification."
+    },
+    "pd-weight-source": {
+      "revision": "39e3106098dee965a020ef3df5733601096c7e9e",
+      "entry_points": [
+        "ride.controllers · pd_weight_source",
+        "ride_pd_weight_source",
+        "pd_weight_source.loader:register"
+      ],
+      "host": "RIDE · vLLM loader",
+      "versions": [
+        "ride-pd-weight-source 0.1.0",
+        "ride-control-plane >=0.3.4"
+      ],
+      "scope_zh": "没有合适供体时走原生加载。双卡候选，四卡端到端验收尚未完成。",
+      "scope_en": "Falls back to native loading without a suitable donor. Two-device candidate. Four-device validation is pending."
+    },
+    "pd-dual-path": {
+      "revision": "b80e1c3fec57f1450032b145a3a0b3b2c2cfa867",
+      "entry_points": [
+        "dual_connector.MultiConnector",
+        "DUAL_PATH_POLICY",
+        "exp2c2_multi_connector"
+      ],
+      "host": "vLLM · C.2 MultiConnector",
+      "versions": [
+        "pd-kv-transfer-opt 0.1.0 · dual-path-scheduling"
+      ],
+      "scope_zh": "实验源码依赖 C.2 分段加载和观测补丁。普通 vLLM 环境无法直接加载。",
+      "scope_en": "The experiment requires C.2 split-load and observation patches. It cannot load on stock vLLM."
+    },
+    "editspec": {
+      "revision": "96420bc41d8b19d45ab81fe181d6a1295d2d8b67",
+      "entry_points": [
+        "offline/plugin.py · apply",
+        "drafter.propose"
+      ],
+      "host": "vLLM Ascend · EditSpec harness",
+      "versions": [
+        "vLLM 0.23.0 · offline"
+      ],
+      "scope_zh": "限仓库离线实验驱动和配套输入。没有通用安装包，在线策略的结果需单独核对。",
+      "scope_en": "Requires the offline harness and its inputs. No general wheel. Online policy results are separate."
+    },
+    "stateaxis-prefix-cache-policy": {
+      "revision": "1a6cc368774e0403d864db49721265877f2d4a9e",
+      "entry_points": [
+        "org.vllm-hust.stateaxis-prefix-cache-policy",
+        "launch_options.enable_prefix_caching",
+        "CacheConfig.enable_prefix_caching"
+      ],
+      "host": "vLLM · Extension Manager",
+      "versions": [
+        "0.1.1",
+        "vLLM >=0.23,<0.26"
+      ],
+      "scope_zh": "默认关闭。需要显式配置启动选项，禁用后保留原有关闭参数。",
+      "scope_en": "Off by default. Set the launch option explicitly. Disabling preserves the baseline negative flag."
+    },
+    "kv-materialization-decision": {
+      "revision": "c8799a04e7ee789ea92a772983939591d1caa067",
+      "entry_points": [
+        "kv_materialization_plugin.connector.DynamicSimpleCPUOffloadConnector",
+        "kv_connector_module_path",
+        "kv_connector_extra_config"
+      ],
+      "host": "vLLM-HUST · SimpleCPUOffloadConnector",
+      "versions": [
+        "vllm-kv-materialization-plugin 0.1.0",
+        "vllm-hust f32bce53"
+      ],
+      "scope_zh": "使用父仓库锁定的子模块。冷启动回退到加载，独立于请求到达控制 MOD。",
+      "scope_en": "Use the pinned submodule. Cold starts fall back to loading. Separate from the arrival-control MOD.",
+      "implementation_revision": "f32bce53724678156bad00d72171f7cd04a8bf82"
+    },
+    "tradeoff-tuning": {
+      "revision": "b1dd3867409f8e1c8ec7b9944c9a6f7c7d34f309",
+      "entry_points": [
+        "tradeoff_tuning.py",
+        "load_catalog",
+        "shortlist"
+      ],
+      "host": "vLLM-HUST · offline catalog",
+      "versions": [
+        "Manifest 0.1.1",
+        "README 0.1.2 · catalog v3"
+      ],
+      "scope_zh": "只读离线工具，不启动服务。仓库清单与说明文档版本号不同，复核时以输入目录和提交为准。",
+      "scope_en": "Offline only. The manifest and README versions differ. Match the input catalog and revision when reproducing."
+    },
+    "restore-gated-rms-fusion": {
+      "revision": "b1dd3867409f8e1c8ec7b9944c9a6f7c7d34f309",
+      "entry_points": [
+        "packed_restore_gated_rms.py",
+        "restore_gated_rms"
+      ],
+      "host": "vLLM-HUST R10 · GDN",
+      "versions": [
+        "0.2.1"
+      ],
+      "scope_zh": "R10 候选仅在 Qwen3.5 预填充和混合图中接入。纯验证和 Intern-S2 维持原路径。",
+      "scope_en": "R10 candidate for Qwen3.5 prefill and mixed graphs only. Verification-only and Intern-S2 use the original path."
+    },
+    "nz-scalar-compat": {
+      "revision": "b1dd3867409f8e1c8ec7b9944c9a6f7c7d34f309",
+      "entry_points": [
+        "nz_scalar_compat.install",
+        "nz_scalar_compat.state"
+      ],
+      "host": "vLLM-HUST · Ascend A2",
+      "versions": [
+        "0.1.0 · optimization-20261115"
+      ],
+      "scope_zh": "仅限历史加载器实验。仅做格式兼容修复，没有独立加速结论。",
+      "scope_en": "Historical loader experiment only. Compatibility repair only. No standalone speedup claim."
+    },
+    "nz-linear-compat": {
+      "revision": "b1dd3867409f8e1c8ec7b9944c9a6f7c7d34f309",
+      "entry_points": [
+        "nz_linear_compat.install",
+        "nz_linear_compat.state"
+      ],
+      "host": "vLLM-HUST · Ascend A2",
+      "versions": [
+        "0.1.0 · optimization-20261115"
+      ],
+      "scope_zh": "仅限历史加载器实验。未达整模型吞吐门槛，默认关闭。",
+      "scope_en": "Historical loader experiment only. Did not meet the full-model throughput threshold. Off by default."
+    },
+    "router-precast": {
+      "revision": "b1dd3867409f8e1c8ec7b9944c9a6f7c7d34f309",
+      "entry_points": [
+        "router_precast.install",
+        "router_precast.state"
+      ],
+      "host": "vLLM-HUST · Ascend A2",
+      "versions": [
+        "0.1.0 · optimization-20261115"
+      ],
+      "scope_zh": "仅限历史加载器实验。未达整模型吞吐门槛，默认关闭。",
+      "scope_en": "Historical loader experiment only. Did not meet the full-model throughput threshold. Off by default."
+    },
+    "nz-gates-nd": {
+      "revision": "b1dd3867409f8e1c8ec7b9944c9a6f7c7d34f309",
+      "entry_points": [
+        "nz_gates_nd.install",
+        "nz_gates_nd.state"
+      ],
+      "host": "vLLM-HUST · Ascend A2",
+      "versions": [
+        "0.1.0 · optimization-20261115"
+      ],
+      "scope_zh": "仅限历史加载器实验。整模型实验中吞吐下降，默认关闭。",
+      "scope_en": "Historical loader experiment only. Throughput regressed in the full-model experiment. Off by default."
+    },
+    "expert-nz-linear-nd": {
+      "revision": "b1dd3867409f8e1c8ec7b9944c9a6f7c7d34f309",
+      "entry_points": [
+        "expert_nz_linear_nd.install",
+        "expert_nz_linear_nd.state"
+      ],
+      "host": "vLLM-HUST · Ascend A2",
+      "versions": [
+        "0.1.0 · optimization-20261115"
+      ],
+      "scope_zh": "仅限历史加载器实验。未达整模型吞吐门槛，默认关闭。",
+      "scope_en": "Historical loader experiment only. Did not meet the full-model throughput threshold. Off by default."
+    }
+  },
+  "additional_entry_points": {
+    "split-batch-full-graph-migration": {
+      "revision": "4b2e34decf11a04806389eb2099a455af0b49aa2",
+      "entry_points": [
+        "org.vllm-hust.split-batch-full-graph",
+        "org.vllm-hust.rope-fix",
+        "org.vllm-hust.zerocost-wiring",
+        "org.vllm-hust.gate-fp32",
+        "org.vllm-hust.gdn-merge-inproj",
+        "aot-cache-guard",
+        "mlp-chunk",
+        "gate-fp32",
+        "gdn-merge-inproj",
+        "rope-fix",
+        "zerocost-wiring"
+      ]
+    },
+    "kv-materialization-arrival-control": {
+      "revision": "8dc01d25abf5cde552abdcff5e0e0acb83fe27ab",
+      "entry_points": [
+        "kv_materialization",
+        "org.vllm-hust.kv-materialization-arrival-control",
+        "org.vllm-hust.kv-materialization-school028-recompute"
+      ]
+    },
+    "prefill-microflow": {
+      "revision": "5e403d3887f3aaa00f1a5ffea6ba067f19ed23e1",
+      "entry_points": [
+        "org.vllm-hust.prefill-microflow",
+        "org.vllm-hust.prefill-microflow-school028-fa",
+        "hust_prefill_microflow",
+        "hust_microflow_school028_fa"
+      ]
+    },
+    "vspec": {
+      "revision": "e41fbb076056a707eb4c53a15bf59f3afbaf1447",
+      "entry_points": [
+        "vspec",
+        "vspec_school028_argmax",
+        "vspec_eval",
+        "org.vllm-hust.vspec",
+        "org.vllm-hust.vspec-school028-argmax"
+      ]
+    }
+  }
+}

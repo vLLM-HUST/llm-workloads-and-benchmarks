@@ -5,7 +5,7 @@
       "id": "internlumina-u2",
       "name": "InternLumina-U2",
       "platform": "1 × Ascend 910B2 · 64 GiB",
-      "date": "2026-12-12",
+      "date": "2026-12-23",
       "samples": [
         {
           "image": "internlumina-u2-red.png",
@@ -55,18 +55,18 @@
         }
       ],
       "verification": {
-        "zh": "0.1.0 在单卡上完成四项测试，每个请求独立启动进程。0.1.1 沿用相同的 Python 源码和补丁，已完成构建和 CPU 检查。",
-        "en": "Version 0.1.0 ran all four tasks on one device in separate processes. Version 0.1.1 uses the same Python source and patches and passed build and CPU checks."
+        "zh": "0.3.0 安装包已在单张 910B2 上复验常驻 HTTP 服务、四类 CLI 请求和离线文生图合批。服务吞吐和延迟待测。上方图文样例和下方热态耗时来自 2026-12-12 的历史记录（c1d076b5）。",
+        "en": "The 0.3.0 wheel passed resident HTTP, four CLI tasks and offline image batches on one 910B2. Service throughput and latency remain unmeasured. The examples and warm timings come from the December 12, 2026 record (c1d076b5)."
       },
       "timing": {
         "title": {
-          "zh": "红杯图像生成耗时",
-          "en": "Red mug generation time"
+          "zh": "红杯图像生成耗时（历史研发版本）",
+          "en": "Red mug generation time (historical builds)"
         },
         "recipe": "BF16 · 512 × 512 · 96 rounds · CFG 4 · T 0.9 · seed 42",
         "scope": {
-          "zh": "两个研发版本均使用主干图和 MoE 适配。单请求热态计时从采样开始，到 AToken 解码生成 PIL 图像结束。加载、首次编译建图和写盘在计时区间外。",
-          "en": "Both development revisions use backbone graphs and MoE adaptations. Warm timing starts at sampling and ends when AToken produces a PIL image. Loading, initial compilation, graph capture and disk writes fall outside this interval."
+          "zh": "两个研发版本均使用主干图和 MoE 适配。单请求热态计时从采样开始，到 AToken 解码生成 PIL 图像结束。加载、首次编译建图和写盘在计时区间外。历史图内循环支持单路或双路 CFG，初始有效位置为 1–1024，其他情况由主机步进。",
+          "en": "Both development revisions use backbone graphs and MoE adaptations. Warm timing starts at sampling and ends when AToken produces a PIL image. Loading, initial compilation, graph capture and disk writes fall outside this interval. The historical graph loop handled one or two CFG branches and 1–1024 initial active positions. Other cases used host stepping."
         },
         "method": {
           "zh": "各项独立预热。关闭采集与校验后，在同一进程按旧版、新版、新版、旧版的顺序运行。每行列出对应实验版本的两次读数。",
@@ -198,8 +198,18 @@
             "en": "Running and checking the MOD"
           },
           "body": {
-            "zh": "在独立 Python 3.12 环境准备官方 Ascend 权重和干净的 7fa4d2c 源码副本。图像任务另需 Apple AToken。运行 vllm-hust-u2-prepare，确认管理器报告 compatible 和 configured 后手动启用。通过 vllm-hust-u2 --graph --verify 启动任务。红杯样例需检查输出图像、96 轮设备步进和 192 次分支计算。",
-            "en": "Use an isolated Python 3.12 environment, official Ascend weights and a clean checkout at 7fa4d2c. Images need Apple AToken. Run vllm-hust-u2-prepare and confirm compatible and configured before manual activation. Run tasks with vllm-hust-u2 --graph --verify. Check the output image, 96 device rounds and 192 decoder branch calls for the red mug."
+            "zh": "在独立 Python 3.12 环境安装 0.3.0 wheel，准备模型权重和图像任务的 AToken 权重。安装包已内置运行所需源码，无需另行下载源码或执行 prepare。检查兼容性并手动启用后，用 vllm-hust-u2 serve 启动常驻服务。",
+            "en": "Install the 0.3.0 wheel in an isolated Python 3.12 environment. Provide model weights and AToken weights for images. The wheel bundles the runtime, so no upstream checkout or prepare step is needed. Check compatibility, enable the MOD and start vllm-hust-u2 serve."
+          }
+        },
+        {
+          "title": {
+            "zh": "常驻副本与合批",
+            "en": "Resident replicas and batching"
+          },
+          "body": {
+            "zh": "每张卡启动一个 Replica，通过 generate 提交请求。配置相同的请求可合批，匹配的图可重放，请求间不共享 KV。离线文生图可用 --batch-size。可选的 Ray Serve 入口只完成本地模拟，真实集群路由、设备分配与扩缩容待验证。",
+            "en": "Start one Replica per device and submit requests through generate. Compatible requests can share a batch and reuse matching graphs. KV stays isolated. Offline image generation accepts --batch-size. The optional Ray Serve entry was simulated locally. Cluster routing, device allocation and scaling remain unverified."
           }
         },
         {
@@ -208,8 +218,8 @@
             "en": "Limits and rollback"
           },
           "body": {
-            "zh": "图内循环支持单路或双路 CFG，初始有效位置为 1–1024，其他情况由主机步进。BF16 舍入可能改变采样。MOD 默认关闭，按请求独立启动进程。停用前先结束在途进程，恢复官方实现时使用干净副本。",
-            "en": "The graph loop supports one or two CFG branches and 1–1024 initial active positions. Other cases use host stepping. BF16 rounding can change samples. The MOD starts disabled and uses one process per request. Finish active processes before disabling and use a clean checkout to restore upstream."
+            "zh": "服务默认仅监听本机，未提供鉴权。停用前先停止接收新请求，排空并关闭副本。BF16 舍入和批宽变化可能影响采样。",
+            "en": "The service listens on localhost by default and has no built-in authentication. Stop accepting requests, drain and close the replica before disabling. BF16 rounding and batch width can affect sampling."
           }
         }
       ],
@@ -217,12 +227,13 @@
       "upstream": "https://github.com/InternLM/InternLumina-U2/tree/7fa4d2c24831824f23a91745600de7fd8601434d",
       "source": {
         "repository": "vLLM-HUST/vllm-hust-internlumina-u2",
-        "revision": "c1d076b52a26b82406ff6206ac4de26bb19e3336",
+        "revision": "904fdafa09d04d64e8953380a723973f61315f2b",
         "files": [
           "README.md#performance",
           "VERIFICATION.md",
           "examples/red.png",
-          "examples/blue.png"
+          "examples/blue.png",
+          "examples/check_replica.py"
         ],
         "visibility": "private"
       }
@@ -407,21 +418,68 @@
           ]
         },
         {
-          "id": "bio-vllm",
+          "id": "scientist-vllm",
           "name": {
-            "zh": "Bio-vLLM 科学模型表征",
-            "en": "Bio-vLLM scientific embeddings"
+            "zh": "Scientist-vLLM · 科学模型适配",
+            "en": "Scientist-vLLM model adapters"
           },
           "summary": {
-            "zh": "独立项目在单张 910B2 上验证了 ESM-2 150M 的原生任务和 SpliceBERT 的离线表征提取。ProtBERT 通过离线多进程验证，进程内首次调用的开销仍超标。",
-            "en": "The separate Bio-vLLM project checked ESM-2 150M native tasks and offline SpliceBERT embeddings on one 910B2. ProtBERT passed offline multiprocessing checks but exceeded the first-call overhead limit in process."
+            "zh": "Bio-vLLM 是基于 vLLM-HUST 的科学模型推理引擎。这里收录其中的模型适配，支持原生推理与离线表征提取。",
+            "en": "Bio-vLLM is an inference engine for scientific models built on vLLM-HUST. This entry covers its model adapters for native inference and offline embeddings."
           },
           "sources": [
+            {
+              "kind": "mod",
+              "key": "scientist-vllm"
+            },
             {
               "kind": "showcase",
               "key": "scientist-lightweight-vllm-pages"
             }
-          ]
+          ],
+          "example": {
+            "id": "scientist-vllm",
+            "name": "Scientist-vLLM",
+            "platform": "Bio-vLLM · 1 × Ascend 910B2",
+            "date": "2026-12-23",
+            "verification": {
+              "zh": "Bio-vLLM 在单张 910B2 上验证了 ESM-2 150M 的原生任务和 SpliceBERT 的离线表征提取。ProtBERT 通过离线多进程验证，进程内首次调用的开销仍超标。",
+              "en": "Bio-vLLM checked ESM-2 150M native tasks and offline SpliceBERT embeddings on one 910B2. ProtBERT passed offline multiprocessing checks but exceeded the first-call overhead limit in process."
+            },
+            "environment": "vLLM-HUST · Bio-vLLM · scientist-lightweight-vllm 0.0.1",
+            "source": {
+              "repository": "vLLM-HUST/scientist-lightweight-vllm",
+              "revision": "cf062a0366b8063919b3d64d73331c39a384bcad",
+              "visibility": "private",
+              "files": [
+                "README.md",
+                "pyproject.toml"
+              ]
+            },
+            "results": [
+              {
+                "label": "ESM-2 150M",
+                "status": {
+                  "zh": "原生任务已验证",
+                  "en": "Native tasks verified"
+                }
+              },
+              {
+                "label": "SpliceBERT",
+                "status": {
+                  "zh": "离线表征已验证",
+                  "en": "Offline embeddings verified"
+                }
+              },
+              {
+                "label": "ProtBERT",
+                "status": {
+                  "zh": "多进程通过，进程内首次调用超标",
+                  "en": "Multiprocessing passed. First in-process call exceeded the limit."
+                }
+              }
+            ]
+          }
         },
         {
           "id": "swarmevolve",

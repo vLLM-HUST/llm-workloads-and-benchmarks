@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17079,
+  "file_count": 17083,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -6306,11 +6306,12 @@
       "path": "scripts",
       "category": "helpers",
       "write_policy": "edit-code-with-tests",
-      "file_count": 635,
+      "file_count": 638,
       "formats": {
+        ".cjs": 1,
         ".env": 1,
         ".md": 1,
-        ".py": 606,
+        ".py": 608,
         ".sh": 27
       },
       "entrypoint_count": 0,
@@ -8301,12 +8302,12 @@
       "path": "website-publication/data",
       "category": "publication-source",
       "write_policy": "update-source-validate-publish",
-      "file_count": 316,
+      "file_count": 317,
       "formats": {
         ".csv": 1,
         ".gz": 9,
         ".html": 4,
-        ".json": 255,
+        ".json": 256,
         ".md": 7,
         ".part-000": 3,
         ".part-001": 1,

@@ -1496,6 +1496,492 @@
       ],
       "advisors": [],
       "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "quantized-allreduce": {
+      "repository": "vLLM-HUST/vllm-hust-quantized-allreduce",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-quantized-allreduce",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "WMASTER123",
+          "name": "王杰",
+          "profile_url": "https://github.com/WMASTER123",
+          "avatar_url": "https://avatars.githubusercontent.com/u/156131214?v=4"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "qwen35-interns2-ops": {
+      "repository": "vLLM-HUST/vllm-hust-qwen35-interns2-ops",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-qwen35-interns2-ops",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "Raing5Days",
+          "name": "吴天宇",
+          "profile_url": "https://github.com/Raing5Days",
+          "avatar_url": "https://avatars.githubusercontent.com/u/271430785?v=4"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "vocab-communication": {
+      "repository": "vLLM-HUST/vllm-hust-vocab-communication-mod",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-vocab-communication-mod",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "Tkhkrnx",
+          "name": "彭浩然",
+          "profile_url": "https://github.com/Tkhkrnx",
+          "avatar_url": "https://github.com/Tkhkrnx.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "rsi-agent": {
+      "repository": "vLLM-HUST/vllm-hust-RSI",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-RSI",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "zslchase",
+          "name": "张森磊",
+          "avatar_url": "https://avatars.githubusercontent.com/u/104362876?v=4",
+          "profile_url": "https://github.com/zslchase"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "exact-chunk": {
+      "repository": "vLLM-HUST/Exact-Chunk",
+      "repository_url": "https://github.com/vLLM-HUST/Exact-Chunk",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "sad-and-bad1231",
+          "name": "匡明轩",
+          "profile_url": "https://github.com/sad-and-bad1231",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183976079?v=4"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "ascend-fia-decode-replay": {
+      "repository": "vLLM-HUST/vllm-ascend-fia-shared-prefix",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-ascend-fia-shared-prefix",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "hellolazy1024",
+          "name": "范俊杰",
+          "avatar_url": "https://avatars.githubusercontent.com/u/174858377?v=4",
+          "profile_url": "https://github.com/hellolazy1024"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "fg-910b2": {
+      "repository": "vLLM-HUST/vllm-ascend-fia-shared-prefix",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-ascend-fia-shared-prefix",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "hellolazy1024",
+          "name": "范俊杰",
+          "avatar_url": "https://avatars.githubusercontent.com/u/174858377?v=4",
+          "profile_url": "https://github.com/hellolazy1024"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "ahead-vllm": {
+      "repository": "vLLM-HUST/ahead",
+      "repository_url": "https://github.com/vLLM-HUST/ahead",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "Pygone",
+          "name": "朱鑫材",
+          "avatar_url": "https://avatars.githubusercontent.com/u/90099340?v=4",
+          "profile_url": "https://github.com/Pygone"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "freshkv-policy": {
+      "repository": "vLLM-HUST/freshkv-hust",
+      "repository_url": "https://github.com/vLLM-HUST/freshkv-hust",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "Pygone",
+          "name": "朱鑫材",
+          "avatar_url": "https://avatars.githubusercontent.com/u/90099340?v=4",
+          "profile_url": "https://github.com/Pygone"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "diescope": {
+      "repository": "vLLM-HUST/Diescope",
+      "repository_url": "https://github.com/vLLM-HUST/Diescope",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "keridone",
+          "name": "周升晖",
+          "profile_url": "https://github.com/keridone",
+          "avatar_url": "https://avatars.githubusercontent.com/u/139761278?v=4"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "ascend-runtime-manager": {
+      "repository": "vLLM-HUST/ascend-runtime-manager",
+      "repository_url": "https://github.com/vLLM-HUST/ascend-runtime-manager",
+      "metrics": {
+        "stars": 0,
+        "forks": 1,
+        "open_pull_requests": 0
+      },
+      "maintainers": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪",
+          "profile_url": "https://github.com/ShuhaoZhangTony",
+          "avatar_url": "https://github.com/ShuhaoZhangTony.png"
+        },
+        {
+          "login": "moonandlife",
+          "name": "Jeffrey Wang",
+          "avatar_url": "https://avatars.githubusercontent.com/u/261159416?v=4",
+          "profile_url": "https://github.com/moonandlife"
+        },
+        {
+          "login": "junhuizhang-boop",
+          "name": "Junhui Zhang",
+          "avatar_url": "https://avatars.githubusercontent.com/u/289617063?v=4",
+          "profile_url": "https://github.com/junhuizhang-boop"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "pd-weight-source": {
+      "repository": "vLLM-HUST/ride-pd-controllers",
+      "repository_url": "https://github.com/vLLM-HUST/ride-pd-controllers",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "yancanmao",
+          "name": "毛言粲",
+          "profile_url": "https://github.com/yancanmao",
+          "avatar_url": "https://github.com/yancanmao.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "pd-dual-path": {
+      "repository": "vLLM-HUST/pd-kv-transfer-opt",
+      "repository_url": "https://github.com/vLLM-HUST/pd-kv-transfer-opt",
+      "metrics": {
+        "stars": 0,
+        "forks": 0,
+        "open_pull_requests": 0
+      },
+      "maintainers": [
+        {
+          "login": "zhangshengxiang682",
+          "name": "张盛翔",
+          "profile_url": "https://github.com/zhangshengxiang682",
+          "avatar_url": "https://avatars.githubusercontent.com/u/150900551?v=4"
+        },
+        {
+          "login": "cybber695",
+          "name": "陈彦博",
+          "profile_url": "https://github.com/cybber695",
+          "avatar_url": "https://avatars.githubusercontent.com/u/215857808?v=4"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "editspec": {
+      "repository": "vLLM-HUST/EditSpec",
+      "repository_url": "https://github.com/vLLM-HUST/EditSpec",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪",
+          "profile_url": "https://github.com/ShuhaoZhangTony",
+          "avatar_url": "https://github.com/ShuhaoZhangTony.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "stateaxis-prefix-cache-policy": {
+      "repository": "vLLM-HUST/stateaxis-prefix-cache-policy",
+      "repository_url": "https://github.com/vLLM-HUST/stateaxis-prefix-cache-policy",
+      "metrics": {
+        "stars": 0,
+        "forks": 0,
+        "open_pull_requests": 0
+      },
+      "maintainers": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪",
+          "profile_url": "https://github.com/ShuhaoZhangTony",
+          "avatar_url": "https://github.com/ShuhaoZhangTony.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "kv-materialization-decision": {
+      "repository": "vLLM-HUST/kv-materialization-scheduling",
+      "repository_url": "https://github.com/vLLM-HUST/kv-materialization-scheduling",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "xmdhb",
+          "name": "曹哲",
+          "profile_url": "https://github.com/xmdhb",
+          "avatar_url": "https://avatars.githubusercontent.com/u/276146974?v=4"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "tradeoff-tuning": {
+      "repository": "vLLM-HUST/vllm-hust-engine",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪",
+          "profile_url": "https://github.com/ShuhaoZhangTony",
+          "avatar_url": "https://github.com/ShuhaoZhangTony.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "restore-gated-rms-fusion": {
+      "repository": "vLLM-HUST/vllm-hust-engine",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪",
+          "profile_url": "https://github.com/ShuhaoZhangTony",
+          "avatar_url": "https://github.com/ShuhaoZhangTony.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "nz-scalar-compat": {
+      "repository": "vLLM-HUST/vllm-hust-engine",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪",
+          "profile_url": "https://github.com/ShuhaoZhangTony",
+          "avatar_url": "https://github.com/ShuhaoZhangTony.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "nz-linear-compat": {
+      "repository": "vLLM-HUST/vllm-hust-engine",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪",
+          "profile_url": "https://github.com/ShuhaoZhangTony",
+          "avatar_url": "https://github.com/ShuhaoZhangTony.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "router-precast": {
+      "repository": "vLLM-HUST/vllm-hust-engine",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪",
+          "profile_url": "https://github.com/ShuhaoZhangTony",
+          "avatar_url": "https://github.com/ShuhaoZhangTony.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "nz-gates-nd": {
+      "repository": "vLLM-HUST/vllm-hust-engine",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪",
+          "profile_url": "https://github.com/ShuhaoZhangTony",
+          "avatar_url": "https://github.com/ShuhaoZhangTony.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "expert-nz-linear-nd": {
+      "repository": "vLLM-HUST/vllm-hust-engine",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪",
+          "profile_url": "https://github.com/ShuhaoZhangTony",
+          "avatar_url": "https://github.com/ShuhaoZhangTony.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "scientist-vllm": {
+      "repository": "vLLM-HUST/scientist-lightweight-vllm",
+      "repository_url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "XinYanLi-0725",
+          "name": "李心砚",
+          "profile_url": "https://github.com/XinYanLi-0725",
+          "avatar_url": "https://avatars.githubusercontent.com/u/287581554?v=4"
+        },
+        {
+          "login": "healer-positive",
+          "name": "何维",
+          "profile_url": "https://github.com/healer-positive",
+          "avatar_url": "https://avatars.githubusercontent.com/u/172738710?v=4"
+        },
+        {
+          "login": "Remygred",
+          "name": "刘世峰",
+          "profile_url": "https://github.com/Remygred",
+          "avatar_url": "https://avatars.githubusercontent.com/u/153624059?v=4"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
     }
   }
 }
