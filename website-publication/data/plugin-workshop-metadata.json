@@ -1982,6 +1982,37 @@
       ],
       "advisors": [],
       "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "bio-compose": {
+      "repository": "vLLM-HUST/scientist-lightweight-vllm",
+      "repository_url": "https://github.com/vLLM-HUST/scientist-lightweight-vllm",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "XinYanLi-0725",
+          "name": "李心砚",
+          "profile_url": "https://github.com/XinYanLi-0725",
+          "avatar_url": "https://avatars.githubusercontent.com/u/287581554?v=4"
+        },
+        {
+          "login": "healer-positive",
+          "name": "何维",
+          "profile_url": "https://github.com/healer-positive",
+          "avatar_url": "https://avatars.githubusercontent.com/u/172738710?v=4"
+        },
+        {
+          "login": "Remygred",
+          "name": "刘世峰",
+          "profile_url": "https://github.com/Remygred",
+          "avatar_url": "https://avatars.githubusercontent.com/u/153624059?v=4"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
     }
   }
 }

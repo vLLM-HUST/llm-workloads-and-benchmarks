@@ -34,7 +34,7 @@
     "website-publication/data/betterscale-qwen-swe.json": "d151b6cd4e578a82dd9f9f3d71e637b58d884532006c11ee811d6764221490d0",
     "website-publication/data/betterscale-results.json": "a00d249ddf7762e425ebfecb61b628a1ad47c51bdbcb36a8ee566d0d3ad67b65",
     "website-publication/data/betterscale-school-runtime-20261016/report.json": "63acbf2f8efd2d4c3488d7a4738f2f9e0c811d8211a528a9f27e04b63f35a07d",
-    "website-publication/data/bonus/catalog.json": "c3b4f8c307cbff1c35cd759bc087bb77f79062b169be791949d542a3bc5c6e8d",
+    "website-publication/data/bonus/catalog.json": "958bea6b7766a5907f16656ee2f368e3c3ef13a0a33880131cded49c3970d4ee",
     "website-publication/data/bonus/internlumina-u2-blue.png": "bc432fff6a3ee3c1b259daa5b6acbf749667b140ad8949d8b853b58f587710b9",
     "website-publication/data/bonus/internlumina-u2-red.png": "424b386d7204238205c0a8c1c08b298a02e36ff5a60fcc64d37ad909d47041f1",
     "website-publication/data/bonus/swarmevolve-gains.png": "9bc1964f426cca3821fe83a5913d6533e3ed7ab08113f98202bf0c7492823b7b",
@@ -83,7 +83,7 @@
     "website-publication/data/dataset_validation_qwen35_tp2_matrix.json": "8ac9f3d688d8543a75f3de70e69d3009a21ea48d1f1ed784be15f2fc2f8c4aa4",
     "website-publication/data/dataset_validation_v1.b0.json": "806660ab87d26bd426bcaddacc30e9bc030028f57c0ea62b23c8560eb7298584",
     "website-publication/data/dataset_validation_v1.empty.json": "c2ee55aa22a212142b7b313d2b178acf8c4bf8ba713a1d98b87e34914fe10ef5",
-    "website-publication/data/ecosystem.json": "db7383df7529300c69ba22425b2882af437f5e56ffdbaedf9597a6a172f0e6e6",
+    "website-publication/data/ecosystem.json": "c88dfa68fa157eb99c4a227a97fba2e2db94e851df99ef1980c25055dc7f73dc",
     "website-publication/data/engine-release-history-v1.json": "0a8aa523215b36760eed4daf3d3d36ecf7c3d8c3ce764c0d9c104780a139db16",
     "website-publication/data/examples/frontier-submission/README.md": "fd9b6dd05694594a5473e604932e646569c5937bc76678a8710d62e019590311",
     "website-publication/data/examples/frontier-submission/evidence.json": "54b69199c24872c6638263a3afefd60a5dc167c93e6648d6b00c98884670e086",
@@ -223,7 +223,7 @@
     "website-publication/data/mmlu-pro-20261012/runtime.json": "21f361a4b395522e77c1650619bd3d2f401c5f598c6dab34e2c57fa478f6b453",
     "website-publication/data/mod-implementation-review.json": "149e70fd5c801a37cd8abbca91fa7517d00a5792da289cb0e5fefba8dbee512f",
     "website-publication/data/mod-result-bindings.json": "42ed70e28e073da261bd5bf113e86bf5fbcbd0a303f366d675247db8298ec4df",
-    "website-publication/data/mod-taxonomy.json": "ae9290424878a9e1655411601fb58f424870f080a2d9a486eb4debbe1ebbc257",
+    "website-publication/data/mod-taxonomy.json": "4bf6ad6292132727c78ef1cdf0cdfbd0d41b2e6c0590454c4115310f0ca22ace",
     "website-publication/data/mod-test-evidence.json": "75b7b0fa12155d3776e8c30097621a630cfb632d201192a7da474915dd8c976b",
     "website-publication/data/news.json": "a3f6d7879ef9ed47aadeb94bf511f043965333013031643ec5c08a6c9a3b0e2a",
     "website-publication/data/official-b0-023-c8-20261121-v1/observations.json": "269121dbff72665503f29ccb66616789e63fecf8da44a3cab7c377473c05e15f",
@@ -242,8 +242,8 @@
     "website-publication/data/optimization-exploration-20261115-v1/tradeoff.json": "660338aad600d2a25f80ca07ce41f0ed2c4aef9a0c8972a811c9f46e85133cfe",
     "website-publication/data/optimization-exploration-20261115-v1/tradeoff.svg": "4efff3e4428c77ffb6820ec1a228c6544287d7a35d207e8a4aea672a4ac0f7d3",
     "website-publication/data/plugin-performance.json": "e32d200694c1f48f0bc422ba3bff545c98f94b4686f8cff50ff68ee77806425c",
-    "website-publication/data/plugin-workload-navigation.json": "552ae26a21a1f3366c055444d7c285bc549d2a6d2797b93e35b53a2cda64eb29",
-    "website-publication/data/plugin-workshop-metadata.json": "ac54a5efc175b29b51ea1cd023cefd71ec727a57709d9a1d84335d03a4a19d22",
+    "website-publication/data/plugin-workload-navigation.json": "3c0b481a083a55ac34ccc4a7a78211a6b06829063fe68df71165b5571fb8913c",
+    "website-publication/data/plugin-workshop-metadata.json": "8529996a4d94a5e3e27eac7ef00c5f1a0971fa0e18431f8b5a8557cc13848faa",
     "website-publication/data/qwen35-9b-reference-41-dag.json": "53b0ac2cd821ed562e5ec42825416325a47c38cad5dd99c18bef2dc8d4c93fe0",
     "website-publication/data/qwen35-9b-reference-41.json": "e92e3de4f107614e0a19adc0610dd36986d4189c2339152f55cab9f7de65bc51",
     "website-publication/data/r10-35b-paired-full-20261125/acceptance.json": "10453cce812b734e1ce64b857d25bfa0a29df8906d614079999668f9003ec176",
@@ -567,7 +567,7 @@
       "storage_paths": [
         "website-publication/data/bonus/catalog.json"
       ],
-      "sha256": "c3b4f8c307cbff1c35cd759bc087bb77f79062b169be791949d542a3bc5c6e8d",
+      "sha256": "958bea6b7766a5907f16656ee2f368e3c3ef13a0a33880131cded49c3970d4ee",
       "snapshot_publication_status": "not-in-snapshot"
     },
     {
@@ -1008,7 +1008,7 @@
       "storage_paths": [
         "website-publication/data/ecosystem.json"
       ],
-      "sha256": "db7383df7529300c69ba22425b2882af437f5e56ffdbaedf9597a6a172f0e6e6",
+      "sha256": "c88dfa68fa157eb99c4a227a97fba2e2db94e851df99ef1980c25055dc7f73dc",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -2236,7 +2236,7 @@
       "storage_paths": [
         "website-publication/data/mod-taxonomy.json"
       ],
-      "sha256": "ae9290424878a9e1655411601fb58f424870f080a2d9a486eb4debbe1ebbc257",
+      "sha256": "4bf6ad6292132727c78ef1cdf0cdfbd0d41b2e6c0590454c4115310f0ca22ace",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -2407,7 +2407,7 @@
       "storage_paths": [
         "website-publication/data/plugin-workload-navigation.json"
       ],
-      "sha256": "552ae26a21a1f3366c055444d7c285bc549d2a6d2797b93e35b53a2cda64eb29",
+      "sha256": "3c0b481a083a55ac34ccc4a7a78211a6b06829063fe68df71165b5571fb8913c",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -2416,7 +2416,7 @@
       "storage_paths": [
         "website-publication/data/plugin-workshop-metadata.json"
       ],
-      "sha256": "ac54a5efc175b29b51ea1cd023cefd71ec727a57709d9a1d84335d03a4a19d22",
+      "sha256": "8529996a4d94a5e3e27eac7ef00c5f1a0971fa0e18431f8b5a8557cc13848faa",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {

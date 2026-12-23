@@ -206,6 +206,22 @@ def check_tasks(catalog):
             )
         ):
             raise ValueError("Incomplete task MOD")
+    # Candidates can have source code, but must not silently enter the public MOD count.
+    for plan in catalog["ecosystem"].get("distribution_plans", {}).values():
+        members = plan["implemented"] + plan["planned"]
+        candidates = [item["id"] for item in plan["candidates"]]
+        if (
+            len(set(members + candidates)) != len(members + candidates)
+            or set(candidates).intersection(cards)
+            or any(
+                key not in cards
+                or key not in catalog["mod-taxonomy"]["components"]
+                or key not in catalog["plugin-workload-navigation"]["plugins"]
+                or key not in catalog["plugin-workshop-metadata"]["plugins"]
+                for key in members
+            )
+        ):
+            raise ValueError("Check distribution MOD stages")
     return len(expected)
 
 
@@ -486,6 +502,29 @@ def process(state, rows, catalog):
             if name not in pending:
                 old[name] = row.copy()
             continue
+        # A repository can ship several packages with different release cycles.
+        # Update only reviewed subtrees. Mixed or ambiguous changes still require review.
+        prefixes = {
+            prefix: card["id"]
+            for card in public
+            for prefix in card.get("source_prefixes", [])
+        }
+        if paths is not None and prefixes:
+            routed = mapped_changes(
+                {"routing": {name: prefixes}}, name, registry, paths, public, head
+            )
+            updated += routed
+            if routed and all(
+                p.startswith(tuple(prefixes))
+                and not p.endswith(
+                    ("mod-catalog.json", "pyproject.toml", "registry.json")
+                )
+                for p in paths
+                if source(p)
+            ):
+                old[name] = row.copy()
+                pending.pop(name, None)
+                continue
         if paths is not None and (name == ENGINE or name in state.get("routing", {})):
             routed = mapped_changes(state, name, registry, paths, cards, head)
             updated += routed

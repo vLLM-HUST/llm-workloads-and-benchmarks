@@ -140,6 +140,40 @@ class CloudAudit(unittest.TestCase):
         self.assertEqual(row["source_observation"]["revision"], "d" * 40)
         self.assertEqual(row["public_effect_zh"], "原记录")
 
+    def test_multi_package_source_and_stage_guards(self):
+        cards = self.doc["ecosystem"]["components"]
+        for key in ("adapter", "compose"):
+            cards.append(
+                {
+                    "id": key,
+                    "public_surface": True,
+                    "canonical_repository": "https://github.com/vLLM-HUST/sample",
+                    "repository_visibility": "private",
+                    "source_prefixes": [key + "/"],
+                }
+            )
+            self.doc["mod-taxonomy"]["components"][key] = {"kind": "runtime_mod"}
+            self.doc["plugin-workload-navigation"]["plugins"][key] = []
+            self.doc["plugin-workshop-metadata"]["plugins"][key] = {}
+        plan = {
+            "implemented": ["adapter"],
+            "planned": ["compose"],
+            "candidates": [{"id": "graph"}],
+        }
+        self.doc["ecosystem"]["distribution_plans"] = {"test": plan}
+        self.rows["sample"]["revision"] = "d" * 40
+        self.assertEqual(self.run_scan(["compose/run.py"]), 0)
+        self.assertNotIn("source_observation", cards[0])
+        self.assertEqual(cards[1]["source_observation"]["revision"], "d" * 40)
+        self.assertEqual(plan["planned"], ["compose"])
+        self.rows["sample"]["revision"] = "e" * 40
+        self.assertEqual(self.run_scan(["adapter/run.py", "unknown/new.py"]), 1)
+        for key in ("adapter", "compose", "graph", "missing"):
+            plan["implemented"].append(key)
+            with self.assertRaises(ValueError):
+                audit.check_tasks(self.doc)
+            plan["implemented"].pop()
+
     def test_blocked_and_missing(self):
         self.state["blocked"] = [8]
         del self.state["repos"]["sample"]
