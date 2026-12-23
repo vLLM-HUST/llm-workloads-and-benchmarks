@@ -7033,8 +7033,8 @@
       "id": "scientist-vllm",
       "name": "Scientist-vLLM",
       "catalog_mark": "SCI",
-      "name_en": "Scientist-vLLM model adapters",
-      "name_zh": "Scientist-vLLM · 科学模型适配",
+      "name_en": "Scientist-vLLM · Scientific inference",
+      "name_zh": "Scientist-vLLM · 科学模型推理",
       "artifact_type": "runtime_component",
       "system_role": "runtime_extension",
       "integration_contracts": [
@@ -7077,8 +7077,8 @@
         }
       ],
       "advisors": [],
-      "summary_zh": "Bio-vLLM 是基于 vLLM-HUST 的科学模型推理引擎。这里收录其中的模型适配，支持原生推理与离线表征提取。",
-      "summary_en": "Bio-vLLM is an inference engine for scientific models built on vLLM-HUST. This entry covers its model adapters for native inference and offline embeddings.",
+      "summary_zh": "Bio 版的核心 MOD，已支持科学模型适配、原生推理与离线表征提取。重构计划将 Bio Compose 的组件装配、接口校验和必要的图执行保留在 Scientist-vLLM 内部。",
+      "summary_en": "The core Bio MOD supports model adapters, native inference and offline embeddings. The refactor will keep component assembly, interface checks and required graph execution from Bio Compose inside Scientist-vLLM.",
       "public_effect_zh": "Bio-vLLM 在单张 910B2 上验证了 ESM-2 150M 的原生任务和 SpliceBERT 的离线表征提取。ProtBERT 通过离线多进程验证，进程内首次调用的开销仍超标。",
       "public_effect_en": "Bio-vLLM checked ESM-2 150M native tasks and offline SpliceBERT embeddings on one 910B2. ProtBERT passed offline multiprocessing checks but exceeded the first-call overhead limit in process.",
       "public_effect_status": "functional",
@@ -7101,113 +7101,32 @@
         "python": [
           ">=3.10"
         ],
-        "requirements_zh": "版本号对应 Bio-vLLM 实现仓库。各模型的验证范围不同。这组适配未纳入主引擎 R11。",
-        "requirements_en": "The version identifies the Bio-vLLM repository package. Validation varies by model. These adapters are outside the main R11 release."
+        "requirements_zh": "版本号指现有实验实现。实测限于所列模型和任务，内部装配与图执行仍待整版验证。未纳入通用版 R11。",
+        "requirements_en": "The version identifies the experimental implementation. Measurements cover only the listed tasks. Internal composition and graph execution still need release validation. Not part of R11."
       },
       "catalog_scope": "hust",
       "source_prefixes": [
         "models/",
         "architectures/",
-        "runtime/registration/"
-      ],
-      "catalog_independent": true,
-      "catalog_independent_reason_zh": "Scientist-vLLM 提供模型注册与适配。Bio Compose 有单独的包、命令行和装配插件入口。两者同仓维护，分别核验，不保证可脱离彼此运行。",
-      "catalog_independent_reason_en": "Scientist-vLLM supplies model registration and adapters. Bio Compose has its own package, CLI and assembly plugin. They share a repository and require separate validation. Standalone operation is not assumed."
-    },
-    {
-      "id": "bio-compose",
-      "name": "Bio Compose",
-      "catalog_mark": "BC",
-      "name_en": "Bio Compose · Component assembly",
-      "name_zh": "Bio Compose · 组件装配",
-      "artifact_type": "runtime_component",
-      "system_role": "runtime_extension",
-      "integration_contracts": [
-        "vllm.general_plugins"
-      ],
-      "integration_surfaces": [
-        "bio-compose",
-        "bio_compose_legacy_sources"
-      ],
-      "execution_planes": [
-        "offline"
-      ],
-      "deployment_topology": "mixed",
-      "delivery_model": "source_mod",
-      "ownership": "hust_owned_subsystem",
-      "repository_relationship": "organization_native",
-      "maturity": "experimental",
-      "canonical_repository": "https://github.com/vLLM-HUST/scientist-lightweight-vllm",
-      "repository_visibility": "private",
-      "bonus_url": "./bonus.html#bio-compose",
-      "public_surface": true,
-      "maintainers": [
-        "XinYanLi-0725",
-        "healer-positive",
-        "Remygred"
-      ],
-      "maintainer_profiles": [
-        {
-          "login": "XinYanLi-0725",
-          "name": "李心砚"
-        },
-        {
-          "login": "healer-positive",
-          "name": "何维"
-        },
-        {
-          "login": "Remygred",
-          "name": "刘世峰"
-        }
-      ],
-      "advisors": [],
-      "summary_zh": "校验组件接口、装配工作流并管理会话。与 Scientist-vLLM 同仓维护，单独登记为实验 MOD。",
-      "summary_en": "Checks component interfaces, assembles workflows and manages sessions. A separate experimental MOD maintained alongside Scientist-vLLM.",
-      "public_effect_zh": "已核查 0.1.0 包定义、命令行和插件注册入口。部分运行路径依赖 Scientist，尚未完成 Bio 发行版验收。",
-      "public_effect_en": "The 0.1.0 package definition, CLI and plugin entry point were reviewed. Some paths require Scientist. Bio release validation is pending.",
-      "public_effect_url": "./bonus.html#bio-compose-examples",
-      "evidence_level": "source_reviewed",
-      "compatibility": {
-        "status": "experimental",
-        "host": "vLLM-HUST",
-        "versions": [
-          "bio-compose 0.1.0"
-        ],
-        "platforms": [
-          "Scientist runtime · PyTorch >=2.2"
-        ],
-        "python": [
-          ">=3.10"
-        ],
-        "requirements_zh": "需要匹配的 Scientist 运行环境。独立安装与设备兼容性待验证，不继承模型适配器的实测结果。",
-        "requirements_en": "Requires a matching Scientist environment. Standalone use and device compatibility remain unverified. Adapter measurements do not apply."
-      },
-      "catalog_scope": "hust",
-      "public_effect_status": "preview",
-      "source_prefixes": [
+        "runtime/",
+        "platform/vllm_hust/",
         "frameworks/bio-compose/"
       ],
-      "catalog_independent": true,
-      "catalog_independent_reason_zh": "Scientist-vLLM 提供模型注册与适配。Bio Compose 有单独的包、命令行和装配插件入口。两者同仓维护，分别核验，不保证可脱离彼此运行。",
-      "catalog_independent_reason_en": "Scientist-vLLM supplies model registration and adapters. Bio Compose has its own package, CLI and assembly plugin. They share a repository and require separate validation. Standalone operation is not assumed."
+      "internal_component_ids": [
+        "bio-compose",
+        "component-graph-runtime"
+      ]
     }
   ],
   "distribution_plans": {
     "bio": {
       "implemented": [
-        "scientist-vllm",
-        "bio-compose"
+        "scientist-vllm"
       ],
       "planned": [
         "vllm-hust-extension-manager"
       ],
       "candidates": [
-        {
-          "id": "component-graph-runtime",
-          "name": "Component Graph Runtime",
-          "reason_zh": "图执行仍依赖进程内状态，待验证独立取消和故障恢复。",
-          "reason_en": "Graph execution relies on process-local state. Independent cancellation and recovery are pending."
-        },
         {
           "id": "meanpool-optimization",
           "name": "MeanPool Optimization",
@@ -7226,7 +7145,9 @@
           "reason_zh": "已有设备扩展构建脚本，待验证加载范围和禁用回退。",
           "reason_en": "Device extension build scripts exist. Loading scope and fallback still need verification."
         }
-      ]
+      ],
+      "note_zh": "Scientist-vLLM 是 Bio 版的核心 MOD。新版将组件装配与必要的图执行保留在其内部，Bio Compose 不单独安装。整版尚未验收。",
+      "note_en": "Scientist-vLLM is the core Bio MOD. The new design keeps assembly and required graph execution inside it, with no separate Bio Compose install. Release validation is pending."
     }
   }
 }

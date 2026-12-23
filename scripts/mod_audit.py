@@ -206,13 +206,20 @@ def check_tasks(catalog):
             )
         ):
             raise ValueError("Incomplete task MOD")
+    internal = [
+        key for card in cards.values() for key in card.get("internal_component_ids", [])
+    ]
+    if len(set(internal)) != len(internal) or set(internal).intersection(
+        set(cards) | set(by_id) | standalone
+    ):
+        raise ValueError("Internal component cannot be a standalone MOD")
     # Candidates can have source code, but must not silently enter the public MOD count.
     for plan in catalog["ecosystem"].get("distribution_plans", {}).values():
         members = plan["implemented"] + plan["planned"]
         candidates = [item["id"] for item in plan["candidates"]]
         if (
             len(set(members + candidates)) != len(members + candidates)
-            or set(candidates).intersection(cards)
+            or set(candidates).intersection(set(cards) | set(internal))
             or any(
                 key not in cards
                 or key not in catalog["mod-taxonomy"]["components"]
@@ -294,6 +301,11 @@ def register(catalog, name, row, manifest, paths):
         k: public_text(manifest[k])
         for k in ("title", "host", "entry", "version", "summary_zh", "summary_en")
     }
+    if any(
+        slug in card.get("internal_component_ids", [])
+        for card in catalog["ecosystem"]["components"]
+    ):
+        raise ValueError("Internal component requires catalog review")
     if slug in {r["id"] for r in catalog["ecosystem"]["components"]}:
         raise ValueError("ID already registered")
     who = gh("users/" + manifest["creator"])
