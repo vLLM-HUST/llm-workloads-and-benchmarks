@@ -9,7 +9,6 @@
 持续回归请参阅[排期、故障恢复与基线值班手册](BIO_CONTINUOUS.zh-CN.md)，从一份已审批的排期开始。
 多任务接入及服务验收见[版本覆盖、文本读出与双路服务复核](BIO_EXTENSION.zh-CN.md)。
 
-
 ## 从一个版本开始
 
 Scientist 提供引擎、任务注册、固定数据约定与参考实现。Benchmark 负责选测、分组运行、归档和复核。一个进程绑定一个 Scientist 副本。切换版本时使用独立的 Scientist
