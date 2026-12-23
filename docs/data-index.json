@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17059,
+  "file_count": 17073,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -4248,6 +4248,25 @@
       "entrypoints": [
         "reports/qwen35-b0-xlsx-cross-validation-20261008/README.md",
         "reports/qwen35-b0-xlsx-cross-validation-20261008/SHA256SUMS"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/qwen35-interns2-ops-910b2-20261223",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 14,
+      "formats": {
+        ".json": 12,
+        ".md": 1,
+        "[no extension]": 1
+      },
+      "entrypoint_count": 4,
+      "entrypoints": [
+        "reports/qwen35-interns2-ops-910b2-20261223/README.md",
+        "reports/qwen35-interns2-ops-910b2-20261223/SHA256SUMS",
+        "reports/qwen35-interns2-ops-910b2-20261223/manifest.json",
+        "reports/qwen35-interns2-ops-910b2-20261223/summary.json"
       ],
       "entrypoints_truncated": false
     },
