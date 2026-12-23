@@ -456,9 +456,6 @@
     ],
     "scientist-vllm": [
       "service_cold_start"
-    ],
-    "bio-compose": [
-      "service_cold_start"
     ]
   }
 }

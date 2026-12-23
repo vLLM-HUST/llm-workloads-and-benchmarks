@@ -420,12 +420,12 @@
         {
           "id": "scientist-vllm",
           "name": {
-            "zh": "Scientist-vLLM · 科学模型适配",
-            "en": "Scientist-vLLM model adapters"
+            "zh": "Scientist-vLLM · 科学模型推理",
+            "en": "Scientist-vLLM · Scientific inference"
           },
           "summary": {
-            "zh": "Bio-vLLM 是基于 vLLM-HUST 的科学模型推理引擎。这里收录其中的模型适配，支持原生推理与离线表征提取。",
-            "en": "Bio-vLLM is an inference engine for scientific models built on vLLM-HUST. This entry covers its model adapters for native inference and offline embeddings."
+            "zh": "Bio 版的核心 MOD，已支持科学模型适配、原生推理与离线表征提取。重构计划将 Bio Compose 的组件装配、接口校验和必要的图执行保留在 Scientist-vLLM 内部。",
+            "en": "The core Bio MOD supports model adapters, native inference and offline embeddings. The refactor will keep component assembly, interface checks and required graph execution from Bio Compose inside Scientist-vLLM."
           },
           "sources": [
             {
@@ -453,7 +453,10 @@
               "visibility": "private",
               "files": [
                 "README.md",
-                "pyproject.toml"
+                "pyproject.toml",
+                "frameworks/bio-compose/pyproject.toml",
+                "frameworks/bio-compose/bio_compose/migration/cli.py",
+                "frameworks/bio-compose/bio_compose/migration/bootstrap.py"
               ]
             },
             "results": [
@@ -476,6 +479,18 @@
                 "status": {
                   "zh": "多进程通过，进程内首次调用超标",
                   "en": "Multiprocessing passed. First in-process call exceeded the limit."
+                }
+              }
+            ],
+            "notes": [
+              {
+                "title": {
+                  "zh": "组件装配与图执行的验证范围",
+                  "en": "Evidence for assembly and graph execution"
+                },
+                "body": {
+                  "zh": "历史源码核查确认了 Bio Compose 0.1.0 的包定义、命令行和 vllm.general_plugins 入口。相关能力归入 Scientist-vLLM，不单独计为 MOD。以上设备结果只覆盖所列模型任务，不能证明新版装配或图执行已通过验收。",
+                  "en": "Source review confirmed the Bio Compose 0.1.0 package, CLI and vllm.general_plugins entry. These capabilities belong to Scientist-vLLM and do not count as another MOD. The device checks above cover the listed model tasks only. They do not validate the redesigned assembly or graph execution."
                 }
               }
             ]
@@ -621,67 +636,6 @@
               ],
               "visibility": "private"
             }
-          }
-        },
-        {
-          "id": "bio-compose",
-          "name": {
-            "zh": "Bio Compose · 组件装配",
-            "en": "Bio Compose · Component assembly"
-          },
-          "summary": {
-            "zh": "校验组件接口、装配工作流并管理会话。与 Scientist-vLLM 同仓维护，单独登记为实验 MOD。",
-            "en": "Checks component interfaces, assembles workflows and manages sessions. A separate experimental MOD maintained alongside Scientist-vLLM."
-          },
-          "sources": [
-            {
-              "kind": "mod",
-              "key": "bio-compose"
-            }
-          ],
-          "example": {
-            "id": "bio-compose",
-            "name": "Bio Compose",
-            "platform": "vLLM-HUST · Scientist",
-            "date": "2026-12-23",
-            "verification": {
-              "zh": "已核查 0.1.0 包定义、命令行和插件注册入口。部分运行路径依赖 Scientist，尚未完成 Bio 发行版验收。",
-              "en": "The 0.1.0 package definition, CLI and plugin entry point were reviewed. Some paths require Scientist. Bio release validation is pending."
-            },
-            "environment": "bio-compose 0.1.0 · Python >=3.10",
-            "source": {
-              "repository": "vLLM-HUST/scientist-lightweight-vllm",
-              "revision": "cf062a0366b8063919b3d64d73331c39a384bcad",
-              "visibility": "private",
-              "files": [
-                "frameworks/bio-compose/pyproject.toml",
-                "frameworks/bio-compose/bio_compose/migration/cli.py",
-                "frameworks/bio-compose/bio_compose/migration/bootstrap.py"
-              ]
-            },
-            "results": [
-              {
-                "label": "bio-compose",
-                "status": {
-                  "zh": "已实现命令行入口",
-                  "en": "CLI implemented"
-                }
-              },
-              {
-                "label": "vllm.general_plugins",
-                "status": {
-                  "zh": "已声明注册入口",
-                  "en": "Plugin entry declared"
-                }
-              },
-              {
-                "label": "Bio",
-                "status": {
-                  "zh": "规划整合，未完成整版验收",
-                  "en": "Integration planned, release validation pending"
-                }
-              }
-            ]
           }
         }
       ]
