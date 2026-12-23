@@ -114,6 +114,39 @@ def write_csv(dst, columns, rows):
         w.writerows(rows)
 
 
+def delays(windows):
+    result = []
+    for w in windows:
+        for r in w["late_evidence"]:
+            interval = r["cgroup_interval"]
+            result.append(
+                [
+                    r["id"],
+                    w["spec"]["mode"],
+                    r["busy"],
+                    w["pressure"]["workers"],
+                    *[
+                        r["stages_ns"][k] / 1e6
+                        for k in ("dispatch", "executor", "submit")
+                    ],
+                    r["lag_ns"] / 1e6,
+                    "是" if r["pool_late"] else "否",
+                    None
+                    if not interval
+                    else f"{interval['throttled']}/{interval['periods']}",
+                ]
+            )
+    if not result:
+        return "<p>本次没有超过 50 ms 的迟发。</p>"
+    return (
+        "<h2>迟发位置</h2><p>分派、线程等待、请求提交三段之和为发送偏差。最后一列核对此请求计划到达之前和实际发送之后相邻采样间的容器限流周期，不能据此断定具体线程受限。</p>"
+        + table(
+            "请求 模式 占用 线程数 分派_ms 等待_ms 提交_ms 合计_ms 池满迟发 限流周期",
+            result,
+        )
+    )
+
+
 def render(dst, d, requests):
     wins = d["windows"]
     decision = d["decision"]
@@ -163,7 +196,9 @@ def render(dst, d, requests):
                 for w in wins
             ],
         )
-        (dst / "index.html").write_text(txt + "</main></body></html>", encoding="utf8")
+        (dst / "index.html").write_text(
+            txt + delays(wins) + "</main></body></html>", encoding="utf8"
+        )
         return
     (sustain,) = [w for w in wins if w["spec"]["kind"] == "sustain"]
     t = sustain["totals"]
@@ -278,6 +313,7 @@ def render(dst, d, requests):
             ],
         )
     )
+    out.append(delays(wins))
     out.append("<h2>入口策略对照</h2>")
     out.append(
         table(

@@ -122,3 +122,42 @@ def driver_decision(windows, calibration_ok):
         release_authorized=False,
         performance_gain=None,
     )
+
+
+def late_evidence(pairs, observations):
+    """Bracket a late submission with cgroup reads, without inferring task scheduling."""
+    output = []
+    for c, r in pairs:
+        if not r["late"]:
+            continue
+        wait = dict(
+            dispatch=c["dispatched"] - c["due"],
+            executor=c["started"] - c["dispatched"],
+            submit=c["sent"] - c["started"],
+        )
+        prior = next(
+            (o["host"] for o in reversed(observations) if o["host"]["ns"] <= c["due"]),
+            None,
+        )
+        later = next(
+            (o["host"] for o in observations if o["host"]["ns"] >= c["sent"]), None
+        )
+        interval = None
+        if prior and later:
+            interval = dict(
+                from_ns=prior["ns"],
+                to_ns=later["ns"],
+                periods=later["cpu"]["nr_periods"] - prior["cpu"]["nr_periods"],
+                throttled=later["cpu"]["nr_throttled"] - prior["cpu"]["nr_throttled"],
+            )
+        output.append(
+            dict(
+                id=r["id"],
+                busy=r["in_service_at_dispatch"],
+                pool_late=r["pool_late"],
+                stages_ns=wait,
+                lag_ns=r["lag_ns"],
+                cgroup_interval=interval,
+            )
+        )
+    return output

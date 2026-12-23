@@ -7,7 +7,7 @@ from ..bio_extension.traffic import PATHS, LEGACY
 from ..bio_service.common import load, rows, verify_seal
 from ..bio_service.load import planned, token, NS
 from ..bio_service.audit import ordered, unique
-from .attribution import attribute, pressure, driver_decision
+from .attribution import attribute, pressure, driver_decision, late_evidence
 from .driver import case_at
 from .metrics import stats, verdict, evaluate
 from .plan import SCHEMA, layout, schedule
@@ -115,7 +115,8 @@ def rebuild(root, pin, sha):
             and span == spec.get("seconds", span),
             "Wrong window, placement or duration",
         )
-        res = resources(w, monitor.pop(i, []), spec, plan, pid, ready["pid"])
+        observations = monitor.pop(i, [])
+        res = resources(w, observations, spec, plan, pid, ready["pid"])
         values = []
         pairs = []
         for j in range(planned(spec)):
@@ -174,6 +175,7 @@ def rebuild(root, pin, sha):
                 resources=res,
                 attribution=labels,
                 pressure=pool,
+                late_evidence=late_evidence(pairs, observations),
                 status=verdict(totals, expected, spec["kind"]),
             )
         )

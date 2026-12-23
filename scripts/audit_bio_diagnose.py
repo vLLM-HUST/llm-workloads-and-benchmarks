@@ -233,7 +233,9 @@ def audit(root, view, pin, seal):
         check(spec == w["spec"] and raw["index"] == w["index"] == i, "wrong window")
         mode = spec["mode"]
         kind = spec["kind"]
-        verify_device(raw, w, samples.pop(i, []), spec["sensors"])
+        monitoring = samples.pop(i, [])
+        verify_device(raw, w, monitoring, spec["sensors"])
+        delays = {item["id"]: item for item in w["late_evidence"]}
         count = (
             spec["rate"] * spec["seconds"]
             if "rate" in spec
@@ -316,6 +318,39 @@ def audit(root, view, pin, seal):
             if due:
                 lags.append(lag / 1e6)
             score["late"] += lag > 50000000
+            if lag > 50000000:
+                observed = delays.pop(name)
+                check(
+                    observed["busy"] == active
+                    and observed["lag_ns"] == lag
+                    and observed["stages_ns"]
+                    == dict(
+                        dispatch=row["dispatched"] - due,
+                        executor=row["started"] - row["dispatched"],
+                        submit=row["sent"] - row["started"],
+                    ),
+                    "late intervals",
+                )
+                left = [x["host"] for x in monitoring if x["host"]["ns"] <= due]
+                right = [
+                    x["host"] for x in monitoring if x["host"]["ns"] >= row["sent"]
+                ]
+                stamp = observed["cgroup_interval"]
+                if left and right:
+                    a, b = left[-1], right[0]
+                    check(
+                        stamp
+                        == dict(
+                            from_ns=a["ns"],
+                            to_ns=b["ns"],
+                            periods=b["cpu"]["nr_periods"] - a["cpu"]["nr_periods"],
+                            throttled=b["cpu"]["nr_throttled"]
+                            - a["cpu"]["nr_throttled"],
+                        ),
+                        "late resource brackets",
+                    )
+                else:
+                    check(stamp is None, "invented resource evidence")
             h = row["response_sha256"]
             origin = "native"
             if mode != "native":
@@ -399,6 +434,7 @@ def audit(root, view, pin, seal):
                 label = "benchmark.limiter"
             observations[label] += 1
             check(record["observation"] == label, "observation drift")
+        check(not delays, "unmatched delay observation")
         published = w["totals"]
         score["unsent"] = count - score["sent"]
         score["valid"] = score["successful"]

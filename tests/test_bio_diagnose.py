@@ -333,3 +333,20 @@ def test_resource_unknown():
     assert not resources(w, [], dict(sensors=False), p, 1, 2)["warnings"]
     with pytest.raises(ValueError):
         resources(w, [{}], dict(sensors=False), p, 1, 2)
+
+
+def test_late_attribution_requires_a_bracketing_pair():
+    from vllm_hust_benchmark.bio_diagnose.attribution import late_evidence
+
+    c = dict(due=10, dispatched=11, started=62, sent=64)
+    r = dict(id="i", late=True, lag_ns=54, in_service_at_dispatch=1, pool_late=False)
+    obs = [
+        dict(host=dict(ns=t, cpu=dict(nr_periods=i, nr_throttled=i)))
+        for i, t in enumerate([8, 40, 66])
+    ]
+    assert late_evidence([(c, r)], obs[:-1])[0]["cgroup_interval"] is None
+    x = late_evidence([(c, r)], obs)[0]
+    assert sum(x["stages_ns"].values()) == 54
+    assert (
+        x["cgroup_interval"]["periods"] == 2 and x["busy"] == 1 and not x["pool_late"]
+    )
