@@ -36,11 +36,11 @@ def judge(value, reference, protocol):
             require(x.size == 1 and float(x.item()) > 0, "Invalid temperature")
             ok &= bool(np.max(np.abs(x - y)) <= 1e-5)
             continue
-        rms = float(np.sqrt(np.sum((x - y) ** 2) / np.sum(y**2)))
         norm = np.linalg.norm(x, axis=-1)
         require(
             (norm > 0).all() and (np.linalg.norm(y, axis=-1) > 0).all(), "Zero vector"
         )
+        rms = float(np.sqrt(np.sum((x - y) ** 2) / np.sum(y**2)))
         cosine = float(
             np.min(np.sum(x * y, axis=-1) / (norm * np.linalg.norm(y, axis=-1)))
         )
@@ -88,6 +88,12 @@ def replay(root):
         )
         require(last <= row["begin"] < row["end"], "Bad timing")
         last = row["end"]
+        require(
+            isinstance(row["id"], str)
+            and len(row["id"]) == 64
+            and all(c in "0123456789abcdef" for c in row["id"]),
+            "Invalid object name",
+        )
         response = load(root / "objects" / (row["id"] + ".json"))
         require(fingerprint(response) == row["id"], "Response digest failed")
         z = response["text/embedding"]
