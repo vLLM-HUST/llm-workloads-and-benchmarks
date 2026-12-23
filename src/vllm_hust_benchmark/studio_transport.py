@@ -599,7 +599,10 @@ async def _run(header, requests, budget, output, confirmation, captured):
                                     cached = reported_cache(stream.usage, len(tokens))
                                 if start is None:
                                     reason = "deadline"
-                                elif fields["status"] == "truncated":
+                                elif fields["status"] == "truncated" and not (
+                                    header.get("diagnostic") == "prefill-1"
+                                    and p["max_tokens"] == fields["output_tokens"] == 1
+                                ):
                                     reason = "length"
                             except (asyncio.TimeoutError, httpx.TimeoutException):
                                 reason = "timeout" if start is not None else "deadline"

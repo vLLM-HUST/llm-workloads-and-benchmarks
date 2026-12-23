@@ -29,7 +29,16 @@ def prepare(args):
     mapping = getattr(args, "routes_json", None)
     require(mapping is None or (args.config and not args.receipt))
     schema = None
-    if args.receipt:
+    if getattr(args, "mixed_manifest", None):
+        from .studio_token_mix import inspect
+
+        require(not args.file and not args.score and not mapping)
+        roster, rows = inspect(root, args.mixed_manifest, args.tokenizer_sha256)
+        require(
+            sha(raw) == args.mixed_manifest and manifest["spec"]["model"] == args.model
+        )
+        header, requests = tr._serialize(root, roster, rows, budget, **opts)
+    elif args.receipt:
         require(not args.file)
         receipt = decode(read(args.receipt.absolute(), 65536))
         header, requests = tr.prepare(root, receipt, budget, **opts)
@@ -90,7 +99,11 @@ def prepare(args):
     )
     require(all(0 < p["input_tokens"] <= args.context - p["max_tokens"] for p in plan))
     require(re.fullmatch("[0-9a-f]{64}", args.tokenizer_sha256))
-    vocab = input_binding(manifest)["tokenizer_sha256"]
+    vocab = (
+        args.tokenizer_sha256
+        if getattr(args, "mixed_manifest", None)
+        else input_binding(manifest)["tokenizer_sha256"]
+    )
     if schema == "studio-offer-windows/1":
         vocab = replay.TOKENIZER["sha256"]
     require(vocab is None or args.tokenizer_sha256 == vocab)
@@ -121,6 +134,15 @@ def prepare(args):
         mod=args.mod,
         quality=quality[0] if quality else None,
     )
+    if getattr(args, "prefill_only", False):
+        require(
+            not quality
+            and all(
+                type(row["max_tokens"]) is int and row["max_tokens"] == 1
+                for row in plan
+            )
+        )
+        header["diagnostic"] = contract["diagnostic"] = "prefill-1"
     return header, requests, budget, contract, quality
 
 
@@ -167,6 +189,15 @@ def summarize(
                 e["status"],
             ]
         )
+    comparison_header = header
+    if "service_pair" in contract:
+        # Only compare an explicitly paired batch. Preserve actual endpoint and
+        # approval in the raw journal; do not pool unrelated ports or studies.
+        peers = contract["service_pair"]
+        require(study and header["budget"]["port"] in peers)
+        comparison_header = dict(
+            header, budget=dict(header["budget"], port=[study, peers])
+        )
     report = dict(
         schema="studio-experiment/1",
         config=work["config_id"],
@@ -174,11 +205,11 @@ def summarize(
         run=doc["run_id"],
         arm=arm,
         mod=contract["mod"],
-        conditions=digest([header, contract]),
+        conditions=digest([comparison_header, contract]),
         group=contract["group"],
         environment=digest(
             [
-                header["budget"],
+                comparison_header["budget"],
                 {
                     k: v
                     for k, v in contract.items()
@@ -196,6 +227,8 @@ def summarize(
         ranking_eligible=False,
         activation_verified=False,
     )
+    if contract.get("diagnostic"):
+        report["diagnostic"] = contract["diagnostic"]
     if quality:
         from .studio_mmlu_quality import score
 
@@ -225,6 +258,8 @@ def execute(args):
     offer = getattr(args, "offer_return", False)
     require(not offer or study is not None)
     goal = studio_receipt.validate_goal(getattr(args, "goal", None))
+    if contract.get("diagnostic") and goal:
+        require(goal.startswith(("ttft:", "success:", "tail:")))
     if goal and goal.startswith("correct:"):
         require(bool(quality))
     binding = [
@@ -244,6 +279,11 @@ def execute(args):
         require(args.confirm is None)
         return dict(
             stage="preflight_only",
+            **(
+                {"diagnostic": contract["diagnostic"]}
+                if contract.get("diagnostic")
+                else {}
+            ),
             requests=len(requests),
             max_output_tokens=sum(p[0]["max_tokens"] for p in requests),
             arm=args.arm,
@@ -283,6 +323,14 @@ def main():
     src.add_argument("--config")
     src.add_argument("--receipt", type=Path)
     src.add_argument("--prefix-manifest")
+    src.add_argument(
+        "--mixed-manifest", help="SHA-256 from the local token mix builder"
+    )
+    p.add_argument(
+        "--prefill-only",
+        action="store_true",
+        help="Require one output token per plan row. Keep length stops as first-token observations, never as scored completions.",
+    )
     p.add_argument("--file")
     p.add_argument(
         "--routes-json",

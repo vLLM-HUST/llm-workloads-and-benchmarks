@@ -186,3 +186,24 @@ def test_optional_run_goal():
     for goal in ("success:101", "correct:0", "tail:-1", "ttft:1.2", "unknown:50", True):
         with pytest.raises(ValueError):
             sr.summary(dict(report(), goal=goal))
+
+
+def test_prefill_is_opt_in_and_never_scored():
+    doc = report()
+    doc["score"] = None
+    doc["rows"][0] = [20, 0, 1, 1000001, 1000001, 3000001, 1, 0, "truncated"]
+    normal = sr.summary(doc)
+    assert normal["success"] == 0 and normal["ttft_ms"] is None
+    doc["diagnostic"] = "prefill-1"
+    r = sr.summary(doc)
+    assert r["version"] == 3 and r["at_limit"] == r["success"] == 1
+    assert r["input_tokens"] == 20 and r["finished"] == 2 and r["ttft_ms"] == 1
+    assert r["tpot_ms"] is None and r["correct"] is None
+    doc["rows"][0][8] = "ok"
+    assert sr.summary(doc)["at_limit"] == 0
+    for patch in ({"diagnostic": "other"}, {"score": {}}, {"goal": "throughput:1"}):
+        with pytest.raises(ValueError):
+            sr.summary({**doc, **patch})
+    doc["rows"][0][6] = 2
+    with pytest.raises(ValueError):
+        sr.summary(doc)
