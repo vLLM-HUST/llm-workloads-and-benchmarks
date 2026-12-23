@@ -422,6 +422,10 @@
     "stateaxis-prefix-cache-policy": [
       "repeated_prefix_agent"
     ],
+    "kv-materialization-decision": [
+      "memory_kv_pressure",
+      "repeated_prefix_agent"
+    ],
     "tradeoff-tuning": [
       "latency_slo",
       "profiling_analysis"

@@ -1800,6 +1800,25 @@
       "advisors": [],
       "maintainer_source": "ecosystem.json#component.maintainers"
     },
+    "kv-materialization-decision": {
+      "repository": "vLLM-HUST/kv-materialization-scheduling",
+      "repository_url": "https://github.com/vLLM-HUST/kv-materialization-scheduling",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "xmdhb",
+          "name": "曹哲",
+          "profile_url": "https://github.com/xmdhb",
+          "avatar_url": "https://avatars.githubusercontent.com/u/276146974?v=4"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
     "tradeoff-tuning": {
       "repository": "vLLM-HUST/vllm-hust-engine",
       "repository_url": "https://github.com/vLLM-HUST/vllm-hust-engine",

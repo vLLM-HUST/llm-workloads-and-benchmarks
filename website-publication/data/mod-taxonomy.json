@@ -949,6 +949,16 @@
       "lifecycle": "implemented_restricted",
       "evidence": "no_performance_claim"
     },
+    "kv-materialization-decision": {
+      "kind": "connector_mod",
+      "capability": "kv_management",
+      "phases": [
+        "prefill",
+        "state_lifecycle"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "no_performance_claim"
+    },
     "tradeoff-tuning": {
       "kind": "tool_mod",
       "capability": "policy_research",

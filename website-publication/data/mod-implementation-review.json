@@ -237,6 +237,22 @@
       "scope_zh": "默认关闭。需要显式配置启动选项，禁用后保留原有关闭参数。",
       "scope_en": "Off by default. Set the launch option explicitly. Disabling preserves the baseline negative flag."
     },
+    "kv-materialization-decision": {
+      "revision": "c8799a04e7ee789ea92a772983939591d1caa067",
+      "entry_points": [
+        "kv_materialization_plugin.connector.DynamicSimpleCPUOffloadConnector",
+        "kv_connector_module_path",
+        "kv_connector_extra_config"
+      ],
+      "host": "vLLM-HUST · SimpleCPUOffloadConnector",
+      "versions": [
+        "vllm-kv-materialization-plugin 0.1.0",
+        "vllm-hust f32bce53"
+      ],
+      "scope_zh": "使用父仓库锁定的子模块。冷启动回退到加载，独立于请求到达控制 MOD。",
+      "scope_en": "Use the pinned submodule. Cold starts fall back to loading. Separate from the arrival-control MOD.",
+      "implementation_revision": "f32bce53724678156bad00d72171f7cd04a8bf82"
+    },
     "tradeoff-tuning": {
       "revision": "b1dd3867409f8e1c8ec7b9944c9a6f7c7d34f309",
       "entry_points": [

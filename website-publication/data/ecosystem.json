@@ -6531,6 +6531,72 @@
       "public_effect_url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/ddc4f6a3290e447260fc8f6c03ea36d3ca514e23/archive/mod-git-20261021/stateaxis-prefix-cache-policy/snapshot/README.md"
     },
     {
+      "id": "kv-materialization-decision",
+      "name": "CPU KV Load or Recompute",
+      "catalog_mark": "KVD",
+      "name_en": "CPU KV Load or Recompute",
+      "name_zh": "CPU KV 加载与重计算决策",
+      "artifact_type": "bridge",
+      "system_role": "kv_integration",
+      "integration_contracts": [
+        "vllm.kv_connector.scheduler.v1",
+        "vllm.kv_connector.worker.v1"
+      ],
+      "integration_surfaces": [
+        "kv_materialization_plugin.connector.DynamicSimpleCPUOffloadConnector",
+        "kv_connector_module_path",
+        "kv_connector_extra_config"
+      ],
+      "execution_planes": [
+        "scheduler",
+        "worker"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "python_distribution",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/kv-materialization-scheduling",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "xmdhb"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "xmdhb",
+          "name": "曹哲"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "在完整 CPU 前缀加载和重计算之间选择。动态模式比较同一分桶的历史耗时中位数。",
+      "summary_en": "Choose between loading a complete CPU prefix and recomputing it. Dynamic mode compares median costs in matching buckets.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST · SimpleCPUOffloadConnector",
+        "versions": [
+          "vllm-kv-materialization-plugin 0.1.0",
+          "vllm-hust f32bce53"
+        ],
+        "platforms": [
+          "vLLM-HUST · CPU offload"
+        ],
+        "models": [
+          "Complete CPU-resident prefixes"
+        ],
+        "requirements_zh": "使用父仓库锁定的子模块。冷启动回退到加载，独立于请求到达控制 MOD。",
+        "requirements_en": "Use the pinned submodule. Cold starts fall back to loading. Separate from the arrival-control MOD.",
+        "python": [
+          ">=3.10"
+        ]
+      },
+      "public_effect_status": "preview",
+      "public_effect_zh": "使用父仓库锁定的子模块。冷启动回退到加载，独立于请求到达控制 MOD。",
+      "public_effect_en": "Use the pinned submodule. Cold starts fall back to loading. Separate from the arrival-control MOD.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
       "id": "tradeoff-tuning",
       "name": "Tradeoff Tuning",
       "catalog_mark": "TT",
