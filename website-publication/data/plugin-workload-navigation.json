@@ -360,6 +360,99 @@
       "decode_heavy",
       "moe",
       "long_context"
+    ],
+    "quantized-allreduce": [
+      "distributed_pipeline",
+      "prefill_heavy"
+    ],
+    "qwen35-interns2-ops": [
+      "moe",
+      "decode_heavy"
+    ],
+    "vocab-communication": [
+      "decode_heavy",
+      "distributed_pipeline"
+    ],
+    "rsi-agent": [
+      "high_concurrency",
+      "profiling_analysis"
+    ],
+    "exact-chunk": [
+      "prefill_heavy",
+      "long_context"
+    ],
+    "ascend-fia-decode-replay": [
+      "decode_heavy",
+      "repeated_prefix_agent"
+    ],
+    "fg-910b2": [
+      "repeated_prefix_agent",
+      "moe"
+    ],
+    "ahead-vllm": [
+      "repeated_prefix_agent",
+      "memory_kv_pressure"
+    ],
+    "freshkv-policy": [
+      "repeated_prefix_agent",
+      "memory_kv_pressure"
+    ],
+    "diescope": [
+      "profiling_analysis"
+    ],
+    "ascend-runtime-manager": [
+      "service_cold_start"
+    ],
+    "lmcache-ascend-connector": [
+      "memory_kv_pressure",
+      "repeated_prefix_agent"
+    ],
+    "pd-weight-source": [
+      "service_cold_start",
+      "distributed_pipeline"
+    ],
+    "pd-dual-path": [
+      "memory_kv_pressure",
+      "distributed_pipeline"
+    ],
+    "editspec": [
+      "decode_heavy",
+      "repeated_prefix_agent"
+    ],
+    "stateaxis-prefix-cache-policy": [
+      "repeated_prefix_agent"
+    ],
+    "kv-materialization-decision": [
+      "memory_kv_pressure",
+      "repeated_prefix_agent"
+    ],
+    "tradeoff-tuning": [
+      "latency_slo",
+      "profiling_analysis"
+    ],
+    "restore-gated-rms-fusion": [
+      "prefill_heavy",
+      "moe"
+    ],
+    "nz-scalar-compat": [
+      "moe",
+      "service_cold_start"
+    ],
+    "nz-linear-compat": [
+      "moe",
+      "service_cold_start"
+    ],
+    "router-precast": [
+      "moe",
+      "service_cold_start"
+    ],
+    "nz-gates-nd": [
+      "moe",
+      "service_cold_start"
+    ],
+    "expert-nz-linear-nd": [
+      "moe",
+      "service_cold_start"
     ]
   }
 }
