@@ -48,6 +48,16 @@ def inspect(folder, ref, job, pin, index):
         "Attempt identity changed",
     )
     require(result["evidence"] == seal(folder / "evidence"), "Evidence digest changed")
+    expected = dict(
+        plan=pin,
+        index=index,
+        job=job,
+        token=ref["token"],
+        queued_ns=result["queued_ns"],
+        cleanup="not_acquired",
+        status="blocked",
+    )
+    require(read(folder / "intent.json") == expected, "Intent content changed")
     if "intent" in result:
         require(
             digest(folder / "intent.json") == result["intent"], "Edited group intent"
@@ -67,6 +77,11 @@ def history(root, pin, slot):
     events = [e for e in events if e.get("index") == index]
     completed = {e["run"]: e["digest"] for e in events if e["event"] == "finished"}
     groups = {e["ref"]["token"]: e["ref"] for e in events if e["event"] == "group"}
+    require(
+        len(completed) == sum(e["event"] == "finished" for e in events)
+        and len(groups) == sum(e["event"] == "group" for e in events),
+        "Duplicate journal event",
+    )
     jobs = {j["name"]: j for j in slot["jobs"]}
     reused = {}
     receipts = []
@@ -92,6 +107,14 @@ def history(root, pin, slot):
         for start in sorted(run.glob("group-*")):
             token = start.name.removeprefix("group-")
             if token not in groups:
+                intent = read(start / "intent.json")
+                require(
+                    intent["plan"] == pin
+                    and intent["index"] == index
+                    and intent["token"] == token
+                    and intent["job"] in slot["jobs"],
+                    "Detached interrupted group",
+                )
                 require(
                     not (start / "result.json").exists() and i not in completed,
                     "Unjournaled group",
@@ -118,6 +141,8 @@ def history(root, pin, slot):
             receipt["plan"] == pin
             and receipt["index"] == index
             and receipt["run"] == i
+            and receipt["triggered_ns"] == trigger["utc_ns"]
+            and receipt["release_evidence"] is False
             and [v["name"] for v in receipt["jobs"]] == list(jobs),
             "Wrong slot or scope",
         )
@@ -173,11 +198,19 @@ def attempt(queue, pin, plan, slot, job, seq, run, approval):
                 )
             check_runtime(plan)
             record.update(started_ns=time.time_ns(), status="failed")
+            require(
+                not (folder / "evidence.cancel").exists(),
+                "Operator interruption before launch",
+            )
             result = launch(plan, job, work, token, record, directory)
             check_runtime(plan)
             require(
                 approved(queue, pin, plan) == approval,
                 "Authorization changed during execution",
+            )
+            require(
+                not (folder / "evidence.cancel").exists(),
+                "Operator interruption during validation",
             )
             record.update(status="passed", details=result)
     except Exception as exc:

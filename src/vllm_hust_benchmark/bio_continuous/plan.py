@@ -44,7 +44,7 @@ def checked_path(base, name):
 @contextmanager
 def mutex(path, block=False):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a") as stream:
+    with path.open("rb" if path.exists() else "ab") as stream:
         fcntl.flock(stream, fcntl.LOCK_EX | (0 if block else fcntl.LOCK_NB))
         yield
 

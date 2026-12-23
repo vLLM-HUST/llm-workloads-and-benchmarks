@@ -8,7 +8,7 @@ from ..bio_acquire import require
 from ..bio_catalog import digest
 from ..bio_registry import read_document as read
 from ..bio_service.common import save
-from .plan import NS, lookup, mutex
+from .plan import NS, approved as check_approval, lookup, mutex
 from .queue import history, slot_dir
 
 
@@ -72,6 +72,8 @@ def summarize(queue, root, plan, slot, now):
     receipts, accepted = history(root, pin, slot)
     approval = queue / "approvals" / (pin + ".json")
     approved = approval.is_file()
+    if approved:
+        check_approval(queue, pin, plan)
     required = sum(len(j["items"]) for j in slot["jobs"])
     missing = sum(len(j["items"]) for j in slot["jobs"] if j["name"] not in accepted)
     queue_ns = wall = card = unknown = processes = comparable = 0
@@ -105,7 +107,9 @@ def summarize(queue, root, plan, slot, now):
             record_path = folder / "result.json"
             if not record_path.is_file():
                 record = read(folder / "intent.json")
-                unknown += int(record["job"]["device"] and launched)
+                unknown += int(record["job"]["device"])
+                if record["job"]["device"]:
+                    record["cleanup"] = "unknown"
                 record.update(status="interrupted", error="missing terminal record")
             else:
                 record = read(record_path)
@@ -183,6 +187,11 @@ def summarize(queue, root, plan, slot, now):
     cmd = f"bio-benchmark continuous dispatch --queue QUEUE --pin {pin} --slot {idx}"
     if receipts or missed:
         cmd += " --resume"
+    if not approved:
+        cmd = (
+            f"bio-benchmark continuous approve --queue QUEUE --pin {pin} --operator OPERATOR --reason REASON --commit {plan['binding']['benchmark']} && "
+            + cmd
+        )
     if observed_expired or final:
         cmd = "bio-benchmark continuous register --queue QUEUE --workspace WORKSPACE --spec FRESH_SPEC.json"
     return dict(
@@ -301,6 +310,10 @@ def chart(segment):
     )
 
 
+def fraction(n, d):
+    return f"{n}/{d} ({n / d:.1%})" if d else "—"
+
+
 def render(data):
     from ..bio_measure_report import STYLE
 
@@ -316,23 +329,36 @@ def render(data):
         + when(data["at_ns"])
         + '。按 UTC 显示。包含此队列中的所有演练与故障，按计划分列。未到期时点不进分母，失败后重试不增加应跑数。<a href="ledger.json">完整台账</a></p>',
     ]
+    t = data["totals"]
+    card = f"{t['known_card_ns'] / NS / 3600:.4f}"
+    label = "合计" if not t["unknown_card_windows"] else "至少"
+    out.append(
+        f"<p>应跑 {t['scheduled']} 次，漏跑 {t['missed']} 次，缺测 {t['missing']} 项，过期 {t['expired']} 次。卡时{label} {card} 小时，另有 {t['unknown_card_windows']} 段无法确认。原件 {data['raw_bytes']:,} 字节，审批和基线 {data['control_bytes']:,} 字节。</p>"
+    )
+    out.append(
+        "<h2>按计划复核</h2><p>首次和最终成功按已到期的计划次数计算，可比率按新鲜且通过的必测项计算。分母为零时显示横线。自动触发仅统计实际启动子进程的时点。</p>"
+    )
     rows = []
     for pin, t in data["per_plan"].items():
         rows.append(
             [
                 pin[:12],
                 t["scheduled"],
-                t["first_passed"],
-                t["passed"],
+                fraction(t["first_passed"], t["scheduled"]),
+                fraction(t["passed"], t["scheduled"]),
                 t["automatic_device_slots"],
                 t["automatic_cpu_slots"],
-                f"{t['comparable']}/{t['required']}" if t["required"] else "—",
+                fraction(t["comparable"], t["required"]),
+                t["missing"],
                 t["missed"],
                 t["expired"],
             ]
         )
     out.append(
-        table("计划 应跑 首次成功 最终成功 自动设备 自动CPU 可比/必测 漏跑 过期", rows)
+        table(
+            "计划 应跑 首次成功 最终成功 自动设备 自动CPU 可比/必测 缺测 漏跑 过期",
+            rows,
+        )
     )
     out += [
         "<h2>逐时点追踪</h2><p>排队含分组预检。墙钟合计每次触发至回执的耗时，重试间隔另计。卡时为已确认独占区间，未知区间单列。存储按冻结时点目录的文件字节数求和。各次尝试和进程见下表。</p>"
@@ -364,7 +390,7 @@ def render(data):
                     d["status"],
                     d["process"] or "—",
                     d["cleanup"],
-                    d["token"][:10],
+                    f"<details><summary>{d['token'][:10]}</summary><code>{escape(d['path'])}</code></details>",
                 ]
             )
         if r["alerts"]:
@@ -385,7 +411,7 @@ def render(data):
             rows,
         )
     )
-    out.append(table("计划/序号 尝试 任务 状态 PID 清理 尝试标识", details))
+    out.append(table("计划/序号 尝试 任务 状态 PID 清理 原件目录", details))
     out += [
         "<h2>异常、处置与复现</h2>",
         "<p>已恢复的故障仍保留。替换 QUEUE、WORKSPACE 和新计划路径。清理不明时先核对设备状态和进程组，由操作人执行清理确认。审批拒绝须先审核批准。</p>",
@@ -397,6 +423,9 @@ def render(data):
     for item in data["trend"]:
         out.append(
             f"<h3>第 {item['generation']} 代 · {escape(item['case'])} · {item['baseline']['revision'][:10]}</h3>"
+        )
+        out.append(
+            f"<p>生效于 {when(item['start'])}，排查阈值 ±{item['threshold']:.1%}，共 {len(item['points'])} 个后续观测。空白段仅有基线。</p>"
         )
         for field, title in [
             ("first_deviation_ns", "首次双向偏移"),
