@@ -7109,7 +7109,10 @@
         "models/",
         "architectures/",
         "runtime/registration/"
-      ]
+      ],
+      "catalog_independent": true,
+      "catalog_independent_reason_zh": "Scientist-vLLM 提供模型注册与适配。Bio Compose 有单独的包、命令行和装配插件入口。两者同仓维护，分别核验，不保证可脱离彼此运行。",
+      "catalog_independent_reason_en": "Scientist-vLLM supplies model registration and adapters. Bio Compose has its own package, CLI and assembly plugin. They share a repository and require separate validation. Standalone operation is not assumed."
     },
     {
       "id": "bio-compose",
@@ -7183,7 +7186,10 @@
       "public_effect_status": "preview",
       "source_prefixes": [
         "frameworks/bio-compose/"
-      ]
+      ],
+      "catalog_independent": true,
+      "catalog_independent_reason_zh": "Scientist-vLLM 提供模型注册与适配。Bio Compose 有单独的包、命令行和装配插件入口。两者同仓维护，分别核验，不保证可脱离彼此运行。",
+      "catalog_independent_reason_en": "Scientist-vLLM supplies model registration and adapters. Bio Compose has its own package, CLI and assembly plugin. They share a repository and require separate validation. Standalone operation is not assumed."
     }
   ],
   "distribution_plans": {

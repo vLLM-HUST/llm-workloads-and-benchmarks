@@ -83,7 +83,7 @@
     "website-publication/data/dataset_validation_qwen35_tp2_matrix.json": "8ac9f3d688d8543a75f3de70e69d3009a21ea48d1f1ed784be15f2fc2f8c4aa4",
     "website-publication/data/dataset_validation_v1.b0.json": "806660ab87d26bd426bcaddacc30e9bc030028f57c0ea62b23c8560eb7298584",
     "website-publication/data/dataset_validation_v1.empty.json": "c2ee55aa22a212142b7b313d2b178acf8c4bf8ba713a1d98b87e34914fe10ef5",
-    "website-publication/data/ecosystem.json": "2bd805028291cc0daea2cd554342e73baba2e530f6e98a659cf2c269ff567ffd",
+    "website-publication/data/ecosystem.json": "c88dfa68fa157eb99c4a227a97fba2e2db94e851df99ef1980c25055dc7f73dc",
     "website-publication/data/engine-release-history-v1.json": "0a8aa523215b36760eed4daf3d3d36ecf7c3d8c3ce764c0d9c104780a139db16",
     "website-publication/data/examples/frontier-submission/README.md": "fd9b6dd05694594a5473e604932e646569c5937bc76678a8710d62e019590311",
     "website-publication/data/examples/frontier-submission/evidence.json": "54b69199c24872c6638263a3afefd60a5dc167c93e6648d6b00c98884670e086",
@@ -1008,7 +1008,7 @@
       "storage_paths": [
         "website-publication/data/ecosystem.json"
       ],
-      "sha256": "2bd805028291cc0daea2cd554342e73baba2e530f6e98a659cf2c269ff567ffd",
+      "sha256": "c88dfa68fa157eb99c4a227a97fba2e2db94e851df99ef1980c25055dc7f73dc",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
