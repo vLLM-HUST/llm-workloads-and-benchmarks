@@ -21,6 +21,7 @@ MODULES = (
     "registered_plan",
     "project_defaults",
     "trial_binding",
+    "managed",
     "web_run",
 )
 WHEELS = {

@@ -1,15 +1,17 @@
 """Run website-prepared requests on loopback. No Studio, Git or pip on the execution host."""
 
 import asyncio
-from hashlib import sha256
 import http.client
 import os
-from pathlib import Path
+import signal
 import sys
+from contextlib import nullcontext
+from hashlib import sha256
+from pathlib import Path
 from zipfile import ZipFile
 
 from . import studio_experiment as experiment
-from . import studio_receipt, studio_transport
+from . import studio_managed, studio_receipt, studio_transport
 from .studio_plan import canonical, decode, require
 from .studio_results import digest
 
@@ -57,6 +59,8 @@ def preflight(job, models):
         requests.append(
             (meta, raw, ids, header["wire_sha256"][i], meta["payload_sha256"])
         )
+    if models is None:
+        return budget, requests
     available = [x for x in models if x.get("id") == budget.model]
     if len(available) != 1:
         raise ValueError("服务没有网页中选定的模型，请核对本机端口和模型别名。")
@@ -68,14 +72,17 @@ def preflight(job, models):
     return budget, requests
 
 
-def run(doc, root):
+def run(doc, root, encoded=None):
     require(doc["schema"] == "studio-web-run/1" and 1 <= len(doc["jobs"]) <= 4)
+    config = studio_managed.settings(encoded, doc["jobs"])
     checked = []
     # Check every service and condition before sending even the first baseline.
     for job in doc["jobs"]:
         budget = studio_transport.Budget(**job["budget"])
         budget.validate(job["header"]["workload"]["plan"])
-        checked.append(preflight(job, local_models(budget.port)))
+        checked.append(preflight(job, None if config else local_models(budget.port)))
+        if config:
+            job["contract"]["runtime_sha256"] = config["identity"]
     completed = []
     for i, (job, (budget, requests)) in enumerate(
         zip(doc["jobs"], checked, strict=True), 1
@@ -86,11 +93,19 @@ def run(doc, root):
             f"{i}/{len(checked)} · {budget.model} · {budget.port} · {contract['mod']} {job['arm']} · {len(requests)} 条",
             flush=True,
         )
-        result = asyncio.run(
-            studio_transport._run(
-                header, requests, budget, output, digest(header), None
-            )
+        session = (
+            studio_managed.service(config, job, budget, root / f"{i}-server.log")
+            if config
+            else nullcontext()
         )
+        with session:
+            if config:
+                preflight(job, local_models(budget.port))
+            result = asyncio.run(
+                studio_transport._run(
+                    header, requests, budget, output, digest(header), None
+                )
+            )
         experiment.summarize(
             output,
             header,
@@ -136,7 +151,13 @@ def run(doc, root):
     return len(completed) == len(checked)
 
 
+def _stop(signum, frame):
+    raise KeyboardInterrupt
+
+
 def main():
+    signal.signal(signal.SIGTERM, _stop)
+    signal.signal(signal.SIGHUP, _stop)
     os.umask(0o077)
     root = Path(sys.argv[0]).resolve().parent
     gate = root / "started"
@@ -146,8 +167,10 @@ def main():
     try:
         with ZipFile(sys.argv[0]) as z:
             data = z.read("plan.json")
-        if not run(decode(data), root):
+        if not run(decode(data), root, sys.argv[1] if len(sys.argv) == 2 else None):
             raise SystemExit(2)
+    except KeyboardInterrupt:
+        raise SystemExit("运行已中断，请核对本地日志。") from None
     except Exception as exc:
         print(
             "停止运行。核对服务、模型、上下文及本地日志，已发送的请求不要重试。",
