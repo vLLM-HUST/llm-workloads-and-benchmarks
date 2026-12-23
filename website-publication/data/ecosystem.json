@@ -6465,10 +6465,10 @@
     },
     {
       "id": "stateaxis-prefix-cache-policy",
-      "name": "StateAxis vLLM Prefix Cache Policy",
+      "name": "vLLM Prefix Cache Activation Policy",
       "catalog_mark": "APC",
-      "name_en": "StateAxis vLLM Prefix Cache Policy",
-      "name_zh": "StateAxis · vLLM 前缀缓存启用策略",
+      "name_en": "vLLM Prefix Cache Activation Policy",
+      "name_zh": "vLLM 前缀缓存启用策略",
       "artifact_type": "runtime_component",
       "system_role": "prefix_cache_policy",
       "integration_contracts": [
@@ -6503,8 +6503,8 @@
         }
       ],
       "advisors": [],
-      "summary_zh": "通过扩展管理器控制 vLLM 原生前缀缓存开关。与 StateAxis 原生引擎的自动前缀缓存算法分开交付。",
-      "summary_en": "Use Extension Manager to toggle the built-in vLLM prefix cache. This is separate from the native StateAxis cache implementation.",
+      "summary_zh": "通过扩展管理器控制 vLLM 原生前缀缓存开关。缓存页的匹配、分配与回收仍由 vLLM 处理。",
+      "summary_en": "Use Extension Manager to toggle the built-in vLLM prefix cache. vLLM still handles cache page matching, allocation and eviction.",
       "evidence_level": "code_available",
       "compatibility": {
         "status": "experimental",
