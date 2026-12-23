@@ -939,6 +939,16 @@
       "lifecycle": "implemented_restricted",
       "evidence": "no_performance_claim"
     },
+    "stateaxis-prefix-cache-policy": {
+      "kind": "runtime_mod",
+      "capability": "kv_management",
+      "phases": [
+        "service_startup",
+        "prefill"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "no_performance_claim"
+    },
     "tradeoff-tuning": {
       "kind": "tool_mod",
       "capability": "policy_research",

@@ -6464,6 +6464,73 @@
       "public_effect_url": "./data/mod-implementation-review.json"
     },
     {
+      "id": "stateaxis-prefix-cache-policy",
+      "name": "StateAxis vLLM Prefix Cache Policy",
+      "catalog_mark": "APC",
+      "name_en": "StateAxis vLLM Prefix Cache Policy",
+      "name_zh": "StateAxis · vLLM 前缀缓存启用策略",
+      "artifact_type": "runtime_component",
+      "system_role": "prefix_cache_policy",
+      "integration_contracts": [
+        "vllm_hust.extension_manifest.v0.3-experimental",
+        "vllm.prefix-cache-policy.v1"
+      ],
+      "integration_surfaces": [
+        "org.vllm-hust.stateaxis-prefix-cache-policy",
+        "launch_options.enable_prefix_caching",
+        "CacheConfig.enable_prefix_caching"
+      ],
+      "execution_planes": [
+        "scheduler",
+        "worker",
+        "device"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "plugin_bundle",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/stateaxis-prefix-cache-policy",
+      "repository_visibility": "public",
+      "public_surface": true,
+      "maintainers": [
+        "ShuhaoZhangTony"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "通过扩展管理器控制 vLLM 原生前缀缓存开关。与 StateAxis 原生引擎的自动前缀缓存算法分开交付。",
+      "summary_en": "Use Extension Manager to toggle the built-in vLLM prefix cache. This is separate from the native StateAxis cache implementation.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM · Extension Manager",
+        "versions": [
+          "0.1.1",
+          "vLLM >=0.23,<0.26"
+        ],
+        "platforms": [
+          "vLLM · built-in prefix caching"
+        ],
+        "models": [
+          "Repeated prefixes"
+        ],
+        "requirements_zh": "默认关闭。需要显式配置启动选项，禁用后保留原有关闭参数。",
+        "requirements_en": "Off by default. Set the launch option explicitly. Disabling preserves the baseline negative flag.",
+        "python": [
+          ">=3.10"
+        ]
+      },
+      "public_effect_status": "preview",
+      "public_effect_zh": "默认关闭。需要显式配置启动选项，禁用后保留原有关闭参数。",
+      "public_effect_en": "Off by default. Set the launch option explicitly. Disabling preserves the baseline negative flag.",
+      "public_effect_url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/ddc4f6a3290e447260fc8f6c03ea36d3ca514e23/archive/mod-git-20261021/stateaxis-prefix-cache-policy/snapshot/README.md"
+    },
+    {
       "id": "tradeoff-tuning",
       "name": "Tradeoff Tuning",
       "catalog_mark": "TT",

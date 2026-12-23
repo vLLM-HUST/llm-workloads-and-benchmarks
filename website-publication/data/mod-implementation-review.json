@@ -222,6 +222,21 @@
       "scope_zh": "限仓库离线实验驱动和配套输入。没有通用安装包，在线策略的结果需单独核对。",
       "scope_en": "Requires the offline harness and its inputs. No general wheel. Online policy results are separate."
     },
+    "stateaxis-prefix-cache-policy": {
+      "revision": "1a6cc368774e0403d864db49721265877f2d4a9e",
+      "entry_points": [
+        "org.vllm-hust.stateaxis-prefix-cache-policy",
+        "launch_options.enable_prefix_caching",
+        "CacheConfig.enable_prefix_caching"
+      ],
+      "host": "vLLM · Extension Manager",
+      "versions": [
+        "0.1.1",
+        "vLLM >=0.23,<0.26"
+      ],
+      "scope_zh": "默认关闭。需要显式配置启动选项，禁用后保留原有关闭参数。",
+      "scope_en": "Off by default. Set the launch option explicitly. Disabling preserves the baseline negative flag."
+    },
     "tradeoff-tuning": {
       "revision": "b1dd3867409f8e1c8ec7b9944c9a6f7c7d34f309",
       "entry_points": [

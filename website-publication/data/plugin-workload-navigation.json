@@ -419,6 +419,9 @@
       "decode_heavy",
       "repeated_prefix_agent"
     ],
+    "stateaxis-prefix-cache-policy": [
+      "repeated_prefix_agent"
+    ],
     "tradeoff-tuning": [
       "latency_slo",
       "profiling_analysis"
