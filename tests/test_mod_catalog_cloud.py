@@ -174,6 +174,31 @@ class CloudAudit(unittest.TestCase):
                 audit.check_tasks(self.doc)
             plan["implemented"].pop()
 
+    def test_internal_sources_remain_with_parent(self):
+        parent = {
+            "id": "adapter",
+            "public_surface": True,
+            "repository_visibility": "private",
+            "canonical_repository": "https://github.com/vLLM-HUST/sample",
+            "source_prefixes": ["pkg/", "runtime/"],
+            "internal_component_ids": ["compose", "graph"],
+        }
+        self.doc["ecosystem"]["components"].append(parent)
+        self.rows["sample"]["revision"] = "d" * 40
+        self.assertEqual(self.run_scan(["pkg/example.py", "runtime/run.py"]), 0)
+        self.assertEqual(parent["source_observation"]["revision"], "d" * 40)
+        self.rows["sample"]["revision"] = "e" * 40
+        self.manifest["id"] = "compose"
+        self.assertEqual(
+            self.run_scan(["pkg/example.py", "pkg/.github/mod-catalog.json"]), 1
+        )
+        self.assertEqual(self.doc["ecosystem"]["components"], [parent])
+        self.doc["ecosystem"]["distribution_plans"] = {
+            "test": {"implemented": [], "planned": [], "candidates": [{"id": "graph"}]}
+        }
+        with self.assertRaises(ValueError):
+            audit.check_tasks(self.doc)
+
     def test_blocked_and_missing(self):
         self.state["blocked"] = [8]
         del self.state["repos"]["sample"]
