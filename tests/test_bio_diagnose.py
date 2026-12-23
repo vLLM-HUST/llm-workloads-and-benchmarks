@@ -391,3 +391,22 @@ def test_verified_missed_slot_is_only_expected_in_the_negative_control(defect):
     assert decision["status"] == ("passed" if defect == "none" else "blocked")
     assert decision["cases"]["delayed_echo_A"]["unsent"] == 6
     assert decision["capacity"] is None
+
+
+def test_delayed_loopback_rechecks_early_timer(monkeypatch):
+    import asyncio
+    from vllm_hust_benchmark.bio_diagnose import observer
+
+    now = 10**15
+    waits = []
+
+    async def timer(seconds):
+        nonlocal now
+        waits.append(seconds)
+        now += int(seconds * 10**9) - (700_000 if len(waits) == 1 else 0)
+
+    monkeypatch.setattr(observer, "clock", lambda: now)
+    monkeypatch.setattr(asyncio, "sleep", timer)
+    asyncio.run(observer.hold_echo(4500))
+    assert waits == [4.5, 0.001]
+    assert now >= 10**15 + 4_500_000_000

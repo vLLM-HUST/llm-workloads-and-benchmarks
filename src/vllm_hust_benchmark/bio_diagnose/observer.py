@@ -8,6 +8,15 @@ from ..bio_service.common import clock, log
 from .driver import drive, persist
 
 
+async def hold_echo(milliseconds):
+    """A timer can resume early. Check the same monotonic clock as the audit."""
+    import asyncio
+
+    deadline = clock() + milliseconds * 1_000_000
+    while (remaining := deadline - clock()) > 0:
+        await asyncio.sleep(max(remaining, 1_000_000) / 1_000_000_000)
+
+
 class Experiment:
     def __init__(self, app, root, plan, runtime, fixture, events):
         self.app, self.root, self.plan, self.events = app, root, plan, events
@@ -130,9 +139,7 @@ class Experiment:
                 while (await take()).get("more_body"):
                     pass
                 if self.spec.get("hold_ms"):
-                    import asyncio
-
-                    await asyncio.sleep(self.spec["hold_ms"] / 1000)
+                    await hold_echo(self.spec["hold_ms"])
                 reply = (
                     Response(self.echo)
                     if mode == "calibration"
