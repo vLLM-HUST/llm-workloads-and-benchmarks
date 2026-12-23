@@ -1,0 +1,224 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://vllm-hust/vllm-hust-benchmark/schemas/workload_constructor_v1.schema.json",
+  "title": "Workload Constructor Registry v1",
+  "description": "Registry of external workload constructors. A constructor produces synthetic program/trace workloads with explicit provenance and boundaries; it is not an original dataset source or a leaderboard evidence source.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "constructors"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "workload-constructor/v1"
+    },
+    "constructors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/constructor"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "constructor": {
+      "type": "object",
+      "required": [
+        "constructor_id",
+        "display_name",
+        "repo_url",
+        "repo_commit",
+        "version",
+        "license",
+        "description",
+        "artifact",
+        "entrypoints",
+        "capabilities",
+        "boundaries",
+        "documentation"
+      ],
+      "properties": {
+        "constructor_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "Stable identifier for this constructor within the registry."
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repo_url": {
+          "type": "string",
+          "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "repo_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "description": "Full 40-character commit SHA of the pinned constructor implementation."
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact": {
+          "type": "object",
+          "required": [
+            "event_schema",
+            "events_file",
+            "manifest_file",
+            "run_metadata_file",
+            "validation_file",
+            "loop_program_events_pattern",
+            "multi_program_events_file",
+            "multi_program_single_file"
+          ],
+          "properties": {
+            "event_schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*/v[0-9]+$"
+            },
+            "events_file": {
+              "type": "string",
+              "minLength": 1
+            },
+            "manifest_file": {
+              "type": "string",
+              "minLength": 1
+            },
+            "run_metadata_file": {
+              "type": "string",
+              "minLength": 1
+            },
+            "validation_file": {
+              "type": "string",
+              "minLength": 1
+            },
+            "loop_program_events_pattern": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Glob relative to a run directory for per-program event files produced by a loop-style run."
+            },
+            "multi_program_events_file": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Event file relative to a run directory when multiple programs share one timeline."
+            },
+            "multi_program_single_file": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "entrypoints": {
+          "type": "object",
+          "required": [
+            "install",
+            "validate",
+            "run_example",
+            "report_example"
+          ],
+          "properties": {
+            "install": {
+              "type": "string",
+              "minLength": 1
+            },
+            "validate": {
+              "type": "string",
+              "minLength": 1
+            },
+            "run_example": {
+              "type": "string",
+              "minLength": 1
+            },
+            "report_example": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "capabilities": {
+          "type": "object",
+          "required": [
+            "real_model_inference",
+            "synthetic_model_inference",
+            "synthetic_tools",
+            "real_tool_execution",
+            "program_level_timing",
+            "pause_semantics"
+          ],
+          "properties": {
+            "real_model_inference": {
+              "type": "boolean"
+            },
+            "synthetic_model_inference": {
+              "type": "boolean"
+            },
+            "synthetic_tools": {
+              "type": "boolean"
+            },
+            "real_tool_execution": {
+              "type": "boolean"
+            },
+            "program_level_timing": {
+              "type": "boolean"
+            },
+            "pause_semantics": {
+              "type": "string",
+              "enum": [
+                "record-only",
+                "blocking",
+                "none"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "boundaries": {
+          "type": "object",
+          "required": [
+            "original_dataset",
+            "formal_leaderboard_source",
+            "workload_preparation_source",
+            "evidence_class"
+          ],
+          "properties": {
+            "original_dataset": {
+              "type": "boolean",
+              "const": false
+            },
+            "formal_leaderboard_source": {
+              "type": "boolean",
+              "const": false
+            },
+            "workload_preparation_source": {
+              "type": "boolean",
+              "const": false
+            },
+            "evidence_class": {
+              "type": "string",
+              "const": "synthetic-workload-constructor"
+            }
+          },
+          "additionalProperties": false
+        },
+        "documentation": {
+          "type": "string",
+          "pattern": "^docs/workload-data/[A-Za-z0-9_.-]+\\.zh-CN\\.md$",
+          "description": "Repository-relative Chinese documentation path for this constructor."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

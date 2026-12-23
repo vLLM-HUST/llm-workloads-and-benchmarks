@@ -66,6 +66,9 @@ jobs:
       - name: Validate independent optimization repo result card registry
         run: python scripts/validate_independent_repo_result_cards.py
 
+      - name: Validate workload constructor registry
+        run: python scripts/validate_workload_constructor_registry.py
+
       - name: Validate dataset-validation publication
         run: >-
           python -m vllm_hust_benchmark.dataset_validation

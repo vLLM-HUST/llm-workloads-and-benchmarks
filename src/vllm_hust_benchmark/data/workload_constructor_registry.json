@@ -1,0 +1,45 @@
+{
+  "schema_version": "workload-constructor/v1",
+  "constructors": [
+    {
+      "constructor_id": "program-profiling",
+      "display_name": "Program Profiling",
+      "repo_url": "https://github.com/Anjiangy/program-profiling",
+      "repo_commit": "96c66bc5dc78cd3da8c87016caf99a32ea00cd43",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "description": "Constructs reproducible program lifecycles with real model inference and explicitly synthetic tool behavior; emits a validated event stream.",
+      "artifact": {
+        "event_schema": "harness-events/v3",
+        "events_file": "events.jsonl",
+        "manifest_file": "manifest.json",
+        "run_metadata_file": "run.json",
+        "validation_file": "validation.json",
+        "loop_program_events_pattern": "p*/events.jsonl",
+        "multi_program_events_file": "events.jsonl",
+        "multi_program_single_file": true
+      },
+      "entrypoints": {
+        "install": "python -m pip install git+https://github.com/Anjiangy/program-profiling.git@96c66bc5dc78cd3da8c87016caf99a32ea00cd43",
+        "validate": "program-profiling validate --run logs/demo",
+        "run_example": "program-profiling run --load heterogeneous-flow --engine mock --out-dir logs --run-id demo --no-fidelity",
+        "report_example": "program-profiling report summary <run-dir>"
+      },
+      "capabilities": {
+        "real_model_inference": true,
+        "synthetic_model_inference": true,
+        "synthetic_tools": true,
+        "real_tool_execution": false,
+        "program_level_timing": true,
+        "pause_semantics": "record-only"
+      },
+      "boundaries": {
+        "original_dataset": false,
+        "formal_leaderboard_source": false,
+        "workload_preparation_source": false,
+        "evidence_class": "synthetic-workload-constructor"
+      },
+      "documentation": "docs/workload-data/WORKLOAD_CONSTRUCTORS.zh-CN.md"
+    }
+  ]
+}
