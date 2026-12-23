@@ -5323,7 +5323,11 @@
         ],
         "requirements_zh": "只处理文本。指定 InternLuminaWorker，TP/PP/DP 均为 1，--max-num-seqs 1，额外请求排队。启用 eager 模式，关闭异步调度和前缀缓存。",
         "requirements_en": "Text only. Select InternLuminaWorker with TP/PP/DP=1 and --max-num-seqs 1. Extra requests queue. Use eager execution with asynchronous scheduling and prefix caching disabled."
-      }
+      },
+      "public_effect_status": "functional",
+      "public_effect_zh": "单卡 910B2 的 R11 在线测试使用文本适配器 0.2.0 和 U2 Ops 0.1.0。结果对应这套配置，无法单独归因于适配器。",
+      "public_effect_en": "The R11 serving tests used text adapter 0.2.0 with U2 Ops 0.1.0 on one 910B2. The report does not isolate the adapter’s impact.",
+      "public_effect_url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/465fdf6073b277243f8eed6344b5102eea73c830/reports/u2-ops-internlumina-910b2-20261217/README.md"
     },
     {
       "id": "u2-block-kv",
@@ -5388,7 +5392,11 @@
         ],
         "requirements_zh": "依赖 R11 文本适配器。指定 BlockKVWorker 并设置 HUST_U2_KV_MODE=block。默认 off，回退时切回基础 Worker 并重启服务。",
         "requirements_en": "Requires the R11 text adapter. Select BlockKVWorker and set HUST_U2_KV_MODE=block. Default is off. Restart with the base worker to revert."
-      }
+      },
+      "public_effect_status": "pending",
+      "public_effect_zh": "公开报告中的 b0_blockkv 是离线对照。BlockKVWorker 0.1.0 的在线收益需另行核验。",
+      "public_effect_en": "The public report uses b0_blockkv as an offline baseline. The online impact of BlockKVWorker 0.1.0 requires separate verification.",
+      "public_effect_url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/465fdf6073b277243f8eed6344b5102eea73c830/reports/u2-ops-internlumina-910b2-20261217/README.md"
     },
     {
       "id": "u2-ops",
@@ -5449,9 +5457,13 @@
         "python": [
           "3.12"
         ],
-        "requirements_zh": "依赖文本适配器与扩展管理器。默认关闭。指定 U2OpsWorker 并设置 HUST_U2_OPS_ENABLE=1。回退时关闭开关并重启基础 Worker。0.1.0 的归档结果仅适用于该版本。",
-        "requirements_en": "Requires the text adapter and Extension Manager. Off by default. Select U2OpsWorker and set HUST_U2_OPS_ENABLE=1. Disable and restart the base worker to revert. Archived 0.1.0 results apply only to that version."
-      }
+        "requirements_zh": "依赖文本适配器与扩展管理器。默认关闭。指定 U2OpsWorker 并设置 HUST_U2_OPS_ENABLE=1。回退时关闭开关并重启基础 Worker。",
+        "requirements_en": "Requires the text adapter and Extension Manager. Off by default. Select U2OpsWorker and set HUST_U2_OPS_ENABLE=1. Disable and restart the base worker to revert."
+      },
+      "public_effect_status": "functional",
+      "public_effect_zh": "0.1.0 版的 BF16 基础配置通过 24 项 HTTP 检查，6 组对照的输出 token 完全一致。此结果仅覆盖 0.1.0。",
+      "public_effect_en": "The BF16 configuration in 0.1.0 passed all 24 HTTP checks and matched output tokens in six paired tests. These results cover 0.1.0 only.",
+      "public_effect_url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/465fdf6073b277243f8eed6344b5102eea73c830/reports/u2-ops-internlumina-910b2-20261217/README.md"
     }
   ]
 }
