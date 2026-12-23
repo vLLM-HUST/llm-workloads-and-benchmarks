@@ -7027,6 +7027,82 @@
       "public_effect_zh": "仅限历史加载器实验。未达整模型吞吐门槛，默认关闭。",
       "public_effect_en": "Historical loader experiment only. Did not meet the full-model throughput threshold. Off by default.",
       "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "scientist-vllm",
+      "name": "Scientist-vLLM",
+      "catalog_mark": "SCI",
+      "name_en": "Scientist-vLLM scientific embeddings",
+      "name_zh": "Scientist-vLLM 科学模型表征",
+      "artifact_type": "runtime_component",
+      "system_role": "runtime_extension",
+      "integration_contracts": [
+        "Bio-vLLM · native task contracts"
+      ],
+      "integration_surfaces": [
+        "scientist-lightweight-vllm",
+        "Bio-vLLM · offline embeddings"
+      ],
+      "execution_planes": [
+        "offline",
+        "device"
+      ],
+      "deployment_topology": "standalone_process",
+      "delivery_model": "source_mod",
+      "ownership": "hust_owned_subsystem",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/scientist-lightweight-vllm",
+      "repository_visibility": "private",
+      "bonus_url": "./bonus.html#scientist-vllm",
+      "public_surface": true,
+      "maintainers": [
+        "XinYanLi-0725",
+        "healer-positive",
+        "Remygred"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "XinYanLi-0725",
+          "name": "李心砚"
+        },
+        {
+          "login": "healer-positive",
+          "name": "何维"
+        },
+        {
+          "login": "Remygred",
+          "name": "刘世峰"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "面向科学模型的原生推理与离线表征提取。项目也使用 Bio-vLLM 名称，依托独立的科学推理运行时。",
+      "summary_en": "Native inference and offline embeddings for scientific models. Also known as Bio-vLLM, this MOD uses a dedicated scientific runtime.",
+      "public_effect_zh": "独立项目在单张 910B2 上验证了 ESM-2 150M 的原生任务和 SpliceBERT 的离线表征提取。ProtBERT 通过离线多进程验证，进程内首次调用的开销仍超标。",
+      "public_effect_en": "The separate Bio-vLLM project checked ESM-2 150M native tasks and offline SpliceBERT embeddings on one 910B2. ProtBERT passed offline multiprocessing checks but exceeded the first-call overhead limit in process.",
+      "public_effect_status": "functional",
+      "public_effect_url": "./bonus.html#scientist-vllm-examples",
+      "evidence_level": "integration_tested",
+      "compatibility": {
+        "status": "experimental",
+        "host": "Bio-vLLM · scientist-lightweight-vllm",
+        "versions": [
+          "scientist-lightweight-vllm 0.0.1"
+        ],
+        "platforms": [
+          "1 × Ascend 910B2"
+        ],
+        "models": [
+          "ESM-2 150M",
+          "SpliceBERT",
+          "ProtBERT"
+        ],
+        "python": [
+          ">=3.10"
+        ],
+        "requirements_zh": "各模型的验证范围不同。独立宿主，未列入 vLLM-HUST R11 组合。",
+        "requirements_en": "Validation varies by model. The standalone runtime is outside the vLLM-HUST R11 bundle."
+      }
     }
   ]
 }
