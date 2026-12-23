@@ -163,7 +163,8 @@ def publish():
     if not staged and verify_live(previous):
         print("No publication required.")
         return
-    wait_ci(head)
+    if staged:
+        wait_ci(head)
     print("Requesting existing website publication workflow.")
     run(
         "gh",
