@@ -804,7 +804,12 @@
       "integration_surfaces": [
         "vllm.general_plugins",
         "vllm_hust.extension_bundles",
-        "ModelRegistry.register_model"
+        "ModelRegistry.register_model",
+        "vspec",
+        "vspec_school028_argmax",
+        "org.vllm-hust.vspec",
+        "org.vllm-hust.vspec-school028-argmax",
+        "vspec_eval"
       ],
       "execution_planes": [
         "scheduler",
@@ -1949,7 +1954,18 @@
       "integration_surfaces": [
         "proposed graph lifecycle seam",
         "dual-stream replay",
-        "split-batch planning"
+        "split-batch planning",
+        "aot-cache-guard",
+        "mlp-chunk",
+        "gate-fp32",
+        "gdn-merge-inproj",
+        "rope-fix",
+        "zerocost-wiring",
+        "org.vllm-hust.split-batch-full-graph",
+        "org.vllm-hust.rope-fix",
+        "org.vllm-hust.zerocost-wiring",
+        "org.vllm-hust.gate-fp32",
+        "org.vllm-hust.gdn-merge-inproj"
       ],
       "execution_planes": [
         "scheduler",
@@ -2693,7 +2709,10 @@
       "integration_surfaces": [
         "vllm.general_plugins",
         "request arrival control",
-        "prefix-cache policy"
+        "prefix-cache policy",
+        "kv_materialization",
+        "org.vllm-hust.kv-materialization-arrival-control",
+        "org.vllm-hust.kv-materialization-school028-recompute"
       ],
       "execution_planes": [
         "scheduler",
@@ -4134,7 +4153,11 @@
       ],
       "integration_surfaces": [
         "BetterScale shared host",
-        "GDN and FA prefill execution"
+        "GDN and FA prefill execution",
+        "hust_prefill_microflow",
+        "hust_microflow_school028_fa",
+        "org.vllm-hust.prefill-microflow",
+        "org.vllm-hust.prefill-microflow-school028-fa"
       ],
       "execution_planes": [
         "worker",
@@ -5464,6 +5487,981 @@
       "public_effect_zh": "0.1.0 版的 BF16 基础配置通过 24 项 HTTP 检查，6 组对照的输出 token 完全一致。此结果仅覆盖 0.1.0。",
       "public_effect_en": "The BF16 configuration in 0.1.0 passed all 24 HTTP checks and matched output tokens in six paired tests. These results cover 0.1.0 only.",
       "public_effect_url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/465fdf6073b277243f8eed6344b5102eea73c830/reports/u2-ops-internlumina-910b2-20261217/README.md"
+    },
+    {
+      "id": "quantized-allreduce",
+      "name": "INT8 TP AllReduce",
+      "catalog_mark": "QAR",
+      "name_en": "INT8 TP AllReduce",
+      "name_zh": "INT8 张量并行归约",
+      "artifact_type": "runtime_component",
+      "system_role": "runtime_extension",
+      "integration_contracts": [
+        "vllm_hust.extension_manifest.v0.3",
+        "vllm.general_plugins"
+      ],
+      "integration_surfaces": [
+        "org.vllm-hust.quantized-allreduce",
+        "VLLM_HUST_QAR_ENABLE",
+        "VLLM_HUST_QAR_KILL_SWITCH"
+      ],
+      "execution_planes": [
+        "worker",
+        "device"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "plugin_bundle",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-quantized-allreduce",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "WMASTER123"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "WMASTER123",
+          "name": "王杰"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "按通道对齐各卡的缩放系数，用 INT8 归约大张量，随后恢复 BF16。",
+      "summary_en": "Align channel scales across ranks, reduce large tensors in INT8 and restore BF16.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST R10 · HCCL",
+        "versions": [
+          "0.1.0.dev4",
+          "vLLM 0.28.1.post1.dev143+gf18cf803c.empty"
+        ],
+        "platforms": [
+          "Linux aarch64 · Ascend 910B2"
+        ],
+        "models": [
+          "BF16 · TP SUM"
+        ],
+        "requirements_zh": "仅限固定 R10 通信栈的 TP SUM。默认关闭，需计入尺度同步和转换开销。",
+        "requirements_en": "Limited to TP SUM on the pinned R10 stack. Off by default. Include scale synchronization and conversion costs.",
+        "python": [
+          ">=3.10"
+        ]
+      },
+      "public_effect_status": "preview",
+      "public_effect_zh": "启用后仍需满足张量大小、数据类型和通信组限制。小消息可能保持原生路径。",
+      "public_effect_en": "Size, dtype and group checks still apply after activation. Small messages can stay on the native path.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "qwen35-interns2-ops",
+      "name": "Qwen3.5 / Intern-S2 Ops",
+      "catalog_mark": "Q35",
+      "name_en": "Qwen3.5 / Intern-S2 Ops",
+      "name_zh": "Qwen3.5 / Intern-S2 算子与动态图",
+      "artifact_type": "runtime_component",
+      "system_role": "runtime_extension",
+      "integration_contracts": [
+        "vllm_hust.extension_manifest.v0.3",
+        "vllm.general_plugins"
+      ],
+      "integration_surfaces": [
+        "org.vllm-hust.qwen35-interns2-ops",
+        "hust_qwen35_interns2_ops",
+        "HUST_Q35_OPS_ENABLE",
+        "HUST_Q35_OPS_LIST"
+      ],
+      "execution_planes": [
+        "worker",
+        "device"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "plugin_bundle",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-qwen35-interns2-ops",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "Raing5Days"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "Raing5Days",
+          "name": "吴天宇"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "按模型和并行度选择 GDN、MoE 路由、注意力和归一化优化。",
+      "summary_en": "Select GDN, MoE routing, attention and normalization paths for a specific model and TP size.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST · Ascend",
+        "versions": [
+          "0.2.0",
+          "vLLM >=0.28.1.post1.dev89,<0.29"
+        ],
+        "platforms": [
+          "Linux aarch64 · Ascend 910B2"
+        ],
+        "models": [
+          "Qwen3.5-35B-A3B",
+          "Qwen3.5-9B",
+          "Intern-S2"
+        ],
+        "requirements_zh": "默认关闭。按模型逐项检查算子支持范围，不能把一个模型的结果外推到其他模型。",
+        "requirements_en": "Off by default. Check operator support per model. Results do not transfer between models.",
+        "python": [
+          "3.12"
+        ]
+      },
+      "public_effect_status": "preview",
+      "public_effect_zh": "已核对算子选择与注册路径。某一算子的启用不代表整套算子都已生效。",
+      "public_effect_en": "Operator selection and registration are implemented. Activating one operator does not activate the entire set.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "vocab-communication",
+      "name": "R11 Greedy Vocabulary Communication",
+      "catalog_mark": "VOC",
+      "name_en": "R11 Greedy Vocabulary Communication",
+      "name_zh": "R11 贪心验证词表通信",
+      "artifact_type": "runtime_component",
+      "system_role": "runtime_extension",
+      "integration_contracts": [
+        "vllm_hust.extension_manifest.v0.3",
+        "vllm.general_plugins"
+      ],
+      "integration_surfaces": [
+        "org.vllm-hust.vocab-communication",
+        "hust_vocab_target",
+        "HUST_VOCAB_TARGET"
+      ],
+      "execution_planes": [
+        "worker",
+        "device"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "plugin_bundle",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-vocab-communication-mod",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "Tkhkrnx"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "Tkhkrnx",
+          "name": "彭浩然"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "在目标模型贪心验证时，每个分片先选出局部最高分，再交换候选分数和词元编号。",
+      "summary_en": "In greedy verification, select the best token per shard and exchange only scores and global token IDs.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST R11",
+        "versions": [
+          "0.1.0",
+          "vLLM 0.28.1.post1.dev143"
+        ],
+        "platforms": [
+          "Linux aarch64 · Ascend 910B2 · TP2 · MTP2"
+        ],
+        "models": [
+          "Qwen3.5-35B-A3B · BF16"
+        ],
+        "requirements_zh": "限 R11 双卡贪心验证，仍需本地词表投影。首轮未证实稳定收益。",
+        "requirements_en": "R11 TP2 greedy verification only. Local projection is still required. Initial results did not establish a stable gain.",
+        "python": [
+          ">=3.10"
+        ]
+      },
+      "public_effect_status": "preview",
+      "public_effect_zh": "限 R11 双卡贪心验证，仍需本地词表投影。首轮未证实稳定收益。",
+      "public_effect_en": "R11 TP2 greedy verification only. Local projection is still required. Initial results did not establish a stable gain.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "rsi-agent",
+      "name": "RSI Agent Scheduling and Execution",
+      "catalog_mark": "RSI",
+      "name_en": "RSI Agent Scheduling and Execution",
+      "name_zh": "RSI Agent 调度与执行观测",
+      "artifact_type": "runtime_component",
+      "system_role": "runtime_extension",
+      "integration_contracts": [
+        "vllm_hust.extension_manifest.v0.3-experimental",
+        "vllm.general_plugins"
+      ],
+      "integration_surfaces": [
+        "org.vllm-hust.rsi-agent",
+        "VLLM_HUST_RSI_AGENT_ENABLE",
+        "org.vllm-hust.rsi-microflow-fa",
+        "RSI_MICROFLOW_FA_ENABLE"
+      ],
+      "execution_planes": [
+        "scheduler",
+        "worker"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "plugin_bundle",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-RSI",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "zslchase"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "zslchase",
+          "name": "张森磊"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "按开关接入请求、调度器和 Worker 观测。同包提供单独启用的 Microflow FA 冷启动适配器。",
+      "summary_en": "Instrument requests, scheduler and worker activity. The package also exposes a separate Microflow FA adapter for worker startup.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST · RSI",
+        "versions": [
+          "RSI 1.0.0",
+          "Microflow FA · vLLM 0.28.1.post1.dev143"
+        ],
+        "platforms": [
+          "Linux · vLLM-HUST"
+        ],
+        "models": [
+          "RSI scheduler / worker"
+        ],
+        "requirements_zh": "FA 路径需要固定版本的外部组件和独立配置，只能在冷启动时绑定。",
+        "requirements_en": "The FA path needs a separately pinned external component and explicit configuration at cold start.",
+        "python": [
+          ">=3.10"
+        ]
+      },
+      "public_effect_status": "preview",
+      "public_effect_zh": "调度观测和 FA 接入可独立配置。FA 适配器仅支持重启切换。",
+      "public_effect_en": "Scheduler observation and FA integration are configured independently. Switching FA requires a restart.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "exact-chunk",
+      "name": "Exact Chunk Graph Replay",
+      "catalog_mark": "EC",
+      "name_en": "Exact Chunk Graph Replay",
+      "name_zh": "Exact Chunk 精确分块预填充",
+      "artifact_type": "runtime_component",
+      "system_role": "runtime_extension",
+      "integration_contracts": [
+        "vllm_hust.extension_manifest.v0.3",
+        "vllm.general_plugins"
+      ],
+      "integration_surfaces": [
+        "org.vllm-hust.exact-chunk",
+        "hust_exact_chunk",
+        "HUST_EXACT_CHUNK"
+      ],
+      "execution_planes": [
+        "worker",
+        "device"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "plugin_bundle",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/Exact-Chunk",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "sad-and-bad1231"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "sad-and-bad1231",
+          "name": "匡明轩"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "为长输入预填充和混合步复用 ACLGraph，减少为匹配图尺寸而做的补位。",
+      "summary_en": "Reuse ACLGraph for long prefills and mixed steps, avoiding padding solely to match graph sizes.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM 0.32.0 · vLLM-Ascend",
+        "versions": [
+          "0.2.1rc1",
+          "Core 5df63a72 · Ascend 24487f4f"
+        ],
+        "platforms": [
+          "Linux aarch64 · Ascend 910B2 · TP2 · CANN 9.2.1"
+        ],
+        "models": [
+          "Ascend · ACLGraph"
+        ],
+        "requirements_zh": "要求指定的上游 vLLM 和 Ascend 构建，默认关闭。",
+        "requirements_en": "Requires the pinned upstream vLLM and Ascend builds. Off by default.",
+        "python": [
+          ">=3.10"
+        ]
+      },
+      "public_effect_status": "pending",
+      "public_effect_zh": "公开对照来自 R19 原型和 0.2.0。当前 0.2.1rc1 待独立设备复测。",
+      "public_effect_en": "The public comparison covers the R19 prototype and 0.2.0. Version 0.2.1rc1 needs a separate device retest.",
+      "public_effect_url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/418efd755ff09412dd70ea9e05ebfb24a1209455/reports/exact-chunk-20261220/README.md"
+    },
+    {
+      "id": "ascend-fia-decode-replay",
+      "name": "FIA Shared-Prefix Decode Replay",
+      "catalog_mark": "FIA",
+      "name_en": "FIA Shared-Prefix Decode Replay",
+      "name_zh": "FIA 单卡共享前缀解码",
+      "artifact_type": "runtime_component",
+      "system_role": "runtime_extension",
+      "integration_contracts": [
+        "vllm_hust.extension_manifest.v0.3",
+        "vllm.general_plugins"
+      ],
+      "integration_surfaces": [
+        "org.vllm-hust.ascend-fia-decode-replay",
+        "ascend_fia_decode_replay",
+        "VLLM_HUST_FIA_DECODE_REPLAY_ENABLE"
+      ],
+      "execution_planes": [
+        "worker",
+        "device"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "plugin_bundle",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-ascend-fia-shared-prefix",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "hellolazy1024"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "hellolazy1024",
+          "name": "范俊杰"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "同一解码批次中，共享前缀的多个请求共用一次 FIA 调用，用掩码隔离各自的后缀。",
+      "summary_en": "Share one FIA call across requests with a common prefix in a decode batch. Masks isolate their suffixes.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM Ascend · Qwen3",
+        "versions": [
+          "0.1.0",
+          "vLLM 0.23.0 · Core 0fc695fc · Ascend 5cb98caa"
+        ],
+        "platforms": [
+          "Linux aarch64 · Ascend 910B2 · TP1"
+        ],
+        "models": [
+          "Qwen3 · BF16"
+        ],
+        "requirements_zh": "仅限单卡、128 词元 KV 页和 FULL_DECODE_ONLY。关闭推测解码，启动时核对宿主方法。",
+        "requirements_en": "Single rank, 128-token KV pages and FULL_DECODE_ONLY only. Disable speculation. Host methods are checked at startup."
+      },
+      "catalog_independent": true,
+      "catalog_independent_reason_zh": "同仓两个独立安装包分别使用不同的模型、宿主和插件入口。",
+      "catalog_independent_reason_en": "The two packages in this repository have separate model, host and plugin requirements.",
+      "public_effect_status": "preview",
+      "public_effect_zh": "加载钩子前检查宿主方法指纹。单卡包不加载同仓的双卡实验插件。",
+      "public_effect_en": "Host method fingerprints are checked before binding. This package does not load the separate two-device experiment.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "fg-910b2",
+      "name": "FIA Page Mapping and GDN Fork Sharing",
+      "catalog_mark": "FG",
+      "name_en": "FIA Page Mapping and GDN Fork Sharing",
+      "name_zh": "双卡 FIA 页映射与 GDN 分叉共读",
+      "artifact_type": "runtime_component",
+      "system_role": "runtime_extension",
+      "integration_contracts": [
+        "vllm_hust.extension_manifest.v0.3",
+        "vllm.general_plugins"
+      ],
+      "integration_surfaces": [
+        "org.vllm-hust.fg-910b2",
+        "hust_fg",
+        "HUST_FG_ENABLE"
+      ],
+      "execution_planes": [
+        "worker",
+        "device"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "plugin_bundle",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-ascend-fia-shared-prefix",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "hellolazy1024"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "hellolazy1024",
+          "name": "范俊杰"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "为共享前缀分支映射 FIA 公共页，并复用 GDN 父状态。与单卡解码包分开安装。",
+      "summary_en": "Map shared FIA pages and reuse parent GDN state across prefix branches. Installed separately from the single-device package.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST · vllm-ascend-hust",
+        "versions": [
+          "hust-fg-910b2 0.1.0",
+          "Core bad323ac · Ascend c21c18ab"
+        ],
+        "platforms": [
+          "Linux aarch64 · Ascend 910B2 · TP2"
+        ],
+        "models": [
+          "Qwen3.5-35B-A3B"
+        ],
+        "requirements_zh": "需固定版本和宿主补丁，在隔离进程启动。",
+        "requirements_en": "Requires the pinned host patch and an isolated process."
+      },
+      "catalog_independent": true,
+      "catalog_independent_reason_zh": "同仓两个独立安装包分别使用不同的模型、宿主和插件入口。",
+      "catalog_independent_reason_en": "The two packages in this repository have separate model, host and plugin requirements.",
+      "public_effect_status": "inconclusive",
+      "public_effect_zh": "短前缀出现回退，质量非劣性尚未证实。仅供受控实验。",
+      "public_effect_en": "Short prefixes regressed and quality non-inferiority is unproven. Controlled experiments only.",
+      "public_effect_url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/418efd755ff09412dd70ea9e05ebfb24a1209455/reports/fia-gdn35-20261216/README.md"
+    },
+    {
+      "id": "ahead-vllm",
+      "name": "AHEAD / AHEAD-2 Session Management",
+      "catalog_mark": "AHD",
+      "name_en": "AHEAD / AHEAD-2 Session Management",
+      "name_zh": "AHEAD / AHEAD-2 多副本会话管理",
+      "artifact_type": "runtime_component",
+      "system_role": "runtime_extension",
+      "integration_contracts": [
+        "vllm.general_plugins",
+        "vllm.endpoint_plugins"
+      ],
+      "integration_surfaces": [
+        "ahead_engine",
+        "ahead_endpoint",
+        "ahead_vllm.plugin:register",
+        "ahead_vllm.plugin:endpoint",
+        "ahead2 · ahead-vllm 0.2.0"
+      ],
+      "execution_planes": [
+        "scheduler",
+        "worker",
+        "api"
+      ],
+      "deployment_topology": "mixed",
+      "delivery_model": "python_distribution",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/ahead",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "Pygone"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "Pygone",
+          "name": "朱鑫材"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "用智能体会话事件协调多副本路由、暂停时的前缀保留和恢复预算。",
+      "summary_en": "Coordinate replica routing, prefix retention during tool calls and recovery budgets using session events.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM · AHEAD vendor patches",
+        "versions": [
+          "ahead-vllm",
+          "AHEAD-2 · ahead-vllm 0.2.0 · vLLM 0.36 dev"
+        ],
+        "platforms": [
+          "Linux · AHEAD router"
+        ],
+        "models": [
+          "Multi-replica agent serving"
+        ],
+        "requirements_zh": "两代实现共用包名和入口。选择匹配的一套引擎补丁和路由器，分环境安装。",
+        "requirements_en": "Both generations use the same package and entry names. Use separate environments with matching engine patches and routers."
+      },
+      "public_effect_status": "preview",
+      "public_effect_zh": "已核对两代实现的引擎插件和端点注册，未验证跨版本混用。",
+      "public_effect_en": "Engine and endpoint registrations were reviewed in both generations. Mixing versions is unverified.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "freshkv-policy",
+      "name": "FreshKV Cache Policy",
+      "catalog_mark": "FKV",
+      "name_en": "FreshKV Cache Policy",
+      "name_zh": "FreshKV 缓存声明策略",
+      "artifact_type": "tool",
+      "system_role": "scheduler_policy_research",
+      "integration_contracts": [],
+      "integration_surfaces": [
+        "freshkv_policy.plugin",
+        "freshkv_policy.ledger"
+      ],
+      "execution_planes": [
+        "scheduler",
+        "offline"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "python_distribution",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/freshkv-hust",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "Pygone"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "Pygone",
+          "name": "朱鑫材"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "把复用声明转成有期限的逻辑缓存请求，跟踪完成、失败和失效。",
+      "summary_en": "Turn reuse declarations into time-bounded logical cache claims and track their outcomes.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "Python · FreshKV policy API",
+        "versions": [
+          "freshkv-policy 0.1.0"
+        ],
+        "platforms": [
+          "Python standard library"
+        ],
+        "models": [
+          "Engine-independent"
+        ],
+        "requirements_zh": "独立策略包只管理逻辑状态。实际 KV 驻留和回收需要引擎接入。",
+        "requirements_en": "The standalone policy manages logical state. Physical KV retention and eviction require engine integration.",
+        "python": [
+          ">=3.10"
+        ]
+      },
+      "public_effect_status": "preview",
+      "public_effect_zh": "仅核对逻辑声明接口，未将策略模拟结果换算为设备收益。",
+      "public_effect_en": "The review covers logical claims only. Simulated savings are not device measurements.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "diescope",
+      "name": "DieScope Ascend PMU Replay",
+      "catalog_mark": "DS",
+      "name_en": "DieScope Ascend PMU Replay",
+      "name_zh": "DieScope 昇腾核级性能回放",
+      "artifact_type": "tool",
+      "system_role": "profiling_analysis",
+      "integration_contracts": [],
+      "integration_surfaces": [
+        "DieScope",
+        "extract_pmu.py",
+        "model.mjs"
+      ],
+      "execution_planes": [
+        "offline"
+      ],
+      "deployment_topology": "out_of_process",
+      "delivery_model": "source_toolkit",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/Diescope",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "keridone"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "keridone",
+          "name": "周升晖"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "离线回放昇腾 AIC、AIV 各核的计算时间线，定位整卡空闲区间。",
+      "summary_en": "Replay per-core Ascend AIC and AIV activity offline and locate device-wide idle gaps.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "Offline · Ascend PMU",
+        "versions": [
+          "DieScope · 02e33b3e0"
+        ],
+        "platforms": [
+          "Ascend 910B · browser"
+        ],
+        "models": [
+          "PMU traces"
+        ],
+        "requirements_zh": "输入为兼容的 PMU 采样数据。工具不注入引擎，不能单凭空闲区间判断瓶颈。",
+        "requirements_en": "Requires compatible PMU samples. No engine injection. Idle intervals alone do not establish a bottleneck."
+      },
+      "public_effect_status": "preview",
+      "public_effect_zh": "只读回放已有采样，不改变推理时的调度或算子执行。",
+      "public_effect_en": "Replays recorded samples without changing inference scheduling or operator execution.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "ascend-runtime-manager",
+      "name": "Ascend Runtime Manager",
+      "catalog_mark": "ARM",
+      "name_en": "Ascend Runtime Manager",
+      "name_zh": "昇腾运行环境诊断与配置",
+      "artifact_type": "tool",
+      "system_role": "extension_management",
+      "integration_contracts": [],
+      "integration_surfaces": [
+        "hust-ascend-manager doctor",
+        "hust-ascend-manager runtime check"
+      ],
+      "execution_planes": [
+        "management"
+      ],
+      "deployment_topology": "out_of_process",
+      "delivery_model": "python_distribution",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/ascend-runtime-manager",
+      "repository_visibility": "public",
+      "public_surface": true,
+      "maintainers": [
+        "ShuhaoZhangTony",
+        "moonandlife",
+        "junhuizhang-boop"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪"
+        },
+        {
+          "login": "moonandlife",
+          "name": "Jeffrey Wang"
+        },
+        {
+          "login": "junhuizhang-boop",
+          "name": "Junhui Zhang"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "在服务启动前检查 NPU、CANN、Python 依赖与 vLLM 昇腾后端。",
+      "summary_en": "Check NPU visibility, CANN, Python dependencies and the vLLM Ascend backend before startup.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST · Ascend",
+        "versions": [
+          "hust-ascend-manager 0.1.0"
+        ],
+        "platforms": [
+          "Linux · Ascend"
+        ],
+        "models": [
+          "Ascend runtime"
+        ],
+        "requirements_zh": "诊断和安装修复分开执行。检查通过只说明环境就绪。",
+        "requirements_en": "Diagnostics and repair are separate actions. A successful check only establishes runtime readiness.",
+        "python": [
+          ">=3.10"
+        ]
+      },
+      "public_effect_status": "preview",
+      "public_effect_zh": "可只执行环境诊断。修复操作需另行选择，目录未执行安装或修复。",
+      "public_effect_en": "Diagnostics can run independently. Installation and repair are explicit operations and were not run during this review.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "lmcache-ascend-connector",
+      "name": "LMCache Ascend KV Connector",
+      "catalog_mark": "LMC",
+      "name_en": "LMCache Ascend KV Connector",
+      "name_zh": "LMCache 昇腾 KV 连接器",
+      "artifact_type": "bridge",
+      "system_role": "kv_integration",
+      "integration_contracts": [
+        "vllm.kv_connector.scheduler.v1",
+        "vllm.kv_connector.worker.v1"
+      ],
+      "integration_surfaces": [
+        "LMCacheAscendConnectorV1Dynamic",
+        "lmcache_ascend.integration.vllm.lmcache_ascend_connector_v1"
+      ],
+      "execution_planes": [
+        "scheduler",
+        "worker"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "python_distribution",
+      "ownership": "community_integration",
+      "repository_relationship": "upstream_owned_component",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/LMCache-Ascend",
+      "repository_visibility": "public",
+      "public_surface": true,
+      "maintainers": [],
+      "advisors": [],
+      "summary_zh": "由 LMCache 社区提供，通过 vLLM 的 KV 传输配置接入昇腾缓存读写。",
+      "summary_en": "Connect vLLM KV transfer to the LMCache Ascend backend using the community connector.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM Ascend · LMCache",
+        "versions": [
+          "LMCache-Ascend · 212912a90"
+        ],
+        "platforms": [
+          "Linux · Ascend"
+        ],
+        "models": [
+          "KVConnector V1"
+        ],
+        "requirements_zh": "需安装匹配的 LMCache 与 Ascend 后端。这里仅收录连接器，未做 HUST 发布版验收。",
+        "requirements_en": "Requires matching LMCache and Ascend installations. Only the connector is listed. No HUST release qualification.",
+        "python": [
+          ">=3.10,<3.13"
+        ]
+      },
+      "upstream_repository": "https://github.com/LMCache/LMCache-Ascend",
+      "upstream_creators": [
+        {
+          "name_en": "LMCache community",
+          "name_zh": "LMCache 社区",
+          "url": "https://github.com/LMCache/LMCache-Ascend"
+        }
+      ],
+      "public_effect_status": "preview",
+      "public_effect_zh": "需安装匹配的 LMCache 与 Ascend 后端。这里仅收录连接器，未做 HUST 发布版验收。",
+      "public_effect_en": "Requires matching LMCache and Ascend installations. Only the connector is listed. No HUST release qualification.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "pd-weight-source",
+      "name": "RIDE PD Weight Source",
+      "catalog_mark": "PWS",
+      "name_en": "RIDE PD Weight Source",
+      "name_zh": "RIDE 拆分部署权重来源选择",
+      "artifact_type": "bridge",
+      "system_role": "control_plane_bridge",
+      "integration_contracts": [
+        "ride.controller/v1",
+        "vllm.general_plugins"
+      ],
+      "integration_surfaces": [
+        "ride.controllers · pd_weight_source",
+        "ride_pd_weight_source",
+        "pd_weight_source.loader:register"
+      ],
+      "execution_planes": [
+        "control_plane",
+        "worker"
+      ],
+      "deployment_topology": "separate_application",
+      "delivery_model": "python_distribution",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/ride-pd-controllers",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "yancanmao"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "yancanmao",
+          "name": "毛言粲"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "扩容时检查本地权重驻留、分片和供体负载，只在冷启动且存在空闲供体时借用权重。",
+      "summary_en": "Check local residency, shard compatibility and donor load before borrowing weights for a cold replica.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "RIDE · vLLM loader",
+        "versions": [
+          "ride-pd-weight-source 0.1.0",
+          "ride-control-plane >=0.3.4"
+        ],
+        "platforms": [
+          "Linux · Netloader"
+        ],
+        "models": [
+          "Prefill / Decode"
+        ],
+        "requirements_zh": "没有合适供体时走原生加载。双卡候选，四卡端到端验收尚未完成。",
+        "requirements_en": "Falls back to native loading without a suitable donor. Two-device candidate. Four-device validation is pending.",
+        "python": [
+          ">=3.10"
+        ]
+      },
+      "public_effect_status": "preview",
+      "public_effect_zh": "没有合适供体时走原生加载。双卡候选，四卡端到端验收尚未完成。",
+      "public_effect_en": "Falls back to native loading without a suitable donor. Two-device candidate. Four-device validation is pending.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "pd-dual-path",
+      "name": "P/D Dual-Path KV Connector",
+      "catalog_mark": "DPK",
+      "name_en": "P/D Dual-Path KV Connector",
+      "name_zh": "P/D 双路径 KV 加载连接器",
+      "artifact_type": "bridge",
+      "system_role": "kv_integration",
+      "integration_contracts": [],
+      "integration_surfaces": [
+        "dual_connector.MultiConnector",
+        "DUAL_PATH_POLICY",
+        "exp2c2_multi_connector"
+      ],
+      "execution_planes": [
+        "worker"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "source_mod",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/pd-kv-transfer-opt",
+      "repository_visibility": "public",
+      "public_surface": true,
+      "maintainers": [
+        "zhangshengxiang682",
+        "cybber695"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "zhangshengxiang682",
+          "name": "张盛翔"
+        },
+        {
+          "login": "cybber695",
+          "name": "陈彦博"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "解码端在本地 DRAM 恢复和远端预填充副本传输之间拆分 KV 块。",
+      "summary_en": "Split KV loading between local DRAM recovery and remote transfer from a prefill replica.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM · C.2 MultiConnector",
+        "versions": [
+          "pd-kv-transfer-opt 0.1.0 · dual-path-scheduling"
+        ],
+        "platforms": [
+          "Ascend · Mooncake Ascend Direct"
+        ],
+        "models": [
+          "TP2 · KV block 128"
+        ],
+        "requirements_zh": "实验源码依赖 C.2 分段加载和观测补丁。普通 vLLM 环境无法直接加载。",
+        "requirements_en": "The experiment requires C.2 split-load and observation patches. It cannot load on stock vLLM.",
+        "python": [
+          ">=3.11"
+        ]
+      },
+      "public_effect_status": "preview",
+      "public_effect_zh": "实验源码依赖 C.2 分段加载和观测补丁。普通 vLLM 环境无法直接加载。",
+      "public_effect_en": "The experiment requires C.2 split-load and observation patches. It cannot load on stock vLLM.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "editspec",
+      "name": "EditSpec Edit Transfer",
+      "catalog_mark": "EDS",
+      "name_en": "EditSpec Edit Transfer",
+      "name_zh": "EditSpec 编辑迁移提议器",
+      "artifact_type": "runtime_component",
+      "system_role": "speculative_decoding",
+      "integration_contracts": [],
+      "integration_surfaces": [
+        "offline/plugin.py · apply",
+        "drafter.propose"
+      ],
+      "execution_planes": [
+        "worker",
+        "offline"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "source_mod",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/EditSpec",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "ShuhaoZhangTony"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "在离线 Worker 中接管草稿提议，按已确认的编辑历史调整候选词元。",
+      "summary_en": "Adjust draft tokens from confirmed edit history using the offline worker proposal hook.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM Ascend · EditSpec harness",
+        "versions": [
+          "vLLM 0.23.0 · offline"
+        ],
+        "platforms": [
+          "Linux aarch64 · Ascend 910B2"
+        ],
+        "models": [
+          "Speculative decoding"
+        ],
+        "requirements_zh": "限仓库离线实验驱动和配套输入。没有通用安装包，在线策略的结果需单独核对。",
+        "requirements_en": "Requires the offline harness and its inputs. No general wheel. Online policy results are separate."
+      },
+      "public_effect_status": "preview",
+      "public_effect_zh": "限仓库离线实验驱动和配套输入。没有通用安装包，在线策略的结果需单独核对。",
+      "public_effect_en": "Requires the offline harness and its inputs. No general wheel. Online policy results are separate.",
+      "public_effect_url": "./data/mod-implementation-review.json"
     }
   ]
 }
