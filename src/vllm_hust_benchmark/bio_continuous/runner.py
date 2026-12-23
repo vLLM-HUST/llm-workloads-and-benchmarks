@@ -132,6 +132,14 @@ def prepare(plan, job, folder, token):
             None,
         )
     arm = job["arm"]
+    if job["kind"] == "text":
+        script = 'set -eu; source "$Q/arm_env.sh" "$1"; exec "$PY" -m vllm_hust_benchmark.bio_extension.offline "$2" "$3"'
+        base = work / "text" / job["name"].split(":")[2]
+        return (
+            ["/usr/bin/bash", "-c", script, "offline", arm, base, folder],
+            env,
+            None,
+        )
     if job["kind"] == "matrix":
         # One original matrix group per attempt. The shell fragment is fixed.
         script = 'set -eu; source "$Q/arm_env.sh" "$1"; exec "$PY" -m experiments.benchmark.regression_matrix device --group "$2" --output "$3"'
@@ -179,6 +187,19 @@ def prepare(plan, job, folder, token):
 
 
 def evaluate(folder, job, binding):
+    if job["kind"] == "text":
+        from ..bio_extension.offline import replay
+        from ..bio_catalog import digest
+
+        proof = binding["text"][job["name"].split(":")[2]]
+        require(
+            digest(folder / "task.json") == proof["task"]
+            and digest(folder / "oracle.json") == proof["oracle"],
+            "Unbound text task",
+        )
+        result = replay(folder)
+        require(result == read(folder / "assessment.json"), "Text receipt mismatch")
+        return result
     if job["kind"] == "history":
         report = read(folder / "command.log")
         require(

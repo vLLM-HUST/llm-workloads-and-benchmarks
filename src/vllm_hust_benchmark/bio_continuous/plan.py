@@ -64,7 +64,15 @@ def action(name):
         "Expected a registered action and revision",
     )
     kind, arm = fields[:2]
-    if kind == "matrix":
+    if kind == "text":
+        from ..bio_extension.reference import NAME
+
+        require(
+            len(fields) == 3 and NAME.fullmatch(fields[2]),
+            "Expected registered text profile",
+        )
+        items = ["lookup", "control"]
+    elif kind == "matrix":
         require(
             len(fields) == 3 and re.fullmatch("[a-zA-Z0-9_-]+", fields[2]),
             "Expected a matrix group",
@@ -200,6 +208,14 @@ def snapshot(work, slots):
                     ),
                 )
         binding["matrix"] = matrices
+        for name in sorted(
+            {j["name"].split(":")[2] for j in jobs if j["kind"] == "text"}
+        ):
+            from ..bio_extension.reference import binding as text_binding
+
+            proof = text_binding(work / "text" / name)
+            require(proof["name"] == name, "Text name mismatch")
+            binding.setdefault("text", {})[name] = proof
     if any(j["kind"] == "history" for j in jobs):
         require(digest(work / "phase3.tar.zst") == HISTORY, "Archive digest mismatch")
         from ..bio_measure_preflight import PHASE3

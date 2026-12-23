@@ -6,6 +6,7 @@ on:
       - 'src/vllm_hust_benchmark/bio_service/**'
       - 'src/vllm_hust_benchmark/bio_analysis/**'
       - 'src/vllm_hust_benchmark/bio_continuous/**'
+      - 'src/vllm_hust_benchmark/bio_extension/**'
       - 'src/vllm_hust_benchmark/data/bio*'
       - 'scripts/audit_bio*.py'
       - 'scripts/bio_measure/**'

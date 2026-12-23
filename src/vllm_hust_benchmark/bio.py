@@ -635,6 +635,10 @@ def verify(output, scientist):
 
 
 def main():
+    if sys.argv[1:2] == ["extension"]:
+        from .bio_extension.cli import main as extension_main
+
+        return extension_main(sys.argv[2:])
     if sys.argv[1:2] == ["continuous"]:
         from .bio_continuous.cli import main as continuous_main
 
@@ -713,7 +717,7 @@ def main():
             return platform_main()
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="Also available: list, plan, preflight, resume, review, calibrate, qualify, compare, analyze, study, history, analytics, quality, trial, candidate, decide, measure, continuous, service. Use bio-benchmark analytics --help for offline reports and packages.",
+        epilog="Also available: list, plan, preflight, resume, review, calibrate, qualify, compare, analyze, study, history, analytics, quality, trial, candidate, decide, measure, continuous, extension, service. Use bio-benchmark analytics --help for offline reports and packages.",
     )
     parser.add_argument("command", choices=["check", "run", "verify", "report"])
     parser.add_argument(

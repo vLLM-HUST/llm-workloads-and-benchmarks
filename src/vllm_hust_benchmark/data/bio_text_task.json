@@ -1,0 +1,24 @@
+{
+  "schema": "bio.text.retrieval.v1",
+  "name": "document_match",
+  "model": "westlake-repl/ProTrek_35M",
+  "revision": "fa3ae6d84de7c204cabda5fc6ad225057466bb05",
+  "data": "neutral-docs-1",
+  "license": "MIT weights, project-authored synthetic text",
+  "split": "engineering-only",
+  "mode": "text",
+  "preprocessing": "published BertTokenizer, pad longest, no truncation",
+  "precision": "float16",
+  "reference": "author-text-fp32",
+  "unit": "query",
+  "downstream": null,
+  "cases": {
+    "lookup": ["A train crosses the old bridge.", "A small book is on the desk.", "A train crosses the old bridge.", "Rain falls on the trees."],
+    "control": ["The clock shows twelve.", "The clock shows twelve.", "A red cup."]
+  },
+  "http": {
+    "short": ["A book."],
+    "long": ["On the last train of the evening a student reads a small book beside the window while the landscape changes from quiet fields and narrow roads to the tall buildings of the city."]
+  },
+  "protocol": {"warmup": 2, "steady": 5, "min_cosine": 0.999, "max_relative_rms": 0.02, "score_atol": 0.01, "norm_atol": 0.002}
+}
