@@ -5,6 +5,7 @@ import base64
 import io
 import json
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -33,7 +34,7 @@ query($cursor:String){
 
 def gh(path, *args, binary=False):
     out = subprocess.run(
-        ["gh", "api", path, *args, "--allow-escape-sequences"],
+        ["gh", "api", path, *args],
         capture_output=True,
         timeout=75,
         check=False,
@@ -364,6 +365,37 @@ def register(catalog, name, row, manifest, paths):
     return card
 
 
+def mapped_changes(state, name, registry, paths, cards, head):
+    # A registry adapter can point at a different source project from the main package.
+    # Route only the touched subtree. The source revision never changes release membership.
+    mapping = state.get("routing", {}).get(name, {})
+    if name == ENGINE:
+        mapping = {}
+        for entry in registry["entries"]:
+            target = state.get("engine_cards", {}).get(entry["id"])
+            manifest = entry.get("manifest")
+            if target and manifest:
+                directory = posixpath.dirname(posixpath.normpath("mods/" + manifest))
+                if directory and not directory.startswith(("/", "..")):
+                    mapping[directory + "/"] = target
+    selected = {
+        target
+        for prefix, target in mapping.items()
+        if any(
+            p.startswith(prefix) and (source(p) or p.endswith("mod.json"))
+            for p in paths
+        )
+    }
+    changed = 0
+    for card in cards:
+        if card["id"] not in selected or not card.get("public_surface"):
+            continue
+        if card.get("source_observation", {}).get("revision") != head:
+            card["source_observation"] = {"revision": head}
+            changed += 1
+    return changed
+
+
 def process(state, rows, catalog):
     old = state["repos"]
     pending = state["pending"]
@@ -423,8 +455,18 @@ def process(state, rows, catalog):
             if name not in pending:
                 old[name] = row.copy()
             continue
-        if name == ENGINE and pending.get(ENGINE) == "engine-registry":
-            continue
+        if paths is not None and (name == ENGINE or name in state.get("routing", {})):
+            routed = mapped_changes(state, name, registry, paths, cards, head)
+            updated += routed
+            if name == ENGINE and pending.get(ENGINE) == "engine-registry":
+                continue
+            if routed and not any(
+                p.endswith(("mod-catalog.json", "pyproject.toml", "registry.json"))
+                for p in paths
+            ):
+                old[name] = row.copy()
+                pending.pop(name, None)
+                continue
         files = project_files(name, head)
         declarations = sorted(
             f

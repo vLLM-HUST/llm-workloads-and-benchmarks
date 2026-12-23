@@ -141,6 +141,28 @@ class CloudAudit(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_scan()
 
+    def test_engine_maps_only_changed_subtrees(self):
+        self.state["engine_cards"] = {"one": "one-card", "two": "two-card"}
+        registry = {
+            "entries": [
+                {"id": item, "manifest": item + "/mod.json"} for item in ("one", "two")
+            ]
+        }
+        cards = [{"id": i + "-card", "public_surface": True} for i in ("one", "two")]
+        self.assertEqual(
+            audit.mapped_changes(
+                self.state,
+                audit.ENGINE,
+                registry,
+                ["mods/two/worker.py"],
+                cards,
+                "a" * 40,
+            ),
+            1,
+        )
+        self.assertNotIn("source_observation", cards[0])
+        self.assertEqual(cards[1]["source_observation"]["revision"], "a" * 40)
+
     def test_registry_and_checks(self):
         self.assertEqual(self.run_scan(registry=["one", "new"]), 1)
         self.assertIn(audit.ENGINE, self.state["pending"])
