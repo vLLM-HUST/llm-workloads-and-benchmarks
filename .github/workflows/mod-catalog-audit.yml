@@ -1,0 +1,51 @@
+name: Daily MOD catalog audit
+on:
+  workflow_dispatch:
+  schedule:
+  - cron: '0 1 * * *'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: daily-mod-inventory
+  cancel-in-progress: false
+jobs:
+  catalog:
+    if: github.repository == 'vLLM-HUST/llm-workloads-and-benchmarks' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 105
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Verify inventory rules
+      run: python -m unittest discover -s tests -p test_mod_catalog_cloud.py
+    - name: Read every default tree and review changes
+      env:
+        GH_TOKEN: ${{ secrets.ORG_DISPATCH_TOKEN }}
+        MOD_AUDIT_BOOTSTRAP: ${{ secrets.MOD_AUDIT_BOOTSTRAP }}
+      run: python scripts/mod_audit.py
+    - name: Validate publication and regenerate affected indexes
+      run: |
+        git add website-publication/data
+        if ! git diff --cached --quiet; then
+          python scripts/refresh_data_navigation.py --write
+          git add docs/data-index.json docs/data-entrypoints.json website-publication/data
+          python scripts/refresh_data_navigation.py --check
+          git diff --cached --check
+        fi
+    - name: Merge only current checked data and confirm the website
+      env:
+        GH_TOKEN: ${{ secrets.ORG_DISPATCH_TOKEN }}
+        GIT_TERMINAL_PROMPT: '0'
+      run: python scripts/mod_publish.py
+    - name: Retain authenticated encrypted checkpoint after verification
+      uses: actions/upload-artifact@v4
+      with:
+        name: mod-inventory-sealed
+        path: ${{ runner.temp }}/inventory.sealed
+        if-no-files-found: error
+        retention-days: 30
