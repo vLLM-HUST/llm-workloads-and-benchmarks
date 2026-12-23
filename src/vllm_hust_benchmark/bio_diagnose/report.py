@@ -180,8 +180,14 @@ def render(dst, d, requests):
             + fmt(decision["status"])
             + '　<a href="diagnosis.json">判定</a> · <a href="requests.csv">逐请求核对</a> · <a href="windows.csv">窗口表</a></p>'
         )
+        if decision["review"] or decision["issues"]:
+            txt += (
+                "<p>需核对 "
+                + escape(" · ".join(decision["review"] + decision["issues"]))
+                + "。失效负载禁止对比性能。</p>"
+            )
         txt += table(
-            "窗口 类型 组别 线程数 提交时最大占用 实发 迟发 线程池迟发 发送偏差P99_ms 窗口结论",
+            "窗口 类型 组别 线程数 提交时最大占用 计划 实发 漏发 迟发 线程池迟发 发送偏差P99_ms 窗口结论",
             [
                 [
                     w["index"],
@@ -189,7 +195,9 @@ def render(dst, d, requests):
                     w["spec"].get("arm"),
                     w["pressure"]["workers"],
                     w["pressure"]["max_busy_at_submit"],
+                    w["totals"]["planned"],
                     w["totals"]["sent"],
+                    w["totals"]["unsent"],
                     w["totals"]["late"],
                     w["pressure"]["pool_late"],
                     w["totals"]["lag_p99_ms"],
@@ -198,6 +206,23 @@ def render(dst, d, requests):
                 for w in wins
             ],
         )
+        dropped = [
+            [
+                m["id"],
+                w["spec"]["kind"],
+                w["spec"].get("arm"),
+                m["busy"],
+                w["pressure"]["workers"],
+                m["wait_ns"] / 1e6,
+                m["exhausted"],
+            ]
+            for w in wins
+            for m in w["pressure"]["missed"]
+        ]
+        if dropped:
+            txt += "<h2>到期未发出</h2>" + table(
+                "请求 类型 组别 占用 线程数 等待_ms 线程池耗尽", dropped
+            )
         (dst / "index.html").write_text(
             txt + delays(wins) + "</main></body></html>", encoding="utf8"
         )

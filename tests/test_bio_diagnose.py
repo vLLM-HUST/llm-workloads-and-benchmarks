@@ -353,9 +353,21 @@ def test_late_attribution_requires_a_bracketing_pair():
 
 
 @pytest.mark.parametrize(
-    "defect", ["none", "missing_reply", "other_arm", "real_load", "trace_gap"]
+    "defect",
+    [
+        "none",
+        "missing_reply",
+        "other_arm",
+        "real_load",
+        "trace_gap",
+        "observed_expiry",
+        "new_expiry",
+        "unsaturated_expiry",
+        "late_old",
+        "recovery",
+    ],
 )
-def test_verified_missed_slot_is_only_expected_in_the_negative_control(defect):
+def test_expiry_needs_proof_and_never_qualifies_a_real_window(defect):
     from vllm_hust_benchmark.bio_diagnose.attribution import driver_decision
 
     windows = []
@@ -375,7 +387,10 @@ def test_verified_missed_slot_is_only_expected_in_the_negative_control(defect):
                         invalid=0,
                         late=21 if negative else 0,
                     ),
-                    pressure=dict(pool_late=21 if negative else 0),
+                    pressure=dict(
+                        pool_late=21 if negative else 0,
+                        missed=[dict(exhausted=True)] * (48 - sent),
+                    ),
                     resources=dict(warnings=[]),
                 )
             )
@@ -387,8 +402,24 @@ def test_verified_missed_slot_is_only_expected_in_the_negative_control(defect):
         windows[4]["totals"].update(sent=47, valid=47, unsent=1)
     elif defect == "trace_gap":
         windows[0]["totals"].update(trace_gaps=1)
+    elif defect in ("observed_expiry", "new_expiry", "unsaturated_expiry"):
+        key = 5 if defect == "new_expiry" else 4
+        windows[key]["totals"].update(sent=47, valid=47, unsent=1)
+        windows[key]["pressure"]["missed"] = [
+            dict(exhausted=defect != "unsaturated_expiry")
+        ]
+    elif defect == "late_old":
+        windows[4]["totals"]["late"] = 1
+    elif defect == "recovery":
+        windows.append(deepcopy(windows[5]))
+        windows[-1].update(spec={"kind": "recovery"}, status="target_missed")
     decision = driver_decision(windows, True)
-    assert decision["status"] == ("passed" if defect == "none" else "blocked")
+    if defect in ("observed_expiry", "late_old"):
+        assert decision["status"] == "review" and decision["review"] == [
+            "pressure_A.invalid_load"
+        ]
+    else:
+        assert decision["status"] == ("passed" if defect == "none" else "blocked")
     assert decision["cases"]["delayed_echo_A"]["unsent"] == 6
     assert decision["capacity"] is None
 

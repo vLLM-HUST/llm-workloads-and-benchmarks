@@ -55,6 +55,7 @@ def pressure(pairs, workers, late_ms):
     from bisect import bisect_right
     from ..bio_acquire import require
 
+    missed = []
     starts = sorted(c["started"] for c, r in pairs)
     ends = sorted(c["ended"] for c, r in pairs)
     for c, r in pairs:
@@ -64,11 +65,20 @@ def pressure(pairs, workers, late_ms):
             active -= 1
         require(0 <= active <= workers, "Impossible client concurrency")
         r["in_service_at_dispatch"] = active
-        r["pool_late"] = bool(
-            r["late"] and active == workers and c["started"] - at > late_ms * 10**6
-        )
+        exhausted = active == workers and c["started"] - at > late_ms * 10**6
+        r["pool_late"] = bool(r["late"] and exhausted)
+        if r.get("state") == "missed":
+            missed.append(
+                dict(
+                    id=c["id"],
+                    busy=active,
+                    wait_ns=c["started"] - at,
+                    exhausted=exhausted,
+                )
+            )
     return dict(
         workers=workers,
+        missed=missed,
         max_busy_at_submit=max(r["in_service_at_dispatch"] for _, r in pairs),
         pool_late=sum(r["pool_late"] for _, r in pairs),
     )
@@ -104,11 +114,16 @@ def driver_decision(windows, calibration_ok):
             cases[kind + "_" + arm] = results
     for w in windows:
         spec, totals = w["spec"], w["totals"]
-        # Only the legacy delayed loopback deliberately exhausts the pool.
-        # Reconciliation has already verified each missed slot against the
-        # deadline and the absence of a send and of a server response.
-        negative = spec["kind"] == "delayed_echo" and spec["arm"] == "A"
-        expected = totals["planned"] - (totals["unsent"] if negative else 0)
+        # A recorded deadline expiry differs from an unaccounted request.
+        # Old-arm real traffic with expired slots still requires review and
+        # cannot be used to compare performance, even when fully reconciled.
+        expected = totals["planned"]
+        if spec.get("arm") == "A" and spec["kind"] in ("delayed_echo", "pressure"):
+            missed = w["pressure"].get("missed", [])
+            if len(missed) == totals["unsent"] and all(m["exhausted"] for m in missed):
+                expected -= totals["unsent"]
+        if spec["kind"] in ("warm", "recovery") and w["status"] != "passed":
+            issues.append(spec["kind"] + ".failed")
         if (
             w["resources"]["warnings"]
             or totals["trace_gaps"]
@@ -118,14 +133,16 @@ def driver_decision(windows, calibration_ok):
         ):
             issues.append("incomplete_evidence")
             break
+    review = [
+        tag + ".invalid_load"
+        for tag in ("pressure_A", "pressure_B")
+        if cases[tag]["unsent"] or cases[tag]["late"]
+    ]
     return dict(
-        status="blocked"
-        if issues
-        else "review"
-        if any(cases[k]["late"] for k in ("pressure_B", "delayed_echo_B"))
-        else "passed",
+        status="blocked" if issues else "review" if review else "passed",
         calibrated=calibration_ok,
         issues=issues,
+        review=review,
         cases=cases,
         capacity=None,
         release_authorized=False,

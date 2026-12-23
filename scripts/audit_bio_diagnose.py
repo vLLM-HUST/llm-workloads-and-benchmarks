@@ -262,6 +262,7 @@ def audit(root, view, pin, seal):
         if "workers" in spec:
             check(workers == raw["pool_size"], "pool budget")
         exhausted = 0
+        missed_proofs = []
         for k in range(count):
             name = f"w{i:03d}-{k:06d}"
             row = c.pop(name)
@@ -296,9 +297,20 @@ def audit(root, view, pin, seal):
                     and name not in s
                     and row["started"] >= raw["end"]
                     and record["observation"] == "driver.missed"
-                    and kind == "delayed_echo"
-                    and spec["arm"] == "A",
+                    and kind in ("delayed_echo", "pressure")
+                    and spec["arm"] == "A"
+                    and active == workers
+                    and row["started"] - row["dispatched"] > 50_000_000
+                    and w["status"] == "invalid_load",
                     "false missed",
+                )
+                missed_proofs.append(
+                    dict(
+                        id=name,
+                        busy=active,
+                        wait_ns=row["started"] - row["dispatched"],
+                        exhausted=True,
+                    )
                 )
                 observations["driver.missed"] += 1
                 continue
@@ -437,6 +449,7 @@ def audit(root, view, pin, seal):
                 label = "benchmark.limiter"
             observations[label] += 1
             check(record["observation"] == label, "observation drift")
+        check(missed_proofs == w["pressure"]["missed"], "wrong missed arrival evidence")
         check(not delays, "unmatched delay observation")
         published = w["totals"]
         score["unsent"] = count - score["sent"]
@@ -502,6 +515,8 @@ def audit(root, view, pin, seal):
             source = comparisons[name]
             check("".join(k[0] for k in source) == "ABBA", "ABBA")
             for arm, late, full, missed in source:
+                if name == "pressure" and (late or missed):
+                    warnings.add("review")
                 if arm == "A" and name == "delayed_echo":
                     check(full > 0, "negative control missed")
                 if arm == "B":
