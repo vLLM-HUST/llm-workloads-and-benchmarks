@@ -120,7 +120,11 @@
     "adm": [
       "distributed_pipeline"
     ],
-    "superload": ["repeated_prefix_agent", "request_state_recovery", "latency_slo"],
+    "superload": [
+      "repeated_prefix_agent",
+      "request_state_recovery",
+      "latency_slo"
+    ],
     "bidkv": [
       "memory_kv_pressure",
       "high_concurrency"
@@ -342,6 +346,20 @@
     ],
     "colonels-moe": [
       "moe"
+    ],
+    "internlumina-u2-text": [
+      "decode_heavy",
+      "moe"
+    ],
+    "u2-block-kv": [
+      "decode_heavy",
+      "memory_kv_pressure",
+      "long_context"
+    ],
+    "u2-ops": [
+      "decode_heavy",
+      "moe",
+      "long_context"
     ]
   }
 }

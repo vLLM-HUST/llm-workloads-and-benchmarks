@@ -54,7 +54,9 @@
     "superload": {
       "kind": "connector_mod",
       "capability": "kv_management",
-      "phases": ["state_lifecycle"],
+      "phases": [
+        "state_lifecycle"
+      ],
       "lifecycle": "implemented_restricted",
       "evidence": "measured_inconclusive"
     },
@@ -760,6 +762,36 @@
       ],
       "lifecycle": "qualification_pending",
       "evidence": "host_integration_missing"
+    },
+    "internlumina-u2-text": {
+      "kind": "runtime_mod",
+      "capability": "execution_optimization",
+      "phases": [
+        "service_startup",
+        "decode"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "functionally_validated"
+    },
+    "u2-block-kv": {
+      "kind": "runtime_mod",
+      "capability": "kv_management",
+      "phases": [
+        "decode",
+        "state_lifecycle"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "functionally_validated"
+    },
+    "u2-ops": {
+      "kind": "runtime_mod",
+      "capability": "operators_attention",
+      "phases": [
+        "prefill",
+        "decode"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "functionally_validated"
     }
   }
 }
