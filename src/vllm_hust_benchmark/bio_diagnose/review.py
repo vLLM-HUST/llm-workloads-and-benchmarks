@@ -127,7 +127,7 @@ def rebuild(root, pin, sha):
                 max_size = max(max_size, c.get("size", 0))
             due = t0 + j * NS // spec["rate"] if "rate" in spec else None
             rec = reconcile(c, s, due, case_at(spec, j), plan, spec, w, seen, verify)
-            if spec.get("hold_ms"):
+            if spec.get("hold_ms") and rec["state"] != "missed":
                 require(
                     s and s["responding"] - s["received"] >= spec["hold_ms"] * 10**6,
                     "Bad delayed echo",

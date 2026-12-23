@@ -102,13 +102,22 @@ def driver_decision(windows, calibration_ok):
             ):
                 issues.append("control." + arm)
             cases[kind + "_" + arm] = results
-    if any(
-        w["resources"]["warnings"]
-        or w["totals"]["trace_gaps"]
-        or w["totals"]["valid"] != w["totals"]["planned"]
-        for w in windows
-    ):
-        issues.append("incomplete_evidence")
+    for w in windows:
+        spec, totals = w["spec"], w["totals"]
+        # Only the legacy delayed loopback deliberately exhausts the pool.
+        # Reconciliation has already verified each missed slot against the
+        # deadline and the absence of a send and of a server response.
+        negative = spec["kind"] == "delayed_echo" and spec["arm"] == "A"
+        expected = totals["planned"] - (totals["unsent"] if negative else 0)
+        if (
+            w["resources"]["warnings"]
+            or totals["trace_gaps"]
+            or expected <= 0
+            or totals["sent"] != expected
+            or totals["valid"] != expected
+        ):
+            issues.append("incomplete_evidence")
+            break
     return dict(
         status="blocked"
         if issues

@@ -350,3 +350,44 @@ def test_late_attribution_requires_a_bracketing_pair():
     assert (
         x["cgroup_interval"]["periods"] == 2 and x["busy"] == 1 and not x["pool_late"]
     )
+
+
+@pytest.mark.parametrize(
+    "defect", ["none", "missing_reply", "other_arm", "real_load", "trace_gap"]
+)
+def test_verified_missed_slot_is_only_expected_in_the_negative_control(defect):
+    from vllm_hust_benchmark.bio_diagnose.attribution import driver_decision
+
+    windows = []
+    for kind in ("delayed_echo", "pressure"):
+        for arm in "ABBA":
+            negative = kind == "delayed_echo" and arm == "A"
+            sent = 45 if negative else 48
+            windows.append(
+                dict(
+                    spec=dict(kind=kind, arm=arm),
+                    totals=dict(
+                        planned=48,
+                        sent=sent,
+                        unsent=48 - sent,
+                        trace_gaps=0,
+                        valid=sent,
+                        invalid=0,
+                        late=21 if negative else 0,
+                    ),
+                    pressure=dict(pool_late=21 if negative else 0),
+                    resources=dict(warnings=[]),
+                )
+            )
+    if defect == "missing_reply":
+        windows[0]["totals"].update(valid=44)
+    elif defect == "other_arm":
+        windows[1]["totals"].update(sent=47, valid=47, unsent=1)
+    elif defect == "real_load":
+        windows[4]["totals"].update(sent=47, valid=47, unsent=1)
+    elif defect == "trace_gap":
+        windows[0]["totals"].update(trace_gaps=1)
+    decision = driver_decision(windows, True)
+    assert decision["status"] == ("passed" if defect == "none" else "blocked")
+    assert decision["cases"]["delayed_echo_A"]["unsent"] == 6
+    assert decision["capacity"] is None

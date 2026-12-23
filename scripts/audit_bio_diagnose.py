@@ -294,7 +294,10 @@ def audit(root, view, pin, seal):
                 check(
                     row["sent"] is None
                     and name not in s
-                    and row["started"] >= raw["end"],
+                    and row["started"] >= raw["end"]
+                    and record["observation"] == "driver.missed"
+                    and kind == "delayed_echo"
+                    and spec["arm"] == "A",
                     "false missed",
                 )
                 observations["driver.missed"] += 1

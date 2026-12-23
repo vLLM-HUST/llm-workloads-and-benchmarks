@@ -66,7 +66,9 @@ def table(labels, rows, ident=""):
         return f'<td class="{style}">{fmt(x)}</td>'
 
     return (
-        f'<section><table id="{ident}"><thead><tr>'
+        "<section><table"
+        + (f' id="{ident}"' if ident else "")
+        + "><thead><tr>"
         + "".join("<th>" + escape(k) + "</th>" for k in labels.split())
         + "</tr></thead><tbody>"
         + "".join("<tr>" + "".join(cell(x) for x in line) + "</tr>" for line in rows)
