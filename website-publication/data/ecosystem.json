@@ -6462,6 +6462,434 @@
       "public_effect_zh": "限仓库离线实验驱动和配套输入。没有通用安装包，在线策略的结果需单独核对。",
       "public_effect_en": "Requires the offline harness and its inputs. No general wheel. Online policy results are separate.",
       "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "tradeoff-tuning",
+      "name": "Tradeoff Tuning",
+      "catalog_mark": "TT",
+      "name_en": "Tradeoff Tuning",
+      "name_zh": "性能与质量约束筛选",
+      "artifact_type": "tool",
+      "system_role": "scheduler_policy_research",
+      "integration_contracts": [],
+      "integration_surfaces": [
+        "tradeoff_tuning.py",
+        "load_catalog",
+        "shortlist"
+      ],
+      "execution_planes": [
+        "offline"
+      ],
+      "deployment_topology": "out_of_process",
+      "delivery_model": "source_toolkit",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "ShuhaoZhangTony"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "从已有试验筛选满足时延、吞吐、正确性和截断预算的配置，保留失败记录。",
+      "summary_en": "Filter recorded configurations by latency, throughput, correctness and truncation limits while retaining failed runs.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST · offline catalog",
+        "versions": [
+          "Manifest 0.1.1",
+          "README 0.1.2 · catalog v3"
+        ],
+        "platforms": [
+          "Python · offline"
+        ],
+        "models": [
+          "Engine trial records"
+        ],
+        "requirements_zh": "只读离线工具，不启动服务。仓库清单与说明文档版本号不同，复核时以输入目录和提交为准。",
+        "requirements_en": "Offline only. The manifest and README versions differ. Match the input catalog and revision when reproducing."
+      },
+      "catalog_independent": true,
+      "catalog_independent_reason_zh": "共用引擎仓库，独立登记版本、入口和适用条件。",
+      "catalog_independent_reason_en": "This engine repository tracks a distinct manifest, entry point and scope for each MOD.",
+      "public_effect_status": "preview",
+      "public_effect_zh": "只读离线工具，不启动服务。仓库清单与说明文档版本号不同，复核时以输入目录和提交为准。",
+      "public_effect_en": "Offline only. The manifest and README versions differ. Match the input catalog and revision when reproducing.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "restore-gated-rms-fusion",
+      "name": "Restore and Gated RMS Fusion",
+      "catalog_mark": "RMS",
+      "name_en": "Restore and Gated RMS Fusion",
+      "name_zh": "状态恢复与门控 RMS 融合",
+      "artifact_type": "runtime_component",
+      "system_role": "runtime_extension",
+      "integration_contracts": [],
+      "integration_surfaces": [
+        "packed_restore_gated_rms.py",
+        "restore_gated_rms"
+      ],
+      "execution_planes": [
+        "worker",
+        "device"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "source_mod",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "ShuhaoZhangTony"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "在连续行布局上合并 GDN 状态恢复和门控归一化，减少中间张量读写。",
+      "summary_en": "Fuse GDN restore and gated normalization on packed rows to reduce intermediate memory traffic.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST R10 · GDN",
+        "versions": [
+          "0.2.1"
+        ],
+        "platforms": [
+          "Linux aarch64 · Ascend 910B2"
+        ],
+        "models": [
+          "Qwen3.5"
+        ],
+        "requirements_zh": "R10 候选仅在 Qwen3.5 预填充和混合图中接入。纯验证和 Intern-S2 维持原路径。",
+        "requirements_en": "R10 candidate for Qwen3.5 prefill and mixed graphs only. Verification-only and Intern-S2 use the original path."
+      },
+      "catalog_independent": true,
+      "catalog_independent_reason_zh": "共用引擎仓库，独立登记版本、入口和适用条件。",
+      "catalog_independent_reason_en": "This engine repository tracks a distinct manifest, entry point and scope for each MOD.",
+      "public_effect_status": "preview",
+      "public_effect_zh": "R10 候选仅在 Qwen3.5 预填充和混合图中接入。纯验证和 Intern-S2 维持原路径。",
+      "public_effect_en": "R10 candidate for Qwen3.5 prefill and mixed graphs only. Verification-only and Intern-S2 use the original path.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "nz-scalar-compat",
+      "name": "NZ Scalar Compatibility",
+      "catalog_mark": "NZS",
+      "name_en": "NZ Scalar Compatibility",
+      "name_zh": "NZ 标量线性层兼容",
+      "artifact_type": "runtime_component",
+      "system_role": "model_weight_loading",
+      "integration_contracts": [],
+      "integration_surfaces": [
+        "nz_scalar_compat.install",
+        "nz_scalar_compat.state"
+      ],
+      "execution_planes": [
+        "worker",
+        "device"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "source_mod",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "ShuhaoZhangTony"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "为昇腾 A2 的标量线性层设置原生跳过标记，保留 ND 布局。",
+      "summary_en": "Use the native skip flag to keep scalar linear layers in ND layout on Ascend A2.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST · Ascend A2",
+        "versions": [
+          "0.1.0 · optimization-20261115"
+        ],
+        "platforms": [
+          "Ascend A2"
+        ],
+        "models": [
+          "Experimental loader · NZ / ND"
+        ],
+        "requirements_zh": "仅限历史加载器实验。仅做格式兼容修复，没有独立加速结论。",
+        "requirements_en": "Historical loader experiment only. Compatibility repair only. No standalone speedup claim."
+      },
+      "catalog_independent": true,
+      "catalog_independent_reason_zh": "共用引擎仓库，独立登记版本、入口和适用条件。",
+      "catalog_independent_reason_en": "This engine repository tracks a distinct manifest, entry point and scope for each MOD.",
+      "public_effect_status": "preview",
+      "public_effect_zh": "仅限历史加载器实验。仅做格式兼容修复，没有独立加速结论。",
+      "public_effect_en": "Historical loader experiment only. Compatibility repair only. No standalone speedup claim.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "nz-linear-compat",
+      "name": "NZ Linear Compatibility",
+      "catalog_mark": "NZL",
+      "name_en": "NZ Linear Compatibility",
+      "name_zh": "NZ 线性层兼容",
+      "artifact_type": "runtime_component",
+      "system_role": "model_weight_loading",
+      "integration_contracts": [],
+      "integration_surfaces": [
+        "nz_linear_compat.install",
+        "nz_linear_compat.state"
+      ],
+      "execution_planes": [
+        "worker",
+        "device"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "source_mod",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "ShuhaoZhangTony"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "结合标量层 ND 回退和静态 MoE 路由权重 FP32 预转换。",
+      "summary_en": "Combine scalar ND fallback with FP32 precasting of static MoE router weights.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST · Ascend A2",
+        "versions": [
+          "0.1.0 · optimization-20261115"
+        ],
+        "platforms": [
+          "Ascend A2"
+        ],
+        "models": [
+          "Experimental loader · NZ / ND"
+        ],
+        "requirements_zh": "仅限历史加载器实验。未达整模型吞吐门槛，默认关闭。",
+        "requirements_en": "Historical loader experiment only. Did not meet the full-model throughput threshold. Off by default."
+      },
+      "catalog_independent": true,
+      "catalog_independent_reason_zh": "共用引擎仓库，独立登记版本、入口和适用条件。",
+      "catalog_independent_reason_en": "This engine repository tracks a distinct manifest, entry point and scope for each MOD.",
+      "public_effect_status": "not-beneficial-in-tested-cell",
+      "public_effect_zh": "未达整模型吞吐门槛，默认关闭。",
+      "public_effect_en": "Did not meet the full-model throughput threshold. Off by default.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "router-precast",
+      "name": "Router Precast",
+      "catalog_mark": "RPC",
+      "name_en": "Router Precast",
+      "name_zh": "路由权重预转换",
+      "artifact_type": "runtime_component",
+      "system_role": "model_weight_loading",
+      "integration_contracts": [],
+      "integration_surfaces": [
+        "router_precast.install",
+        "router_precast.state"
+      ],
+      "execution_planes": [
+        "worker",
+        "device"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "source_mod",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "ShuhaoZhangTony"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "只对静态 MoE 路由权重做 FP32 预转换，单独观察加载期缓存的影响。",
+      "summary_en": "Precast static MoE router weights to FP32 to isolate the effect of the load-time cache.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST · Ascend A2",
+        "versions": [
+          "0.1.0 · optimization-20261115"
+        ],
+        "platforms": [
+          "Ascend A2"
+        ],
+        "models": [
+          "Experimental loader · NZ / ND"
+        ],
+        "requirements_zh": "仅限历史加载器实验。未达整模型吞吐门槛，默认关闭。",
+        "requirements_en": "Historical loader experiment only. Did not meet the full-model throughput threshold. Off by default."
+      },
+      "catalog_independent": true,
+      "catalog_independent_reason_zh": "共用引擎仓库，独立登记版本、入口和适用条件。",
+      "catalog_independent_reason_en": "This engine repository tracks a distinct manifest, entry point and scope for each MOD.",
+      "public_effect_status": "not-beneficial-in-tested-cell",
+      "public_effect_zh": "未达整模型吞吐门槛，默认关闭。",
+      "public_effect_en": "Did not meet the full-model throughput threshold. Off by default.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "nz-gates-nd",
+      "name": "NZ Gates in ND",
+      "catalog_mark": "GND",
+      "name_en": "NZ Gates in ND",
+      "name_zh": "NZ 布局下门控层保留 ND",
+      "artifact_type": "runtime_component",
+      "system_role": "model_weight_loading",
+      "integration_contracts": [],
+      "integration_surfaces": [
+        "nz_gates_nd.install",
+        "nz_gates_nd.state"
+      ],
+      "execution_planes": [
+        "worker",
+        "device"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "source_mod",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "ShuhaoZhangTony"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "在 NZ 布局下保留标量门控和路由门控的 ND 格式，不增加显式 FP32 缓存。",
+      "summary_en": "Keep scalar and router gates in ND when using NZ layout, without adding an explicit FP32 cache.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST · Ascend A2",
+        "versions": [
+          "0.1.0 · optimization-20261115"
+        ],
+        "platforms": [
+          "Ascend A2"
+        ],
+        "models": [
+          "Experimental loader · NZ / ND"
+        ],
+        "requirements_zh": "仅限历史加载器实验。整模型实验中吞吐下降，默认关闭。",
+        "requirements_en": "Historical loader experiment only. Throughput regressed in the full-model experiment. Off by default."
+      },
+      "catalog_independent": true,
+      "catalog_independent_reason_zh": "共用引擎仓库，独立登记版本、入口和适用条件。",
+      "catalog_independent_reason_en": "This engine repository tracks a distinct manifest, entry point and scope for each MOD.",
+      "public_effect_status": "not-beneficial-in-tested-cell",
+      "public_effect_zh": "整模型实验中吞吐下降，默认关闭。",
+      "public_effect_en": "Throughput regressed in the full-model experiment. Off by default.",
+      "public_effect_url": "./data/mod-implementation-review.json"
+    },
+    {
+      "id": "expert-nz-linear-nd",
+      "name": "Expert NZ and Linear ND",
+      "catalog_mark": "END",
+      "name_en": "Expert NZ and Linear ND",
+      "name_zh": "专家层 NZ 与普通线性层 ND",
+      "artifact_type": "runtime_component",
+      "system_role": "model_weight_loading",
+      "integration_contracts": [],
+      "integration_surfaces": [
+        "expert_nz_linear_nd.install",
+        "expert_nz_linear_nd.state"
+      ],
+      "execution_planes": [
+        "worker",
+        "device"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "source_mod",
+      "ownership": "organization_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "ShuhaoZhangTony"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "保留专家层的 NZ 布局，普通非量化线性层则在加载时跳过 NZ 转换。",
+      "summary_en": "Retain expert NZ while skipping NZ conversion for eligible unquantized linear layers at load time.",
+      "evidence_level": "code_available",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST · Ascend A2",
+        "versions": [
+          "0.1.0 · optimization-20261115"
+        ],
+        "platforms": [
+          "Ascend A2"
+        ],
+        "models": [
+          "Experimental loader · NZ / ND"
+        ],
+        "requirements_zh": "仅限历史加载器实验。未达整模型吞吐门槛，默认关闭。",
+        "requirements_en": "Historical loader experiment only. Did not meet the full-model throughput threshold. Off by default."
+      },
+      "catalog_independent": true,
+      "catalog_independent_reason_zh": "共用引擎仓库，独立登记版本、入口和适用条件。",
+      "catalog_independent_reason_en": "This engine repository tracks a distinct manifest, entry point and scope for each MOD.",
+      "public_effect_status": "not-beneficial-in-tested-cell",
+      "public_effect_zh": "未达整模型吞吐门槛，默认关闭。",
+      "public_effect_en": "Did not meet the full-model throughput threshold. Off by default.",
+      "public_effect_url": "./data/mod-implementation-review.json"
     }
   ]
 }

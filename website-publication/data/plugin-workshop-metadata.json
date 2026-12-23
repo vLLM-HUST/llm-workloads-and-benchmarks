@@ -1780,6 +1780,139 @@
       ],
       "advisors": [],
       "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "tradeoff-tuning": {
+      "repository": "vLLM-HUST/vllm-hust-engine",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪",
+          "profile_url": "https://github.com/ShuhaoZhangTony",
+          "avatar_url": "https://github.com/ShuhaoZhangTony.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "restore-gated-rms-fusion": {
+      "repository": "vLLM-HUST/vllm-hust-engine",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪",
+          "profile_url": "https://github.com/ShuhaoZhangTony",
+          "avatar_url": "https://github.com/ShuhaoZhangTony.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "nz-scalar-compat": {
+      "repository": "vLLM-HUST/vllm-hust-engine",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪",
+          "profile_url": "https://github.com/ShuhaoZhangTony",
+          "avatar_url": "https://github.com/ShuhaoZhangTony.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "nz-linear-compat": {
+      "repository": "vLLM-HUST/vllm-hust-engine",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪",
+          "profile_url": "https://github.com/ShuhaoZhangTony",
+          "avatar_url": "https://github.com/ShuhaoZhangTony.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "router-precast": {
+      "repository": "vLLM-HUST/vllm-hust-engine",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪",
+          "profile_url": "https://github.com/ShuhaoZhangTony",
+          "avatar_url": "https://github.com/ShuhaoZhangTony.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "nz-gates-nd": {
+      "repository": "vLLM-HUST/vllm-hust-engine",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪",
+          "profile_url": "https://github.com/ShuhaoZhangTony",
+          "avatar_url": "https://github.com/ShuhaoZhangTony.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
+    },
+    "expert-nz-linear-nd": {
+      "repository": "vLLM-HUST/vllm-hust-engine",
+      "repository_url": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "metrics": {
+        "stars": null,
+        "forks": null,
+        "open_pull_requests": null
+      },
+      "maintainers": [
+        {
+          "login": "ShuhaoZhangTony",
+          "name": "张书豪",
+          "profile_url": "https://github.com/ShuhaoZhangTony",
+          "avatar_url": "https://github.com/ShuhaoZhangTony.png"
+        }
+      ],
+      "advisors": [],
+      "maintainer_source": "ecosystem.json#component.maintainers"
     }
   }
 }

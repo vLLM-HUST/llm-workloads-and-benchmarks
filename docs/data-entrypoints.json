@@ -83,7 +83,7 @@
     "website-publication/data/dataset_validation_qwen35_tp2_matrix.json": "8ac9f3d688d8543a75f3de70e69d3009a21ea48d1f1ed784be15f2fc2f8c4aa4",
     "website-publication/data/dataset_validation_v1.b0.json": "806660ab87d26bd426bcaddacc30e9bc030028f57c0ea62b23c8560eb7298584",
     "website-publication/data/dataset_validation_v1.empty.json": "c2ee55aa22a212142b7b313d2b178acf8c4bf8ba713a1d98b87e34914fe10ef5",
-    "website-publication/data/ecosystem.json": "118c978b33b911d9dedf2f166cc64c7a10c4e22561a4b22bb417221260bd61d8",
+    "website-publication/data/ecosystem.json": "68073e7b73f2b6deb3cd07a55fc183f6d51c547f6a4f0e31411f8540156d8c05",
     "website-publication/data/engine-release-history-v1.json": "0a8aa523215b36760eed4daf3d3d36ecf7c3d8c3ce764c0d9c104780a139db16",
     "website-publication/data/examples/frontier-submission/README.md": "fd9b6dd05694594a5473e604932e646569c5937bc76678a8710d62e019590311",
     "website-publication/data/examples/frontier-submission/evidence.json": "54b69199c24872c6638263a3afefd60a5dc167c93e6648d6b00c98884670e086",
@@ -221,9 +221,9 @@
     "website-publication/data/mmlu-pro-20261012/performance.json": "8b8834363cb651d5da34fd88d23fe6f27b88f5748751d294a4535f4d41c41b43",
     "website-publication/data/mmlu-pro-20261012/report.json": "7b0a955d6554b891685bdfb332fa72ca05564a4acf35e47ba3732a29682aff54",
     "website-publication/data/mmlu-pro-20261012/runtime.json": "21f361a4b395522e77c1650619bd3d2f401c5f598c6dab34e2c57fa478f6b453",
-    "website-publication/data/mod-implementation-review.json": "0b31da000868db9f8ff836b107917584b5e61b2f7d187e692bb8f62f56a6315c",
+    "website-publication/data/mod-implementation-review.json": "6402bc9479b5d5134b51eea7141530e4ad7868bd66bb78a5cbd5ba7c9d13f935",
     "website-publication/data/mod-result-bindings.json": "42ed70e28e073da261bd5bf113e86bf5fbcbd0a303f366d675247db8298ec4df",
-    "website-publication/data/mod-taxonomy.json": "b3e97407bb2691f6e6f06de9b88516223ce35a6ca6c3305b455b98a92865178a",
+    "website-publication/data/mod-taxonomy.json": "46a2bd459a5a8ab05c04ca9fb6eb3c3b5daabe2286c7a2f74b09607a4d0c8b3b",
     "website-publication/data/mod-test-evidence.json": "75b7b0fa12155d3776e8c30097621a630cfb632d201192a7da474915dd8c976b",
     "website-publication/data/news.json": "a3f6d7879ef9ed47aadeb94bf511f043965333013031643ec5c08a6c9a3b0e2a",
     "website-publication/data/official-b0-023-c8-20261121-v1/observations.json": "269121dbff72665503f29ccb66616789e63fecf8da44a3cab7c377473c05e15f",
@@ -242,8 +242,8 @@
     "website-publication/data/optimization-exploration-20261115-v1/tradeoff.json": "660338aad600d2a25f80ca07ce41f0ed2c4aef9a0c8972a811c9f46e85133cfe",
     "website-publication/data/optimization-exploration-20261115-v1/tradeoff.svg": "4efff3e4428c77ffb6820ec1a228c6544287d7a35d207e8a4aea672a4ac0f7d3",
     "website-publication/data/plugin-performance.json": "e32d200694c1f48f0bc422ba3bff545c98f94b4686f8cff50ff68ee77806425c",
-    "website-publication/data/plugin-workload-navigation.json": "2487fdfd8a520ac8dc0944d5052a1f186c943e282097f916ee65ddaace92e312",
-    "website-publication/data/plugin-workshop-metadata.json": "d4103105db1a7de0a55f4ad8faf2966c87efb0005a9428bb89ae7a29aefa87ba",
+    "website-publication/data/plugin-workload-navigation.json": "7d91640878f494914d4b9254e1e0e3a5e8cc754534dead355aa5e161a2bf0a74",
+    "website-publication/data/plugin-workshop-metadata.json": "b23dcfe5f3df0c4e542e37b4dd1258b8ad41c6ebf6c2aa43d19a9381e7ca68f5",
     "website-publication/data/qwen35-9b-reference-41-dag.json": "53b0ac2cd821ed562e5ec42825416325a47c38cad5dd99c18bef2dc8d4c93fe0",
     "website-publication/data/qwen35-9b-reference-41.json": "e92e3de4f107614e0a19adc0610dd36986d4189c2339152f55cab9f7de65bc51",
     "website-publication/data/r10-35b-paired-full-20261125/acceptance.json": "10453cce812b734e1ce64b857d25bfa0a29df8906d614079999668f9003ec176",
@@ -1008,7 +1008,7 @@
       "storage_paths": [
         "website-publication/data/ecosystem.json"
       ],
-      "sha256": "118c978b33b911d9dedf2f166cc64c7a10c4e22561a4b22bb417221260bd61d8",
+      "sha256": "68073e7b73f2b6deb3cd07a55fc183f6d51c547f6a4f0e31411f8540156d8c05",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -2218,7 +2218,7 @@
       "storage_paths": [
         "website-publication/data/mod-implementation-review.json"
       ],
-      "sha256": "0b31da000868db9f8ff836b107917584b5e61b2f7d187e692bb8f62f56a6315c",
+      "sha256": "6402bc9479b5d5134b51eea7141530e4ad7868bd66bb78a5cbd5ba7c9d13f935",
       "snapshot_publication_status": "not-in-snapshot"
     },
     {
@@ -2236,7 +2236,7 @@
       "storage_paths": [
         "website-publication/data/mod-taxonomy.json"
       ],
-      "sha256": "b3e97407bb2691f6e6f06de9b88516223ce35a6ca6c3305b455b98a92865178a",
+      "sha256": "46a2bd459a5a8ab05c04ca9fb6eb3c3b5daabe2286c7a2f74b09607a4d0c8b3b",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -2407,7 +2407,7 @@
       "storage_paths": [
         "website-publication/data/plugin-workload-navigation.json"
       ],
-      "sha256": "2487fdfd8a520ac8dc0944d5052a1f186c943e282097f916ee65ddaace92e312",
+      "sha256": "7d91640878f494914d4b9254e1e0e3a5e8cc754534dead355aa5e161a2bf0a74",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -2416,7 +2416,7 @@
       "storage_paths": [
         "website-publication/data/plugin-workshop-metadata.json"
       ],
-      "sha256": "d4103105db1a7de0a55f4ad8faf2966c87efb0005a9428bb89ae7a29aefa87ba",
+      "sha256": "b23dcfe5f3df0c4e542e37b4dd1258b8ad41c6ebf6c2aa43d19a9381e7ca68f5",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -10365,6 +10365,14 @@
       "target": "https://github.com/vLLM-HUST/vllm-hust-docs/commit/e70e4234c56512d312ac58cd39080411a13667f1",
       "consumers": [
         "website-publication/data/core_contributors.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
+      "target": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "consumers": [
+        "website-publication/data/ecosystem.json",
+        "website-publication/data/plugin-workshop-metadata.json"
       ],
       "resolution": "literal-external-link-not-fetched"
     },
@@ -22972,7 +22980,7 @@
   ],
   "counts": {
     "publication_bindings": 313,
-    "references": 1546,
+    "references": 1547,
     "releases": 33,
     "assets": 478
   }

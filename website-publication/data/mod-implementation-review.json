@@ -221,6 +221,99 @@
       ],
       "scope_zh": "限仓库离线实验驱动和配套输入。没有通用安装包，在线策略的结果需单独核对。",
       "scope_en": "Requires the offline harness and its inputs. No general wheel. Online policy results are separate."
+    },
+    "tradeoff-tuning": {
+      "revision": "b1dd3867409f8e1c8ec7b9944c9a6f7c7d34f309",
+      "entry_points": [
+        "tradeoff_tuning.py",
+        "load_catalog",
+        "shortlist"
+      ],
+      "host": "vLLM-HUST · offline catalog",
+      "versions": [
+        "Manifest 0.1.1",
+        "README 0.1.2 · catalog v3"
+      ],
+      "scope_zh": "只读离线工具，不启动服务。仓库清单与说明文档版本号不同，复核时以输入目录和提交为准。",
+      "scope_en": "Offline only. The manifest and README versions differ. Match the input catalog and revision when reproducing."
+    },
+    "restore-gated-rms-fusion": {
+      "revision": "b1dd3867409f8e1c8ec7b9944c9a6f7c7d34f309",
+      "entry_points": [
+        "packed_restore_gated_rms.py",
+        "restore_gated_rms"
+      ],
+      "host": "vLLM-HUST R10 · GDN",
+      "versions": [
+        "0.2.1"
+      ],
+      "scope_zh": "R10 候选仅在 Qwen3.5 预填充和混合图中接入。纯验证和 Intern-S2 维持原路径。",
+      "scope_en": "R10 candidate for Qwen3.5 prefill and mixed graphs only. Verification-only and Intern-S2 use the original path."
+    },
+    "nz-scalar-compat": {
+      "revision": "b1dd3867409f8e1c8ec7b9944c9a6f7c7d34f309",
+      "entry_points": [
+        "nz_scalar_compat.install",
+        "nz_scalar_compat.state"
+      ],
+      "host": "vLLM-HUST · Ascend A2",
+      "versions": [
+        "0.1.0 · optimization-20261115"
+      ],
+      "scope_zh": "仅限历史加载器实验。仅做格式兼容修复，没有独立加速结论。",
+      "scope_en": "Historical loader experiment only. Compatibility repair only. No standalone speedup claim."
+    },
+    "nz-linear-compat": {
+      "revision": "b1dd3867409f8e1c8ec7b9944c9a6f7c7d34f309",
+      "entry_points": [
+        "nz_linear_compat.install",
+        "nz_linear_compat.state"
+      ],
+      "host": "vLLM-HUST · Ascend A2",
+      "versions": [
+        "0.1.0 · optimization-20261115"
+      ],
+      "scope_zh": "仅限历史加载器实验。未达整模型吞吐门槛，默认关闭。",
+      "scope_en": "Historical loader experiment only. Did not meet the full-model throughput threshold. Off by default."
+    },
+    "router-precast": {
+      "revision": "b1dd3867409f8e1c8ec7b9944c9a6f7c7d34f309",
+      "entry_points": [
+        "router_precast.install",
+        "router_precast.state"
+      ],
+      "host": "vLLM-HUST · Ascend A2",
+      "versions": [
+        "0.1.0 · optimization-20261115"
+      ],
+      "scope_zh": "仅限历史加载器实验。未达整模型吞吐门槛，默认关闭。",
+      "scope_en": "Historical loader experiment only. Did not meet the full-model throughput threshold. Off by default."
+    },
+    "nz-gates-nd": {
+      "revision": "b1dd3867409f8e1c8ec7b9944c9a6f7c7d34f309",
+      "entry_points": [
+        "nz_gates_nd.install",
+        "nz_gates_nd.state"
+      ],
+      "host": "vLLM-HUST · Ascend A2",
+      "versions": [
+        "0.1.0 · optimization-20261115"
+      ],
+      "scope_zh": "仅限历史加载器实验。整模型实验中吞吐下降，默认关闭。",
+      "scope_en": "Historical loader experiment only. Throughput regressed in the full-model experiment. Off by default."
+    },
+    "expert-nz-linear-nd": {
+      "revision": "b1dd3867409f8e1c8ec7b9944c9a6f7c7d34f309",
+      "entry_points": [
+        "expert_nz_linear_nd.install",
+        "expert_nz_linear_nd.state"
+      ],
+      "host": "vLLM-HUST · Ascend A2",
+      "versions": [
+        "0.1.0 · optimization-20261115"
+      ],
+      "scope_zh": "仅限历史加载器实验。未达整模型吞吐门槛，默认关闭。",
+      "scope_en": "Historical loader experiment only. Did not meet the full-model throughput threshold. Off by default."
     }
   },
   "additional_entry_points": {

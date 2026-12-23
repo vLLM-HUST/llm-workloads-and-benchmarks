@@ -938,6 +938,69 @@
       ],
       "lifecycle": "implemented_restricted",
       "evidence": "no_performance_claim"
+    },
+    "tradeoff-tuning": {
+      "kind": "tool_mod",
+      "capability": "policy_research",
+      "phases": [
+        "offline_preparation"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "no_performance_claim"
+    },
+    "restore-gated-rms-fusion": {
+      "kind": "runtime_mod",
+      "capability": "operators_attention",
+      "phases": [
+        "prefill"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "no_performance_claim"
+    },
+    "nz-scalar-compat": {
+      "kind": "runtime_mod",
+      "capability": "execution_optimization",
+      "phases": [
+        "service_startup"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "no_performance_claim"
+    },
+    "nz-linear-compat": {
+      "kind": "runtime_mod",
+      "capability": "execution_optimization",
+      "phases": [
+        "service_startup"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "measured_not_beneficial"
+    },
+    "router-precast": {
+      "kind": "runtime_mod",
+      "capability": "execution_optimization",
+      "phases": [
+        "service_startup"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "measured_not_beneficial"
+    },
+    "nz-gates-nd": {
+      "kind": "runtime_mod",
+      "capability": "execution_optimization",
+      "phases": [
+        "service_startup"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "measured_not_beneficial"
+    },
+    "expert-nz-linear-nd": {
+      "kind": "runtime_mod",
+      "capability": "execution_optimization",
+      "phases": [
+        "service_startup"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "measured_not_beneficial"
     }
   }
 }
