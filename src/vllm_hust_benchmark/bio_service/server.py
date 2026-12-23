@@ -124,7 +124,12 @@ def serve(directory):
     built = clock()
     try:
         app = create_app(runtime)
-        observed = Trace(app, directory, plan["limit"], route)
+        if plan.get("schema") == "bio.diagnostics.v1":
+            from ..bio_diagnose.observer import Experiment
+
+            observed = Experiment(app, directory, plan, runtime, fixture, _events)
+        else:
+            observed = Trace(app, directory, plan["limit"], route)
 
         @app.get("/__sample")
         async def sample(reset: bool = False):
