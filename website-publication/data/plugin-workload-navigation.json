@@ -453,6 +453,9 @@
     "expert-nz-linear-nd": [
       "moe",
       "service_cold_start"
+    ],
+    "scientist-vllm": [
+      "service_cold_start"
     ]
   }
 }

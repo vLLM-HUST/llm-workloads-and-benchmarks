@@ -1021,6 +1021,16 @@
       ],
       "lifecycle": "implemented_restricted",
       "evidence": "measured_not_beneficial"
+    },
+    "scientist-vllm": {
+      "kind": "runtime_mod",
+      "capability": "execution_optimization",
+      "phases": [
+        "offline_preparation",
+        "service_startup"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "functionally_validated"
     }
   }
 }
