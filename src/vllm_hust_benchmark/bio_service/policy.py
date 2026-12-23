@@ -5,7 +5,7 @@ import time
 import math
 import re
 from ..bio_acquire import require, sample
-from ..bio_catalog import digest, ANALYTICS
+from ..bio_catalog import digest, SUITES
 from .common import load, inventory, verify_seal
 
 ACTIONS = {"cpu", "service", "archive", "measure", "core"}
@@ -45,7 +45,7 @@ def validate(plan):
                 "limit",
             },
             "archive": {"input", "sha256"},
-            "core": {"groups"},
+            "core": {"groups", "suite"},
             "cpu": set(),
         }[kind]
         if kind in {"measure", "service"}:
@@ -87,7 +87,12 @@ def validate(plan):
             require(
                 isinstance(job["groups"], list)
                 and job["groups"]
-                and all(v in ANALYTICS for v in job["groups"]),
+                and job.get("suite", "analytics") in SUITES
+                and SUITES[job.get("suite", "analytics")] is not None
+                and len(set(job["groups"])) == len(job["groups"])
+                and all(
+                    v in SUITES[job.get("suite", "analytics")] for v in job["groups"]
+                ),
                 "Specify rotating core groups",
             )
         if "baseline" in job:

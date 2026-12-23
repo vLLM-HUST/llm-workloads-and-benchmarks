@@ -31,6 +31,16 @@ def invoke(directory, *command, timeout):
 def run_job(folder, job, base, rotation):
     kind = job["kind"]
     if kind == "cpu":
+        from jsonschema import Draft202012Validator
+
+        data = BENCHMARK_ROOT / "src/vllm_hust_benchmark/data"
+        schemas = sorted(data.glob("bio*.schema.json"))
+        audits = sorted((BENCHMARK_ROOT / "scripts").glob("audit_bio*.py"))
+        require(schemas and audits, "PR requires tracked schema and audit scripts")
+        for schema in schemas:
+            Draft202012Validator.check_schema(load(schema))
+        for script in audits:
+            compile(script.read_bytes(), str(script), "exec")
         files = sorted((BENCHMARK_ROOT / "tests").glob("test_bio*.py"))
         require(files, "PR requires a source checkout")
         invoke(
@@ -54,7 +64,12 @@ def run_job(folder, job, base, rotation):
             ),
             "Incomplete CPU tests",
         )
-        return "passed", dict(tests=len(cases), files=[p.name for p in files])
+        return "passed", dict(
+            tests=len(cases),
+            files=[p.name for p in files],
+            schemas=[p.name for p in schemas],
+            audits=[p.name for p in audits],
+        )
     if kind == "archive":
         from ..bio_analysis.delivery import verify as replay
         from ..bio import configure_scientist
@@ -75,7 +90,7 @@ def run_job(folder, job, base, rotation):
             "vllm_hust_benchmark.bio",
             "run",
             "--suite",
-            "analytics",
+            job.get("suite", "analytics"),
             "--group",
             group,
             "--telemetry",
@@ -87,6 +102,7 @@ def run_job(folder, job, base, rotation):
         save(folder / "costs.json", report)
         return "passed", dict(
             group=group,
+            suite=job.get("suite", "analytics"),
             counts=report["counts"],
             benchmark=report["benchmark"],
             scientist=report["scientist"],
