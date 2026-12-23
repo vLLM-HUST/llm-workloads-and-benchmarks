@@ -5820,7 +5820,7 @@
       "public_effect_status": "pending",
       "public_effect_zh": "公开对照来自 R19 原型和 0.2.0。当前 0.2.1rc1 待独立设备复测。",
       "public_effect_en": "The public comparison covers the R19 prototype and 0.2.0. Version 0.2.1rc1 needs a separate device retest.",
-      "public_effect_url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/418efd755ff09412dd70ea9e05ebfb24a1209455/reports/exact-chunk-20261220/README.md"
+      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/418efd755ff09412dd70ea9e05ebfb24a1209455/reports/exact-chunk-20261220/README.md"
     },
     {
       "id": "ascend-fia-decode-replay",
@@ -5952,7 +5952,7 @@
       "public_effect_status": "inconclusive",
       "public_effect_zh": "短前缀出现回退，质量非劣性尚未证实。仅供受控实验。",
       "public_effect_en": "Short prefixes regressed and quality non-inferiority is unproven. Controlled experiments only.",
-      "public_effect_url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/418efd755ff09412dd70ea9e05ebfb24a1209455/reports/fia-gdn35-20261216/README.md"
+      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/418efd755ff09412dd70ea9e05ebfb24a1209455/reports/fia-gdn35-20261216/README.md"
     },
     {
       "id": "ahead-vllm",
@@ -6528,7 +6528,7 @@
       "public_effect_status": "preview",
       "public_effect_zh": "默认关闭。需要显式配置启动选项，禁用后保留原有关闭参数。",
       "public_effect_en": "Off by default. Set the launch option explicitly. Disabling preserves the baseline negative flag.",
-      "public_effect_url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/ddc4f6a3290e447260fc8f6c03ea36d3ca514e23/archive/mod-git-20261021/stateaxis-prefix-cache-policy/snapshot/README.md"
+      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/ddc4f6a3290e447260fc8f6c03ea36d3ca514e23/archive/mod-git-20261021/stateaxis-prefix-cache-policy/snapshot/README.md"
     },
     {
       "id": "kv-materialization-decision",
@@ -6836,9 +6836,9 @@
       "catalog_independent": true,
       "catalog_independent_reason_zh": "共用引擎仓库，独立登记版本、入口和适用条件。",
       "catalog_independent_reason_en": "This engine repository tracks a distinct manifest, entry point and scope for each MOD.",
-      "public_effect_status": "not-beneficial-in-tested-cell",
-      "public_effect_zh": "未达整模型吞吐门槛，默认关闭。",
-      "public_effect_en": "Did not meet the full-model throughput threshold. Off by default.",
+      "public_effect_status": "preview",
+      "public_effect_zh": "仅限历史加载器实验。未达整模型吞吐门槛，默认关闭。",
+      "public_effect_en": "Historical loader experiment only. Did not meet the full-model throughput threshold. Off by default.",
       "public_effect_url": "./data/mod-implementation-review.json"
     },
     {
@@ -6897,9 +6897,9 @@
       "catalog_independent": true,
       "catalog_independent_reason_zh": "共用引擎仓库，独立登记版本、入口和适用条件。",
       "catalog_independent_reason_en": "This engine repository tracks a distinct manifest, entry point and scope for each MOD.",
-      "public_effect_status": "not-beneficial-in-tested-cell",
-      "public_effect_zh": "未达整模型吞吐门槛，默认关闭。",
-      "public_effect_en": "Did not meet the full-model throughput threshold. Off by default.",
+      "public_effect_status": "preview",
+      "public_effect_zh": "仅限历史加载器实验。未达整模型吞吐门槛，默认关闭。",
+      "public_effect_en": "Historical loader experiment only. Did not meet the full-model throughput threshold. Off by default.",
       "public_effect_url": "./data/mod-implementation-review.json"
     },
     {
@@ -6958,9 +6958,9 @@
       "catalog_independent": true,
       "catalog_independent_reason_zh": "共用引擎仓库，独立登记版本、入口和适用条件。",
       "catalog_independent_reason_en": "This engine repository tracks a distinct manifest, entry point and scope for each MOD.",
-      "public_effect_status": "not-beneficial-in-tested-cell",
-      "public_effect_zh": "整模型实验中吞吐下降，默认关闭。",
-      "public_effect_en": "Throughput regressed in the full-model experiment. Off by default.",
+      "public_effect_status": "preview",
+      "public_effect_zh": "仅限历史加载器实验。整模型实验中吞吐下降，默认关闭。",
+      "public_effect_en": "Historical loader experiment only. Throughput regressed in the full-model experiment. Off by default.",
       "public_effect_url": "./data/mod-implementation-review.json"
     },
     {
@@ -7019,9 +7019,9 @@
       "catalog_independent": true,
       "catalog_independent_reason_zh": "共用引擎仓库，独立登记版本、入口和适用条件。",
       "catalog_independent_reason_en": "This engine repository tracks a distinct manifest, entry point and scope for each MOD.",
-      "public_effect_status": "not-beneficial-in-tested-cell",
-      "public_effect_zh": "未达整模型吞吐门槛，默认关闭。",
-      "public_effect_en": "Did not meet the full-model throughput threshold. Off by default.",
+      "public_effect_status": "preview",
+      "public_effect_zh": "仅限历史加载器实验。未达整模型吞吐门槛，默认关闭。",
+      "public_effect_en": "Historical loader experiment only. Did not meet the full-model throughput threshold. Off by default.",
       "public_effect_url": "./data/mod-implementation-review.json"
     }
   ]
