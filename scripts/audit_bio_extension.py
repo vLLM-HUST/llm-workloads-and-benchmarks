@@ -429,12 +429,12 @@ def audit(root, report, pin):
     )
     for route in ("embed", "generate"):
         d = root / "services" / route
-        pin = read(c / (route + "-pin.json"))["pin"]
+        route_pin = read(c / (route + "-pin.json"))["pin"]
         check(
             inputs["services"]["/" + route]
-            == dict(pin=pin, sha256=sha(d / "seal.json"))
+            == dict(pin=route_pin, sha256=sha(d / "seal.json"))
             and read(c / (route + "-plan.json")) == read(d / "plan.json")
-            and pin == fp(read(d / "plan.json")),
+            and route_pin == fp(read(d / "plan.json")),
             "deployment",
         )
         cases = read(d / "oracle.json")["cases"]
