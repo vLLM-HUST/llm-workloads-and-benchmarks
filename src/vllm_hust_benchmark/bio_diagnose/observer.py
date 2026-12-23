@@ -129,6 +129,10 @@ class Experiment:
             ):
                 while (await take()).get("more_body"):
                     pass
+                if self.spec.get("hold_ms"):
+                    import asyncio
+
+                    await asyncio.sleep(self.spec["hold_ms"] / 1000)
                 reply = (
                     Response(self.echo)
                     if mode == "calibration"

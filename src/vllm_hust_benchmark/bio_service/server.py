@@ -124,7 +124,7 @@ def serve(directory):
     built = clock()
     try:
         app = create_app(runtime)
-        if plan.get("schema") == "bio.diagnostics.v1":
+        if plan.get("schema") in ("bio.diagnostics.v1", "bio.diagnostics.v2"):
             from ..bio_diagnose.observer import Experiment
 
             observed = Experiment(app, directory, plan, runtime, fixture, _events)

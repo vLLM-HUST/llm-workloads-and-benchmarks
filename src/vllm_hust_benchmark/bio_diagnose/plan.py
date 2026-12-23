@@ -94,7 +94,57 @@ def check_cpus(cpus):
             )
 
 
-def freeze(route, assets, model, cpus):
+def schedule(profile):
+    require(profile in ("legacy", "full", "pressure"), "Unknown experiment")
+    value = matrix()
+    if profile == "legacy":
+        return value
+    windows = value["windows"]
+    if profile == "pressure":
+        cells = []
+        for kind in ("delayed_echo", "pressure"):
+            echo = kind == "delayed_echo"
+            for i, arm in enumerate("ABBA"):
+                cells.append(
+                    dict(
+                        mode="calibration" if echo else "http",
+                        kind=kind,
+                        trace=not echo,
+                        sensors=True,
+                        rate=6,
+                        seconds=8 if echo else 12,
+                        arm=arm,
+                        repeat=i,
+                        hold_ms=4500 if echo else 0,
+                    )
+                )
+        windows = [
+            *windows[:2],
+            *cells,
+            dict(
+                mode="http",
+                kind="recovery",
+                rate=4,
+                seconds=30,
+                trace=True,
+                sensors=True,
+            ),
+            windows[-1],
+        ]
+    # Prestart outside the timed interval. For short windows a worker is
+    # available per arrival even when every earlier call is still outstanding.
+    for w in windows:
+        if "rate" in w:
+            w["workers"] = (
+                24
+                if w.get("arm") == "A"
+                else min(w["seconds"] * w["rate"], w["rate"] * 30 + 8)
+            )
+    return value | dict(profile=profile, windows=windows)
+
+
+def freeze(route, assets, model, cpus, profile="full"):
+    require(profile in ("full", "pressure"), "Use an archived controller to collect v1")
     require(route in PATHS, "Unknown target")
     require(
         cpus == layout(cpus["client"], cpus["selected"], cpus["sensor"]), "CPU mismatch"
@@ -102,9 +152,9 @@ def freeze(route, assets, model, cpus):
     check_cpus(cpus)
     value = baseline(route, Path(assets), Path(model))
     return value | dict(
-        schema=SCHEMA,
+        schema="bio.diagnostics.v2",
         cpus=cpus,
-        settings=matrix(),
+        settings=schedule(profile),
         quota=(CG / "cpu.max").read_text().strip(),
         boot=Path("/proc/sys/kernel/random/boot_id").read_text().strip(),
         echo_bytes=475136 if route == "/embed" else 2048,

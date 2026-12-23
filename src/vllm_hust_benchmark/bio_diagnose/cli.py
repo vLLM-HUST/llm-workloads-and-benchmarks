@@ -13,6 +13,7 @@ def main(argv):
     parser = argparse.ArgumentParser(prog="bio-benchmark diagnose")
     sub = parser.add_subparsers(dest="op", required=True)
     p = sub.add_parser("freeze")
+    p.add_argument("--profile", choices=["full", "pressure"], default="full")
     p.add_argument("--route", choices=PATHS, required=True)
     for k in ("assets", "model", "output"):
         p.add_argument("--" + k, type=Path, required=True)
@@ -38,6 +39,7 @@ def main(argv):
                 a.assets.resolve(),
                 a.model.resolve(),
                 layout(a.client, a.service, a.sensor),
+                a.profile,
             )
             save(a.output, plan)
             value = dict(pin=fingerprint(plan))

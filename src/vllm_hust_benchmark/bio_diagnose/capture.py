@@ -70,7 +70,10 @@ def run(root, plan, pin, operator, reason):
             not any((state / f).exists() for f in ["active.json", "pending.json"]),
             "Unresolved device lease",
         )
-        require(freeze(*paths, cpus) == plan, "Environment changed")
+        require(
+            freeze(*paths, cpus, plan["settings"]["profile"]) == plan,
+            "Environment changed",
+        )
         root.mkdir(parents=True)
         save(root / "plan.json", plan)
         fixture = fixtures(*paths)
@@ -98,6 +101,9 @@ def run(root, plan, pin, operator, reason):
         finally:
             os.sched_setaffinity(0, mask)
         save(root / "after.json", idle(plan["device"]))
-        require(freeze(*paths, cpus) == plan, "Deployment drift")
+        require(
+            freeze(*paths, cpus, plan["settings"]["profile"]) == plan,
+            "Deployment drift",
+        )
         save(root / "seal.json", seal(root))
         return dict(route=plan["route"], pin=pin, sha256=digest(root / "seal.json"))

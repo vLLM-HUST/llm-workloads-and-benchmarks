@@ -20,7 +20,7 @@ def sleep_to(t):
 
 
 def drive(run, spec, index, cpus):
-    lanes = spec.get("lanes", 24)
+    lanes = spec.get("lanes", spec.get("workers", 24))
     start_gate = Barrier(lanes + 1, timeout=30)
 
     def start_worker():
@@ -73,7 +73,12 @@ def drive(run, spec, index, cpus):
             )
             end = max(r["ended"] for r, _ in rows)
         return dict(
-            index=index, begin=begin, end=end, drained=clock(), worker_cpus=cpus
+            index=index,
+            begin=begin,
+            end=end,
+            drained=clock(),
+            pool_size=lanes,
+            worker_cpus=cpus,
         ), rows
 
 
