@@ -1,4 +1,23 @@
-"""Daily catalog audit. Never print repository names, source paths, responses or credentials."""
+"""Daily catalog audit. Never print private names, source paths, responses or credentials.
+
+The scan compares all repository heads, not just repositories with a declaration.
+For an independent new Python MOD that opts into automatic public registration,
+put .github/mod-catalog.json at the repository root or inside its package:
+
+{
+  "publish": true, "id": "sample-worker", "title": "Example Worker",
+  "implementation": "src/example.py", "entry": "example.run",
+  "scope": "other", "host": "Example runtime", "platform": "CPU",
+  "version": "0.1.0", "creator": "github-login", "workload": "service_cold_start",
+  "summary_zh": "示例任务", "summary_en": "Example task", "bonus": false
+}
+
+Implementation is relative to repository root. Use an existing workload key and
+shared, hust or other for scope. For a task outside the project guidelines, set
+bonus to true and provide a YYYY-MM-DD date. Only supply approved public labels.
+This lightweight declaration covers experimental standalone runtime workers.
+Other layouts need catalog review. It never opts a MOD into a stable release.
+"""
 
 import ast
 import base64

@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17056,
+  "file_count": 17059,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -6306,11 +6306,12 @@
       "path": "scripts",
       "category": "helpers",
       "write_policy": "edit-code-with-tests",
-      "file_count": 626,
+      "file_count": 629,
       "formats": {
+        ".cjs": 1,
         ".env": 1,
         ".md": 1,
-        ".py": 597,
+        ".py": 599,
         ".sh": 27
       },
       "entrypoint_count": 0,
