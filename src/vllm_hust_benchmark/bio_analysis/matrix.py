@@ -8,9 +8,6 @@ from pathlib import Path
 from ..bio_acquire import require, save
 from ..bio_catalog import digest
 from ..bio_registry import read_document
-from .campaign import derive
-from .history import connect
-from .studies import study
 
 SCHEMA = "bio.analytics.v1"
 
@@ -86,6 +83,9 @@ def totals(core, studies):
 
 def build(root, inputs, *, legacy=False):
     from ..bio_quality_inputs import campaign, historical, views
+    from .campaign import derive
+    from .history import connect
+    from .studies import study
 
     inputs.paths()
     core = derive(inputs.campaign, inputs.telemetry) if inputs.campaign else None

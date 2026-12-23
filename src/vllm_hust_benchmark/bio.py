@@ -635,6 +635,10 @@ def verify(output, scientist):
 
 
 def main():
+    if sys.argv[1:2] == ["measure"]:
+        from .bio_measure import main as measure_main
+
+        return measure_main(sys.argv[2:])
     if sys.argv[1:2] == ["decide"]:
         from .bio_decision import main as decide_main
 
@@ -705,7 +709,7 @@ def main():
             return platform_main()
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="Also available: list, plan, preflight, resume, review, calibrate, qualify, compare, analyze, study, history, analytics, quality, trial, candidate, decide, service. Use bio-benchmark analytics --help for offline reports and packages.",
+        epilog="Also available: list, plan, preflight, resume, review, calibrate, qualify, compare, analyze, study, history, analytics, quality, trial, candidate, decide, measure, service. Use bio-benchmark analytics --help for offline reports and packages.",
     )
     parser.add_argument("command", choices=["check", "run", "verify", "report"])
     parser.add_argument(
@@ -808,4 +812,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
