@@ -36,12 +36,14 @@ class Client:
 
     def send(self, uid, case, item, action="call", due=None, timeout=30):
         body = encode(body_for(item, action))
+        path = item.get("route", "/generate")
+        require(path in ("/generate", "/embed"), "Unregistered request path")
         con = HTTPConnection("127.0.0.1", self.port, timeout=timeout)
         row = dict(
             id=uid, case=case, action=action, due=due, started=clock(), sent=None
         )
         try:
-            con.request("POST", "/generate", body, self.headers | {"X-Request-ID": uid})
+            con.request("POST", path, body, self.headers | {"X-Request-ID": uid})
             row["sent"] = clock()
             if action == "cancel":
                 time.sleep(0.025)

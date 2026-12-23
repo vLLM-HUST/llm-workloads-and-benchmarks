@@ -7,13 +7,40 @@ import os
 import socket
 import sys
 from pathlib import Path
+from contextvars import ContextVar
 from .common import clock, load, save, log
+
+
+_events = ContextVar("active_trace", default=None)
+
+
+class TimedLock:
+    """Measure waiting on the actual serialized service, preserving its lock."""
+
+    def __init__(self, lock):
+        self.lock = lock
+
+    def __enter__(self):
+        events = _events.get()
+        if events is not None:
+            events.append(["queued", clock(), None])
+        self.lock.acquire()
+        if events is not None:
+            events.append(["acquired", clock(), None])
+        return self
+
+    def __exit__(self, *unused):
+        self.lock.release()
+        events = _events.get()
+        if events is not None:
+            events.append(["released", clock(), None])
 
 
 class Trace:
     """Capture the underlying FastAPI handler, including rejected and late work."""
 
-    def __init__(self, app, directory, limit):
+    def __init__(self, app, directory, limit, route="/generate"):
+        self.route = route
         self.app, self.directory, self.limit = app, directory, limit
         self.active = 0
         self.seen = set()
@@ -27,7 +54,7 @@ class Trace:
         headers = dict(scope["headers"])
         if headers.get(b"x-run") != os.environ["BIO_SERVICE_SESSION"].encode():
             return await JSONResponse({}, 403)(scope, receive, send)
-        if scope["path"] != "/generate":
+        if scope["path"] != self.route:
             if scope["path"] not in ("/health", "/__sample", "/__stop"):
                 return await JSONResponse({}, 404)(scope, receive, send)
             return await self.app(scope, receive, send)
@@ -52,6 +79,7 @@ class Trace:
                 response.extend(msg["body"])
             await send(msg)
 
+        context = _events.set(record["events"])
         self.active += 1
         try:
             with trace_admission(record["events"]):
@@ -64,6 +92,7 @@ class Trace:
                 else:
                     await self.app(scope, take, emit)
         finally:
+            _events.reset(context)
             self.active -= 1
             record.update(
                 closed=clock(),
@@ -82,16 +111,27 @@ def serve(directory):
     plan = load(directory / "plan.json")
     fixture = load(directory / "oracle.json")
     start = clock()
-    runtime = BioRuntime(plan["model_path"], **fixture["options"])
+    route = plan.get("route", "/generate")
+    if route == "/embed":
+        from runtime.trimodal_client import ProTrekRuntime
+        from runtime.trimodal_server import create_app as trimodal_app
+
+        runtime = ProTrekRuntime(plan["model_path"])
+        runtime.lock = TimedLock(runtime.lock)
+        create_app = trimodal_app
+    else:
+        runtime = BioRuntime(plan["model_path"], **fixture["options"])
     built = clock()
     try:
         app = create_app(runtime)
-        observed = Trace(app, directory, plan["limit"])
+        observed = Trace(app, directory, plan["limit"], route)
 
         @app.get("/__sample")
         async def sample(reset: bool = False):
             if observed.active:
                 return {"active": observed.active}
+            if route == "/embed":
+                return dict(worker=None, ns=clock(), active=0)
             (row,) = runtime.engine.collective_rpc(
                 "benchmark_memory", kwargs=dict(reset=reset)
             )

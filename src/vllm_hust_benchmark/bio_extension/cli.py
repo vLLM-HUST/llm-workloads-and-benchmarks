@@ -18,6 +18,15 @@ def main(argv):
         new.add_argument("--" + key, required=True, type=Path)
     audit = sub.add_parser("offline")
     audit.add_argument("--run", required=True, type=Path)
+    frozen = sub.add_parser("freeze")
+    frozen.add_argument("--route", required=True, choices=["/embed", "/generate"])
+    for key in ("assets", "model", "output"):
+        frozen.add_argument("--" + key, required=True, type=Path)
+    run = sub.add_parser("capture")
+    for key in ("plan", "output"):
+        run.add_argument("--" + key, required=True, type=Path)
+    for key in ("pin", "operator", "reason"):
+        run.add_argument("--" + key, required=True)
     a = cli.parse_args(argv)
     try:
         if a.operation == "template":
@@ -28,6 +37,20 @@ def main(argv):
                 a.scientist.resolve(),
                 task,
                 a.workspace.resolve() / "text" / task["name"],
+            )
+        elif a.operation == "freeze":
+            from .traffic import freeze
+            from ..bio_service.common import save
+            from ..bio_catalog import fingerprint
+
+            plan = freeze(a.route, a.assets.resolve(), a.model.resolve())
+            save(a.output, plan)
+            data = dict(pin=fingerprint(plan))
+        elif a.operation == "capture":
+            from .traffic import capture
+
+            data = capture(
+                a.output.resolve(), load(a.plan), a.pin, a.operator, a.reason
             )
         else:
             data = replay(a.run)
