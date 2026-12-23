@@ -6,14 +6,18 @@
 
 ## 生成计划
 
-以下最小清单适用于 Scientist #139。共享入口的变更要求全选，测试文件也要声明。示例的 8 对和 5% 界限仅供演算。
+以下最小清单适用于 Scientist #139。共享入口的变更要求全选，测试文件也要声明。示例的 8 对和 5% 界限仅供演算。将 `SCIENTIST`
+指向含这两个提交的本地仓库，在新目录执行以下命令生成 `change.json`。
 
-```json
+```bash
+base=$(git -C "$SCIENTIST" rev-parse --verify '34f10f560fb3^{commit}') || exit 1
+head=$(git -C "$SCIENTIST" rev-parse --verify 'fdefe91ff458^{commit}') || exit 1
+cat > change.json <<JSON
 {
   "schema": "bio.trial.v2",
   "purpose": "impact_only",
-  "base": "34f10f560fb335eee392833e910f5cebf63563aa",
-  "head": "fdefe91ff45806a55eefb71a109b80726cc1e556",
+  "base": "$base",
+  "head": "$head",
   "intent": "核对共享准入入口影响范围",
   "pairs": 8,
   "seed": 4071,
@@ -33,9 +37,10 @@
     }
   }
 }
+JSON
 ```
 
-将清单保存为 `change.json`，指定有两个提交及其文件的本地 Git 仓库。使用全新输出目录。
+使用全新输出目录生成预览。
 
 ```bash
 bio-benchmark trial plan --scientist "$SCIENTIST" --spec change.json --output preview
