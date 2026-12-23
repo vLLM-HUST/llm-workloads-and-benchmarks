@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17059,
+  "file_count": 17083,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -1165,11 +1165,11 @@
       "path": "docs",
       "category": "contracts-and-guides",
       "write_policy": "edit-contract-with-tests",
-      "file_count": 69,
+      "file_count": 77,
       "formats": {
         ".json": 9,
         ".jsonl": 1,
-        ".md": 59
+        ".md": 67
       },
       "entrypoint_count": 0,
       "entrypoints": [],
@@ -6306,13 +6306,28 @@
       "path": "scripts",
       "category": "helpers",
       "write_policy": "edit-code-with-tests",
-      "file_count": 629,
+      "file_count": 638,
       "formats": {
         ".cjs": 1,
         ".env": 1,
         ".md": 1,
-        ".py": 599,
+        ".py": 608,
         ".sh": 27
+      },
+      "entrypoint_count": 0,
+      "entrypoints": [],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "scripts/bio_measure",
+      "category": "helpers",
+      "write_policy": "edit-code-with-tests",
+      "file_count": 6,
+      "formats": {
+        ".py": 1,
+        ".sh": 3,
+        ".sha256": 1,
+        ".txt": 1
       },
       "entrypoint_count": 0,
       "entrypoints": [],
@@ -6358,9 +6373,9 @@
       "path": "src/vllm_hust_benchmark/data",
       "category": "packaged-contracts",
       "write_policy": "edit-contract-with-tests",
-      "file_count": 13,
+      "file_count": 14,
       "formats": {
-        ".json": 12,
+        ".json": 13,
         ".py": 1
       },
       "entrypoint_count": 0,

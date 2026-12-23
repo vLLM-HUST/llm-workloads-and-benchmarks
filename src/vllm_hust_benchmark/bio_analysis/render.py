@@ -3,6 +3,7 @@
 from collections import defaultdict
 from html import escape
 from statistics import median
+
 from .views import FILTER, STYLE, plot
 
 
@@ -70,9 +71,9 @@ class Report:
             f'<div class="wrap"><table{attr}><thead>{html(head, "th")}</thead><tbody>{"".join(html(r, "td") for r in rows)}</tbody></table></div>'
         )
 
-    def finish(self):
-        html = f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BioVLLM 离线性能分析</title>{STYLE}
-<header><div><p>BioVLLM　/　Offline benchmark</p><h1>离线性能与成本</h1><nav>{"".join(self.nav)}</nav></div></header><main>{"".join(self.sections)}</main>"""
+    def finish(self, *, title="BioVLLM 离线性能分析", heading="离线性能与成本"):
+        html = f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title>{STYLE}
+<header><div><p>BioVLLM　/　Offline benchmark</p><h1>{escape(heading)}</h1><nav>{"".join(self.nav)}</nav></div></header><main>{"".join(self.sections)}</main>"""
         return "\n\n".join(self.markdown) + "\n", html + (
             FILTER if 'id="archives"' in html else ""
         ) + "</html>\n"
@@ -267,11 +268,12 @@ def curves(out, s):
     )
 
 
-def history(out, h):
+def history(out, h, quality=None):
     c = h["counts"]
     out.section("历史与溯源")
+    gate = "旧版参考指标显式无效" if quality is not None else "显式无效"
     out.text(
-        f"{c['archives']} 份档案，{c['rows']} 行，{c['current']} 个现行配置，{c['invalid']} 条显式无效。保留原版本性能，复测链接仅匹配相同的解析输入。专项跨口径不相除。"
+        f"{c['archives']} 份档案，{c['rows']} 行，{c['current']} 个现行配置，{c['invalid']} 条{gate}。保留原版本性能，复测链接仅匹配相同的解析输入。专项跨口径不相除。"
     )
     out.table(
         "专项|用例|范围内可比|原协议耗时变化|依据",
@@ -291,14 +293,26 @@ def history(out, h):
         [[r["start"], r["run"], r["status"], r["trace"]] for r in h["timeline"]],
     )
     rows = []
+    from ..bio_quality_report import speed
+
+    effective = {
+        c["historical_id"]: c
+        for e in (quality or {}).get("history", [])
+        for c in e["cases"]
+    }
     for r in h["timings"]:
+        invalid = (
+            len(r["invalid_ids"])
+            if quality is None
+            else effective[r["id"]]["all_validity"].get("invalid", 0)
+        )
         flags = [
             label
             for condition, label in [
                 (r["target_retested"], "当前复测"),
                 (r["mapping"] == "repeat", "重复测量"),
                 (r["mapping"] == "superseded", "旧套件"),
-                (r["invalid_ids"], "有无效输出"),
+                (invalid, "有无效输出"),
                 (r["gap_share"] > 0.25, "间隔超过 25%"),
             ]
             if condition
@@ -309,8 +323,10 @@ def history(out, h):
                 r["profile"],
                 " · ".join(flags) or "历史",
                 fmt(r["p50_ms"]),
-                fmt(r["valid_jobs_s"]),
-                len(r["invalid_ids"]),
+                fmt(r["valid_jobs_s"])
+                if quality is None
+                else speed(effective[r["id"]]["effective_jobs_s"]),
+                invalid,
                 r["archive"],
                 r["request_files"][0],
             ]
@@ -361,6 +377,10 @@ def render(m):
         out.text(
             f"实测请求 {live['requests']}，稳态 {live['steady']}，注册判据 {live['checks']}。仅评价离线测量与注册数值一致性，不自动推荐跨版本合入。"
         )
+    if "output_quality" in m:
+        from ..bio_quality_report import sections
+
+        sections(out, m["output_quality"])
     findings(out, m)
     if m["core"]:
         campaign(out, m["core"])
@@ -399,5 +419,5 @@ def render(m):
             )
         (stability if s["mode"] == "stability" else curves)(out, s)
     if m["history"]:
-        history(out, m["history"])
+        history(out, m["history"], m.get("output_quality"))
     return out.finish()

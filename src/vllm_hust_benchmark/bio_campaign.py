@@ -89,6 +89,8 @@ def invoke(plan, job, folder, archive, operation, lock):
         "--output",
         str(archive),
     ]
+    for case in job.get("prerequisites", ()):
+        cmd.extend(["--prerequisite", case])
     if settings["pilot"]:
         cmd.append("--pilot")
     # Keep the run lock in the child if the controller is interrupted.
@@ -160,6 +162,13 @@ def checked(archive, job, info, pilot, expected_hash=None):
 
 
 def publish(out, receipt):
+    from .bio_quality_inputs import attempts, views
+
+    entries = receipt.get("output_quality", {}).get("current", [])
+    receipt["output_quality"] = views(
+        [e for e in entries if receipt["groups"][e["group"]]["status"] == "passed"],
+        attempts=attempts(receipt),
+    )
     receipt["passed"] = bool(receipt["groups"]) and all(
         g["status"] == "passed" for g in receipt["groups"].values()
     )
@@ -209,6 +218,9 @@ def run_groups(plan, out, external, receipt, inspect_job, lock, check_plan):
     for job in plan["jobs"]:
         name = job["group"]
         group = receipt["groups"][name]
+        if "output_quality" in receipt:
+            entries = receipt["output_quality"]["current"]
+            entries[:] = [e for e in entries if e["group"] != name]
         previous = group.pop("measurements", None)
         if previous:
             group["sealed"] = {k: previous[k] for k in ("archive", "result_sha256")}
@@ -290,6 +302,18 @@ def run_groups(plan, out, external, receipt, inspect_job, lock, check_plan):
                 settings["pilot"],
                 old["result_sha256"] if old else None,
             )
+            if group["measurements"]["cases"]:
+                from .bio_quality_inputs import archive as quality_archive
+
+                receipt["output_quality"]["current"].append(
+                    quality_archive(
+                        archive,
+                        name="/".join(archive.parts[-3:]),
+                        group=name,
+                        expected=group["measurements"]["result_sha256"],
+                        prerequisites=job["prerequisites"],
+                    )
+                )
             attempt["status"] = group["status"] = "passed"
             attempt["reused"] = bool(old)
         except ERRORS as exc:

@@ -1,5 +1,14 @@
 # BioVLLM 离线评测平台
 
+性能异常定位请参阅[发压校准、服务分段与观测开销](BIO_DIAGNOSE.zh-CN.md)。
+
+先用[离线任务有效产出示例](BIO_QUALITY.zh-CN.md)区分原始吞吐、有效吞吐与未知结果。示例只需 Python 和本地 wheel。
+
+已有冻结计时或需要异机复跑时，见[测量精度与复现](BIO_MEASURE.zh-CN.md)。其中列出归档、张量与设备三条安装路径，以及从原始时钟复算启动预算的步骤。
+
+持续回归请参阅[排期、故障恢复与基线值班手册](BIO_CONTINUOUS.zh-CN.md)，从一份已审批的排期开始。
+多任务接入及服务验收见[版本覆盖、文本读出与双路服务复核](BIO_EXTENSION.zh-CN.md)。
+
 ## 从一个版本开始
 
 Scientist 提供引擎、任务注册、固定数据约定与参考实现。Benchmark 负责选测、分组运行、归档和复核。一个进程绑定一个 Scientist 副本。切换版本时使用独立的 Scientist

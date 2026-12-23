@@ -1,6 +1,7 @@
 """Render release decisions, coverage, costs and historical context from one matrix."""
 
 from html import escape
+
 from ..bio_analysis.render import fmt, mb
 from .render import ServiceReport, draw_capacity, draw_stability
 
@@ -190,11 +191,12 @@ def health(out, data):
 
 def historical(out, data):
     out.section("历史证据")
+    gate = "旧版参考指标显式无效" if "output_quality" in data else "显式无效"
     for arc in data["analytics"].values():
         h = arc["history"]
         if h:
             out.text(
-                f"历史范围为 {h['archives']} 份档案、{h['rows']} 行，映射至 {h['current']} 个当前配置用例。显式无效请求 {h['invalid']} 个。历史性能保留原版本及设备，不计入当前覆盖。"
+                f"历史范围为 {h['archives']} 份档案、{h['rows']} 行，映射至 {h['current']} 个当前配置用例。{gate}请求 {h['invalid']} 个。历史性能保留原版本及设备，不计入当前覆盖。"
             )
     for comparison in data["comparisons"].values():
         src = comparison["source"]
@@ -240,6 +242,10 @@ def draw(data):
         if r["role"] == "target"
     ]
     overview(out, data, targets, online)
+    if "output_quality" in data:
+        from ..bio_quality_report import sections
+
+        sections(out, data["output_quality"])
     costs(out, data["offline"], targets)
     out.section("HTTP 质量与终态")
     out.table(

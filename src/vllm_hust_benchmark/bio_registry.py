@@ -1,16 +1,14 @@
 """Strict, versioned registration and binding; imports never create a runtime."""
 
+import inspect
+import json
 from copy import deepcopy
 from dataclasses import dataclass
 from hashlib import sha256
 from importlib import import_module, resources
-import inspect
-import json
 from pathlib import Path
 
-from jsonschema import Draft202012Validator, ValidationError
-
-from vllm_hust_benchmark.bio_interfaces import DriverSession, INTERFACES
+from vllm_hust_benchmark.bio_interfaces import INTERFACES, DriverSession
 
 
 def read_document(path):
@@ -56,6 +54,8 @@ class TaskBinding:
 
 class Registry:
     def __init__(self, document, *, source=None):
+        from jsonschema import Draft202012Validator, ValidationError
+
         json.dumps(document, allow_nan=False)
         schema = json.loads(
             resources.files("vllm_hust_benchmark.data")
@@ -127,6 +127,8 @@ class Registry:
             ) from None
 
     def component(self, reference, kind):
+        from jsonschema import Draft202012Validator, ValidationError
+
         row = self._check_reference(reference, self.components, kind)
         key = row["id"]
         if key not in self._loaded:
@@ -176,6 +178,8 @@ class Registry:
 
     def preflight(self, cases, engine_options):
         """Resolve every requested hook and case before model/worker allocation."""
+        from jsonschema import Draft202012Validator, ValidationError
+
         for case in cases:
             binding = self.bind(case["profile_id"], case["task_id"])
             contract = binding.contract

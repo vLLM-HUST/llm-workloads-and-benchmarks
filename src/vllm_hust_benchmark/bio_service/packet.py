@@ -1,16 +1,17 @@
 """Self-contained release evidence. Extraction never imports bundled code."""
 
-from pathlib import Path
 import os
 import re
 import shutil
 import subprocess
 import tarfile
 import tempfile
+from pathlib import Path
+
 from ..bio_acquire import require
-from ..bio_catalog import digest
 from ..bio_analysis.delivery import add, unpack
-from ..bio_analysis.evidence import files, publishing, index
+from ..bio_analysis.evidence import files, index, publishing
+from ..bio_catalog import digest
 from .common import load, save
 
 
@@ -65,7 +66,7 @@ def compress(folder, path):
     subprocess.run(["zstd", "-tq", str(path)], check=True)
 
 
-def write(folder, dest, replay):
+def write(folder, dest, replay, *, legacy=False):
     from .release import matrix
     from .summary import draw
 
@@ -78,6 +79,10 @@ def write(folder, dest, replay):
             "Scientist checkout differs from candidate",
         )
     result = matrix(folder, replay)
+    if not legacy:
+        from ..bio_quality_inputs import candidate
+
+        result["output_quality"] = candidate(folder, result)
     save(dest / "matrix.json", result)
     draw(result).write(dest)
     return result["decision"]
@@ -112,7 +117,8 @@ def rebuild(package, expected, dest, replay):
         )
         for key in ("inputs", "reports"):
             index(folder / key, contents[key])
-        decision = write(folder / "inputs", out, replay)
+        legacy = "output_quality" not in load(folder / "reports/matrix.json")
+        decision = write(folder / "inputs", out, replay, legacy=legacy)
         require(fingerprint(out) == contents["reports"], "Regenerated reports differ")
         require(digest(package) == expected, "Package changed during replay")
     return dict(

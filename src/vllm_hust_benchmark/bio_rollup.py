@@ -133,4 +133,8 @@ def render(receipt):
             ]
             for case, key, count, rate in workload:
                 lines.append(f"| {case} | {key} | {count} | {rate:.3f} |")
+    if "output_quality" in receipt:
+        from .bio_quality_report import markdown
+
+        lines[2:2] = [markdown(receipt["output_quality"]), ""]
     return "\n".join(lines) + "\n"

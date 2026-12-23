@@ -3,6 +3,7 @@
 from collections import Counter, defaultdict
 from pathlib import Path
 import json
+import math
 import shutil
 
 from ..bio_acquire import hashes, require, save
@@ -109,6 +110,35 @@ def export(root, archives, destination, pilots):
     return totals
 
 
+def matches_history(entry, result, rows):
+    """Accept the two recorded v1 float sums, never a tolerance or a mixed pair."""
+    if all(entry[k] == value for k, value in result.items()):
+        return True
+    if any(
+        entry[k] != value
+        for k, value in result.items()
+        if k not in {"active_s", "gap_share"}
+    ):
+        return False
+    # Python 3.12 changed float sum. Older archives used left-to-right addition.
+    elapsed = [
+        (r["finished_ns"] - r["started_ns"]) / 1e6
+        for r in rows
+        if r["phase"] == "steady"
+    ]
+    sequential = 0.0
+    for duration in elapsed:
+        sequential += duration
+    for total in (sequential, math.fsum(elapsed)):
+        active = total / 1000
+        if (entry["active_s"], entry["gap_share"]) == (
+            active,
+            1 - active / result["steady_window_s"],
+        ):
+            return True
+    return False
+
+
 def audit(folder):
     index(folder, read(folder / "sealed.json"), ["sealed.json"])
     traces = folder / "traces"
@@ -175,9 +205,10 @@ def audit(folder):
                 and entry["id"] == fingerprint([name, entry["configuration"], *key]),
                 "Inconsistent historic identity",
             )
-            result = historical_row(details[c], records.pop(c), invalid[name, c])
+            measured = records.pop(c)
+            result = historical_row(details[c], measured, invalid[name, c])
             require(
-                all(entry[k] == v for k, v in result.items()),
+                matches_history(entry, result, measured),
                 "Reconstructed history differs",
             )
             if key[0]:

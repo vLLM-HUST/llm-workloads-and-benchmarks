@@ -1,13 +1,11 @@
 """Recompute biological native-task measurements from their archived records."""
 
-from collections import Counter
 import json
 import math
-from pathlib import Path
 import random
 import statistics
-
-import numpy as np
+from collections import Counter
+from pathlib import Path
 
 
 def read_json(path):
@@ -18,6 +16,8 @@ def read_json(path):
 
 
 def latency_statistics(values, quantiles):
+    import numpy as np
+
     if not values or any(not math.isfinite(value) or value <= 0 for value in values):
         raise ValueError("Latency samples must be positive finite durations")
     return {
@@ -33,6 +33,8 @@ def latency_statistics(values, quantiles):
 
 
 def cluster_interval(medians):
+    import numpy as np
+
     generator = random.Random(1729)
     means = [
         statistics.mean(generator.choices(medians, k=len(medians))) for _ in range(2000)
@@ -89,13 +91,13 @@ def worker_exited(identity):
 
 
 def check_outputs(directory, suite, cases, rows, native, registry=None):
-    from safetensors.numpy import load_file
     from experiments.benchmark.contracts import file_digest
     from experiments.benchmark.representative.native import work_counts
     from experiments.benchmark.representative.reference import (
         compare_output,
         materialize,
     )
+    from safetensors.numpy import load_file
 
     comparison = read_json(directory / "comparison.json")
     if registry is not None and comparison.get("registry") != registry.identity():
@@ -442,6 +444,13 @@ def summarize(root, *, numeric=True):
     scientific = summarize_scientific(root, manifest)
     if scientific is not None:
         result["scientific_outputs"] = scientific
+    if "quality_schema" in manifest:
+        from .bio_quality import SCHEMA
+        from .bio_quality_inputs import archive, views
+
+        if manifest["quality_schema"] != SCHEMA:
+            raise ValueError("Unknown quality schema")
+        result["output_quality"] = views([archive(root, building=True)])
     return result
 
 
@@ -532,4 +541,8 @@ def render_markdown(summary):
             "",
         ]
     )
+    if "output_quality" in summary:
+        from .bio_quality_report import markdown
+
+        lines[2:2] = [markdown(summary["output_quality"]), ""]
     return "\n".join(lines)

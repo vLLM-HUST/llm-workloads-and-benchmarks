@@ -5,6 +5,14 @@ on:
       - 'src/vllm_hust_benchmark/bio*.py'
       - 'src/vllm_hust_benchmark/bio_service/**'
       - 'src/vllm_hust_benchmark/bio_analysis/**'
+      - 'src/vllm_hust_benchmark/bio_continuous/**'
+      - 'src/vllm_hust_benchmark/bio_extension/**'
+      - 'src/vllm_hust_benchmark/bio_diagnose/**'
+      - 'scripts/check_bio_diagnostics.py'
+      - 'scripts/replay_bio_observer.py'
+      - 'src/vllm_hust_benchmark/data/bio*'
+      - 'scripts/audit_bio*.py'
+      - 'scripts/bio_measure/**'
       - 'tests/test_bio*.py'
       - '.github/workflows/bio-service.yml'
       - 'pyproject.toml'
@@ -25,10 +33,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: command -v zstd || (sudo apt-get update && sudo apt-get install -y zstd)
       - run: python -m pip install -e '.[test,bio]'
       - run: bio-benchmark service regression --tier pr --output "$RUNNER_TEMP/bio-pr"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: bio-pr
-          path: ${{ runner.temp }}/bio-pr/latest.json
+          path: ${{ runner.temp }}/bio-pr/

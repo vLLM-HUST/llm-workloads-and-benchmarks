@@ -1,19 +1,19 @@
 """Streaming zstd tar handoff. Never run packaged code when verifying."""
 
-from contextlib import contextmanager
-from pathlib import Path
 import json
+import os
 import shutil
 import subprocess
 import tarfile
 import tempfile
-import os
+from contextlib import contextmanager
+from pathlib import Path
 
-from ..bio_acquire import require, hashes
+from ..bio_acquire import hashes, require
 from ..bio_catalog import digest
-from .evidence import files, child, publishing
-from .matrix import Inputs, build, write_reports
 from . import offline
+from .evidence import child, files, publishing
+from .matrix import Inputs, build, write_reports
 
 
 def sources():
@@ -157,7 +157,20 @@ def verify(package, dest=None, root=None, expected=None):
         if root:
             inputs = Inputs.packaged(folder / "inputs")
             with tempfile.TemporaryDirectory() as tmp:
-                write_reports(Path(tmp), build(root, inputs))
+                original = json.loads((folder / "reports/matrix.json").read_bytes())
+                legacy = "output_quality" not in original
+                rebuilt = build(root, inputs, legacy=legacy)
+                if legacy:
+                    # Recreate the sealed evaluator inventory from bytes, never import it.
+                    src = folder / "source/src/vllm_hust_benchmark/bio_analysis"
+                    rebuilt["evaluator"] = {
+                        p.name: digest(p) for p in sorted(src.glob("*.py"))
+                    }
+                    require(
+                        rebuilt["evaluator"] == original["evaluator"],
+                        "Changed legacy evaluator",
+                    )
+                write_reports(Path(tmp), rebuilt)
                 require(
                     hashes(Path(tmp)) == hashes(folder / "reports"),
                     "Rebuilt reports differ",
