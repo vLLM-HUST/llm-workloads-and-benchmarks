@@ -57,6 +57,10 @@
 [双 910B2、TP2、BF16 实测](reports/superload-qwen35-tp2-20261213/README.md)收录 Direct I/O
 顺序互换、原生预填充与显存命中、预热 Buffered I/O 和独立串行逐字节核验。
 
+## Exact Chunk R21（2026-12-23）
+
+[0.2.1rc1 的轨迹回放研究](reports/exact-chunk-r21-20261223/README.md)保存脱敏汇总及适用边界；不属于正式榜单或任务质量评测。
+
 ## SliceGPT 昇腾 910B2 完整栈实机验收与评测（2026-12-06）
 
 [910B2 服务验收门、Stage-2 消融、在线延迟与 Llama/BF16 实测](reports/slicegpt-ascend-910b2-20261206/README.md) 收录

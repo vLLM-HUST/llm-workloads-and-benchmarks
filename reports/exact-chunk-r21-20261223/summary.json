@@ -1,0 +1,508 @@
+{
+  "arms": {
+    "exact": {
+      "sealed": true,
+      "startup": {
+        "available_kv_gib": [
+          15.54
+        ],
+        "graph_memory_gib_by_worker": [
+          1.07,
+          1.07
+        ],
+        "kv_capacity_tokens": [
+          797478
+        ],
+        "ready_seconds": 248.25804
+      },
+      "unseen": {
+        "available": true,
+        "diagnostics": {
+          "off2": {
+            "allowed_4096_switch_steps": 0,
+            "identical_outputs": 8,
+            "matched_inputs": 49,
+            "matched_outputs": 49,
+            "matched_proposals": 48,
+            "same_next_step_after_rejection": 44,
+            "status": "complete",
+            "steps_with_rejection": 45
+          },
+          "on": {
+            "allowed_4096_switch_steps": 16,
+            "identical_outputs": 8,
+            "matched_inputs": 49,
+            "matched_outputs": 49,
+            "matched_proposals": 48,
+            "same_next_step_after_rejection": 44,
+            "status": "complete",
+            "steps_with_rejection": 45
+          }
+        },
+        "failure_count": 0,
+        "planned_waves": 3,
+        "scope": "Eight new synthetic token concatenations, cap 96, controlled slots; not natural task quality or timing.",
+        "verified_waves": 3
+      },
+      "windows": [
+        {
+          "aggregate_zero_kv_verified": true,
+          "both_ranks_shape_and_mapping_equal": true,
+          "committed_tokens": 8199,
+          "coverage_steps_per_rank": {
+            "full_decode": 425,
+            "none4096_mixed": 0,
+            "none4096_prefill": 0,
+            "none_tail_mixed": 25,
+            "none_tail_prefill": 0,
+            "pw4096_mixed": 111,
+            "pw4096_prefill": 4
+          },
+          "dataset": "swe",
+          "index": 0,
+          "length_stops": 2,
+          "mean_tpot_ms": 44.64307707659636,
+          "mean_ttft_ms": 1646.232752565993,
+          "mixed4096_receive_ms": {
+            "median": 267.493467,
+            "n": 111,
+            "sum": 29800.488834
+          },
+          "output_tokens": 8199,
+          "output_tokens_per_second": 151.95053893803578,
+          "per_request_cache_missing": 64,
+          "planned": 64,
+          "seal_sha256": "5c1a459b4572074e366deeaaede26cff119b329baf1ec1a863463390a5b06f03",
+          "sealed": true,
+          "slice_sha256": {
+            "history.jsonl": "6a9e9288d0fb0a758d430bc09c9a54e7d250c5bbf4e77b4fb87ecfff5040c7b9",
+            "steps-0.jsonl": "7879899f0948141b0ab47838dc964cfefb8353e7bab9061eabcf8c770f4f3525",
+            "steps-1.jsonl": "12954c67321aef2a3b666be5d6bcebe9ebb124f828f5f527080801d79d9ade9c"
+          },
+          "source_sha256": "b758e381dd199a35ed930f25306a77fe36cf2b04db3cbd52de03e384cd7e871f",
+          "stale_delivery_rows": 64,
+          "state": "on",
+          "successful": 64,
+          "wall_s": 53.95834761299193
+        },
+        {
+          "aggregate_zero_kv_verified": true,
+          "both_ranks_shape_and_mapping_equal": true,
+          "committed_tokens": 8186,
+          "coverage_steps_per_rank": {
+            "full_decode": 427,
+            "none4096_mixed": 112,
+            "none4096_prefill": 4,
+            "none_tail_mixed": 23,
+            "none_tail_prefill": 0,
+            "pw4096_mixed": 0,
+            "pw4096_prefill": 0
+          },
+          "dataset": "swe",
+          "index": 1,
+          "length_stops": 2,
+          "mean_tpot_ms": 59.99256536630292,
+          "mean_ttft_ms": 2285.194079973735,
+          "mixed4096_receive_ms": {
+            "median": 402.00927449999995,
+            "n": 112,
+            "sum": 45429.536235
+          },
+          "output_tokens": 8186,
+          "output_tokens_per_second": 118.73093568442616,
+          "per_request_cache_missing": 64,
+          "planned": 64,
+          "seal_sha256": "f02d5b4e8e3df83772c46d1257d0799adea8308aadac0e978743e8ab37cec8ff",
+          "sealed": true,
+          "slice_sha256": {
+            "history.jsonl": "65c7c3dcf8c8e4a45d6b3e52243d6ea6323091f910c05a982cca4023068931e1",
+            "steps-0.jsonl": "3b444de9c9df6d771ec6e90ab4f8b94f99e5293b827dc8ee0233e3ff0070b181",
+            "steps-1.jsonl": "07929300d3e546f0cd28614db8e2e6079bb6deea30458af7c1ed41469ed85b0f"
+          },
+          "source_sha256": "b758e381dd199a35ed930f25306a77fe36cf2b04db3cbd52de03e384cd7e871f",
+          "stale_delivery_rows": 64,
+          "state": "off",
+          "successful": 64,
+          "wall_s": 68.94580551236868
+        },
+        {
+          "aggregate_zero_kv_verified": true,
+          "both_ranks_shape_and_mapping_equal": true,
+          "committed_tokens": 14815,
+          "coverage_steps_per_rank": {
+            "full_decode": 659,
+            "none4096_mixed": 97,
+            "none4096_prefill": 1,
+            "none_tail_mixed": 24,
+            "none_tail_prefill": 1,
+            "pw4096_mixed": 0,
+            "pw4096_prefill": 0
+          },
+          "dataset": "terminal",
+          "index": 2,
+          "length_stops": 3,
+          "mean_tpot_ms": 37.15712662034355,
+          "mean_ttft_ms": 2320.819795054073,
+          "mixed4096_receive_ms": {
+            "median": 397.686327,
+            "n": 97,
+            "sum": 38735.011877
+          },
+          "output_tokens": 14815,
+          "output_tokens_per_second": 205.15517786030279,
+          "per_request_cache_missing": 48,
+          "planned": 48,
+          "seal_sha256": "a2eb1266f16f3ebf233edee93b66479569c10b741fe45f6ac45f67eb70b59426",
+          "sealed": true,
+          "slice_sha256": {
+            "history.jsonl": "75b3f005c2c3b2272b55130a8437382e5e0caa3263cf1ffc9591e44ede73601c",
+            "steps-0.jsonl": "0412538edcb987ee2f742fcd0ddb3fddf82d17104d0171b290c827536981fabe",
+            "steps-1.jsonl": "7d88db08655099da9bbef6458801d56cd6106c5dfc6a95fb8a814e444a4c5046"
+          },
+          "source_sha256": "b758e381dd199a35ed930f25306a77fe36cf2b04db3cbd52de03e384cd7e871f",
+          "stale_delivery_rows": 46,
+          "state": "off",
+          "successful": 48,
+          "wall_s": 72.21362948045135
+        },
+        {
+          "aggregate_zero_kv_verified": true,
+          "both_ranks_shape_and_mapping_equal": true,
+          "committed_tokens": 12782,
+          "coverage_steps_per_rank": {
+            "full_decode": 477,
+            "none4096_mixed": 0,
+            "none4096_prefill": 0,
+            "none_tail_mixed": 24,
+            "none_tail_prefill": 1,
+            "pw4096_mixed": 96,
+            "pw4096_prefill": 1
+          },
+          "dataset": "terminal",
+          "index": 3,
+          "length_stops": 2,
+          "mean_tpot_ms": 27.788606486753366,
+          "mean_ttft_ms": 1713.8310500886291,
+          "mixed4096_receive_ms": {
+            "median": 263.5899215,
+            "n": 96,
+            "sum": 25437.211367
+          },
+          "output_tokens": 12782,
+          "output_tokens_per_second": 239.4440239559734,
+          "per_request_cache_missing": 48,
+          "planned": 48,
+          "seal_sha256": "b03df46b750d1d796191a841028c9e89a7bebfc29aa783e9d25948742d7de296",
+          "sealed": true,
+          "slice_sha256": {
+            "history.jsonl": "f0966f9cafa4ddc2839754d15a6a8b8ec6178f774c31fd365368d5435f577735",
+            "steps-0.jsonl": "316771625be1d2ade0a1cf10c2d2319e413381cc903e8a38ee70a402d1af52c4",
+            "steps-1.jsonl": "786f9f556db2d0dc95bed863d255fa4675aceddf5f3e8be2fe0864624703b695"
+          },
+          "source_sha256": "b758e381dd199a35ed930f25306a77fe36cf2b04db3cbd52de03e384cd7e871f",
+          "stale_delivery_rows": 47,
+          "state": "on",
+          "successful": 48,
+          "wall_s": 53.38199629634619
+        }
+      ],
+      "workers": [
+        {
+          "available": true,
+          "ec_enabled": true,
+          "expected_marker": true,
+          "rank": 0,
+          "trace_enabled": false,
+          "zero_control": false
+        },
+        {
+          "available": true,
+          "ec_enabled": true,
+          "expected_marker": true,
+          "rank": 1,
+          "trace_enabled": false,
+          "zero_control": false
+        }
+      ]
+    },
+    "zero": {
+      "sealed": true,
+      "startup": {
+        "available_kv_gib": [
+          15.54
+        ],
+        "graph_memory_gib_by_worker": [
+          1.07,
+          1.07
+        ],
+        "kv_capacity_tokens": [
+          797478
+        ],
+        "ready_seconds": 231.255683
+      },
+      "unseen": {
+        "available": true,
+        "diagnostics": {
+          "off2": {
+            "allowed_4096_switch_steps": 0,
+            "identical_outputs": 8,
+            "matched_inputs": 49,
+            "matched_outputs": 49,
+            "matched_proposals": 48,
+            "same_next_step_after_rejection": 44,
+            "status": "complete",
+            "steps_with_rejection": 45
+          },
+          "on": {
+            "allowed_4096_switch_steps": 16,
+            "identical_outputs": 8,
+            "matched_inputs": 49,
+            "matched_outputs": 49,
+            "matched_proposals": 48,
+            "same_next_step_after_rejection": 44,
+            "status": "complete",
+            "steps_with_rejection": 45
+          }
+        },
+        "failure_count": 0,
+        "planned_waves": 3,
+        "scope": "Eight new synthetic token concatenations, cap 96, controlled slots; not natural task quality or timing.",
+        "verified_waves": 3
+      },
+      "windows": [
+        {
+          "aggregate_zero_kv_verified": true,
+          "both_ranks_shape_and_mapping_equal": true,
+          "committed_tokens": 13555,
+          "coverage_steps_per_rank": {
+            "full_decode": 617,
+            "none4096_mixed": 0,
+            "none4096_prefill": 0,
+            "none_tail_mixed": 24,
+            "none_tail_prefill": 1,
+            "pw4096_mixed": 94,
+            "pw4096_prefill": 1,
+            "pw_other_buckets": []
+          },
+          "dataset": "terminal",
+          "index": 0,
+          "length_stops": 3,
+          "mean_tpot_ms": 28.820777142948902,
+          "mean_ttft_ms": 1701.700698545513,
+          "mixed4096_receive_ms": {
+            "median": 263.871766,
+            "n": 94,
+            "sum": 24962.394655
+          },
+          "output_tokens": 13555,
+          "output_tokens_per_second": 241.29138133570308,
+          "per_request_cache_missing": 48,
+          "planned": 48,
+          "seal_sha256": "8f578c4b48fc205e740ba3257e3e72eb16c57d87e83f072711f03d768ade381b",
+          "sealed": true,
+          "slice_sha256": {
+            "history.jsonl": "14758267b5d38712f67083d2d832133d6290c8da0261b48803a72d9f8f5f3c6c",
+            "steps-0.jsonl": "2a1ef523a19f6ac87ce363b77670bce8e11c4bc7ed9a8edca37db38dd9aad739",
+            "steps-1.jsonl": "41a43c9110ec9f4ed922462ae2b54c11de4a7f8b50e16366dfb52561dc2277d8"
+          },
+          "source_sha256": "8a12221624e9b7708de3a37c4fb210d60559aebe3ae7eaa736384f81d4f3472a",
+          "stale_delivery_rows": 47,
+          "state": "on",
+          "successful": 48,
+          "wall_s": 56.17689253948629
+        },
+        {
+          "aggregate_zero_kv_verified": true,
+          "both_ranks_shape_and_mapping_equal": true,
+          "committed_tokens": 13965,
+          "coverage_steps_per_rank": {
+            "full_decode": 608,
+            "none4096_mixed": 89,
+            "none4096_prefill": 1,
+            "none_tail_mixed": 29,
+            "none_tail_prefill": 1,
+            "pw4096_mixed": 0,
+            "pw4096_prefill": 0,
+            "pw_other_buckets": []
+          },
+          "dataset": "terminal",
+          "index": 1,
+          "length_stops": 2,
+          "mean_tpot_ms": 35.00401121070724,
+          "mean_ttft_ms": 2307.8859332793704,
+          "mixed4096_receive_ms": {
+            "median": 398.688704,
+            "n": 89,
+            "sum": 35493.451816
+          },
+          "output_tokens": 13965,
+          "output_tokens_per_second": 202.35569894570907,
+          "per_request_cache_missing": 48,
+          "planned": 48,
+          "seal_sha256": "dd3f8b1488758a3d523d5518553930e0869b3772830e0d7b58302f3af50cb9d7",
+          "sealed": true,
+          "slice_sha256": {
+            "history.jsonl": "94c0b3eb69085c94e6cb1e368ab66626caf79fb6c9aa16d6cee45e4ecd7296a4",
+            "steps-0.jsonl": "8323621975cfb8538e86d728c3b2b39712bc6d7d50a3905c39724b3fe2933d8a",
+            "steps-1.jsonl": "bb6604ace2409474def94e9628a050f06290a8f1e87e7448e3e4d237f97ee549"
+          },
+          "source_sha256": "8a12221624e9b7708de3a37c4fb210d60559aebe3ae7eaa736384f81d4f3472a",
+          "stale_delivery_rows": 47,
+          "state": "off",
+          "successful": 48,
+          "wall_s": 69.01214086264372
+        },
+        {
+          "aggregate_zero_kv_verified": true,
+          "both_ranks_shape_and_mapping_equal": true,
+          "committed_tokens": 8168,
+          "coverage_steps_per_rank": {
+            "full_decode": 416,
+            "none4096_mixed": 113,
+            "none4096_prefill": 0,
+            "none_tail_mixed": 30,
+            "none_tail_prefill": 1,
+            "pw4096_mixed": 0,
+            "pw4096_prefill": 0,
+            "pw_other_buckets": []
+          },
+          "dataset": "swe",
+          "index": 2,
+          "length_stops": 2,
+          "mean_tpot_ms": 61.71177773921542,
+          "mean_ttft_ms": 2207.870220823679,
+          "mixed4096_receive_ms": {
+            "median": 394.459189,
+            "n": 113,
+            "sum": 44760.465096
+          },
+          "output_tokens": 8168,
+          "output_tokens_per_second": 117.36572002630726,
+          "per_request_cache_missing": 64,
+          "planned": 64,
+          "seal_sha256": "7c00d6092d87063e768bcf93fac5787aaa7c541c709c0570271107f842f2b60c",
+          "sealed": true,
+          "slice_sha256": {
+            "history.jsonl": "d2811b17da4d3514cf4ec4aec427ad0516c50b04ec1eedb462eeef2793afcde8",
+            "steps-0.jsonl": "33a271f528ee804e8d0a7eb86ba9fcb79eb40146bea856f9206f02f5b4488654",
+            "steps-1.jsonl": "8074d6430851195669fa84f84a4e1d648efcacc9d1ac3b8781ae5b814dc0dacf"
+          },
+          "source_sha256": "8a12221624e9b7708de3a37c4fb210d60559aebe3ae7eaa736384f81d4f3472a",
+          "stale_delivery_rows": 64,
+          "state": "off",
+          "successful": 64,
+          "wall_s": 69.59442670457065
+        },
+        {
+          "aggregate_zero_kv_verified": true,
+          "both_ranks_shape_and_mapping_equal": true,
+          "committed_tokens": 6295,
+          "coverage_steps_per_rank": {
+            "full_decode": 417,
+            "none4096_mixed": 0,
+            "none4096_prefill": 0,
+            "none_tail_mixed": 19,
+            "none_tail_prefill": 0,
+            "pw4096_mixed": 111,
+            "pw4096_prefill": 4,
+            "pw_other_buckets": [
+              {
+                "n": 8,
+                "phase": "mixed",
+                "prefill": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  true
+                ],
+                "query_offsets": [
+                  0,
+                  5,
+                  10,
+                  15,
+                  20,
+                  25,
+                  30,
+                  35,
+                  48
+                ],
+                "rows": 48,
+                "slot_count": 8,
+                "steps": 1
+              }
+            ]
+          },
+          "dataset": "swe",
+          "index": 3,
+          "length_stops": 1,
+          "mean_tpot_ms": 46.49992579171458,
+          "mean_ttft_ms": 1778.1880675174762,
+          "mixed4096_receive_ms": {
+            "median": 264.80079,
+            "n": 111,
+            "sum": 29515.32686
+          },
+          "output_tokens": 6295,
+          "output_tokens_per_second": 125.1297934222113,
+          "per_request_cache_missing": 64,
+          "planned": 64,
+          "seal_sha256": "280b377acbf5f0814b80d1c5b2d5fcd628bee117df6b544fb6cfdb85ac69ecf8",
+          "sealed": true,
+          "slice_sha256": {
+            "history.jsonl": "161214bd47bac4a466e9423cc33d8253522fddab3f98bead3b81dd50e0fe719b",
+            "steps-0.jsonl": "1360480c3b66fdb096fe662803221b8eb6c4431cc6cc204c6b45060360017cc6",
+            "steps-1.jsonl": "a6cd11167bde5a84cf2aad1850bd0d8177265282ecbbad9199b9a7f5dc36dd30"
+          },
+          "source_sha256": "8a12221624e9b7708de3a37c4fb210d60559aebe3ae7eaa736384f81d4f3472a",
+          "stale_delivery_rows": 64,
+          "state": "on",
+          "successful": 64,
+          "wall_s": 50.3077630661428
+        }
+      ],
+      "workers": [
+        {
+          "available": true,
+          "ec_enabled": true,
+          "expected_marker": true,
+          "rank": 0,
+          "trace_enabled": false,
+          "zero_control": true
+        },
+        {
+          "available": true,
+          "ec_enabled": true,
+          "expected_marker": true,
+          "rank": 1,
+          "trace_enabled": false,
+          "zero_control": true
+        }
+      ]
+    }
+  },
+  "audit_note": "The initial zero summary rejected a 48-row unpadded PIECEWISE step under an EC-only 4096-row rule. The retained seals were reverified with the native zero-control bucket rule; the initial failed audit remains private.",
+  "installation": {
+    "both_installed_manifests_verified": true,
+    "extension_commit": "7f8e58005cf7f026f4b067b8ee8d52212af7ee57",
+    "installed_manifest_sha256": "84d125d116b3507d182544ce4d436970fd61f151cacf4cfaee87b9754d29de94",
+    "manager_cpu_lifecycle": true,
+    "manager_expected_revision": "a39e78ca5d2b36bd09b878a1b6f48a6e61d9302d",
+    "manager_provenance_note": "Caller must independently establish wheel provenance; hash alone does not establish source revision.",
+    "manager_version": "0.3.0",
+    "manager_wheel_sha256": "a3005ace945aa61dd49d02b054ccd26d467db5ab4c6f7f5f429d0b38560d6fae",
+    "original_host_plugin_count": 8,
+    "wheel_sha256": "e2149b6eb3f365118181ad01c0b260d5767ab5975194f3f41ade30efb70bf9a7",
+    "worker_module_sha256": [
+      "3a393efcaa82e9182bc7f38d4e1486f7d6dfed9ded3d4cfd4389c20470e5dc7d",
+      "406c763c144222ebcdf8070359558c9cbb5eba6f979cb8692276ad7eea8bfbdb",
+      "ab8789b858600612bc431541750bba0eebd6679d047675b668a7e2c1832bc125",
+      "d5a909556ba4f68352a3b086f546d344dfafe0d3392ef0ac297374ad6a878beb"
+    ]
+  },
+  "schema": "r23-public-ec-summary-v1",
+  "scope": "Observed inference replay only; mixed4096 receive intervals are scheduler output-consumption intervals, not device execution times. Diagnostic traces, outputs and prompts remain private. No task quality or novel mechanism is established."
+}
