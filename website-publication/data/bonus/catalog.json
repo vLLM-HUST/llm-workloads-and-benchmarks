@@ -5,7 +5,7 @@
       "id": "internlumina-u2",
       "name": "InternLumina-U2",
       "platform": "1 × Ascend 910B2 · 64 GiB",
-      "date": "2026-12-12",
+      "date": "2026-12-23",
       "samples": [
         {
           "image": "internlumina-u2-red.png",
@@ -55,18 +55,18 @@
         }
       ],
       "verification": {
-        "zh": "0.1.0 在单卡上完成四项测试，每个请求独立启动进程。0.1.1 沿用相同的 Python 源码和补丁，已完成构建和 CPU 检查。",
-        "en": "Version 0.1.0 ran all four tasks on one device in separate processes. Version 0.1.1 uses the same Python source and patches and passed build and CPU checks."
+        "zh": "0.2.0 在单张 910B2 上通过常驻副本和 CLI 复验了四类任务。离线文生图也完成了三条提示分两批返回的测试。上方图文样例与下方耗时对照保留自 2026-12-12 的历史记录（c1d076b5）。",
+        "en": "Version 0.2.0 passed all four tasks on one 910B2 in both resident and CLI modes. Offline generation returned three images in two batches. The examples above and timings below come from the December 12, 2026 record (c1d076b5)."
       },
       "timing": {
         "title": {
-          "zh": "红杯图像生成耗时",
-          "en": "Red mug generation time"
+          "zh": "红杯图像生成耗时（历史研发版本）",
+          "en": "Red mug generation time (historical builds)"
         },
         "recipe": "BF16 · 512 × 512 · 96 rounds · CFG 4 · T 0.9 · seed 42",
         "scope": {
-          "zh": "两个研发版本均使用主干图和 MoE 适配。单请求热态计时从采样开始，到 AToken 解码生成 PIL 图像结束。加载、首次编译建图和写盘在计时区间外。",
-          "en": "Both development revisions use backbone graphs and MoE adaptations. Warm timing starts at sampling and ends when AToken produces a PIL image. Loading, initial compilation, graph capture and disk writes fall outside this interval."
+          "zh": "两个研发版本均使用主干图和 MoE 适配。单请求热态计时从采样开始，到 AToken 解码生成 PIL 图像结束。加载、首次编译建图和写盘在计时区间外。历史图内循环支持单路或双路 CFG，初始有效位置为 1–1024，其他情况由主机步进。",
+          "en": "Both development revisions use backbone graphs and MoE adaptations. Warm timing starts at sampling and ends when AToken produces a PIL image. Loading, initial compilation, graph capture and disk writes fall outside this interval. The historical graph loop handled one or two CFG branches and 1–1024 initial active positions. Other cases used host stepping."
         },
         "method": {
           "zh": "各项独立预热。关闭采集与校验后，在同一进程按旧版、新版、新版、旧版的顺序运行。每行列出对应实验版本的两次读数。",
@@ -204,12 +204,22 @@
         },
         {
           "title": {
+            "zh": "常驻副本与合批",
+            "en": "Resident replicas and batching"
+          },
+          "body": {
+            "zh": "每张卡启动一个 Replica，通过 generate 提交请求。配置相同的请求可合批，匹配的图可重放，请求间不共享 KV。离线文生图可用 --batch-size。可选的 Ray Serve 入口只完成本地模拟，真实集群路由、设备分配与扩缩容待验证。",
+            "en": "Start one Replica per device and submit requests through generate. Compatible requests can share a batch and reuse matching graphs. KV stays isolated. Offline image generation accepts --batch-size. The optional Ray Serve entry was simulated locally. Cluster routing, device allocation and scaling remain unverified."
+          }
+        },
+        {
+          "title": {
             "zh": "适用条件与回退",
             "en": "Limits and rollback"
           },
           "body": {
-            "zh": "图内循环支持单路或双路 CFG，初始有效位置为 1–1024，其他情况由主机步进。BF16 舍入可能改变采样。MOD 默认关闭，按请求独立启动进程。停用前先结束在途进程，恢复官方实现时使用干净副本。",
-            "en": "The graph loop supports one or two CFG branches and 1–1024 initial active positions. Other cases use host stepping. BF16 rounding can change samples. The MOD starts disabled and uses one process per request. Finish active processes before disabling and use a clean checkout to restore upstream."
+            "zh": "MOD 默认关闭。停用前先停止接收请求，排空并关闭常驻副本。禁用不会中断在途批次，也不会撤销源码补丁。恢复官方实现需使用干净副本。BF16 舍入和批宽变化可能影响采样。",
+            "en": "Disabled by default. Stop new traffic, drain and close the replica before disabling. Disabling leaves in-flight batches and source patches intact. Use a clean checkout to restore upstream. BF16 rounding and batch width may affect sampling."
           }
         }
       ],
@@ -217,12 +227,13 @@
       "upstream": "https://github.com/InternLM/InternLumina-U2/tree/7fa4d2c24831824f23a91745600de7fd8601434d",
       "source": {
         "repository": "vLLM-HUST/vllm-hust-internlumina-u2",
-        "revision": "c1d076b52a26b82406ff6206ac4de26bb19e3336",
+        "revision": "a1217ac68a058cc2000d4fb395b4a5106bf2d8fa",
         "files": [
           "README.md#performance",
           "VERIFICATION.md",
           "examples/red.png",
-          "examples/blue.png"
+          "examples/blue.png",
+          "examples/check_replica.py"
         ],
         "visibility": "private"
       }

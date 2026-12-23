@@ -5016,11 +5016,15 @@
       ],
       "integration_surfaces": [
         "torch-npu · internlumina-u2 Provider",
-        "vllm-hust-u2 --graph · t2i / edit / under / text"
+        "vllm-hust-u2 --graph · t2i / edit / under / text",
+        "vllm_hust_u2.replica.Replica · start / generate / close",
+        "vllm_hust_u2.serve:build · Ray Serve",
+        "vllm-hust-u2 --graph --batch-size · t2i"
       ],
       "execution_planes": [
         "offline",
-        "device"
+        "device",
+        "worker"
       ],
       "deployment_topology": "standalone_process",
       "delivery_model": "plugin_bundle",
@@ -5042,10 +5046,10 @@
         }
       ],
       "advisors": [],
-      "summary_zh": "在一张昇腾 910B2 上生成和编辑图像、看图问答、生成文本。每个请求启动独立进程。预测头逐码追加 KV，按剩余位置数选图重放。",
-      "summary_en": "Generate and edit images, answer visual questions and generate text on one Ascend 910B2. Each request runs in a separate process. The image head appends KV per code and replays a graph sized to the remaining positions.",
-      "public_effect_zh": "0.1.0 安装包完成四项单卡功能复验。红杯文生图研发样例（512×512、96 轮）的同进程热态耗时从约 29.1 秒降至 10.62 秒。两个研发版本均已适配主干图和 MoE。0.1.1 命令行冷启动待测。",
-      "public_effect_en": "Four single-device tasks passed with package 0.1.0. Warm generation of the red mug (512×512, 96 rounds) went from about 29.1 s to 10.62 s across development revisions. The starting point already used backbone graphs and MoE adaptations. CLI cold start for 0.1.1 was not timed.",
+      "summary_zh": "在一张昇腾 910B2 上生成和编辑图像、看图问答、生成文本。0.2.0 新增常驻副本，可合并配置相同的请求，另支持离线文生图合批和单请求 CLI。",
+      "summary_en": "Generate and edit images, answer visual questions and generate text on one Ascend 910B2. Version 0.2.0 adds a resident replica that batches compatible requests. Offline image batches and the single-request CLI are also available.",
+      "public_effect_zh": "0.2.0 的常驻副本和 CLI 均已在单卡复验四类任务。Ray Serve 仅通过本地模拟。旧版红杯样例的热态耗时从约 29.1 秒降至 10.62 秒，不能据此推算常驻服务的请求延迟。",
+      "public_effect_en": "The 0.2.0 resident replica and CLI passed all four tasks on one device. Ray Serve was tested only in local simulation. Historical red mug generation fell from about 29.1 s to 10.62 s after warmup. This does not measure resident service latency.",
       "public_effect_status": "functional",
       "public_effect_url": "./data/bonus/catalog.json",
       "evidence_level": "integration_tested",
@@ -5053,7 +5057,7 @@
         "status": "experimental",
         "host": "torch-npu · runtime_bridge",
         "versions": [
-          "MOD 0.1.1 · Extension Manager b544e54",
+          "MOD 0.2.0 · Extension Manager 0.3.1.dev1 (b544e54)",
           "InternLumina-U2 7fa4d2c · CANN/OPP 9.1.1",
           "torch 2.10.0 · torch-npu 2.10.0.post4 · Triton-Ascend 3.2.2"
         ],
@@ -5066,8 +5070,8 @@
         "python": [
           "3.12"
         ],
-        "requirements_zh": "默认禁用。用独立的上游副本和权重，图像任务另需 AToken。检查兼容性后手动启用，通过 vllm-hust-u2 运行。禁用仅拦截新请求，回退需改用干净的官方副本。不接入 vllm serve。",
-        "requirements_en": "Disabled by default. Use a dedicated upstream checkout and weights, plus AToken for images. Check compatibility and enable manually. Run vllm-hust-u2 outside vllm serve. Disabling blocks new requests. Use a clean checkout for rollback."
+        "requirements_zh": "默认关闭。准备独立上游副本与权重，图像任务另需 AToken。检查兼容性后手动启用。每个常驻副本独占一张卡，停用前先排空并关闭副本。回退需使用干净的官方副本。不接入 vllm serve。",
+        "requirements_en": "Off by default. Prepare a dedicated upstream checkout and weights, plus AToken for images. Check compatibility and enable manually. Reserve one device per resident replica. Drain and close it before disabling. Restore upstream from a clean checkout. Runs outside vllm serve."
       }
     },
     {
