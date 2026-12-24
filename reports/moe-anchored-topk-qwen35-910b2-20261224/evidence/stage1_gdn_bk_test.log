@@ -1,0 +1,28 @@
+[W1223 19:03:07.339086390 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+INFO 12-23 19:03:13 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 12-23 19:03:13 [__init__.py:46] - ascend -> vllm_ascend:register
+INFO 12-23 19:03:13 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-23 19:03:13 [__init__.py:238] Platform plugin ascend is activated
+INFO 12-23 19:03:13 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+[W1223 19:03:24.992946476 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+=== 0. L2Norm Parity ===
+  l2norm_fwd D=128: max_abs_diff=0.000488
+  l2norm_fwd D= 96: max_abs_diff=0.000488
+  l2norm_fwd D= 64: max_abs_diff=0.000000
+INFO 12-23 19:03:25 [scheduler.py:239] Chunked prefill is enabled with max_num_batched_tokens=2048.
+INFO 12-23 19:03:25 [vllm.py:999] Asynchronous scheduling is enabled.
+INFO 12-23 19:03:25 [kernel.py:270] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+WARNING 12-23 19:03:25 [platform.py:462] Model config is missing. Skipping Ascend-specific config updates.
+INFO 12-23 19:03:25 [compilation.py:321] Enabled custom fusions: norm_quant, act_quant
+
+=== 1. Numerical Parity (varlen 3 seqs: 192 + 128 + 96 = 416 tokens) ===
+  K=128: out_max=0.00024 out_mean=0.000004 | ht_max=0.00185 ht_mean=0.000032
+  K= 96: out_max=0.00024 out_mean=0.000006 | ht_max=0.00190 ht_mean=0.000036
+  K= 64: out_max=0.00049 out_mean=0.000009 | ht_max=0.00183 ht_mean=0.000041
+
+=== 2. Prefill Microbenchmark (T=4096, Hg=16, H=32, V=128) ===
+  K=128 (state=32 KB/head): 4.57 ms / layer
+  K= 96 (state=24 KB/head): 4.43 ms / layer
+  K= 64 (state=16 KB/head): 4.12 ms / layer
+
+ALL GDN DYNAMIC BK CHECKS PASSED!

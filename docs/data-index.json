@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17059,
+  "file_count": 17075,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -2820,6 +2820,26 @@
       "entrypoint_count": 1,
       "entrypoints": [
         "reports/mod-ownership-audit-20261101/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/moe-anchored-topk-qwen35-910b2-20261224",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 16,
+      "formats": {
+        ".json": 13,
+        ".log": 1,
+        ".md": 1,
+        "[no extension]": 1
+      },
+      "entrypoint_count": 4,
+      "entrypoints": [
+        "reports/moe-anchored-topk-qwen35-910b2-20261224/README.md",
+        "reports/moe-anchored-topk-qwen35-910b2-20261224/SHA256SUMS",
+        "reports/moe-anchored-topk-qwen35-910b2-20261224/manifest.json",
+        "reports/moe-anchored-topk-qwen35-910b2-20261224/summary.json"
       ],
       "entrypoints_truncated": false
     },
