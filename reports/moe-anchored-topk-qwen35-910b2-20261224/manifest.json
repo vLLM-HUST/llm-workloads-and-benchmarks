@@ -1,14 +1,14 @@
 {
   "schema": "vllm-hust-evidence-manifest/v1",
   "report_id": "moe-anchored-topk-qwen35-910b2-20261224",
-  "created_utc": "2026-12-24T12:30:00Z",
+  "created_utc": "2026-12-24T14:45:00Z",
   "engine_release": "full-answer-b1-20261126-r11",
   "hardware": "2x Ascend 910B2 (64 GiB HBM, TP=2, CANN 9.1.0)",
   "files": [
     {
       "path": "README.md",
-      "bytes": 21979,
-      "sha256": "74d1cfbc171eac1be0e31ec4bf7b24d7db89304c2de461231067cb23f50aa184"
+      "bytes": 29444,
+      "sha256": "e115e0e340191250bdfc681fe2b7f5d0d6df6a43d2b175b23595efb451ffcec6"
     },
     {
       "path": "evidence/r11-dense256-8k_summary.json",
@@ -51,9 +51,24 @@
       "sha256": "683ba46d9b5399b858312157fd3f47574901e3bbf0a40da507e4f2da34c81d33"
     },
     {
+      "path": "evidence/r11-lc-het-u370_longctx_summary.json",
+      "bytes": 3643,
+      "sha256": "5281577e9059ee375206d027ba826eebc71a13e181657eb0b66ca023f804503f"
+    },
+    {
       "path": "evidence/r11-lc-stock-k8_longctx_summary.json",
       "bytes": 3652,
       "sha256": "dc958688f444dbccc4b2a2cd40d9ebcfb4d0714828aa2debd1c47c40c609ee71"
+    },
+    {
+      "path": "evidence/r11-qwen35-het-u370_summary.json",
+      "bytes": 54596,
+      "sha256": "5d7f5c093ddb12dfd3eb94986bf68d212e3d50e348e496562f94c7eb8e3c53ee"
+    },
+    {
+      "path": "evidence/r11-qwen35-het-u445_summary.json",
+      "bytes": 54605,
+      "sha256": "9322a5c452af3f9dae80a7a022325d4624703c5d7cdb74d2b8c8ca9d30c337db"
     },
     {
       "path": "evidence/r11-reap160-k6-cal-8k_summary.json",
@@ -69,6 +84,11 @@
       "path": "evidence/r11-sage-anchored-k6_summary.json",
       "bytes": 54609,
       "sha256": "47114603b60f9b345dec3b75fc5c87f17bef7e7e6b18041f10de8a7bf283131e"
+    },
+    {
+      "path": "evidence/r11-sage-het-u530_summary.json",
+      "bytes": 54625,
+      "sha256": "2414dc427991eac61e844452ffb0fa5e4f370c111a3325435b44761fedb19c95"
     },
     {
       "path": "evidence/r11-sage-stock-k8-reload_summary.json",
@@ -107,8 +127,8 @@
     },
     {
       "path": "summary.json",
-      "bytes": 22532,
-      "sha256": "2d58d54800230be4ea8aba6063ce231e42ada01969f3c7eab914b81aa80649a7"
+      "bytes": 27805,
+      "sha256": "c99a250343b915184f8ac63e9e9961f885bdebdd790dbaea2fc83d5e8c039d63"
     }
   ]
 }

@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17082,
+  "file_count": 17086,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -2827,9 +2827,9 @@
       "path": "reports/moe-anchored-topk-qwen35-910b2-20261224",
       "category": "reports-and-evidence",
       "write_policy": "preserve-raw-version-analysis",
-      "file_count": 23,
+      "file_count": 27,
       "formats": {
-        ".json": 20,
+        ".json": 24,
         ".log": 1,
         ".md": 1,
         "[no extension]": 1
