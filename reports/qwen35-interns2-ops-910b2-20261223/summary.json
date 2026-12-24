@@ -1,6 +1,6 @@
 {
   "report_id": "qwen35-interns2-ops-910b2-20261223",
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "mod_id": "qwen35-interns2-ops",
   "extension_id": "org.vllm-hust.qwen35-interns2-ops",
   "pypi_package": "vllm-hust-qwen35-interns2-ops==0.3.1",
@@ -22,21 +22,27 @@
       "default_range_pct": "+6.85%..+9.06%",
       "mtp_k3_vs_default_avg_delta_pct": 51.99,
       "mtp_k3_peak_delta_pct": 86.75,
+      "mtp_k3_tpot_p95_avg_delta_pct": -42.13,
       "exact_match": "8/8"
     },
     "Intern-S2-Preview": {
       "tp": 2,
       "default_4096_c8_tok_s": 278.6,
       "default_14336_c4_tok_s": 159.77,
-      "mtp_k3_vs_default_avg_delta_pct": 22.28,
-      "mtp_k3_peak_delta_pct": 60.3,
+      "mtp_k3_mbt4096_vs_default_avg_delta_pct": 38.5,
+      "mtp_k3_mbt4096_peak_delta_pct": 58.62,
+      "mtp_k3_mbt4096_tpot_p95_avg_delta_pct": -35.65,
+      "mtp_k3_mbt4096_4096_c8_tok_s": 320.89,
       "exact_match": "8/8"
     },
     "Qwen3.5-35B-A3B": {
       "tp": 2,
       "default_vs_b0_avg_delta_pct": 12.34,
       "default_vs_020_w8c_delta_pct": -0.13,
-      "mtp_k3_short_medium_range_pct": "+17.11%..+57.81%",
+      "mtp_k3_mbt4096_vs_default_avg_delta_pct": 35.88,
+      "mtp_k3_mbt4096_peak_delta_pct": 59.85,
+      "mtp_k3_mbt4096_tpot_p95_avg_delta_pct": -31.39,
+      "mtp_k3_mbt4096_1024_c8_tok_s": 397.28,
       "exact_match": "8/8"
     },
     "Sage-A1.5": {
@@ -44,7 +50,9 @@
       "default_vs_b0_avg_delta_pct": 2.97,
       "default_1024_c8_delta_pct": 9.49,
       "default_4096_c8_delta_pct": 8.18,
-      "mtp_k3_short_medium_range_pct": "+11.00%..+61.94%",
+      "mtp_k3_mbt4096_vs_default_avg_delta_pct": 33.76,
+      "mtp_k3_mbt4096_peak_delta_pct": 60.94,
+      "mtp_k3_mbt4096_tpot_p95_avg_delta_pct": -30.46,
       "exact_match": "8/8"
     }
   },
@@ -58,6 +66,7 @@
     "npu_rms_norm decode l2norm (Wave 11: Eager 5.8x -> NPUGraph 30L 0.26x-0.67x inversion)",
     "mc2_mm_all_reduce_base (Wave 11: Eager 2.23x -> NPUGraph 20L 0.51x-0.55x inversion)",
     "npu_prefetch in NPUGraph (Wave 11: 24L M=1/8 0.94x-0.95x regression)",
-    "w8a16_weight_quant_batchmatmul (Wave 11: NPUGraph 0.42x-0.80x vs BF16)"
+    "w8a16_weight_quant_batchmatmul (Wave 11: NPUGraph 0.42x-0.80x vs BF16)",
+    "multistream_overlap_shared_expert (Wave 13: incompatible with Qwen3.5 sigmoid shared_expert_gate)"
   ]
 }
