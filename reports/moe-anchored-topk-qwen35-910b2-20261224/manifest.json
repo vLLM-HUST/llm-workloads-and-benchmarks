@@ -1,14 +1,14 @@
 {
   "schema": "vllm-hust-evidence-manifest/v1",
   "report_id": "moe-anchored-topk-qwen35-910b2-20261224",
-  "created_utc": "2026-12-24T08:56:00Z",
+  "created_utc": "2026-12-24T12:30:00Z",
   "engine_release": "full-answer-b1-20261126-r11",
   "hardware": "2x Ascend 910B2 (64 GiB HBM, TP=2, CANN 9.1.0)",
   "files": [
     {
       "path": "README.md",
-      "bytes": 19138,
-      "sha256": "820c6a376580e798006b0296508c2239a66f9fdb56d53c383493bd8beefec174"
+      "bytes": 21979,
+      "sha256": "74d1cfbc171eac1be0e31ec4bf7b24d7db89304c2de461231067cb23f50aa184"
     },
     {
       "path": "evidence/r11-dense256-8k_summary.json",
@@ -61,6 +61,26 @@
       "sha256": "13a3c0036bb59f4f4e17213055d617079da65635bdec99f0fef8cf03fecdb365"
     },
     {
+      "path": "evidence/r11-sage-anchored-k5_summary.json",
+      "bytes": 54671,
+      "sha256": "aff43a561d959597ac8d895c57b62729671b5ac5f2428e186c684d410c26c597"
+    },
+    {
+      "path": "evidence/r11-sage-anchored-k6_summary.json",
+      "bytes": 54609,
+      "sha256": "47114603b60f9b345dec3b75fc5c87f17bef7e7e6b18041f10de8a7bf283131e"
+    },
+    {
+      "path": "evidence/r11-sage-stock-k8-reload_summary.json",
+      "bytes": 6228,
+      "sha256": "d1a0aac1c0eb39e5b98f7d7d963f957e2258e2f84970505be56aa87c1ace9a9e"
+    },
+    {
+      "path": "evidence/r11-sage-stock-k8_summary.json",
+      "bytes": 54568,
+      "sha256": "77efee77b4d17c8b60fda5c94de9e090f32e49ed1609e80dc63a6a0bb8ae2dfb"
+    },
+    {
       "path": "evidence/r11-stock-anchored-k4_summary.json",
       "bytes": 54594,
       "sha256": "930781cf86b8dc63d5a926d673781128fd54bc87a322ceb0736669637f653eb6"
@@ -87,8 +107,8 @@
     },
     {
       "path": "summary.json",
-      "bytes": 18959,
-      "sha256": "270b3eb50cf446a7ae562107649ed4e7ef5ffd2fef296ae0f23ecf3fe0f69712"
+      "bytes": 22532,
+      "sha256": "2d58d54800230be4ea8aba6063ce231e42ada01969f3c7eab914b81aa80649a7"
     }
   ]
 }

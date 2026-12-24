@@ -3,7 +3,7 @@
   "report_id": "moe-anchored-topk-qwen35-910b2-20261224",
   "date": "2026-12-24",
   "mod_id": "moe-anchored-topk",
-  "mod_version": "0.1.0",
+  "mod_version": "0.2.0",
   "engine_release": "full-answer-b1-20261126-r11",
   "hardware": "2x Ascend 910B2 (64 GiB HBM, TP=2, CANN 9.1.0)",
   "model": "Qwen3.5-35B-A3B (BF16, 256 routed experts, default top_k=8)",
@@ -676,6 +676,126 @@
         "stress_22k_ttft_mean_pct": -6.74,
         "stress_22k_ttft_p95_pct": -5.89,
         "niah_hits": "6/6"
+      }
+    }
+  },
+  "v020_single_cache_and_sage_a15": {
+    "single_cache_dir_coexistence": {
+      "cache_dir": "serve-cache-sage-a15",
+      "compile_hashes": {
+        "stock_k8": "00b20c5e34",
+        "anchored_k5": "858f67bff4",
+        "anchored_k6": "228a0d4d9a"
+      },
+      "distinct_aot_dirs": 6,
+      "roundtrip_stock_k8_reload_4k_tok_s": {
+        "first": 7545.57,
+        "reload": 7545.6
+      },
+      "vllm_hust_ext_discovery": "BundleManifest(bundle_id='org.vllm-hust.moe-anchored-topk', bundle_version='0.2.0', schema_version='0.3-experimental')"
+    },
+    "sage_a15_arms": {
+      "stock_k8": {
+        "evidence_file": "evidence/r11-sage-stock-k8_summary.json",
+        "mmlu": {
+          "tasks": 200,
+          "correct": 162,
+          "accuracy_pct": 81.0,
+          "parsed": 200,
+          "truncated": 42,
+          "failed": 0,
+          "wall_s": 455.14,
+          "prompt_tokens": 280465,
+          "completion_tokens": 621518,
+          "output_tok_s": 1365.54,
+          "total_tok_s": 1981.76,
+          "ttft_mean_ms": 590.19,
+          "ttft_p95_ms": 2376.92,
+          "tpot_mean_ms": 23.58,
+          "tpot_p95_ms": 25.8
+        },
+        "c8_4k": {
+          "requests": 32,
+          "succeeded": 32,
+          "failed": 0,
+          "wall_s": 21.19,
+          "prompt_tokens": 151712,
+          "completion_tokens": 8192,
+          "output_tok_s": 386.57,
+          "total_tok_s": 7545.57,
+          "ttft_mean_ms": 1300.32,
+          "ttft_p95_ms": 2581.47,
+          "tpot_mean_ms": 15.45,
+          "tpot_p95_ms": 19.22
+        }
+      },
+      "anchored_k6": {
+        "evidence_file": "evidence/r11-sage-anchored-k6_summary.json",
+        "mmlu": {
+          "tasks": 200,
+          "correct": 158,
+          "accuracy_pct": 79.0,
+          "parsed": 200,
+          "truncated": 47,
+          "failed": 0,
+          "wall_s": 451.45,
+          "prompt_tokens": 280465,
+          "completion_tokens": 647527,
+          "output_tok_s": 1434.34,
+          "total_tok_s": 2055.6,
+          "ttft_mean_ms": 575.58,
+          "ttft_p95_ms": 2282.26,
+          "tpot_mean_ms": 22.73,
+          "tpot_p95_ms": 25.95
+        },
+        "c8_4k": {
+          "requests": 32,
+          "succeeded": 32,
+          "failed": 0,
+          "wall_s": 20.14,
+          "prompt_tokens": 151712,
+          "completion_tokens": 8192,
+          "output_tok_s": 406.68,
+          "total_tok_s": 7938.16,
+          "ttft_mean_ms": 1435.39,
+          "ttft_p95_ms": 2486.36,
+          "tpot_mean_ms": 13.96,
+          "tpot_p95_ms": 17.57
+        }
+      },
+      "anchored_k5": {
+        "evidence_file": "evidence/r11-sage-anchored-k5_summary.json",
+        "mmlu": {
+          "tasks": 200,
+          "correct": 157,
+          "accuracy_pct": 78.5,
+          "parsed": 200,
+          "truncated": 70,
+          "failed": 0,
+          "wall_s": 533.86,
+          "prompt_tokens": 280465,
+          "completion_tokens": 820874,
+          "output_tok_s": 1537.63,
+          "total_tok_s": 2062.98,
+          "ttft_mean_ms": 568.04,
+          "ttft_p95_ms": 2263.17,
+          "tpot_mean_ms": 21.45,
+          "tpot_p95_ms": 23.81
+        },
+        "c8_4k": {
+          "requests": 32,
+          "succeeded": 32,
+          "failed": 0,
+          "wall_s": 19.66,
+          "prompt_tokens": 151712,
+          "completion_tokens": 8192,
+          "output_tok_s": 416.68,
+          "total_tok_s": 8133.41,
+          "ttft_mean_ms": 1273.38,
+          "ttft_p95_ms": 2449.4,
+          "tpot_mean_ms": 14.21,
+          "tpot_p95_ms": 17.38
+        }
       }
     }
   }
