@@ -1,14 +1,14 @@
 {
   "schema": "vllm-hust-evidence-manifest/v1",
   "report_id": "moe-anchored-topk-qwen35-910b2-20261224",
-  "created_utc": "2026-12-24T08:30:00Z",
+  "created_utc": "2026-12-24T08:48:00Z",
   "engine_release": "full-answer-b1-20261126-r11",
   "hardware": "2x Ascend 910B2 (64 GiB HBM, TP=2, CANN 9.1.0)",
   "files": [
     {
       "path": "README.md",
-      "bytes": 13200,
-      "sha256": "01b972afcbd6be9ed84d3632dbcae46c25fa3719771223f34a924c211f91d00b"
+      "bytes": 19138,
+      "sha256": "820c6a376580e798006b0296508c2239a66f9fdb56d53c383493bd8beefec174"
     },
     {
       "path": "evidence/r11-dense256-8k_summary.json",
@@ -39,6 +39,21 @@
       "path": "evidence/r11-dense256-k7-8k_summary.json",
       "bytes": 54668,
       "sha256": "5a8727af9028114ae6d865b0e1518da4c4fff888ec8715aa1de581ae6e29c922"
+    },
+    {
+      "path": "evidence/r11-lc-anchored-k4_longctx_summary.json",
+      "bytes": 3652,
+      "sha256": "f7eab79f55ecdc5044713da838698442011cfac6bfc052d7a4f9b9d1e271c497"
+    },
+    {
+      "path": "evidence/r11-lc-anchored-k5_longctx_summary.json",
+      "bytes": 3650,
+      "sha256": "6254f5374cf635cd54e99262e2256069ce1114ea6b0d9a358fa2523a13c53090"
+    },
+    {
+      "path": "evidence/r11-lc-stock-k8_longctx_summary.json",
+      "bytes": 3651,
+      "sha256": "39ed0ea40bfb096ad04ed8603456271f1cceca4e505963d64cb13946e44bd2dc"
     },
     {
       "path": "evidence/r11-reap160-k6-cal-8k_summary.json",
@@ -72,8 +87,8 @@
     },
     {
       "path": "summary.json",
-      "bytes": 14991,
-      "sha256": "83ce207c169084833584d8dae239d9558d100aa28e02f93b0d3c18a95c7a10c7"
+      "bytes": 18959,
+      "sha256": "270b3eb50cf446a7ae562107649ed4e7ef5ffd2fef296ae0f23ecf3fe0f69712"
     }
   ]
 }

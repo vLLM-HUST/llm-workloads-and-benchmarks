@@ -550,5 +550,133 @@
         "tpot_p95_ms": 20.12
       }
     }
-  ]
+  ],
+  "long_context_paired": {
+    "hardware_devices": "2x Ascend 910B2 (physical 1,5, logical 0,1)",
+    "niah_avg_prompt_tokens": 20510.0,
+    "arms": {
+      "stock-k8": {
+        "evidence_file": "evidence/r11-lc-stock-k8_longctx_summary.json",
+        "stress_5_5k_c8": {
+          "requests": 32,
+          "succeeded": 32,
+          "failed": 0,
+          "wall_s": 23.06,
+          "prompt_tokens": 180122,
+          "completion_tokens": 8192,
+          "avg_prompt_tokens": 5628.8,
+          "output_tok_s": 355.29,
+          "total_tok_s": 8167.33,
+          "ttft_mean_ms": 1309.86,
+          "ttft_p95_ms": 3084.55,
+          "tpot_mean_ms": 17.26,
+          "tpot_p95_ms": 21.58
+        },
+        "stress_22k_c4": {
+          "requests": 16,
+          "succeeded": 16,
+          "failed": 0,
+          "wall_s": 33.54,
+          "prompt_tokens": 358625,
+          "completion_tokens": 4096,
+          "avg_prompt_tokens": 22414.1,
+          "output_tok_s": 122.13,
+          "total_tok_s": 10815.46,
+          "ttft_mean_ms": 3657.22,
+          "ttft_p95_ms": 6331.95,
+          "tpot_mean_ms": 18.41,
+          "tpot_p95_ms": 25.5
+        },
+        "niah_hits": "6/6"
+      },
+      "anchored-k5": {
+        "evidence_file": "evidence/r11-lc-anchored-k5_longctx_summary.json",
+        "stress_5_5k_c8": {
+          "requests": 32,
+          "succeeded": 32,
+          "failed": 0,
+          "wall_s": 21.33,
+          "prompt_tokens": 180122,
+          "completion_tokens": 8192,
+          "avg_prompt_tokens": 5628.8,
+          "output_tok_s": 384.13,
+          "total_tok_s": 8830.11,
+          "ttft_mean_ms": 1376.79,
+          "ttft_p95_ms": 2952.48,
+          "tpot_mean_ms": 15.39,
+          "tpot_p95_ms": 18.85
+        },
+        "stress_22k_c4": {
+          "requests": 16,
+          "succeeded": 16,
+          "failed": 0,
+          "wall_s": 32.44,
+          "prompt_tokens": 358625,
+          "completion_tokens": 4096,
+          "avg_prompt_tokens": 22414.1,
+          "output_tok_s": 126.25,
+          "total_tok_s": 11180.28,
+          "ttft_mean_ms": 3197.66,
+          "ttft_p95_ms": 6088.2,
+          "tpot_mean_ms": 19.06,
+          "tpot_p95_ms": 25.34
+        },
+        "niah_hits": "6/6"
+      },
+      "anchored-k4": {
+        "evidence_file": "evidence/r11-lc-anchored-k4_longctx_summary.json",
+        "stress_5_5k_c8": {
+          "requests": 32,
+          "succeeded": 32,
+          "failed": 0,
+          "wall_s": 20.42,
+          "prompt_tokens": 180122,
+          "completion_tokens": 8192,
+          "avg_prompt_tokens": 5628.8,
+          "output_tok_s": 401.24,
+          "total_tok_s": 9223.48,
+          "ttft_mean_ms": 1635.43,
+          "ttft_p95_ms": 2885.57,
+          "tpot_mean_ms": 13.53,
+          "tpot_p95_ms": 18.47
+        },
+        "stress_22k_c4": {
+          "requests": 16,
+          "succeeded": 16,
+          "failed": 0,
+          "wall_s": 32.38,
+          "prompt_tokens": 358625,
+          "completion_tokens": 4096,
+          "avg_prompt_tokens": 22414.1,
+          "output_tok_s": 126.49,
+          "total_tok_s": 11201.16,
+          "ttft_mean_ms": 3410.63,
+          "ttft_p95_ms": 5959.16,
+          "tpot_mean_ms": 18.28,
+          "tpot_p95_ms": 25.53
+        },
+        "niah_hits": "6/6"
+      }
+    },
+    "deltas_vs_stock_k8": {
+      "anchored-k5": {
+        "stress_5_5k_total_tok_s_pct": 8.12,
+        "stress_5_5k_tpot_mean_pct": -10.83,
+        "stress_5_5k_tpot_p95_pct": -12.65,
+        "stress_22k_total_tok_s_pct": 3.37,
+        "stress_22k_ttft_mean_pct": -12.57,
+        "stress_22k_ttft_p95_pct": -3.85,
+        "niah_hits": "6/6"
+      },
+      "anchored-k4": {
+        "stress_5_5k_total_tok_s_pct": 12.93,
+        "stress_5_5k_tpot_mean_pct": -21.61,
+        "stress_5_5k_tpot_p95_pct": -14.41,
+        "stress_22k_total_tok_s_pct": 3.57,
+        "stress_22k_ttft_mean_pct": -6.74,
+        "stress_22k_ttft_p95_pct": -5.89,
+        "niah_hits": "6/6"
+      }
+    }
+  }
 }
