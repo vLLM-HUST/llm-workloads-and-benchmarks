@@ -1,14 +1,14 @@
 {
   "schema": "vllm-hust-evidence-manifest/v1",
   "report_id": "moe-anchored-topk-qwen35-910b2-20261224",
-  "created_utc": "2026-12-24T14:45:00Z",
+  "created_utc": "2026-12-24T17:25:00Z",
   "engine_release": "full-answer-b1-20261126-r11",
   "hardware": "2x Ascend 910B2 (64 GiB HBM, TP=2, CANN 9.1.0)",
   "files": [
     {
       "path": "README.md",
-      "bytes": 29444,
-      "sha256": "e115e0e340191250bdfc681fe2b7f5d0d6df6a43d2b175b23595efb451ffcec6"
+      "bytes": 32307,
+      "sha256": "00d4c771c1d781c97f367f1a0f67d759d5221241918817e3202dce292f48ebdf"
     },
     {
       "path": "evidence/r11-dense256-8k_summary.json",
@@ -61,14 +61,34 @@
       "sha256": "dc958688f444dbccc4b2a2cd40d9ebcfb4d0714828aa2debd1c47c40c609ee71"
     },
     {
+      "path": "evidence/r11-qwen35-het-u310_summary.json",
+      "bytes": 54662,
+      "sha256": "0ec0e32ea2c0483f8d184c963a650ebad19ce130db4181113eb2dd8a2abc6c11"
+    },
+    {
+      "path": "evidence/r11-qwen35-het-u370-r2_summary.json",
+      "bytes": 54601,
+      "sha256": "2d0fe38d90e7a61e65d3523b8156593d31e4a51ef4a11f40127d5843e63dde9b"
+    },
+    {
       "path": "evidence/r11-qwen35-het-u370_summary.json",
       "bytes": 54596,
       "sha256": "5d7f5c093ddb12dfd3eb94986bf68d212e3d50e348e496562f94c7eb8e3c53ee"
     },
     {
+      "path": "evidence/r11-qwen35-het-u400-iso_summary.json",
+      "bytes": 54597,
+      "sha256": "2bd41bd04d64e8d41603ebe477cc2fa4ff1a335d6aeb7526a2e050d0c3a64806"
+    },
+    {
       "path": "evidence/r11-qwen35-het-u445_summary.json",
       "bytes": 54605,
       "sha256": "9322a5c452af3f9dae80a7a022325d4624703c5d7cdb74d2b8c8ca9d30c337db"
+    },
+    {
+      "path": "evidence/r11-qwen35-het-u470_summary.json",
+      "bytes": 54610,
+      "sha256": "3ff3b34874f9c9b30970a5e7167473ae9a176ec6f51927eb09704a9107afb6ce"
     },
     {
       "path": "evidence/r11-reap160-k6-cal-8k_summary.json",
@@ -89,6 +109,11 @@
       "path": "evidence/r11-sage-het-u530_summary.json",
       "bytes": 54625,
       "sha256": "2414dc427991eac61e844452ffb0fa5e4f370c111a3325435b44761fedb19c95"
+    },
+    {
+      "path": "evidence/r11-sage-het-u560_summary.json",
+      "bytes": 54640,
+      "sha256": "59cbc4d66f3f977abdf8b44807e8e0ccd6a6fdaffa19f82d82fdebd30456b046"
     },
     {
       "path": "evidence/r11-sage-stock-k8-reload_summary.json",
@@ -127,8 +152,8 @@
     },
     {
       "path": "summary.json",
-      "bytes": 27805,
-      "sha256": "c99a250343b915184f8ac63e9e9961f885bdebdd790dbaea2fc83d5e8c039d63"
+      "bytes": 33478,
+      "sha256": "92f591c3a15e63c687c2c16e18c1ebe47eebceb5c4c6f5ed5f438f6eb4e20b8b"
     }
   ]
 }
