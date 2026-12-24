@@ -5,7 +5,7 @@
       "id": "internlumina-u2",
       "name": "InternLumina-U2",
       "platform": "1 × Ascend 910B2 · 64 GiB",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "samples": [
         {
           "image": "internlumina-u2-red.png",
@@ -55,8 +55,8 @@
         }
       ],
       "verification": {
-        "zh": "0.3.0 安装包已在单张 910B2 上复验常驻 HTTP 服务、四类 CLI 请求和离线文生图合批。服务吞吐和延迟待测。上方图文样例和下方热态耗时来自 2026-12-12 的历史记录（c1d076b5）。",
-        "en": "The 0.3.0 wheel passed resident HTTP, four CLI tasks and offline image batches on one 910B2. Service throughput and latency remain unmeasured. The examples and warm timings come from the December 12, 2026 record (c1d076b5)."
+        "zh": "U2 0.5.0 单卡常驻文生图，NZ 权重布局默认关闭。三轮 45 对图像逐像素一致，PNG 文件相同。图文样例与历史红杯计时来自 2026-12-12，计时口径不同。",
+        "en": "U2 0.5.0 resident generation on one device, NZ off by default. All 45 pairs matched in decoded pixels and PNG bytes across three runs. The examples and historical mug timings from December 12 use a different protocol."
       },
       "timing": {
         "title": {
@@ -198,8 +198,8 @@
             "en": "Running and checking the MOD"
           },
           "body": {
-            "zh": "在独立 Python 3.12 环境安装 0.3.0 wheel，准备模型权重和图像任务的 AToken 权重。安装包已内置运行所需源码，无需另行下载源码或执行 prepare。检查兼容性并手动启用后，用 vllm-hust-u2 serve 启动常驻服务。",
-            "en": "Install the 0.3.0 wheel in an isolated Python 3.12 environment. Provide model weights and AToken weights for images. The wheel bundles the runtime, so no upstream checkout or prepare step is needed. Check compatibility, enable the MOD and start vllm-hust-u2 serve."
+            "zh": "在独立的 Linux aarch64、CPython 3.12 环境安装 0.5.0 平台 wheel，准备模型与 AToken 权重。使用 Lumina 开发预览版时加 --nz-weights 即可启用 NZ。图缓存按空闲显存自动分配，也可用 --graph-cache-mib 指定预算。",
+            "en": "Install the 0.5.0 platform wheel in a dedicated Linux aarch64 CPython 3.12 environment and supply model and AToken weights. Use --nz-weights with the Lumina preview to enable NZ. Graph caching uses available memory automatically or a --graph-cache-mib budget."
           }
         },
         {
@@ -223,19 +223,91 @@
           }
         }
       ],
-      "environment": "Linux aarch64 · CANN/OPP 9.1.1 · torch 2.10.0 · torch-npu 2.10.0.post4 · Triton-Ascend 3.2.2",
+      "environment": "Linux aarch64 · CPython 3.12 · CANN 9.1.0 · torch 2.10.0 · torch-npu 2.10.0.post4 · Triton-Ascend 3.2.2",
       "upstream": "https://github.com/InternLM/InternLumina-U2/tree/7fa4d2c24831824f23a91745600de7fd8601434d",
       "source": {
         "repository": "vLLM-HUST/vllm-hust-internlumina-u2",
-        "revision": "904fdafa09d04d64e8953380a723973f61315f2b",
+        "revision": "612e065ef3744c24ada1d71483239a70ea887f4c",
         "files": [
-          "README.md#performance",
-          "VERIFICATION.md",
-          "examples/red.png",
-          "examples/blue.png",
-          "examples/check_replica.py"
+          "benchmarks/nz/README.md",
+          "benchmarks/nz/results.csv",
+          "benchmarks/nz/compare.py",
+          "VERIFICATION.md"
         ],
         "visibility": "private"
+      },
+      "resident_t2i": {
+        "title": {
+          "zh": "U2 0.5.0 · 常驻文生图",
+          "en": "U2 0.5.0 · Resident image generation"
+        },
+        "recipe": "910B2 × 1 · BF16 · 512 × 512 · 96 steps · CFG 4 · T 0.9 · B1",
+        "rows": [
+          {
+            "label": {
+              "zh": "同形状热态",
+              "en": "Warm, same shape"
+            },
+            "pairs": 21,
+            "off_s": 7.9459,
+            "on_s": 7.7309,
+            "reduction_pct": 2.71,
+            "off_round_s": [
+              7.9655,
+              7.9381,
+              7.934
+            ],
+            "on_round_s": [
+              7.7444,
+              7.7007,
+              7.7475
+            ]
+          },
+          {
+            "label": {
+              "zh": "交错形状，含两次建图",
+              "en": "Mixed shapes, two captures"
+            },
+            "pairs": 21,
+            "off_s": 9.4299,
+            "on_s": 9.2049,
+            "reduction_pct": 2.39,
+            "off_round_s": [
+              9.4386,
+              9.4071,
+              9.444
+            ],
+            "on_round_s": [
+              9.2218,
+              9.1564,
+              9.2364
+            ]
+          },
+          {
+            "label": {
+              "zh": "首张之后全部请求",
+              "en": "All requests after first"
+            },
+            "pairs": 42,
+            "off_s": 8.6879,
+            "on_s": 8.4679,
+            "reduction_pct": 2.53,
+            "off_round_s": [
+              8.702,
+              8.6726,
+              8.689
+            ],
+            "on_round_s": [
+              8.4831,
+              8.4286,
+              8.492
+            ]
+          }
+        ],
+        "scope": {
+          "zh": "每轮 15 张，6 组提示词与种子。第 2–8 张同形状，第 9–15 张交错。Replica.generate 计时含排队与编码，排除模型加载、首图、HTTP 和落盘。NZ 使就绪均值从 42.35 增至 48.53 秒。",
+          "en": "15 images per run with six prompt and seed pairs. Requests 2–8 reuse one shape, 9–15 mix shapes. Replica.generate includes queuing and encoding. Model load, first image, HTTP and file writes are excluded. Mean startup rose from 42.35 to 48.53 s with NZ."
+        }
       }
     }
   ],
