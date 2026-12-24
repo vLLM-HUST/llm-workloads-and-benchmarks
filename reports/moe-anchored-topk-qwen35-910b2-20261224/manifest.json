@@ -1,7 +1,7 @@
 {
   "schema": "vllm-hust-evidence-manifest/v1",
   "report_id": "moe-anchored-topk-qwen35-910b2-20261224",
-  "created_utc": "2026-12-24T08:48:00Z",
+  "created_utc": "2026-12-24T08:56:00Z",
   "engine_release": "full-answer-b1-20261126-r11",
   "hardware": "2x Ascend 910B2 (64 GiB HBM, TP=2, CANN 9.1.0)",
   "files": [
@@ -42,18 +42,18 @@
     },
     {
       "path": "evidence/r11-lc-anchored-k4_longctx_summary.json",
-      "bytes": 3652,
-      "sha256": "f7eab79f55ecdc5044713da838698442011cfac6bfc052d7a4f9b9d1e271c497"
+      "bytes": 3653,
+      "sha256": "d0642b086d6c47349e2934157139f2112cf8c2d3aa78110306715e18e2881c27"
     },
     {
       "path": "evidence/r11-lc-anchored-k5_longctx_summary.json",
-      "bytes": 3650,
-      "sha256": "6254f5374cf635cd54e99262e2256069ce1114ea6b0d9a358fa2523a13c53090"
+      "bytes": 3651,
+      "sha256": "683ba46d9b5399b858312157fd3f47574901e3bbf0a40da507e4f2da34c81d33"
     },
     {
       "path": "evidence/r11-lc-stock-k8_longctx_summary.json",
-      "bytes": 3651,
-      "sha256": "39ed0ea40bfb096ad04ed8603456271f1cceca4e505963d64cb13946e44bd2dc"
+      "bytes": 3652,
+      "sha256": "dc958688f444dbccc4b2a2cd40d9ebcfb4d0714828aa2debd1c47c40c609ee71"
     },
     {
       "path": "evidence/r11-reap160-k6-cal-8k_summary.json",
