@@ -1,26 +1,25 @@
-# Qwen3.5 / Intern-S2 / Sage-A1.5 算子融合与 MTP 兼容 MOD（`vllm-hust-qwen35-interns2-ops==0.3.2`）Ascend 910B2 评测报告
+# Qwen3.5 / Intern-S2 / Sage-A1.5 算子融合与 MTP 兼容 MOD（`vllm-hust-qwen35-interns2-ops==0.3.3`）Ascend 910B2 评测报告
 
 ## 1. 概述与发布制品
 
-本报告记录 `vllm-hust-qwen35-interns2-ops`（`0.3.x` 无损 BF16 发布线，当前 PyPI 版本 `0.3.2`，与实测 `0.3.1` 共享同一套
-Ascend C / Cython 核并新增 MTP `max_num_batched_tokens < 4096` 启动防饿死告警；量化线规划于 `0.4.0+`）在 Ascend
+本报告记录 `vllm-hust-qwen35-interns2-ops==0.3.3`（`0.3.x` 无损 BF16 优化系列收官版；量化优化规划于 `0.4.0+`）在 Ascend
 910B2（CANN `9.1.0`、`vllm 0.28.1.post1.dev89`、`torch_npu 2.13.0.rc1`）上对 Qwen3.5
 同构家族四模型（`Qwen3.5-9B`、`Qwen3.5-35B-A3B`、`Intern-S2-Preview`、`Sage-A1.5`）的端到端在线 8-case 实测、零手写参数声明式
-`vllm-hust-ext run` 生命周期验真、原生 MTP 投机解码（`K=3` + `--max-num-batched-tokens 4096`）全量 32/32
-正收益实测以及微基准与在线淘汰项归因。
+`vllm-hust-ext run` 生命周期验真、原生 MTP 投机解码（通用推荐 `K=3` + `--max-num-batched-tokens 4096`，附 `K=2/3/4`
+选型参考）全量 32/32 正收益实测以及微基准与在线淘汰项归因。
 
 | 项               | 值                                                                                                              |
 | ---------------- | --------------------------------------------------------------------------------------------------------------- |
-| PyPI 制品        | [`vllm-hust-qwen35-interns2-ops==0.3.2`](https://pypi.org/project/vllm-hust-qwen35-interns2-ops/0.3.2/)         |
-| 二进制 Wheel     | `vllm_hust_qwen35_interns2_ops-0.3.2-cp312-cp312-manylinux_2_34_aarch64.whl`（0 业务 `.py`，`GLIBC_2.34` 基线） |
-| Wheel SHA-256    | `e3654be936227143eb100f497a702ced7f1c4982f7bdca7bb970eeb6f4452d57`                                              |
+| PyPI 制品        | [`vllm-hust-qwen35-interns2-ops==0.3.3`](https://pypi.org/project/vllm-hust-qwen35-interns2-ops/0.3.3/)         |
+| 二进制 Wheel     | `vllm_hust_qwen35_interns2_ops-0.3.3-cp312-cp312-manylinux_2_34_aarch64.whl`（0 业务 `.py`，`GLIBC_2.34` 基线） |
+| Wheel SHA-256    | `3509df1b60ec93b77245d8a84c0c6f10dfc7d47cc5d95e5fec95aea910c798e9`                                              |
 | 扩展 ID / Schema | `org.vllm-hust.qwen35-interns2-ops`（Manifest `0.3`，默认关闭，安装与 `import` 零设备副作用）                   |
 | 硬件与软件基线   | Ascend 910B2（`TP=1` / `TP=2`），CANN `9.1.0`，`vllm 0.28.1.post1.dev89`，`torch_npu 2.13.0.rc1`，Python `3.12` |
 
 ## 2. 零手写参数声明式启用（`vllm-hust-ext`）
 
 ```bash
-pip install vllm-hust-qwen35-interns2-ops==0.3.2
+pip install vllm-hust-qwen35-interns2-ops==0.3.3
 vllm-hust-ext extension enable org.vllm-hust.qwen35-interns2-ops
 vllm-hust-ext run -- vllm serve <model_path> --dtype bfloat16 --tensor-parallel-size <1|2> --language-model-only
 ```
@@ -88,17 +87,29 @@ vllm-hust-ext run -- vllm serve <model_path> --dtype bfloat16 --tensor-parallel-
 
 在 Ascend 910B2（`FULL` `NPUGraph` + `CANN 9.1.0`）上经微基准或在线门禁否决的候选方案均默认关闭或移除，不计入有效增益：
 
-| 候选方案                                       | 微基准表现                       | 在线 / `NPUGraph` 实测       | 淘汰根因                                                           |
-| ---------------------------------------------- | -------------------------------- | ---------------------------- | ------------------------------------------------------------------ |
-| MoE W8A8-NZ 在线量化                           | `1.46x-1.67x`                    | `14K C4` TPOT `+21.1%`       | 跨层 `ND<->NZ` `FormatCast` 摩擦与动态量化气泡                     |
-| Ascend C Kernel 1 `gdn_inproj_unpack`          | `6.75x-8.47x`                    | TTFT `+3.3%..+21.5%`         | 不透明 Dynamo 算子与 4x 临时显存分配阻碍复用                       |
-| 静态预转置 `FRACTAL_NZ` 权重                   | `T=1..8` `1.29x-1.37x`           | 80L `-4.10%` / 30L `-2.76%`  | 大 `M` Prefill（`T=512..2048`）退化至 `0.85x-0.90x`                |
-| 词表并行 `argmax`（`TP=2, V=248320`）          | `B=8` `0.53x`（`277 -> 526 us`） | 微基准淘汰                   | 910B2 HCCS 2 MB 全词表 `all_gather` 极快，拆分后派发开销翻倍       |
-| `npu_rms_norm` 替代 Decode Triton `l2norm_fwd` | Eager `5.8x`                     | `NPUGraph` 30L `0.26x-0.67x` | `FULL` 图回放中 Triton 派发开销归零（60 核合计仅 `0.096 ms`）      |
-| CANN MC2 `npu_mm_all_reduce_base`              | Eager `1.53x-2.23x`              | `NPUGraph` 20L `0.51x-0.55x` | `NPUGraph` 下 `matmul + HCCL AIV` 仅 `30 us/层`，MC2 达 `58 us/层` |
-| `npu_prefetch` L2 权重预取                     | `NPUGraph` 24L `0.94x-0.95x`     | 微基准淘汰                   | 小 `M` 图节点调度开销高于预取收益                                  |
-| W8A16 `npu_weight_quant_batchmatmul`           | `NPUGraph` `0.42x-0.80x`         | 微基准淘汰                   | 解耦 Vector/Cube 反量化瓶颈                                        |
-| `multistream_overlap_shared_expert`            | 启动报错                         | 启动校验拒绝                 | 与 Qwen3.5 带 sigmoid `shared_expert_gate` 的共享专家结构不兼容    |
+| 候选方案                                       | 微基准表现                       | 在线 / `NPUGraph` 实测        | 淘汰根因                                                                       |
+| ---------------------------------------------- | -------------------------------- | ----------------------------- | ------------------------------------------------------------------------------ |
+| MoE W8A8-NZ 在线量化                           | `1.46x-1.67x`                    | `14K C4` TPOT `+21.1%`        | 跨层 `ND<->NZ` `FormatCast` 摩擦与动态量化气泡                                 |
+| Ascend C Kernel 1 `gdn_inproj_unpack`          | `6.75x-8.47x`                    | TTFT `+3.3%..+21.5%`          | 不透明 Dynamo 算子与 4x 临时显存分配阻碍复用                                   |
+| 静态预转置 `FRACTAL_NZ` 权重                   | `T=1..8` `1.29x-1.37x`           | 80L `-4.10%` / 30L `-2.76%`   | 大 `M` Prefill（`T=512..2048`）退化至 `0.85x-0.90x`                            |
+| 词表并行 `argmax`（`TP=2, V=248320`）          | `B=8` `0.53x`（`277 -> 526 us`） | 微基准淘汰                    | 910B2 HCCS 2 MB 全词表 `all_gather` 极快，拆分后派发开销翻倍                   |
+| `npu_rms_norm` 替代 Decode Triton `l2norm_fwd` | Eager `5.8x`                     | `NPUGraph` 30L `0.26x-0.67x`  | `FULL` 图回放中 Triton 派发开销归零（60 核合计仅 `0.096 ms`）                  |
+| CANN MC2 `npu_mm_all_reduce_base`              | Eager `1.53x-2.23x`              | `NPUGraph` 20L `0.51x-0.55x`  | `NPUGraph` 下 `matmul + HCCL AIV` 仅 `30 us/层`，MC2 达 `58 us/层`             |
+| `npu_prefetch` L2 权重预取                     | `NPUGraph` 24L `0.94x-0.95x`     | 微基准淘汰                    | 小 `M` 图节点调度开销高于预取收益                                              |
+| W8A16 `npu_weight_quant_batchmatmul`           | `NPUGraph` `0.42x-0.80x`         | 微基准淘汰                    | 解耦 Vector/Cube 反量化瓶颈                                                    |
+| `multistream_overlap_shared_expert`            | 启动报错                         | 启动校验拒绝                  | 与 Qwen3.5 带 sigmoid `shared_expert_gate` 的共享专家结构不兼容                |
+| `VLLM_HUST_GDN_OUTPUT_NORM_FUSED`（Triton）    | `NPUGraph` 30L `0.16x-0.33x`     | 关闭后 MTP 提速 `+5%..+17.8%` | `FULL` 图下原生 `npu_rms_norm + silu` 远快于 Triton 融合核（`0.3.3` 默认关闭） |
+| Full-Attn `FIA_BSH` 替代 `FIA_TND`             | `NPUGraph` 10L `0.55x-0.80x`     | 微基准淘汰                    | 上游 `FIA_TND` 在 CANN `9.1.0` 下已近最优，切 `BSH` 在长序列 `B=1` 反转        |
+
+### 4.1 `0.3.3` 增量实测与 `K=2/3/4` 选型参考（全部 `8/8 EXACT`）
+
+`0.3.3` 关闭反转的 `VLLM_HUST_GDN_OUTPUT_NORM_FUSED` 并补齐 `HUST_Q35_MTP_DRAFT_PRECACHE=1` 后，同
+`MTP K=3 (mbt=4096)` 下 `Qwen3.5-9B` 8-case 均值由 `+51.99%` 升至
+**`+56.02%`**（`1024 C8: 511.99`、`14336 C4: 276.50 tok/s`），`Qwen3.5-35B-A3B` 由 `+35.88%` 升至
+**`+44.02%`**（较 `0.3.1 K=3` 再增 `+6.32%`，`1024 C8: 436.84`、`14336 C4: 194.18 tok/s`）。
+
+插件本身与 `K` 解耦；通用部署推荐维持稳健的 **`K=3`**（高并发 `>=C16` 或高熵/非零温度采样建议降至 `K=2`；低中并发且草稿接受率高的代码/结构化场景可按需选
+`K=4`，本固定模板贪心评测下 `K=4` 参考值：`Qwen3.5-9B` `+75.46%`、`Qwen3.5-35B-A3B` `+50.46%`，均 `8/8 EXACT`）。
 
 ## 5. 边界与已知限制
 
