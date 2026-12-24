@@ -5052,7 +5052,7 @@
       "public_effect_zh": "U2 0.5.0 · 910B2 单卡文生图，512×512、96 步。开启 NZ 后，同形状热态从 7.946 降至 7.731 秒/张，降低 2.71%。三轮 45 对图片像素一致。",
       "public_effect_en": "U2 0.5.0 · One 910B2, 512×512, 96 steps. NZ reduced warm same-shape latency from 7.946 to 7.731 s/image (2.71%). All 45 image pairs matched across three runs.",
       "public_effect_status": "measured",
-      "public_effect_url": "./data/bonus/catalog.json",
+      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/f32c7adbea57fd2f96594724f246f2dede70ca93/website-publication/data/bonus/catalog.json#L239",
       "evidence_level": "integration_tested",
       "compatibility": {
         "status": "experimental",
