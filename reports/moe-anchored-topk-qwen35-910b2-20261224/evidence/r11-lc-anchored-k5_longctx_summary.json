@@ -1,0 +1,127 @@
+{
+  "tag": "r11-lc-anchored-k5",
+  "model": "/data/shared_models/Qwen3.5-35B-A3B",
+  "physical_devices": "1,5",
+  "startup_s": 324.1,
+  "target_k_env": "5",
+  "anchor_k_env": "8",
+  "stress_4k_c8": {
+    "requests": 32,
+    "succeeded": 32,
+    "failed": 0,
+    "wall_s": 21.33,
+    "prompt_tokens": 180122,
+    "completion_tokens": 8192,
+    "avg_prompt_tokens": 5628.8,
+    "output_tok_s": 384.13,
+    "total_tok_s": 8830.11,
+    "ttft_mean_ms": 1376.79,
+    "ttft_p95_ms": 2952.48,
+    "tpot_mean_ms": 15.39,
+    "tpot_p95_ms": 18.85
+  },
+  "stress_16k_c4": {
+    "requests": 16,
+    "succeeded": 16,
+    "failed": 0,
+    "wall_s": 32.44,
+    "prompt_tokens": 358625,
+    "completion_tokens": 4096,
+    "avg_prompt_tokens": 22414.1,
+    "output_tok_s": 126.25,
+    "total_tok_s": 11180.28,
+    "ttft_mean_ms": 3197.66,
+    "ttft_p95_ms": 6088.2,
+    "tpot_mean_ms": 19.06,
+    "tpot_p95_ms": 25.34
+  },
+  "stress_32k_c2": {
+    "requests": 8,
+    "succeeded": 0,
+    "failed": 8,
+    "wall_s": 0.97,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "avg_prompt_tokens": 0.0,
+    "output_tok_s": 0.0,
+    "total_tok_s": 0.0,
+    "ttft_mean_ms": 0.0,
+    "ttft_p95_ms": 0.0,
+    "tpot_mean_ms": 0.0,
+    "tpot_p95_ms": 0.0
+  },
+  "niah_16k": {
+    "total": 6,
+    "hits": 6,
+    "failed": 0,
+    "wall_s": 20.08,
+    "cases": [
+      {
+        "case_id": 0,
+        "depth": 0.1,
+        "expected": "AURORA-7419",
+        "hit": true,
+        "ok": true,
+        "prompt_tokens": 20507,
+        "completion_tokens": 477,
+        "ttft_ms": 2217.77,
+        "content_preview": "Thinking Process:\n\n1.  **Analyze the Request:** The user wants me to read a provided technical archive text and find a s"
+      },
+      {
+        "case_id": 1,
+        "depth": 0.3,
+        "expected": "ZEPHYR-3852",
+        "hit": true,
+        "ok": true,
+        "prompt_tokens": 20505,
+        "completion_tokens": 512,
+        "ttft_ms": 2830.45,
+        "content_preview": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A long technical archive containing many log entries (Doc"
+      },
+      {
+        "case_id": 2,
+        "depth": 0.5,
+        "expected": "COBALT-9164",
+        "hit": true,
+        "ok": true,
+        "prompt_tokens": 20505,
+        "completion_tokens": 512,
+        "ttft_ms": 1832.38,
+        "content_preview": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A long technical archive containing many lines of text (D"
+      },
+      {
+        "case_id": 3,
+        "depth": 0.7,
+        "expected": "SOLARIS-5287",
+        "hit": true,
+        "ok": true,
+        "prompt_tokens": 20518,
+        "completion_tokens": 512,
+        "ttft_ms": 2779.75,
+        "content_preview": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A long technical archive containing many lines of text (D"
+      },
+      {
+        "case_id": 4,
+        "depth": 0.9,
+        "expected": "QUARTZ-6043",
+        "hit": true,
+        "ok": true,
+        "prompt_tokens": 20522,
+        "completion_tokens": 512,
+        "ttft_ms": 1722.62,
+        "content_preview": "Thinking Process:\n\n1.  **Analyze the Request:** The user wants me to read a provided technical archive text and find a s"
+      },
+      {
+        "case_id": 5,
+        "depth": 0.95,
+        "expected": "NEBULA-8731",
+        "hit": true,
+        "ok": true,
+        "prompt_tokens": 20503,
+        "completion_tokens": 512,
+        "ttft_ms": 1976.75,
+        "content_preview": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A long technical archive containing many lines of text (D"
+      }
+    ]
+  }
+}
