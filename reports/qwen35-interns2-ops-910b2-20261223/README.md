@@ -1,25 +1,26 @@
-# Qwen3.5 / Intern-S2 / Sage-A1.5 算子融合与 MTP 兼容 MOD（`vllm-hust-qwen35-interns2-ops==0.3.1`）Ascend 910B2 评测报告
+# Qwen3.5 / Intern-S2 / Sage-A1.5 算子融合与 MTP 兼容 MOD（`vllm-hust-qwen35-interns2-ops==0.3.2`）Ascend 910B2 评测报告
 
 ## 1. 概述与发布制品
 
-本报告记录 `vllm-hust-qwen35-interns2-ops==0.3.1` 在 Ascend 910B2（CANN
-`9.1.0`、`vllm 0.28.1.post1.dev89`、`torch_npu 2.13.0.rc1`）上对 Qwen3.5
+本报告记录 `vllm-hust-qwen35-interns2-ops`（`0.3.x` 无损 BF16 发布线，当前 PyPI 版本 `0.3.2`，与实测 `0.3.1` 共享同一套
+Ascend C / Cython 核并新增 MTP `max_num_batched_tokens < 4096` 启动防饿死告警；量化线规划于 `0.4.0+`）在 Ascend
+910B2（CANN `9.1.0`、`vllm 0.28.1.post1.dev89`、`torch_npu 2.13.0.rc1`）上对 Qwen3.5
 同构家族四模型（`Qwen3.5-9B`、`Qwen3.5-35B-A3B`、`Intern-S2-Preview`、`Sage-A1.5`）的端到端在线 8-case 实测、零手写参数声明式
 `vllm-hust-ext run` 生命周期验真、原生 MTP 投机解码（`K=3` + `--max-num-batched-tokens 4096`）全量 32/32
 正收益实测以及微基准与在线淘汰项归因。
 
 | 项               | 值                                                                                                              |
 | ---------------- | --------------------------------------------------------------------------------------------------------------- |
-| PyPI 制品        | [`vllm-hust-qwen35-interns2-ops==0.3.1`](https://pypi.org/project/vllm-hust-qwen35-interns2-ops/0.3.1/)         |
-| 二进制 Wheel     | `vllm_hust_qwen35_interns2_ops-0.3.1-cp312-cp312-manylinux_2_34_aarch64.whl`（0 业务 `.py`，`GLIBC_2.34` 基线） |
-| Wheel SHA-256    | `2fe64d7fbfef3b45442c01049cc2d9bcc252f5356989a944325126a15d917ef6`                                              |
+| PyPI 制品        | [`vllm-hust-qwen35-interns2-ops==0.3.2`](https://pypi.org/project/vllm-hust-qwen35-interns2-ops/0.3.2/)         |
+| 二进制 Wheel     | `vllm_hust_qwen35_interns2_ops-0.3.2-cp312-cp312-manylinux_2_34_aarch64.whl`（0 业务 `.py`，`GLIBC_2.34` 基线） |
+| Wheel SHA-256    | `e3654be936227143eb100f497a702ced7f1c4982f7bdca7bb970eeb6f4452d57`                                              |
 | 扩展 ID / Schema | `org.vllm-hust.qwen35-interns2-ops`（Manifest `0.3`，默认关闭，安装与 `import` 零设备副作用）                   |
 | 硬件与软件基线   | Ascend 910B2（`TP=1` / `TP=2`），CANN `9.1.0`，`vllm 0.28.1.post1.dev89`，`torch_npu 2.13.0.rc1`，Python `3.12` |
 
 ## 2. 零手写参数声明式启用（`vllm-hust-ext`）
 
 ```bash
-pip install vllm-hust-qwen35-interns2-ops==0.3.1
+pip install vllm-hust-qwen35-interns2-ops==0.3.2
 vllm-hust-ext extension enable org.vllm-hust.qwen35-interns2-ops
 vllm-hust-ext run -- vllm serve <model_path> --dtype bfloat16 --tensor-parallel-size <1|2> --language-model-only
 ```
