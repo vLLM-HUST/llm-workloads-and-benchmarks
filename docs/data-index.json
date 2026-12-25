@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17091,
+  "file_count": 17094,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -3367,6 +3367,23 @@
       "entrypoint_count": 1,
       "entrypoints": [
         "reports/official-b0-original-sse-replay-20261125-v1/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/offline-inference-controller-20261225",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 3,
+      "formats": {
+        ".json": 1,
+        ".md": 1,
+        ".py": 1
+      },
+      "entrypoint_count": 2,
+      "entrypoints": [
+        "reports/offline-inference-controller-20261225/README.md",
+        "reports/offline-inference-controller-20261225/summary.json"
       ],
       "entrypoints_truncated": false
     },

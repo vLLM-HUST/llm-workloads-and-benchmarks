@@ -3,6 +3,11 @@
 先读 [agent.md](agent.md)，再用本页定位数据。索引只是导航，不证明实验通过、数据可比或 原件已恢复。不要因为文件位于 benchmark
 就把失败、诊断、估算、历史数据当作正式成绩。
 
+## 共享预填充的离线混部诊断（2026-12-25）
+
+[三卡混部与串行一致性](reports/offline-inference-controller-20261225/README.md)记录在线延迟、离线完成量、层间让行恢复及未通过的对照。仅作
+eager 研究诊断。
+
 ## SuperLoad 与 LMCache 双卡回载（2026-12-21）
 
 [Qwen3.5 ShareGPT 配对回放](reports/superload-q35-sharegpt-20261221/README.md)记录吞吐、分前缀首 token 延迟和输出一致性。
