@@ -1,0 +1,64 @@
+{
+  "schema": "vllm-hust-evidence-manifest/v1",
+  "report_id": "slicegpt-qwen38-27b-a800-20261226",
+  "created_utc": "2026-12-26T04:45:00Z",
+  "engine_release": "vllm-0.29.1.post1.dev298+g3e67bc6b5",
+  "hardware": "1x NVIDIA A800 80GB (CUDA 13.0, TP=1, BF16); Ascend 910B2 64GB host diagnostic",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 8774,
+      "sha256": "7045f28df3980636ac91239466dae659dae41d08fd103dd07b43f90da59e0759"
+    },
+    {
+      "path": "evidence/a800_dense_serving.json",
+      "bytes": 10152,
+      "sha256": "1ae102bbaa28f6a46abc00cf8285e4c8b8e0a154af9a563df9b7fc21d53bd8b8"
+    },
+    {
+      "path": "evidence/a800_s020_chatcal_serving.json",
+      "bytes": 10693,
+      "sha256": "62c96aa3ac39836716909da5433e53098386b3f953a2ab31b9531064b9404371"
+    },
+    {
+      "path": "evidence/a800_s020_wikitext_serving.json",
+      "bytes": 1175,
+      "sha256": "cdb2a0940c315933ddf9bccaa214ba1cd04a066e6c600a35f50f2018c5b80326"
+    },
+    {
+      "path": "evidence/a800_s025_wikitext_serving.json",
+      "bytes": 1562,
+      "sha256": "834ef277ea7dbaf332d4e8fbbe5b26a299e37811c8ec0317356436b9fa5372ea"
+    },
+    {
+      "path": "evidence/a800_serving_gates.json",
+      "bytes": 4884,
+      "sha256": "61a549e416b1649559430ff53e2d73e0af13e0c1e14507fef0c6e7b5d8ce7698"
+    },
+    {
+      "path": "evidence/ascend_910b2_dense_diagnostic.json",
+      "bytes": 1648,
+      "sha256": "b3f34c781229cd10662188c051ac2e27e96560e893d06aac93e354e0e30c39ab"
+    },
+    {
+      "path": "evidence/qwen38_27b_toolkit_ppl.json",
+      "bytes": 1805,
+      "sha256": "661489290ce16ed34acb5efcc782049beb6a400aee0379ea1709fbdc0c01b743"
+    },
+    {
+      "path": "evidence/rotational_invariance_zero_slice.json",
+      "bytes": 743,
+      "sha256": "c13be4199c4144a7ddfb9200a1a78dd3f0600962ace68a2024d8f6860e2b8c88"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 4360,
+      "sha256": "d5581582237f4934141af866c2ae4a46b0453eb8130e26c738d09a211850037e"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 3749,
+      "sha256": "61205854b830e0b95ce505eb602f33511b5190d658d1ae5971dcf6c5d1e054da"
+    }
+  ]
+}

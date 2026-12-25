@@ -1,0 +1,33 @@
+{
+  "schema": "slicegpt-npu-host-diagnostic/v1",
+  "date": "2026-12-26",
+  "hardware": "1x Ascend 910B2 (64 GiB HBM, TP=1)",
+  "host_stack": {
+    "vllm": "0.29.1.post1.dev298+g3e67bc6b5",
+    "vllm_ascend": "0.25.1rc2.dev754+hust.20260903.4.g83a519c8e",
+    "transformers": "5.17.0",
+    "slicegpt_bundle_state": "disabled (unmodified native dense Qwen3.8-27B)"
+  },
+  "memory_telemetry_gib": {
+    "model_weights_gib": 51.09,
+    "peak_activation_gib": 2.76,
+    "gpu_memory_utilization": 0.92,
+    "budget_gib": 56.08,
+    "available_kv_and_gdn_cache_gib": 2.16,
+    "slicegpt_20pct_weights_gib": 44.2,
+    "slicegpt_25pct_weights_gib": 41.63
+  },
+  "upstream_host_blockers": [
+    {
+      "stage": "scheduler_kv_allocation",
+      "location": "vllm_ascend/patch/platform/patch_mamba_manager.py:55 vs vllm/v1/core/kv_cache_coordinator.py:226",
+      "error": "TypeError: AscendMambaManager.get_num_blocks_to_allocate() got an unexpected keyword argument 'prefill_end'"
+    },
+    {
+      "stage": "gdn_linear_attention_forward",
+      "location": "vllm_ascend/ops/gdn.py:525 vs vllm/model_executor/layers/mamba/qwen_gdn_linear_attn.py:825",
+      "error": "TypeError: no implementation found for 'torch.functional.split' (mixed_qkv_non_spec is None passed into rearrange_mixed_qkv)"
+    }
+  ],
+  "conclusion": "Unmodified dense Qwen3.8-27B cannot serve on the pinned vllm g3e67bc6b5 + vllm-ascend g83a519c8e host pair due to upstream GDN/Mamba API drift; Ascend 910B2 qualification of SliceGPTQwen3_5ForCausalLM is deferred until a synced vllm-ascend candidate build is available. Qwen2.5-14B and Llama-2-7B remain qualified on Ascend 910B2."
+}

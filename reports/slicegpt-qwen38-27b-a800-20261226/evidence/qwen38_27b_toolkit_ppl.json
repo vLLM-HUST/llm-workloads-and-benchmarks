@@ -1,0 +1,73 @@
+{
+  "model": "Qwen/Qwen3.8-27B",
+  "model_dir": "Qwen/Qwen3.8-27B",
+  "dataset": "wikitext-2-raw-v1@b08601e04326c79dfdd32d625aee71d232d685c3",
+  "cal_nsamples": 64,
+  "cal_seqlen": 2048,
+  "eval_chunks": 32,
+  "runs": [
+    {
+      "name": "s020-u4096",
+      "kwargs": {
+        "sparsity": 0.2,
+        "round_interval": 64
+      },
+      "embedding_dim": 4096,
+      "mid_dim": 4096,
+      "ppl": 7.819523404743131,
+      "delta_ppl": 1.0102311869910041,
+      "ratio_ppl": 1.1483606746024626,
+      "rotate_sec": 600.3,
+      "eval_sec": 79.2,
+      "export_dir": "artifacts/qwen38-27b-s020-v1",
+      "export_sec": 70.6
+    },
+    {
+      "name": "s025-u3840",
+      "kwargs": {
+        "sparsity": 0.25,
+        "round_interval": 64
+      },
+      "embedding_dim": 3840,
+      "mid_dim": 3840,
+      "ppl": 8.378313572320849,
+      "delta_ppl": 1.5690213545687222,
+      "ratio_ppl": 1.2304235600989797,
+      "rotate_sec": 518.6,
+      "eval_sec": 65.8,
+      "export_dir": "artifacts/qwen38-27b-s025-v1",
+      "export_sec": 72.9
+    },
+    {
+      "name": "s015-u4352",
+      "kwargs": {
+        "sparsity": 0.15,
+        "round_interval": 64
+      },
+      "embedding_dim": 4352,
+      "mid_dim": 4352,
+      "ppl": 7.391029866444607,
+      "delta_ppl": 0.5817376486924806,
+      "ratio_ppl": 1.0854329099250382,
+      "rotate_sec": 556.9,
+      "eval_sec": 78.2
+    },
+    {
+      "name": "s020-p2",
+      "kwargs": {
+        "sparsity": 0.2,
+        "protect_first": 2,
+        "protect_last": 2,
+        "round_interval": 64
+      },
+      "embedding_dim": 5120,
+      "mid_dim": 4096,
+      "ppl": 7.711761830580775,
+      "delta_ppl": 0.9024696128286482,
+      "ratio_ppl": 1.1325350100963314,
+      "rotate_sec": 539.7,
+      "eval_sec": 65.4
+    }
+  ],
+  "dense_ppl": 6.809292217752127
+}

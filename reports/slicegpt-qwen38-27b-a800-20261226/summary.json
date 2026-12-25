@@ -1,0 +1,113 @@
+{
+  "schema": "vllm-hust-benchmark-report/v1",
+  "report_id": "slicegpt-qwen38-27b-a800-20261226",
+  "date": "2026-12-26",
+  "project_repo": "vLLM-HUST/vllm-hust-slicegpt",
+  "project_pr": 13,
+  "project_commit": "879ed9f",
+  "runtime_version": "0.1.0a1",
+  "host_stack": {
+    "vllm": "0.29.1.post1.dev298+g3e67bc6b5",
+    "transformers": "5.17.0",
+    "a800_torch": "2.13.0+cu130",
+    "ascend_vllm_ascend_diagnosed": "0.25.1rc2.dev754+hust.20260903.4.g83a519c8e"
+  },
+  "hardware": "1x NVIDIA A800 80GB (CUDA 13.0, TP=1, BF16, enforce_eager=True); Ascend 910B2 64GB host diagnostic",
+  "model": {
+    "id": "Qwen/Qwen3.8-27B",
+    "architecture": "Qwen3_5ForConditionalGeneration",
+    "slicegpt_architecture": "SliceGPTQwen3_5ForCausalLM",
+    "license": "Apache-2.0",
+    "layers": 64,
+    "linear_attention_layers": 48,
+    "full_attention_layers": 16,
+    "hidden_size": 5120,
+    "intermediate_size": 17408,
+    "vocab_size": 248320
+  },
+  "datasets": {
+    "ppl_eval": "Salesforce/wikitext wikitext-2-raw-v1@b08601e04326c79dfdd32d625aee71d232d685c3 (test split, 32x2048 = 65504 tokens, CC-BY-SA-3.0)",
+    "calibration_wikitext": "wikitext-2-raw-v1 train split (64x2048 tokens)",
+    "calibration_chat_mix": "50% wikitext-2-raw-v1 train + 50% ShareGPT_V3_unfiltered_cleaned_split chat-template samples (64x2048 tokens)"
+  },
+  "rotational_invariance_zero_slice": {
+    "synthetic_2layer_fp32_max_abs_diff": 1.49e-07,
+    "qwen35_0_8b_24layer_fp32_max_abs_diff": 4.339e-05
+  },
+  "toolkit_ppl_sweep": {
+    "dense_bf16": 6.8093,
+    "s015_u4352": {"hidden_size": 4352, "ppl": 7.3910, "ratio": 1.0854},
+    "s020_protect_first2_last2": {"hidden_size": "5120/4096", "ppl": 7.7118, "ratio": 1.1325},
+    "s020_u4096_wikitext": {"hidden_size": 4096, "ppl": 7.8195, "ratio": 1.1484},
+    "s020_u4096_chatcal": {"hidden_size": 4096, "ppl": 8.3407, "ratio": 1.2249},
+    "s025_u3840_wikitext": {"hidden_size": 3840, "ppl": 8.3783, "ratio": 1.2304}
+  },
+  "a800_serving_runs": {
+    "dense": {
+      "hidden_size": 5120,
+      "weights_gib": 51.10,
+      "serving_ppl": 6.8063,
+      "ppl_delta_vs_toolkit": -0.0030,
+      "total_tok_s": 1803.74,
+      "output_tok_s": 360.75,
+      "throughput_gain_pct": 0.0,
+      "chat_5prompt_nonempty": "5/5"
+    },
+    "s020_wikitext": {
+      "hidden_size": 4096,
+      "weights_gib": 44.20,
+      "weights_saved_gib": 6.90,
+      "serving_ppl": 7.8171,
+      "ppl_delta_vs_toolkit": -0.0024,
+      "total_tok_s": 2184.25,
+      "output_tok_s": 436.85,
+      "throughput_gain_pct": 21.10,
+      "chat_5prompt_nonempty": "0/5 (immediate <|im_end|> due to pure WikiText-2 calibration domain mismatch)"
+    },
+    "s020_chatcal": {
+      "hidden_size": 4096,
+      "weights_gib": 44.20,
+      "weights_saved_gib": 6.90,
+      "serving_ppl": 8.3420,
+      "ppl_delta_vs_toolkit": 0.0013,
+      "total_tok_s": 2200.20,
+      "output_tok_s": 440.04,
+      "throughput_gain_pct": 21.98,
+      "chat_5prompt_nonempty": "5/5 (fluent structured responses; minor one-shot factual/reasoning slippage without fine-tuning)"
+    },
+    "s025_wikitext": {
+      "hidden_size": 3840,
+      "weights_gib": 41.63,
+      "weights_saved_gib": 9.47,
+      "serving_ppl": 8.3791,
+      "ppl_delta_vs_toolkit": 0.0008,
+      "total_tok_s": 2243.57,
+      "output_tok_s": 448.71,
+      "throughput_gain_pct": 24.38,
+      "chat_5prompt_nonempty": "1/5 (4/5 immediate <|im_end|> due to pure WikiText-2 calibration)"
+    }
+  },
+  "a800_serving_gates": {
+    "script": "scripts/check_serving_gates.py",
+    "dense_model": "Qwen/Qwen3.8-27B",
+    "sliced_model": "artifacts/qwen38-27b-s020-chatcal-v1",
+    "gate1_disabled_dense": "passed",
+    "gate2_enabled_sliced_smoke": "passed",
+    "gate5a_disable_dense": "passed",
+    "gate5b_config_rollback_dense": "passed",
+    "gate5c_forget_dense": "passed",
+    "gate6_rejections_passed": 11,
+    "runtime_effective": null,
+    "overall_result": "passed"
+  },
+  "ascend_910b2_diagnostic": {
+    "status": "blocked_by_upstream_host_pair_drift",
+    "dense_weights_gib": 51.09,
+    "dense_peak_activation_gib": 2.76,
+    "dense_available_kv_gdn_cache_gib_at_092": 2.16,
+    "blockers": [
+      "AscendMambaManager.get_num_blocks_to_allocate() missing prefill_end kwarg from vllm g3e67bc6b5",
+      "vllm_ascend/ops/gdn.py:525 passes mixed_qkv_non_spec=None into vllm rearrange_mixed_qkv()"
+    ]
+  }
+}
