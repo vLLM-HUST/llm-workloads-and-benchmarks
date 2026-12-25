@@ -1,0 +1,24 @@
+{
+  "schema": "slicegpt-rotational-invariance/v1",
+  "date": "2026-12-26",
+  "sparsity": 0.0,
+  "norm_fusion": "zero-centered GemmaRMSNorm (1.0 + weight) fused into adjacent projections; q_norm/k_norm/linear_attn.norm preserved",
+  "checks": [
+    {
+      "name": "synthetic_qwen35_2layer_hybrid",
+      "layers": "2 (1 Gated DeltaNet + 1 Full Gated Attention)",
+      "dtype": "float32",
+      "max_abs_logit_diff": 1.49e-07,
+      "status": "pass"
+    },
+    {
+      "name": "real_qwen35_0_8b_24layer_hybrid",
+      "model": "Qwen/Qwen3.5-0.8B",
+      "layers": "24 (18 Gated DeltaNet + 6 Full Gated Attention)",
+      "vocab_size": 248320,
+      "dtype": "float32",
+      "max_abs_logit_diff": 4.339e-05,
+      "status": "pass"
+    }
+  ]
+}

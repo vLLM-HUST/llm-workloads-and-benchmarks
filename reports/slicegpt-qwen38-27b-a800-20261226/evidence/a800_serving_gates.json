@@ -1,0 +1,203 @@
+{
+  "schema": "slicegpt-serving-gates/1",
+  "host": "a800-80gb-cuda-host",
+  "python": "3.11.18",
+  "vllm": "0.29.1.post1.dev298+g3e67bc6b5",
+  "runtime": "0.1.0a1",
+  "runtime_effective": null,
+  "dense_model": "Qwen/Qwen3.8-27B",
+  "sliced_model": "artifacts/qwen38-27b-s020-chatcal-v1",
+  "gates": {
+    "gate1_disabled_dense": {
+      "result": "passed",
+      "slicegpt_archs_registered": [],
+      "slicegpt_model_modules_imported": [],
+      "ascend_plugin_loaded": false,
+      "generated_token_ids": [
+        [
+          4,
+          5,
+          0,
+          31,
+          46474,
+          4,
+          5,
+          0
+        ],
+        [
+          198,
+          2,
+          198,
+          2,
+          198,
+          2,
+          198,
+          2
+        ]
+      ]
+    },
+    "gate2_enabled_sliced_smoke": {
+      "result": "passed",
+      "runtime_effective": null,
+      "requested_architecture": [
+        "SliceGPTQwen3_5ForCausalLM"
+      ],
+      "torch_dtype": "bfloat16",
+      "generated_token_ids": [
+        [
+          16,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        [
+          198,
+          220,
+          333,
+          198,
+          92,
+          198,
+          71093,
+          271
+        ]
+      ]
+    },
+    "gate6_rejections": {
+      "future_artifact_version": {
+        "rejected": true,
+        "error": "Missing/unknown SliceGPT artifact version; migrate legacy artifacts explicitly"
+      },
+      "unsupported_host_public_version": {
+        "rejected": true,
+        "error": "Unsupported vLLM '0.28.0'; SliceGPT targets the clean source candidate 0.29.1.post1.dev298 at 3e67bc6b5734f98600bb171039b375f2c4f2d2ea. Hardware qualification is separate."
+      },
+      "unsupported_host_commit": {
+        "rejected": true,
+        "error": "Unsupported vLLM '0.29.1.post1.dev298+g000000000'; SliceGPT targets the clean source candidate 0.29.1.post1.dev298 at 3e67bc6b5734f98600bb171039b375f2c4f2d2ea. Hardware qualification is separate."
+      },
+      "dirty_host_build": {
+        "rejected": true,
+        "error": "Unsupported vLLM '0.29.1.post1.dev298+g3e67bc6b5.dirty'; SliceGPT targets the clean source candidate 0.29.1.post1.dev298 at 3e67bc6b5734f98600bb171039b375f2c4f2d2ea. Hardware qualification is separate."
+      },
+      "tp_gt_1": {
+        "rejected": true,
+        "error": "SliceGPT currently requires TP=1 and PP=1"
+      },
+      "pp_gt_1": {
+        "rejected": true,
+        "error": "SliceGPT currently requires TP=1 and PP=1"
+      },
+      "non_eager_graph_mode": {
+        "rejected": true,
+        "error": "SliceGPT currently requires enforce_eager=True"
+      },
+      "quantization_mode": {
+        "rejected": true,
+        "error": "SliceGPT runtime does not support quantized weights"
+      },
+      "corrupt_checkpoint_sha256": {
+        "rejected": true,
+        "error": "model.safetensors SHA-256 mismatch"
+      },
+      "duplicate_architecture_ownership": {
+        "rejected": true,
+        "error": "SliceGPT architectures already owned by another implementation: ['SliceGPTQwen2ForCausalLM']. Use a host without legacy built-in SliceGPT."
+      },
+      "live_non_eager_launch": {
+        "rejected": true,
+        "returncode": 1,
+        "matched_error": "SliceGPT currently requires enforce_eager=True"
+      }
+    },
+    "gate5a_disable_dense": {
+      "result": "passed",
+      "slicegpt_archs_registered": [],
+      "slicegpt_model_modules_imported": [],
+      "ascend_plugin_loaded": false,
+      "generated_token_ids": [
+        [
+          4,
+          5,
+          0,
+          31,
+          46474,
+          4,
+          5,
+          0
+        ],
+        [
+          198,
+          2,
+          198,
+          2,
+          198,
+          2,
+          198,
+          2
+        ]
+      ]
+    },
+    "gate5b_config_rollback_dense": {
+      "result": "passed",
+      "slicegpt_archs_registered": [],
+      "slicegpt_model_modules_imported": [],
+      "ascend_plugin_loaded": false,
+      "generated_token_ids": [
+        [
+          4,
+          5,
+          0,
+          31,
+          46474,
+          4,
+          5,
+          0
+        ],
+        [
+          198,
+          2,
+          198,
+          2,
+          198,
+          2,
+          198,
+          2
+        ]
+      ]
+    },
+    "gate5c_forget_dense": {
+      "result": "passed",
+      "slicegpt_archs_registered": [],
+      "slicegpt_model_modules_imported": [],
+      "ascend_plugin_loaded": false,
+      "generated_token_ids": [
+        [
+          4,
+          5,
+          0,
+          31,
+          46474,
+          4,
+          5,
+          0
+        ],
+        [
+          198,
+          2,
+          198,
+          2,
+          198,
+          2,
+          198,
+          2
+        ]
+      ]
+    }
+  },
+  "vllm_ascend": null,
+  "result": "passed"
+}
