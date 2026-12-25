@@ -1,0 +1,44 @@
+{
+  "A": {
+    "correct": 136,
+    "finishes": {
+      "length": 27,
+      "stop": 173
+    },
+    "n": 200,
+    "p50_tpot_ms": 12.35381165859492,
+    "p95_ttft_ms": 943.5216970741749,
+    "rate": 1184.2593958975579,
+    "replay_lower_bound": {
+      "0": 17977,
+      "1": 17995
+    },
+    "scores_sha256": "ced31bf8526de81ef44b47ad03a626d066b5f1d2398b79ed6d701a62cfac0321",
+    "seconds": 597.1158028803766,
+    "tokens": 707140
+  },
+  "B": {
+    "correct": 142,
+    "finishes": {
+      "length": 18,
+      "stop": 182
+    },
+    "n": 200,
+    "p50_tpot_ms": 11.752387161074475,
+    "p95_ttft_ms": 935.0345116108656,
+    "rate": 1312.340456390758,
+    "replay_lower_bound": {
+      "0": 17024,
+      "1": 17015
+    },
+    "scores_sha256": "718c29d859968e81dd6c3895442ed7d0334ed869b296ed7f68941f0bc790114e",
+    "seconds": 540.1212745886296,
+    "tokens": 708823
+  },
+  "changes": {
+    "changed": 60,
+    "gain": 27,
+    "loss": 21
+  },
+  "release_authorized": false
+}

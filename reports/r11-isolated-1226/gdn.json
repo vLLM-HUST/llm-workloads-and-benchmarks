@@ -1,0 +1,163 @@
+{
+  "kind": "tile",
+  "operator_only": true,
+  "release_authorized": false,
+  "results": [
+    {
+      "case": 48,
+      "passed": true,
+      "ranks": [
+        {
+          "exact": true,
+          "median_ms": [
+            0.11193874850869179,
+            0.10578250139951706
+          ],
+          "saving_pct": 5.9832,
+          "timing_pass": true,
+          "wins": 40
+        },
+        {
+          "exact": true,
+          "median_ms": [
+            0.11213874816894531,
+            0.10085500031709671
+          ],
+          "saving_pct": 10.0679,
+          "timing_pass": true,
+          "wins": 40
+        }
+      ]
+    },
+    {
+      "case": 24,
+      "passed": true,
+      "ranks": [
+        {
+          "exact": true,
+          "median_ms": [
+            0.06031625159084797,
+            0.05824874900281429
+          ],
+          "saving_pct": 3.4547,
+          "timing_pass": true,
+          "wins": 40
+        },
+        {
+          "exact": true,
+          "median_ms": [
+            0.06060750037431717,
+            0.05495249852538109
+          ],
+          "saving_pct": 9.3965,
+          "timing_pass": true,
+          "wins": 40
+        }
+      ]
+    },
+    {
+      "case": 40,
+      "passed": true,
+      "ranks": [
+        {
+          "exact": true,
+          "median_ms": [
+            0.09378625079989433,
+            0.08534875139594078
+          ],
+          "saving_pct": 9.4403,
+          "timing_pass": true,
+          "wins": 40
+        },
+        {
+          "exact": true,
+          "median_ms": [
+            0.09570999816060066,
+            0.08631125092506409
+          ],
+          "saving_pct": 9.773,
+          "timing_pass": true,
+          "wins": 40
+        }
+      ]
+    },
+    {
+      "case": 12,
+      "passed": true,
+      "ranks": [
+        {
+          "exact": true,
+          "median_ms": [
+            0.04278375022113323,
+            0.03452499955892563
+          ],
+          "saving_pct": 19.7534,
+          "timing_pass": true,
+          "wins": 40
+        },
+        {
+          "exact": true,
+          "median_ms": [
+            0.04436124861240387,
+            0.03566875122487545
+          ],
+          "saving_pct": 19.561,
+          "timing_pass": true,
+          "wins": 40
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "passed": true,
+      "ranks": [
+        {
+          "exact": true,
+          "median_ms": [
+            0.025445000268518925,
+            0.022880000062286854
+          ],
+          "saving_pct": 9.9578,
+          "timing_pass": true,
+          "wins": 40
+        },
+        {
+          "exact": true,
+          "median_ms": [
+            0.025836250744760036,
+            0.02298124972730875
+          ],
+          "saving_pct": 11.002,
+          "timing_pass": true,
+          "wins": 40
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "passed": true,
+      "ranks": [
+        {
+          "exact": true,
+          "median_ms": [
+            0.025171250104904175,
+            0.018018750473856926
+          ],
+          "saving_pct": 29.776,
+          "timing_pass": true,
+          "wins": 40
+        },
+        {
+          "exact": true,
+          "median_ms": [
+            0.02517000027000904,
+            0.01836750004440546
+          ],
+          "saving_pct": 27.066,
+          "timing_pass": true,
+          "wins": 40
+        }
+      ]
+    }
+  ]
+}
