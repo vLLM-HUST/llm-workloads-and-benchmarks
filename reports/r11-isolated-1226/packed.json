@@ -1,0 +1,36 @@
+{
+  "A": {
+    "correct": 27,
+    "finishes": {
+      "length": 1,
+      "stop": 31
+    },
+    "n": 32,
+    "p50_tpot_ms": 14.707405233697335,
+    "p95_ttft_ms": 1744.551369920373,
+    "rate": 788.8536942080465,
+    "scores_sha256": "a751ccc15456c97d2a152851d842779f5da98ce3d916e4fc92ceeb554491eb07",
+    "seconds": 121.16822257637978,
+    "tokens": 95584
+  },
+  "B": {
+    "correct": 27,
+    "finishes": {
+      "length": 1,
+      "stop": 31
+    },
+    "n": 32,
+    "p50_tpot_ms": 14.81651022131073,
+    "p95_ttft_ms": 1888.0356382578611,
+    "rate": 795.3728635045444,
+    "scores_sha256": "7b816363e223a482e890453d533a3e723a7279a8eeda6a5feee5e6e3841d9c5c",
+    "seconds": 122.6682534404099,
+    "tokens": 97567
+  },
+  "changes": {
+    "changed": 8,
+    "gain": 4,
+    "loss": 4
+  },
+  "release_authorized": false
+}
