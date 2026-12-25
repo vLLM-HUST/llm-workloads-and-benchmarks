@@ -1,0 +1,70 @@
+{
+  "model": "artifacts/qwen38-27b-s025-v1",
+  "load_sec": 20.79,
+  "serving_ppl": 8.379072263892123,
+  "ppl_tokens": 65504,
+  "ppl_sec": 15.28,
+  "bench_prompts": 64,
+  "bench_in_tokens": 32768,
+  "bench_out_tokens": 8192,
+  "bench_sec": 18.26,
+  "bench_total_tok_s": 2243.57,
+  "bench_output_tok_s": 448.71,
+  "generations": [
+    {
+      "prompt": "Explain the difference between structured pruning and unstructured pruning in two sentences.",
+      "text": "",
+      "token_ids": [
+        248046
+      ]
+    },
+    {
+      "prompt": "Write a Python function to compute the greatest common divisor of two integers.",
+      "text": "",
+      "token_ids": [
+        248046
+      ]
+    },
+    {
+      "prompt": "What is the capital of France and why is it historically significant?",
+      "text": " Paris is the capital of France and is historically significant because it is the location of the French Revolution.",
+      "token_ids": [
+        11751,
+        369,
+        279,
+        6511,
+        314,
+        9338,
+        321,
+        369,
+        33649,
+        4927,
+        1521,
+        424,
+        369,
+        279,
+        3602,
+        314,
+        279,
+        8323,
+        21440,
+        13,
+        248046
+      ]
+    },
+    {
+      "prompt": "Solve for x: 3x + 7 = 28. Show the steps briefly.",
+      "text": "",
+      "token_ids": [
+        248046
+      ]
+    },
+    {
+      "prompt": "Summarize why orthogonal rotations preserve RMSNorm outputs in one paragraph.",
+      "text": "",
+      "token_ids": [
+        248046
+      ]
+    }
+  ]
+}
