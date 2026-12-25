@@ -7,8 +7,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 8774,
-      "sha256": "7045f28df3980636ac91239466dae659dae41d08fd103dd07b43f90da59e0759"
+      "bytes": 10846,
+      "sha256": "6e280144410cde59e7a44617a72ce372e4bb63f327d0fb94aca6a097c107a857"
     },
     {
       "path": "evidence/a800_dense_serving.json",
@@ -57,8 +57,8 @@
     },
     {
       "path": "verify.py",
-      "bytes": 3749,
-      "sha256": "61205854b830e0b95ce505eb602f33511b5190d658d1ae5971dcf6c5d1e054da"
+      "bytes": 4131,
+      "sha256": "91f5f810a57cc21209105c19ed79ceb80074b05496c2878156aded447924919c"
     }
   ]
 }
