@@ -24,7 +24,24 @@ def main(argv=None):
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--timeout", type=float, default=120)
     parser.add_argument("--extra-body", type=json.loads, default={})
+    parser.add_argument("--burst-size", type=int, default=1)
+    parser.add_argument("--burst-interval", type=float, default=0)
+    parser.add_argument("--dispatch-window", type=int, default=8)
+    parser.add_argument("--fifo-after", type=float, default=9)
+    parser.add_argument("--group-by-length", action="store_true")
     args = parser.parse_args(argv)
+    if not (
+        args.burst_size >= 1
+        and 0 <= args.burst_interval < math.inf
+        and args.dispatch_window >= 1
+        and 0 < args.fifo_after < math.inf
+    ):
+        parser.error("invalid burst or scheduling parameters")
+    if args.burst_interval:
+        if math.isfinite(args.request_rate):
+            parser.error("burst arrivals and request-rate are mutually exclusive")
+    elif args.burst_size != 1 or args.group_by_length:
+        parser.error("burst replay requires a positive burst-interval")
     url = urlsplit(args.endpoint)
     if (
         url.scheme not in ("http", "https")

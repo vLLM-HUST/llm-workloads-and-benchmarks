@@ -72,3 +72,35 @@ the [official scorer](https://github.com/facebookresearch/GenEval2#evaluation) f
 directory with the generated `questions.jsonl` and this mapping. Keep scoring off the timed path.
 RGB equality measures exact reproduction, while Soft-TIFA evaluates prompt alignment. Do not submit
 diagnostic runs to the official leaderboard.
+
+## Replay fixed bursts with client queueing
+
+For a paired scheduling diagnostic, add a positive integer `prefix_length` to every JSONL row.
+Compute it using the target tokenizer and template, including padding. Use the same file in both
+runs. Preprocessing is outside the timer. The server receives the original prompt without the key.
+
+```bash
+for policy in fifo length; do
+  flags=()
+  if [ "$policy" = length ]; then flags+=(--group-by-length); fi
+  image-serve-bench --endpoint "$URL" --backend tasks --model "$MODEL" \
+    --dataset-path lengths.jsonl --output "$policy" --num-warmups 2 \
+    --max-concurrency 4 --burst-size 8 --burst-interval 16 \
+    --dispatch-window 8 --fifo-after 9 "${flags[@]}"
+done
+```
+
+The first burst arrives immediately after warmup. Each subsequent burst is scheduled at a fixed
+interval in seconds. Omit `--request-rate`. At each available HTTP slot the grouped policy looks at
+the first window of pending arrivals. It continues the last selected length if present, otherwise it
+chooses the most frequent length with ties resolved in arrival order. When the oldest request has
+waited at least `--fifo-after` seconds it takes the next slot and resets the preference. This limits
+reordering, without guaranteeing a maximum queue time or a particular server batch size. The client
+never waits to fill a group. Remove `--group-by-length` to use FIFO.
+
+For burst runs, `queued` is scheduled arrival and `overtaken` counts later requests dispatched ahead
+of this request. Compare the nested `arrival` summary, which includes client scheduling delay and
+queueing. The wall clock starts at the first scheduled arrival and ends at the last HTTP completion.
+`within_10s_per_minute` counts validated images returned within ten seconds of arrival per wall
+minute. Ten seconds is a diagnostic threshold. Keep the top-level HTTP timings for attribution.
+Alternate run order and report every pair. Saturated bursts can build backlog across intervals.
