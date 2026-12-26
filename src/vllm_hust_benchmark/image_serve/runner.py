@@ -11,7 +11,8 @@ import aiohttp
 from PIL import Image
 
 from .adapters import payload, validate
-from .metrics import summary
+from .dispatch import Dispatch
+from .metrics import arrival_summary, summary
 
 
 async def benchmark(args):
@@ -20,6 +21,14 @@ async def benchmark(args):
     if not prompts or not all(isinstance(p, str) and p.strip() for p in prompts):
         raise ValueError("invalid prompt dataset")
     payload(args, prompts[0])
+    interval = getattr(args, "burst_interval", 0)
+    if interval:
+        keys = None
+        if args.group_by_length:
+            keys = [json.loads(line).get("prefix_length") for line in data.splitlines()]
+            if not all(type(k) is int and k > 0 for k in keys):
+                raise ValueError("expected a positive prefix_length per prompt")
+        dispatch = Dispatch(keys, args.dispatch_window, args.fifo_after)
     root = args.output
     root.mkdir(parents=True, exist_ok=False, mode=0o700)
     config = dict(
@@ -39,10 +48,20 @@ async def benchmark(args):
     ) as session:
 
         async def one(i, phase):
-            prompt = prompts[i % len(prompts)]
-            name = f"{phase}-{i:05d}"
-            row = {"index": i, "phase": phase, "ok": False, "queued": clock()}
+            queued = clock()
             async with slots:
+                skips = 0
+                if interval and phase == "sample":
+                    i, queued, skips = dispatch.take(clock())
+                prompt = prompts[i % len(prompts)]
+                name = f"{phase}-{i:05d}"
+                row = {
+                    "index": i,
+                    "phase": phase,
+                    "ok": False,
+                    "queued": queued,
+                    "overtaken": skips,
+                }
                 row["start"] = clock()
                 try:
                     async with session.post(
@@ -81,12 +100,19 @@ async def benchmark(args):
         jobs = []
         deadline = clock()
         for i in range(len(prompts)):
-            if i and math.isfinite(args.request_rate):
+            if interval:
+                if i and i % args.burst_size == 0:
+                    deadline += interval
+                    await asyncio.sleep(max(0, deadline - clock()))
+                dispatch.add(i, deadline)
+            elif i and math.isfinite(args.request_rate):
                 deadline += rng.expovariate(args.request_rate)
                 await asyncio.sleep(max(0, deadline - clock()))
             jobs.append(asyncio.create_task(one(i, "sample")))
         rows = await asyncio.gather(*jobs)
         result = summary(rows)
+        if interval:
+            result["arrival"] = arrival_summary(rows)
         if result["comparable"] and len(set(prompts)) == len(prompts):
             paths = {prompt: f"sample-{i:05d}.png" for i, prompt in enumerate(prompts)}
             (root / "image_paths.json").write_text(json.dumps(paths, indent=2))

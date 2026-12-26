@@ -26,3 +26,15 @@ def summary(rows):
             p99_s=times[math.ceil(0.99 * len(times)) - 1],
         )
     return out
+
+
+def arrival_summary(rows):
+    result = summary([dict(r, start=r["queued"]) for r in rows])
+    on_time = sum(r["ok"] and r["end"] - r["queued"] <= 10 for r in rows)
+    result.update(
+        max_wait_s=max(r["start"] - r["queued"] for r in rows),
+        max_overtaken=max(r["overtaken"] for r in rows),
+        within_10s=on_time,
+        within_10s_per_minute=60 * on_time / result["duration_s"],
+    )
+    return result

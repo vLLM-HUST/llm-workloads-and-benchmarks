@@ -119,3 +119,96 @@ def test_http_run(tmp_path, backend, reject):
             await server.cleanup()
 
     asyncio.run(run())
+
+
+def test_dispatch_window_age_and_fairness():
+    from vllm_hust_benchmark.image_serve.dispatch import Dispatch
+
+    queue = Dispatch([1, 2, 2, 3, 3, 3], 3, 9)
+    for i in range(6):
+        queue.add(i, 0)
+    assert queue.take(0) == (1, 0, 0)
+    assert queue.take(8) == (2, 0, 0)
+    assert queue.take(9) == (0, 0, 2)
+    assert [queue.take(10)[0] for _ in range(3)] == [3, 4, 5]
+
+
+def test_arrival_metrics_include_wait_and_failures():
+    from vllm_hust_benchmark.image_serve.metrics import arrival_summary
+
+    rows = [
+        {"queued": 0, "start": 4, "end": 10, "ok": True, "overtaken": 1},
+        {"queued": 0, "start": 0, "end": 11, "ok": True, "overtaken": 0},
+        {"queued": 1, "start": 11, "end": 12, "ok": False, "overtaken": 0},
+    ]
+    stats = arrival_summary(rows)
+    assert stats["within_10s_per_minute"] == 5
+    assert stats["max_wait_s"] == 10 and stats["max_overtaken"] == 1
+    assert stats["p95_s"] == 11 and not stats["comparable"]
+
+
+@pytest.mark.parametrize("group", [False, True])
+def test_burst_order_and_identity(tmp_path, group):
+    async def run():
+        seen = []
+
+        async def serve(request):
+            seen.append((await request.json())["prompt"])
+            return web.json_response({"data": [{"b64_json": png()}]})
+
+        app = web.Application()
+        app.router.add_post("/", serve)
+        server = web.AppRunner(app)
+        await server.setup()
+        try:
+            await web.TCPSite(server, "127.0.0.1", 0).start()
+            port = server.addresses[0][1]
+            output = tmp_path / "out"
+            source = tmp_path / "data"
+            args = SimpleNamespace(
+                dataset_path=source,
+                endpoint=f"http://127.0.0.1:{port}/",
+                output=output,
+                backend="images",
+                model="test",
+                size=2,
+                extra_body={},
+                max_concurrency=1,
+                num_warmups=1,
+                request_rate=float("inf"),
+                seed=42,
+                timeout=5,
+                burst_interval=0.05,
+                burst_size=3,
+                dispatch_window=3,
+                fifo_after=9,
+                group_by_length=group,
+            )
+            if group:
+                source.write_text('{"prompt":"bad"}\n')
+                with pytest.raises(ValueError, match="prefix_length"):
+                    await benchmark(args)
+            source.write_text(
+                "".join(
+                    json.dumps({"prompt": str(i), "prefix_length": k}) + "\n"
+                    for i, k in enumerate([1, 2, 2, 2])
+                )
+            )
+            stats = await benchmark(args)
+            assert seen == (
+                ["0", "1", "2", "0", "3"] if group else ["0", "0", "1", "2", "3"]
+            )
+            rows = [
+                json.loads(line)
+                for line in (output / "requests.jsonl").read_text().splitlines()
+            ][1:]
+            assert rows[-1]["queued"] - rows[0]["queued"] == pytest.approx(0.05)
+            assert stats["arrival"]["max_overtaken"] == (2 if group else 0)
+            assert (
+                json.loads((output / "image_paths.json").read_text())["0"]
+                == "sample-00000.png"
+            )
+        finally:
+            await server.cleanup()
+
+    asyncio.run(run())
