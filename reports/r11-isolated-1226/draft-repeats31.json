@@ -1,0 +1,25 @@
+{
+  "8": {
+    "histogram": {
+      "0100": 2,
+      "1000": 1,
+      "1001": 1,
+      "1110": 1,
+      "1111": 27
+    },
+    "n": 32,
+    "order": "ABBA",
+    "repeated_gain": 0,
+    "repeated_loss": 1,
+    "within_candidate": {
+      "changed": 2,
+      "gain": 0,
+      "loss": 2
+    },
+    "within_stock": {
+      "changed": 2,
+      "gain": 0,
+      "loss": 2
+    }
+  }
+}
