@@ -1,0 +1,287 @@
+{
+  "pairs": [
+    {
+      "arms": {
+        "A": {
+          "changed": 52,
+          "correct": 154,
+          "digest": "85a6c05c4660d9bb397e1d5a7296f404f98be119dd5883e00d9c562e0db5a224",
+          "early": 149,
+          "exit": 130,
+          "final_only": 24,
+          "length": 25,
+          "n": 200,
+          "old": 143,
+          "old_only": 13,
+          "peak": 24,
+          "rate": 1647.8971578844007,
+          "resolved": 175,
+          "seconds": 437.3561763558537,
+          "shutdown_warning": true,
+          "sse_verified": true,
+          "target_4096_by_worker": [
+            7,
+            7
+          ],
+          "tokens": 720718,
+          "tpot_p50": 12.7571771824062,
+          "ttft_p95": 1942.0114513486624
+        },
+        "B": {
+          "changed": 45,
+          "correct": 155,
+          "delta": {
+            "changed": 20,
+            "gain": 6,
+            "loss": 5
+          },
+          "digest": "01d9419d346e678fcd190588d59576a5e6a54069743793adababc6c12e07f0aa",
+          "early": 153,
+          "exit": 130,
+          "final_only": 22,
+          "length": 20,
+          "n": 200,
+          "observed_replays": [
+            {
+              "12": 528,
+              "24": 672,
+              "3": 1,
+              "40": 234,
+              "48": 187,
+              "6": 121
+            },
+            {
+              "12": 528,
+              "24": 672,
+              "3": 7,
+              "40": 234,
+              "48": 187,
+              "6": 121
+            }
+          ],
+          "old": 142,
+          "old_only": 9,
+          "peak": 24,
+          "rate": 1643.86539896896,
+          "rate_pct": -0.24466083311999176,
+          "resolved": 180,
+          "seconds": 435.10800850763917,
+          "shutdown_warning": true,
+          "sse_verified": true,
+          "target_4096_by_worker": [
+            8,
+            8
+          ],
+          "tokens": 715259,
+          "tpot_p50": 13.197663670697056,
+          "ttft_p95": 1989.7679686546326
+        },
+        "C": {
+          "changed": 46,
+          "correct": 152,
+          "delta": {
+            "changed": 12,
+            "gain": 2,
+            "loss": 4
+          },
+          "digest": "2faac2d8442d18e6ffb7e5ba4e0a0e5b0a5eccce7d2345370c0a8e2a5eaa0c3e",
+          "early": 151,
+          "exit": 130,
+          "final_only": 15,
+          "length": 24,
+          "n": 200,
+          "old": 144,
+          "old_only": 7,
+          "peak": 24,
+          "rate": 1576.0415479125725,
+          "rate_pct": -4.360442617916627,
+          "resolved": 176,
+          "seconds": 452.6784214191139,
+          "shutdown_warning": true,
+          "sse_verified": true,
+          "target_4096_by_worker": [
+            9,
+            9
+          ],
+          "tokens": 713440,
+          "tpot_p50": 13.348804014742306,
+          "ttft_p95": 1896.4245226234198
+        }
+      },
+      "order": "ABC"
+    },
+    {
+      "arms": {
+        "A": {
+          "changed": 45,
+          "correct": 152,
+          "digest": "f1278939c88ac2536c672a832fce013a37e5890787a178d000cb0eadfb280f6b",
+          "early": 149,
+          "exit": 130,
+          "final_only": 18,
+          "length": 26,
+          "n": 200,
+          "old": 142,
+          "old_only": 8,
+          "peak": 24,
+          "rate": 1559.413784335461,
+          "resolved": 174,
+          "seconds": 456.35738708265126,
+          "shutdown_warning": true,
+          "sse_verified": true,
+          "target_4096_by_worker": [
+            7,
+            7
+          ],
+          "tokens": 711650,
+          "tpot_p50": 13.496039729070102,
+          "ttft_p95": 1983.6355727165937
+        },
+        "B": {
+          "changed": 42,
+          "correct": 159,
+          "delta": {
+            "changed": 22,
+            "gain": 12,
+            "loss": 5
+          },
+          "digest": "39a41f036f874d9518e8ffad1b5fa3fadc581c3716cd8864cbe9fb953239cdc9",
+          "early": 154,
+          "exit": 130,
+          "final_only": 21,
+          "length": 18,
+          "n": 200,
+          "observed_replays": [
+            {
+              "12": 8,
+              "24": 495,
+              "3": 135,
+              "40": 161,
+              "48": 28,
+              "6": 209
+            },
+            {
+              "12": 8,
+              "24": 495,
+              "3": 135,
+              "40": 161,
+              "48": 28,
+              "6": 209
+            }
+          ],
+          "old": 147,
+          "old_only": 9,
+          "peak": 24,
+          "rate": 1706.075756216727,
+          "rate_pct": 9.404942636425751,
+          "resolved": 182,
+          "seconds": 403.99143911898136,
+          "shutdown_warning": true,
+          "sse_verified": true,
+          "target_4096_by_worker": [
+            7,
+            7
+          ],
+          "tokens": 689240,
+          "tpot_p50": 13.133931982994513,
+          "ttft_p95": 1945.5831367522478
+        },
+        "C": {
+          "changed": 56,
+          "correct": 152,
+          "delta": {
+            "changed": 18,
+            "gain": 6,
+            "loss": 6
+          },
+          "digest": "9ebcb851fbe621fd98789394a48722aeb08627e989bffb855bf99d4fe5fa3419",
+          "early": 155,
+          "exit": 130,
+          "final_only": 24,
+          "length": 26,
+          "n": 200,
+          "old": 138,
+          "old_only": 10,
+          "peak": 24,
+          "rate": 1559.8357461125986,
+          "rate_pct": 0.02705900007915485,
+          "resolved": 174,
+          "seconds": 468.86282855272293,
+          "shutdown_warning": true,
+          "sse_verified": true,
+          "target_4096_by_worker": [
+            9,
+            9
+          ],
+          "tokens": 731349,
+          "tpot_p50": 13.637200147588807,
+          "ttft_p95": 1944.332044571638
+        }
+      },
+      "order": "CBA"
+    }
+  ],
+  "release_authorized": false,
+  "repeats": {
+    "B": {
+      "histogram": {
+        "0000": 35,
+        "0001": 2,
+        "0010": 3,
+        "0100": 1,
+        "0101": 1,
+        "0110": 1,
+        "0111": 3,
+        "1001": 1,
+        "1011": 4,
+        "1101": 1,
+        "1110": 8,
+        "1111": 140
+      },
+      "n": 200,
+      "order": "ABBA",
+      "repeated_gain": 1,
+      "repeated_loss": 1,
+      "within_candidate": {
+        "changed": 17,
+        "gain": 7,
+        "loss": 3
+      },
+      "within_stock": {
+        "changed": 26,
+        "gain": 6,
+        "loss": 8
+      }
+    },
+    "C": {
+      "histogram": {
+        "0000": 37,
+        "0001": 3,
+        "0010": 2,
+        "0011": 2,
+        "0100": 1,
+        "0101": 1,
+        "1001": 1,
+        "1011": 3,
+        "1100": 4,
+        "1101": 1,
+        "1110": 4,
+        "1111": 141
+      },
+      "n": 200,
+      "order": "ABBA",
+      "repeated_gain": 0,
+      "repeated_loss": 1,
+      "within_candidate": {
+        "changed": 21,
+        "gain": 7,
+        "loss": 7
+      },
+      "within_stock": {
+        "changed": 26,
+        "gain": 6,
+        "loss": 8
+      }
+    }
+  }
+}
