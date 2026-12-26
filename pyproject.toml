@@ -15,9 +15,12 @@ dynamic = ["version"]
 dependencies = []
 
 [project.optional-dependencies]
+image-serve = ["aiohttp>=3.12,<4", "Pillow>=11"]
 studio-transport = ["httpx>=0.27,<1"]
 bio = ["numpy>=1.26", "jsonschema>=4.26,<5", "safetensors>=0.4"]
 test = [
+  "aiohttp>=3.12,<4",
+  "Pillow>=11",
   "httpx>=0.27,<1",
   "pytest>=8",
   "numpy>=1.26",
@@ -32,6 +35,7 @@ publish = ["huggingface_hub>=0.20"]
 workload-validation = ["jsonschema==4.26.0"]
 
 [project.scripts]
+image-serve-bench = "vllm_hust_benchmark.image_serve.cli:main"
 bio-benchmark = "vllm_hust_benchmark.bio:main"
 vllm-hust-benchmark = "vllm_hust_benchmark.cli:main"
 swe-bench-pro = "vllm_hust_benchmark.swe_bench_pro:main"
