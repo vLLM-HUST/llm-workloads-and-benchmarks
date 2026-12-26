@@ -1,0 +1,97 @@
+{
+  "kind": "ffn",
+  "operator_only": true,
+  "release_authorized": false,
+  "results": [
+    {
+      "case": 0,
+      "passed": true,
+      "ranks": [
+        {
+          "changed": 0,
+          "exact": true,
+          "max_abs": 0.0,
+          "median_ms": [
+            2.3449699878692627,
+            2.0535699129104614
+          ],
+          "saving_pct": 12.396,
+          "timing_pass": true,
+          "wins": 40
+        },
+        {
+          "changed": 0,
+          "exact": true,
+          "max_abs": 0.0,
+          "median_ms": [
+            2.33973491191864,
+            2.0501625537872314
+          ],
+          "saving_pct": 12.3295,
+          "timing_pass": true,
+          "wins": 40
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "passed": true,
+      "ranks": [
+        {
+          "changed": 0,
+          "exact": true,
+          "max_abs": 0.0,
+          "median_ms": [
+            2.3396525382995605,
+            2.0493825674057007
+          ],
+          "saving_pct": 12.4563,
+          "timing_pass": true,
+          "wins": 39
+        },
+        {
+          "changed": 0,
+          "exact": true,
+          "max_abs": 0.0,
+          "median_ms": [
+            2.3398125171661377,
+            2.049225091934204
+          ],
+          "saving_pct": 12.4321,
+          "timing_pass": true,
+          "wins": 40
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "passed": true,
+      "ranks": [
+        {
+          "changed": 0,
+          "exact": true,
+          "max_abs": 0.0,
+          "median_ms": [
+            2.342810034751892,
+            2.0546449422836304
+          ],
+          "saving_pct": 12.3351,
+          "timing_pass": true,
+          "wins": 40
+        },
+        {
+          "changed": 0,
+          "exact": true,
+          "max_abs": 0.0,
+          "median_ms": [
+            2.341794967651367,
+            2.0540175437927246
+          ],
+          "saving_pct": 12.302,
+          "timing_pass": true,
+          "wins": 40
+        }
+      ]
+    }
+  ]
+}

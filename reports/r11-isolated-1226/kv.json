@@ -1,0 +1,107 @@
+{
+  "publisher": {
+    "candidate": "90da7bc4c9c529a561d6f950b88989f676c1f16767a144cbeeaa30cd9cf6c0a0",
+    "formal": false,
+    "scope": "isolated collision ABA",
+    "stock": "b47a21fcdf732a28359d72dd8e050c667398b47ed6ee874a43caef05b65aa2e1"
+  },
+  "ranks": [
+    {
+      "device": 0,
+      "isolated": {
+        "delta": [
+          0.0,
+          4.0
+        ],
+        "exact_cache": true,
+        "lengths": [
+          1024,
+          129
+        ],
+        "slots": [
+          -1,
+          1152
+        ]
+      },
+      "original": {
+        "delta": [
+          4.0,
+          4.0
+        ],
+        "exact_cache": true,
+        "lengths": [
+          1025,
+          129
+        ],
+        "slots": [
+          1024,
+          1152
+        ]
+      },
+      "restored": {
+        "delta": [
+          4.0,
+          4.0
+        ],
+        "exact_cache": true,
+        "lengths": [
+          1025,
+          129
+        ],
+        "slots": [
+          1024,
+          1152
+        ]
+      }
+    },
+    {
+      "device": 1,
+      "isolated": {
+        "delta": [
+          0.0,
+          4.0
+        ],
+        "exact_cache": true,
+        "lengths": [
+          1024,
+          129
+        ],
+        "slots": [
+          -1,
+          1152
+        ]
+      },
+      "original": {
+        "delta": [
+          4.0,
+          4.0
+        ],
+        "exact_cache": true,
+        "lengths": [
+          1025,
+          129
+        ],
+        "slots": [
+          1024,
+          1152
+        ]
+      },
+      "restored": {
+        "delta": [
+          4.0,
+          4.0
+        ],
+        "exact_cache": true,
+        "lengths": [
+          1025,
+          129
+        ],
+        "slots": [
+          1024,
+          1152
+        ]
+      }
+    }
+  ],
+  "release_authorized": false
+}

@@ -1,0 +1,457 @@
+{
+  "kind": "draft",
+  "operator_only": true,
+  "release_authorized": false,
+  "results": [
+    {
+      "case": [
+        "torch.bfloat16",
+        16
+      ],
+      "passed": true,
+      "ranks": [
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            1.1474312543869019,
+            1.0929768681526184
+          ],
+          "saving_pct": 4.8171,
+          "timing_pass": true,
+          "wins": 38
+        },
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            1.139912486076355,
+            1.0980031490325928
+          ],
+          "saving_pct": 3.65,
+          "timing_pass": true,
+          "wins": 38
+        }
+      ]
+    },
+    {
+      "case": [
+        "torch.bfloat16",
+        1
+      ],
+      "passed": true,
+      "ranks": [
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            1.0085412859916687,
+            0.9693387448787689
+          ],
+          "saving_pct": 4.2995,
+          "timing_pass": true,
+          "wins": 38
+        },
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            0.9999362230300903,
+            0.9707449972629547
+          ],
+          "saving_pct": 3.062,
+          "timing_pass": true,
+          "wins": 38
+        }
+      ]
+    },
+    {
+      "case": [
+        "torch.bfloat16",
+        8
+      ],
+      "passed": true,
+      "ranks": [
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            1.269153118133545,
+            1.1828643679618835
+          ],
+          "saving_pct": 6.7046,
+          "timing_pass": true,
+          "wins": 34
+        },
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            1.2609206438064575,
+            1.1859787702560425
+          ],
+          "saving_pct": 5.6816,
+          "timing_pass": true,
+          "wins": 36
+        }
+      ]
+    },
+    {
+      "case": [
+        "torch.bfloat16",
+        24
+      ],
+      "passed": true,
+      "ranks": [
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            1.1695156693458557,
+            1.1091118454933167
+          ],
+          "saving_pct": 5.1554,
+          "timing_pass": true,
+          "wins": 39
+        },
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            1.1627531051635742,
+            1.11345374584198
+          ],
+          "saving_pct": 3.958,
+          "timing_pass": true,
+          "wins": 39
+        }
+      ]
+    },
+    {
+      "case": [
+        "torch.bfloat16",
+        36
+      ],
+      "passed": true,
+      "ranks": [
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            1.119719386100769,
+            1.07033371925354
+          ],
+          "saving_pct": 4.5182,
+          "timing_pass": true,
+          "wins": 37
+        },
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            1.1117218732833862,
+            1.0753562450408936
+          ],
+          "saving_pct": 3.1603,
+          "timing_pass": true,
+          "wins": 38
+        }
+      ]
+    },
+    {
+      "case": [
+        "torch.float32",
+        16
+      ],
+      "passed": true,
+      "ranks": [
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            1.1119818687438965,
+            1.0093799829483032
+          ],
+          "saving_pct": 8.7654,
+          "timing_pass": true,
+          "wins": 39
+        },
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            1.0998043417930603,
+            1.0207674503326416
+          ],
+          "saving_pct": 7.0127,
+          "timing_pass": true,
+          "wins": 39
+        }
+      ]
+    },
+    {
+      "case": [
+        "torch.float32",
+        1
+      ],
+      "passed": true,
+      "ranks": [
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            0.9825225174427032,
+            0.9033606350421906
+          ],
+          "saving_pct": 7.9616,
+          "timing_pass": true,
+          "wins": 39
+        },
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            0.9704393744468689,
+            0.9051074981689453
+          ],
+          "saving_pct": 6.9197,
+          "timing_pass": true,
+          "wins": 39
+        }
+      ]
+    },
+    {
+      "case": [
+        "torch.float32",
+        8
+      ],
+      "passed": true,
+      "ranks": [
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            1.1313962936401367,
+            1.0301612615585327
+          ],
+          "saving_pct": 8.8898,
+          "timing_pass": true,
+          "wins": 40
+        },
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            1.1228912472724915,
+            1.0398544073104858
+          ],
+          "saving_pct": 7.1972,
+          "timing_pass": true,
+          "wins": 38
+        }
+      ]
+    },
+    {
+      "case": [
+        "torch.float32",
+        24
+      ],
+      "passed": true,
+      "ranks": [
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            1.1278062462806702,
+            1.0345943570137024
+          ],
+          "saving_pct": 8.1613,
+          "timing_pass": true,
+          "wins": 38
+        },
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            1.1209756135940552,
+            1.0406649708747864
+          ],
+          "saving_pct": 7.0815,
+          "timing_pass": true,
+          "wins": 38
+        }
+      ]
+    },
+    {
+      "case": [
+        "torch.float32",
+        36
+      ],
+      "passed": true,
+      "ranks": [
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            1.1154312491416931,
+            1.0230813026428223
+          ],
+          "saving_pct": 8.1235,
+          "timing_pass": true,
+          "wins": 38
+        },
+        {
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "median_ms": [
+            1.1029143929481506,
+            1.0270618796348572
+          ],
+          "saving_pct": 6.878,
+          "timing_pass": true,
+          "wins": 37
+        }
+      ]
+    }
+  ]
+}
