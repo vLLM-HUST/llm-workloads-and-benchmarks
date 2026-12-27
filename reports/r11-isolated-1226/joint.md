@@ -27,3 +27,30 @@
 按收尾要求在第三轮完成后停止。三轮均成功退出并留下双卡空闲回执。第四轮在防覆盖检查处停止，后续逐层检查未启动，两条外层队列返回 1。保留原计划和中止标记，未推断逐层因果或完整验收达标。
 
 [逐轮结果和九题明细](joint36.json)由[引擎核验脚本](https://github.com/vLLM-HUST/vllm-hust-engine/pull/128)配合[限流记录核验器](https://github.com/vLLM-HUST/request-throttling-controller/pull/22)复算。原始输入和回复保存在受控归档。
+
+## 官网开发复测数据
+
+[官网数据](../../website-publication/data/r11-c24-screen-v1.json)从[固定提交的逐轮记录](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/7b5f8359ce10b1584b60cac53b61d9bce9314ddd/reports/r11-isolated-1226/joint36.json)提取。仅纳入
+full 全卷，排除 probe，保留三轮顺序、完成数、截断、输出量、墙钟、时延与摘要。四组均按答对数和截断数分别除以完整作答次数。开发复测不更新正式版成绩。可从仓库根目录运行下列核验。
+
+```python
+import hashlib
+import json
+from pathlib import Path
+
+data = json.loads(Path("website-publication/data/r11-c24-screen-v1.json").read_bytes())
+source = Path(data["source"]["path"]).read_bytes().replace(b"\r\n", b"\n")
+assert hashlib.sha256(source).hexdigest() == data["source"]["sha256"]
+original = json.loads(source)
+assert original["release_authorized"] is data["release_authorized"] is False
+assert len(data["rounds"]) == original["completed"] == 3
+for run, ref in zip(data["rounds"], original["rounds"], strict=True):
+    assert run["order"] == ref["order"]
+    assert set(run["arms"]) == set("ARGJ")
+    for name, row in run["arms"].items():
+        assert row == {k: ref["full"][name][k] for k in row}
+for name in "ARGJ":
+    rows = [run["arms"][name] for run in data["rounds"]]
+    print(name, sum(r["correct"] for r in rows), sum(r["length"] for r in rows),
+          sum(r["tokens"] for r in rows) / sum(r["seconds"] for r in rows))
+```
