@@ -1,0 +1,18 @@
+{
+  "myc-r11-g02-direct-heavy": [
+    1798347859.9668138,
+    1798348286.3161418,
+    {}
+  ],
+  "myc-r11-g02-guided-heavy": [
+    1798347639.2985961,
+    1798347855.5190609,
+    {
+      "request_received": 336,
+      "response_headers_send_200": 336,
+      "response_body_send": 17683,
+      "last_frame": 336,
+      "request_finished": 336
+    }
+  ]
+}

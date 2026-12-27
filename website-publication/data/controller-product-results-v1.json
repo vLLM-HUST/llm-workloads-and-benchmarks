@@ -486,12 +486,16 @@
         {
           "zh": "流式重载通过 completions 按程序隔离缓存，跨轮继承实际输出。chat 任务保留引擎逐请求重算设置。",
           "en": "Streaming completions use a separate cache salt per program and carry forward actual outputs. Chat retains the engine’s per-request recomputation policy."
+        },
+        {
+          "zh": "G01 与 G02 在同一新作业内连续运行。按实测页数校准，初始预算 663,552，上限 884,736。另用 rtc1 传递轮次和终轮标识。",
+          "en": "G01 and G02 share a fresh job. Solo page calibration precedes a 663,552-token initial budget with a ceiling of 884,736. The rtc1 protocol carries turn and final-turn identity."
         }
       ],
       "scope_zh": "按 R8 归档的 56 份 SWE-smith 模板各运行两个实例。112 个三轮程序同时到达，共 336 次请求。两组使用同一双卡模型进程，RTC 预算按引擎上报容量设为 1,447,936 token。",
       "scope_en": "Two instances per archived R8 SWE-smith template produce 112 simultaneous three-turn programs and 336 requests. Both arms share one TP2 process. RTC uses the reported capacity of 1,447,936 tokens.",
-      "limitations_zh": "主表采用预先指定的直连后限流配对。跨版本驻留数不同，不能据此归因于某一项引擎优化。重载统计回放性能，不评估代码正确率。",
-      "limitations_en": "The primary pair runs direct first. Resident capacity differs across releases, limiting attribution to individual engine changes. Heavy load measures replay performance without grading code.",
+      "limitations_zh": "主表采用预先指定的直连后限流配对。跨版本驻留数不同，不能据此归因于某一项引擎优化。重载统计回放性能，不评估代码正确率。 Guided 使用独立限流实现，页上限未否决请求。固定题集只测普通 RTC，输出长度可变。",
+      "limitations_en": "The primary pair runs direct first. Resident capacity differs across releases, limiting attribution to individual engine changes. Heavy load measures replay performance without grading code. Guided uses a separate limiter. The page limit vetoed no requests. Fixed tasks use standard RTC and variable output lengths.",
       "quality_note_zh": "仅展示已有完整配对且按固定规则评分的结果。公开轨迹只统计性能。",
       "quality_note_en": "Scores require a complete pair under the frozen grading rules. Public traces measure performance only.",
       "changelog": [
@@ -504,6 +508,16 @@
           "date": "2026-12-27",
           "zh": "P02 · 默认 RTC（先限流）· 直连 → 限流 115.69 → 132.07 token/s (+14.15%)",
           "en": "P02 · Default RTC (RTC first) · Direct → RTC 115.69 → 132.07 token/s (+14.15%)"
+        },
+        {
+          "date": "2026-12-27",
+          "zh": "G01 · model-guided（先直连）· 直连 → 限流 111.78 → 227.96 token/s (+103.94%)",
+          "en": "G01 · model-guided (direct first) · Direct → RTC 111.78 → 227.96 token/s (+103.94%)"
+        },
+        {
+          "date": "2026-12-27",
+          "zh": "G02 · model-guided（先限流）· 直连 → 限流 104.97 → 215.69 token/s (+105.48%)",
+          "en": "G02 · model-guided (RTC first) · Direct → RTC 104.97 → 215.69 token/s (+105.48%)"
         }
       ]
     },

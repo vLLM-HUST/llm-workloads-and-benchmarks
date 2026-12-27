@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "name": "rounds.jsonl",
+      "bytes": 339297,
+      "sha256": "df4f1d518aea3564a23e6460963ec3076b8c7090ea8b4c37efac99e11b78295e"
+    },
+    {
+      "name": "tokens.jsonl",
+      "bytes": 81344396,
+      "sha256": "78c57e1f7e624ef05cb32deb09635e072b048677cab48907df61723f04caec82"
+    },
+    {
+      "name": "sessions.csv",
+      "bytes": 18176,
+      "sha256": "78e29e2a60ca71f9e87808cdea6277a4d353a6996e034398ea84267c377672a9"
+    },
+    {
+      "name": "summary.json",
+      "bytes": 3816,
+      "sha256": "1951dcf8a77bc3841d40f86783e80d4e009c7fc5e2e3f1691804ce2029aea3c0"
+    },
+    {
+      "name": "myc-r11-g01-guided-heavy.meter",
+      "bytes": 54401,
+      "sha256": "b2bbace90f2de7c106adc292cd60e800de10a26827511431cd71461ff29746f1"
+    }
+  ]
+}
