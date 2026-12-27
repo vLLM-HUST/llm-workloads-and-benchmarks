@@ -1,0 +1,58 @@
+{
+  "job_sha256": "cd3a5404d1357b2a2e824b3773c35eb0e471df60d3c1324e8de38e7ba44a9f43",
+  "driver_sha256": "d0c6257006f8ac8c0eef75a3cee3a635d84b982a900d790e1172c8b16b7bad3a",
+  "batch_window": [
+    1798347639.2985961,
+    1798347855.5190609
+  ],
+  "revisions": [
+    7,
+    9
+  ],
+  "distinct_programs": 112,
+  "matched_request_ids": 336,
+  "complete_releases": 336,
+  "final_releases": 112,
+  "actions": {
+    "model_release_check": 190,
+    "admit": 336,
+    "wait": 70,
+    "HOLD": 334,
+    "release": 336,
+    "pause": 8,
+    "DECREASE": 1,
+    "model_proposal": 1,
+    "INCREASE": 1
+  },
+  "initial_budget": 884736,
+  "final_budget": 814238,
+  "budget_range": [
+    781470,
+    884736
+  ],
+  "max_active": 50,
+  "max_waiting": 62,
+  "max_projected": 526,
+  "blocked_by_pages": 0,
+  "rejected_proposals": 0,
+  "reduced_proposals": 0,
+  "calibration": {
+    "mode": "guided",
+    "token_limit": 663552,
+    "ceiling": 884736,
+    "lengths": [
+      18496,
+      20544,
+      22592,
+      24640
+    ],
+    "peaks": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "pool": 707,
+    "growth": 1086
+  }
+}

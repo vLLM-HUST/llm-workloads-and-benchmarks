@@ -1,0 +1,152 @@
+{
+  "result": {
+    "completed_pair": true,
+    "matched_prompt_token_hashes": 157,
+    "direct": {
+      "tasks": 112,
+      "completed_tasks": 112,
+      "unfinished_tasks": 0,
+      "successful_requests": 336,
+      "failed_requests": 0,
+      "elapsed_seconds": 396.7128,
+      "input_tokens": 5992408,
+      "output_tokens": 43516,
+      "cached_input_tokens": 611054,
+      "cached_input_percent": 10.197136109557293,
+      "first_round_cached_input_tokens": 0,
+      "zero_hit_continuations": 177,
+      "task_latency_seconds": {
+        "mean": 314.9845,
+        "p50": 329.6734,
+        "p90": 379.31,
+        "p99": 389.1345,
+        "maximum": 395.9508
+      },
+      "request_latency_seconds": {
+        "mean": 102.7773,
+        "p50": 90.0281,
+        "p90": 190.7715,
+        "p99": 295.8613,
+        "maximum": 361.6797
+      },
+      "controller_admission_seconds": {}
+    },
+    "request_throttling_controller": {
+      "tasks": 112,
+      "completed_tasks": 112,
+      "unfinished_tasks": 0,
+      "successful_requests": 336,
+      "failed_requests": 0,
+      "elapsed_seconds": 345.4224,
+      "input_tokens": 5992408,
+      "output_tokens": 43516,
+      "cached_input_tokens": 1372804,
+      "cached_input_percent": 22.90905425665275,
+      "first_round_cached_input_tokens": 0,
+      "zero_hit_continuations": 143,
+      "task_latency_seconds": {
+        "mean": 263.8472,
+        "p50": 280.201,
+        "p90": 331.6788,
+        "p99": 338.9658,
+        "maximum": 343.363
+      },
+      "request_latency_seconds": {
+        "mean": 85.7306,
+        "p50": 67.127,
+        "p90": 197.2398,
+        "p99": 320.0837,
+        "maximum": 332.7177
+      },
+      "controller_admission_seconds": {}
+    },
+    "seconds_saved": 51.290400000000034,
+    "time_reduction_percent": 12.92884928341108
+  },
+  "streaming": {
+    "direct": {
+      "elapsed_seconds": 396.7128,
+      "input_tokens": 5992408,
+      "output_tokens": 43516,
+      "requests": 336,
+      "output_tokens_per_second": 109.69144428916839,
+      "cached_input_percent": 10.197136109557293,
+      "mean_ttft_ms": 90586.28154761906,
+      "ttft_p95_ms": 211140.35,
+      "ttft_p99_ms": 269165.785,
+      "mean_tpot_ms": 109.09966837265017,
+      "tpot_p95_ms": 176.41182598039236,
+      "tpot_p99_ms": 218.78901921132498,
+      "tpot_requests": 336,
+      "mean_end_to_end_ms": 102777.30863095238,
+      "end_to_end_p95_ms": 238267.425,
+      "end_to_end_p99_ms": 295140.02
+    },
+    "controller": {
+      "elapsed_seconds": 345.4224,
+      "input_tokens": 5992408,
+      "output_tokens": 43516,
+      "requests": 336,
+      "output_tokens_per_second": 125.97909110700407,
+      "cached_input_percent": 22.90905425665275,
+      "mean_ttft_ms": 73603.07232142857,
+      "ttft_p95_ms": 232692.35,
+      "ttft_p99_ms": 294284.285,
+      "mean_tpot_ms": 106.57809388903934,
+      "tpot_p95_ms": 169.4025147928994,
+      "tpot_p99_ms": 237.09837719298204,
+      "tpot_requests": 336,
+      "mean_end_to_end_ms": 85730.59553571428,
+      "end_to_end_p95_ms": 254106.92499999996,
+      "end_to_end_p99_ms": 320008.1
+    }
+  },
+  "utilization": {
+    "direct": {
+      "window_start_wall": 1798345072.8905733,
+      "window_end_wall": 1798345469.6033733,
+      "max_hold_seconds": 8,
+      "cards": {
+        "5": {
+          "mean_percent": 90.17704103475772,
+          "covered_seconds": 396.71280002593994,
+          "unobserved_seconds": 0,
+          "in_window_samples": 397,
+          "max_hold_interval_before_clipping_seconds": 1.0751948356628418
+        },
+        "6": {
+          "mean_percent": 90.29700953406277,
+          "covered_seconds": 396.71280002593994,
+          "unobserved_seconds": 0,
+          "in_window_samples": 397,
+          "max_hold_interval_before_clipping_seconds": 1.0751948356628418
+        }
+      },
+      "coverage_complete": true,
+      "mean_percent": 90.23702528441024
+    },
+    "controller": {
+      "window_start_wall": 1798345493.9688344,
+      "window_end_wall": 1798345839.3912344,
+      "max_hold_seconds": 8,
+      "cards": {
+        "5": {
+          "mean_percent": 89.19652888386919,
+          "covered_seconds": 345.4223999977112,
+          "unobserved_seconds": 0,
+          "in_window_samples": 346,
+          "max_hold_interval_before_clipping_seconds": 1.0415046215057373
+        },
+        "6": {
+          "mean_percent": 90.21417853069707,
+          "covered_seconds": 345.4223999977112,
+          "unobserved_seconds": 0,
+          "in_window_samples": 346,
+          "max_hold_interval_before_clipping_seconds": 1.0415046215057373
+        }
+      },
+      "coverage_complete": true,
+      "mean_percent": 89.70535370728314
+    }
+  }
+}

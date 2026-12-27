@@ -1,0 +1,44 @@
+{
+  "mmlu-direct": {
+    "requests": 200,
+    "request_files_sha256": "603b697e97f484d2ac5a826643861faf7740e039abd8e8b31e2d2c2e058160ff",
+    "source_sha256": "a70d8ada1c34676d52fb2a619cf4983cd5a0c5c21f25213978e1ee406c0a45da",
+    "meter_sha256": "2f318c97f1f81ae41dbf0dca67727b1187cf0ef7fd7ee736b7d4a7d13d98a375",
+    "solver_summary_sha256": "487b91e5b8ff4b1afc4f33840a08bed7666760261120abea8644724b27a2496d"
+  },
+  "mmlu-controller": {
+    "requests": 200,
+    "request_files_sha256": "175b9170a6ca5296f2d37e5ad49278afe0d36aa3b2837ba993b03b704dae429c",
+    "source_sha256": "a70d8ada1c34676d52fb2a619cf4983cd5a0c5c21f25213978e1ee406c0a45da",
+    "meter_sha256": "aefdf8f16e616253ae448c9dbe26fbe826335f4858442c8d056096fed4faa466",
+    "solver_summary_sha256": "e7f3a5281969329edf8387046604b03af28dcc417712a7c51ae11c881ad22d26"
+  },
+  "swe-direct": {
+    "requests": 64,
+    "request_files_sha256": "5523c0ef081c141fd080912e4cd2ce10135a1f81eccd01d42f371752fc0ab615",
+    "source_sha256": "19aba0aa8b219bd9ce3f70d6d7120b6a0a86ed68af1b6a0142154c803209add6",
+    "meter_sha256": "57b73859df60c43ba9ba4981195836fdeee73b143f4169dcf2fcd6b6580f931c",
+    "solver_summary_sha256": "40e5c3cb3019aebacf69f7794752912560940f0ba161419982e0b8a9222d0465"
+  },
+  "swe-controller": {
+    "requests": 64,
+    "request_files_sha256": "bd259693a34d4fb928a68aed96e6a04bd5425cd65bf444d76c495bf09ca93b83",
+    "source_sha256": "19aba0aa8b219bd9ce3f70d6d7120b6a0a86ed68af1b6a0142154c803209add6",
+    "meter_sha256": "cec9d06bc35956e0062b61c88bd015b6beb7f6d5bb53ab2708b64617f99d0247",
+    "solver_summary_sha256": "afe77e3d73beb9bbcf233f1e6ab0c81426afe2f52744596b03cf004549d8b14b"
+  },
+  "terminal-direct": {
+    "requests": 48,
+    "request_files_sha256": "3a58ced210620aad7fa6f6bca94c3ac8b84d1a3e9ce616a848afd2fb99bc3e3c",
+    "source_sha256": "e64264fe5445427076e455c3f0394e7346033af84751d495d3f20f3b02590fd1",
+    "meter_sha256": "f5ad0a35ef27ccc278048016a394e946759fafd1899a42829e14e7848417b60e",
+    "solver_summary_sha256": "94f2f5449e026f8978c1e9bc76b07c57d733ddc334f1dde683a5ab244a7c40f4"
+  },
+  "terminal-controller": {
+    "requests": 48,
+    "request_files_sha256": "7162349918feb094a02a32c4b1fb1738f64aa2cdf6da4f522e142f2abbd89e16",
+    "source_sha256": "e64264fe5445427076e455c3f0394e7346033af84751d495d3f20f3b02590fd1",
+    "meter_sha256": "56cdafba4ded57d43420a4045193260c44e2351a408dbe81e8cbda591fe5fcec",
+    "solver_summary_sha256": "689a3398b8a6fd59f528f684d7aa7f5b8fb4b38cb85c584c0e01bbf368dde4b8"
+  }
+}

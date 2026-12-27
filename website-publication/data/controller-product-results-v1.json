@@ -1,8 +1,535 @@
 {
   "schema": "controller-product-results/v1",
-  "updated": "2026-11-18",
+  "updated": "2026-12-27",
   "default_release": "r8",
   "releases": [
+    {
+      "id": "r11",
+      "label": "2026-12-27 · Engine r11 + Request Throttling Controller",
+      "engine_release": "full-answer-b1-20261126-r11",
+      "max_num_seqs": 36,
+      "state_resident_seats": 54,
+      "repetitions_per_arm": 1,
+      "report_path": "reports/controller-r11-20261227/README.md",
+      "result": {
+        "completed_pair": true,
+        "matched_prompt_token_hashes": 157,
+        "direct": {
+          "tasks": 112,
+          "completed_tasks": 112,
+          "unfinished_tasks": 0,
+          "successful_requests": 336,
+          "failed_requests": 0,
+          "elapsed_seconds": 396.7128,
+          "input_tokens": 5992408,
+          "output_tokens": 43516,
+          "cached_input_tokens": 611054,
+          "cached_input_percent": 10.197136109557293,
+          "first_round_cached_input_tokens": 0,
+          "zero_hit_continuations": 177,
+          "task_latency_seconds": {
+            "mean": 314.9845,
+            "p50": 329.6734,
+            "p90": 379.31,
+            "p99": 389.1345,
+            "maximum": 395.9508
+          },
+          "request_latency_seconds": {
+            "mean": 102.7773,
+            "p50": 90.0281,
+            "p90": 190.7715,
+            "p99": 295.8613,
+            "maximum": 361.6797
+          },
+          "controller_admission_seconds": {}
+        },
+        "request_throttling_controller": {
+          "tasks": 112,
+          "completed_tasks": 112,
+          "unfinished_tasks": 0,
+          "successful_requests": 336,
+          "failed_requests": 0,
+          "elapsed_seconds": 345.4224,
+          "input_tokens": 5992408,
+          "output_tokens": 43516,
+          "cached_input_tokens": 1372804,
+          "cached_input_percent": 22.90905425665275,
+          "first_round_cached_input_tokens": 0,
+          "zero_hit_continuations": 143,
+          "task_latency_seconds": {
+            "mean": 263.8472,
+            "p50": 280.201,
+            "p90": 331.6788,
+            "p99": 338.9658,
+            "maximum": 343.363
+          },
+          "request_latency_seconds": {
+            "mean": 85.7306,
+            "p50": 67.127,
+            "p90": 197.2398,
+            "p99": 320.0837,
+            "maximum": 332.7177
+          },
+          "controller_admission_seconds": {}
+        },
+        "seconds_saved": 51.290400000000034,
+        "time_reduction_percent": 12.92884928341108
+      },
+      "profiles": [
+        {
+          "id": "mmlu",
+          "status": "complete",
+          "same_client_request_bodies": true,
+          "same_per_case_engine_prompt_tokens": true,
+          "direct": {
+            "dataset": "mmlu",
+            "arm": "direct",
+            "planned": 200,
+            "returned": 200,
+            "successful": 200,
+            "release_errors": 0,
+            "elapsed_seconds": 452.6308043305762,
+            "output_tokens": 693084,
+            "input_tokens": 282265,
+            "finish_length": 24,
+            "source_sha256": "a70d8ada1c34676d52fb2a619cf4983cd5a0c5c21f25213978e1ee406c0a45da",
+            "client_concurrency": 200,
+            "business_timeout": -1,
+            "cached_input_tokens": 0,
+            "cached_input_percent": 0,
+            "measurement_only": true,
+            "quality_score": null,
+            "output_tokens_per_second": 1531.2347135211996,
+            "latency_seconds": {
+              "n": 200,
+              "mean": 226.86193056568504,
+              "p50": 241.75554103171453,
+              "p90": 388.2250179851893,
+              "p95": 409.19452466769116,
+              "p99": 445.57059737513305,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_to_first_content_seconds": {
+              "n": 200,
+              "mean": 155.84536832056708,
+              "p50": 154.2134191680234,
+              "p90": 314.59544267221355,
+              "p95": 326.5494185802759,
+              "p99": 348.0582261215802,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_to_first_output_seconds": {
+              "n": 200,
+              "mean": 155.84536832056708,
+              "p50": 154.2134191680234,
+              "p90": 314.59544267221355,
+              "p95": 326.5494185802759,
+              "p99": 348.0582261215802,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_per_output_token_ms": {
+              "n": 200,
+              "mean": 20.793729211921296,
+              "p50": 20.76703217495538,
+              "p90": 22.466346490345565,
+              "p95": 22.747777983952208,
+              "p99": 23.13547599097147,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "quality": {
+              "planned": 200,
+              "correct": 150,
+              "unparsed": 0,
+              "accuracy_percent": 75.0
+            }
+          },
+          "controller": {
+            "dataset": "mmlu",
+            "arm": "controller",
+            "planned": 200,
+            "returned": 200,
+            "successful": 200,
+            "release_errors": 0,
+            "elapsed_seconds": 454.40028156805784,
+            "output_tokens": 688474,
+            "input_tokens": 282265,
+            "finish_length": 20,
+            "source_sha256": "a70d8ada1c34676d52fb2a619cf4983cd5a0c5c21f25213978e1ee406c0a45da",
+            "client_concurrency": 200,
+            "business_timeout": -1,
+            "cached_input_tokens": 0,
+            "cached_input_percent": 0,
+            "measurement_only": true,
+            "quality_score": null,
+            "output_tokens_per_second": 1515.1267019998177,
+            "latency_seconds": {
+              "n": 200,
+              "mean": 219.92350872371347,
+              "p50": 225.4780280299019,
+              "p90": 381.9933853597846,
+              "p95": 413.55336079110845,
+              "p99": 443.7305052273487,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_to_first_content_seconds": {
+              "n": 200,
+              "mean": 149.58336421730462,
+              "p50": 152.11708485637791,
+              "p90": 298.7705549290869,
+              "p95": 321.3780685717007,
+              "p99": 339.52152012660633,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_to_first_output_seconds": {
+              "n": 200,
+              "mean": 149.58336421730462,
+              "p50": 152.11708485637791,
+              "p90": 298.7705549290869,
+              "p95": 321.3780685717007,
+              "p99": 339.52152012660633,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_per_output_token_ms": {
+              "n": 200,
+              "mean": 20.772914357029375,
+              "p50": 20.849510324640498,
+              "p90": 22.530052426293352,
+              "p95": 22.881943379297358,
+              "p99": 23.634996685214468,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "quality": {
+              "planned": 200,
+              "correct": 147,
+              "unparsed": 0,
+              "accuracy_percent": 73.5
+            }
+          },
+          "time_reduction_percent": -0.39093168660904176,
+          "output_token_change_percent": -0.6651430418246562,
+          "label": "MMLU-Pro"
+        },
+        {
+          "id": "hle",
+          "label": "Humanity’s Last Exam",
+          "status": "not_run",
+          "reason_zh": "本阶段尚无已核验的完整配对。",
+          "reason_en": "No verified complete pair for this stage."
+        },
+        {
+          "id": "frontier",
+          "label": "FrontierScience",
+          "status": "not_run",
+          "reason_zh": "本阶段尚无已核验的完整配对。",
+          "reason_en": "No verified complete pair for this stage."
+        },
+        {
+          "id": "swe",
+          "status": "complete",
+          "same_client_request_bodies": true,
+          "same_per_case_engine_prompt_tokens": true,
+          "direct": {
+            "dataset": "swe",
+            "arm": "direct",
+            "planned": 64,
+            "returned": 64,
+            "successful": 64,
+            "release_errors": 0,
+            "elapsed_seconds": 54.25556861190125,
+            "output_tokens": 6264,
+            "input_tokens": 509607,
+            "finish_length": 1,
+            "source_sha256": "19aba0aa8b219bd9ce3f70d6d7120b6a0a86ed68af1b6a0142154c803209add6",
+            "client_concurrency": 8,
+            "business_timeout": -1,
+            "cached_input_tokens": 0,
+            "cached_input_percent": 0,
+            "measurement_only": true,
+            "quality_score": null,
+            "output_tokens_per_second": 115.45358679783438,
+            "latency_seconds": {
+              "n": 64,
+              "mean": 5.249742935891845,
+              "p50": 4.930672311456874,
+              "p90": 6.332210017368198,
+              "p95": 7.281440071738324,
+              "p99": 16.99005732691377,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_to_first_content_seconds": {
+              "n": 64,
+              "mean": 1.6983043877771706,
+              "p50": 1.4268699809908867,
+              "p90": 3.2910668551456195,
+              "p95": 4.3028367679333295,
+              "p99": 4.732242909558117,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_to_first_output_seconds": {
+              "n": 64,
+              "mean": 1.6983043877771706,
+              "p50": 1.4268699809908867,
+              "p90": 3.2910668551456195,
+              "p95": 4.3028367679333295,
+              "p99": 4.732242909558117,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_per_output_token_ms": {
+              "n": 64,
+              "mean": 46.74811594040119,
+              "p50": 51.256408044641105,
+              "p90": 62.12130652374048,
+              "p95": 67.24136902373412,
+              "p99": 72.64425304166052,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "quality": null
+          },
+          "controller": {
+            "dataset": "swe",
+            "arm": "controller",
+            "planned": 64,
+            "returned": 64,
+            "successful": 64,
+            "release_errors": 0,
+            "elapsed_seconds": 54.8880451018922,
+            "output_tokens": 8200,
+            "input_tokens": 509607,
+            "finish_length": 2,
+            "source_sha256": "19aba0aa8b219bd9ce3f70d6d7120b6a0a86ed68af1b6a0142154c803209add6",
+            "client_concurrency": 8,
+            "business_timeout": -1,
+            "cached_input_tokens": 0,
+            "cached_input_percent": 0,
+            "measurement_only": true,
+            "quality_score": null,
+            "output_tokens_per_second": 149.39500914594086,
+            "latency_seconds": {
+              "n": 64,
+              "mean": 5.512536839349195,
+              "p50": 4.4535863471683115,
+              "p90": 5.867237004078927,
+              "p95": 6.811479352484457,
+              "p99": 36.45693014977494,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_to_first_content_seconds": {
+              "n": 64,
+              "mean": 1.6090882005446474,
+              "p50": 1.361525917192921,
+              "p90": 3.3020328695420185,
+              "p95": 3.7343985985266044,
+              "p99": 4.80810690512415,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_to_first_output_seconds": {
+              "n": 64,
+              "mean": 1.6090882005446474,
+              "p50": 1.361525917192921,
+              "p90": 3.3020328695420185,
+              "p95": 3.7343985985266044,
+              "p99": 4.80810690512415,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_per_output_token_ms": {
+              "n": 64,
+              "mean": 41.758580270667125,
+              "p50": 45.431115646214174,
+              "p90": 54.928075684355974,
+              "p95": 58.728117733480744,
+              "p99": 64.37011485869061,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "quality": null
+          },
+          "time_reduction_percent": -1.165735621563857,
+          "output_token_change_percent": 30.906768837803323,
+          "label": "SWE-bench Pro public trace"
+        },
+        {
+          "id": "terminal",
+          "status": "complete",
+          "same_client_request_bodies": true,
+          "same_per_case_engine_prompt_tokens": true,
+          "direct": {
+            "dataset": "terminal",
+            "arm": "direct",
+            "planned": 48,
+            "returned": 48,
+            "successful": 48,
+            "release_errors": 0,
+            "elapsed_seconds": 60.836471781134605,
+            "output_tokens": 13968,
+            "input_tokens": 462869,
+            "finish_length": 3,
+            "source_sha256": "e64264fe5445427076e455c3f0394e7346033af84751d495d3f20f3b02590fd1",
+            "client_concurrency": 8,
+            "business_timeout": -1,
+            "cached_input_tokens": 0,
+            "cached_input_percent": 0,
+            "measurement_only": true,
+            "quality_score": null,
+            "output_tokens_per_second": 229.59911367397012,
+            "latency_seconds": {
+              "n": 48,
+              "mean": 8.53706070346137,
+              "p50": 4.374087220057845,
+              "p90": 18.80832751039418,
+              "p95": 33.094869767292394,
+              "p99": 50.50832151023672,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_to_first_content_seconds": {
+              "n": 48,
+              "mean": 1.6760374806278076,
+              "p50": 1.3005940155126154,
+              "p90": 3.5946815696079297,
+              "p95": 4.428157988586462,
+              "p99": 5.900223998185248,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_to_first_output_seconds": {
+              "n": 48,
+              "mean": 1.6760374806278076,
+              "p50": 1.3005940155126154,
+              "p90": 3.5946815696079297,
+              "p95": 4.428157988586462,
+              "p99": 5.900223998185248,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_per_output_token_ms": {
+              "n": 48,
+              "mean": 30.151475622364917,
+              "p50": 26.015879075353673,
+              "p90": 51.77044543941719,
+              "p95": 61.61656953690015,
+              "p99": 83.78855972563231,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "quality": null
+          },
+          "controller": {
+            "dataset": "terminal",
+            "arm": "controller",
+            "planned": 48,
+            "returned": 48,
+            "successful": 48,
+            "release_errors": 0,
+            "elapsed_seconds": 60.26727275317535,
+            "output_tokens": 13032,
+            "input_tokens": 462869,
+            "finish_length": 1,
+            "source_sha256": "e64264fe5445427076e455c3f0394e7346033af84751d495d3f20f3b02590fd1",
+            "client_concurrency": 8,
+            "business_timeout": -1,
+            "cached_input_tokens": 0,
+            "cached_input_percent": 0,
+            "measurement_only": true,
+            "quality_score": null,
+            "output_tokens_per_second": 216.23676341507212,
+            "latency_seconds": {
+              "n": 48,
+              "mean": 9.067128189014815,
+              "p50": 4.814545411849394,
+              "p90": 20.389350621635103,
+              "p95": 31.109387657744797,
+              "p99": 54.041769198123376,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_to_first_content_seconds": {
+              "n": 48,
+              "mean": 1.6874440625057712,
+              "p50": 1.3268849111627787,
+              "p90": 3.57038781666197,
+              "p95": 4.402084058732725,
+              "p99": 5.882058151550591,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_to_first_output_seconds": {
+              "n": 48,
+              "mean": 1.6874440625057712,
+              "p50": 1.3268849111627787,
+              "p90": 3.57038781666197,
+              "p95": 4.402084058732725,
+              "p99": 5.882058151550591,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "time_per_output_token_ms": {
+              "n": 48,
+              "mean": 34.433803918672076,
+              "p50": 32.44007773060615,
+              "p90": 55.865234812824,
+              "p95": 62.24832308169027,
+              "p99": 84.50495562084643,
+              "percentile_method": "linear interpolation at (n-1)*p"
+            },
+            "quality": null
+          },
+          "time_reduction_percent": 0.9356213654319268,
+          "output_token_change_percent": -6.70103092783505,
+          "label": "Terminal-Bench public trace"
+        }
+      ],
+      "quality_rows": [
+        {
+          "label_zh": "MMLU-Pro 正确数 / 总数",
+          "label_en": "MMLU-Pro correct / total",
+          "direct": "150 / 200",
+          "controller": "147 / 200"
+        }
+      ],
+      "overrides": [
+        {
+          "zh": "两组共用 R11 的 E36/R54、MTP2、FULL 图和 steady-mixed-1536，每卡 4 GiB 主机状态与 20 GiB KV。",
+          "en": "Both arms use R11 E36/R54, MTP2, FULL graphs and steady-mixed-1536, with 4 GiB host state and 20 GiB KV per card."
+        },
+        {
+          "zh": "流式重载通过 completions 按程序隔离缓存，跨轮继承实际输出。chat 任务保留引擎逐请求重算设置。",
+          "en": "Streaming completions use a separate cache salt per program and carry forward actual outputs. Chat retains the engine’s per-request recomputation policy."
+        },
+        {
+          "zh": "B01 采用普通 RTC，固定预算为 884,736 token。三组优化实测均超过 R8 历史吞吐，尚不能判定 guided 优于固定预算。",
+          "en": "B01 uses standard RTC at a fixed 884,736-token budget. All three tuned measurements exceed historical R8 throughput. They do not establish a guided advantage over the fixed budget."
+        },
+        {
+          "zh": "G01 与 G02 在同一新作业内连续运行。按实测页数校准，初始预算 663,552，上限 884,736。另用 rtc1 传递轮次和终轮标识。",
+          "en": "G01 and G02 share a fresh job. Solo page calibration precedes a 663,552-token initial budget with a ceiling of 884,736. The rtc1 protocol carries turn and final-turn identity."
+        }
+      ],
+      "scope_zh": "按 R8 归档的 56 份 SWE-smith 模板各运行两个实例。112 个三轮程序同时到达，共 336 次请求。两组使用同一双卡模型进程，RTC 预算按引擎上报容量设为 1,447,936 token。",
+      "scope_en": "Two instances per archived R8 SWE-smith template produce 112 simultaneous three-turn programs and 336 requests. Both arms share one TP2 process. RTC uses the reported capacity of 1,447,936 tokens.",
+      "limitations_zh": "主表采用预先指定的直连后限流配对。跨版本驻留数不同，不能据此归因于某一项引擎优化。重载统计回放性能，不评估代码正确率。 Guided 使用独立限流实现，页上限未否决请求。固定题集只测普通 RTC，输出长度可变。",
+      "limitations_en": "The primary pair runs direct first. Resident capacity differs across releases, limiting attribution to individual engine changes. Heavy load measures replay performance without grading code. Guided uses a separate limiter. The page limit vetoed no requests. Fixed tasks use standard RTC and variable output lengths.",
+      "quality_note_zh": "仅展示已有完整配对且按固定规则评分的结果。公开轨迹只统计性能。",
+      "quality_note_en": "Scores require a complete pair under the frozen grading rules. Public traces measure performance only.",
+      "changelog": [
+        {
+          "date": "2026-12-27",
+          "zh": "主表 · P01 · 默认 RTC（先直连）· 直连 → 限流 109.69 → 125.98 token/s (+14.85%)",
+          "en": "Primary · P01 · Default RTC (direct first) · Direct → RTC 109.69 → 125.98 token/s (+14.85%)"
+        },
+        {
+          "date": "2026-12-27",
+          "zh": "P02 · 默认 RTC（先限流）· 直连 → 限流 115.69 → 132.07 token/s (+14.15%)",
+          "en": "P02 · Default RTC (RTC first) · Direct → RTC 115.69 → 132.07 token/s (+14.15%)"
+        },
+        {
+          "date": "2026-12-27",
+          "zh": "G01 · model-guided（先直连）· 直连 → 限流 111.78 → 227.96 token/s (+103.94%)",
+          "en": "G01 · model-guided (direct first) · Direct → RTC 111.78 → 227.96 token/s (+103.94%)"
+        },
+        {
+          "date": "2026-12-27",
+          "zh": "G02 · model-guided（先限流）· 直连 → 限流 104.97 → 215.69 token/s (+105.48%)",
+          "en": "G02 · model-guided (RTC first) · Direct → RTC 104.97 → 215.69 token/s (+105.48%)"
+        },
+        {
+          "date": "2026-12-27",
+          "zh": "B01 · 固定预算 884,736（先直连）· 直连 → 限流 109.65 → 225.01 token/s (+105.21%)",
+          "en": "B01 · Fixed budget 884,736 (direct first) · Direct → RTC 109.65 → 225.01 token/s (+105.21%)"
+        }
+      ]
+    },
     {
       "id": "r8",
       "label": "2026-11-18 · Engine r8 + Request Throttling Controller",
