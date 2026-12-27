@@ -488,6 +488,10 @@
           "en": "Streaming completions use a separate cache salt per program and carry forward actual outputs. Chat retains the engine’s per-request recomputation policy."
         },
         {
+          "zh": "B01 采用普通 RTC，固定预算为 884,736 token。三组优化实测均超过 R8 历史吞吐，尚不能判定 guided 优于固定预算。",
+          "en": "B01 uses standard RTC at a fixed 884,736-token budget. All three tuned measurements exceed historical R8 throughput. They do not establish a guided advantage over the fixed budget."
+        },
+        {
           "zh": "G01 与 G02 在同一新作业内连续运行。按实测页数校准，初始预算 663,552，上限 884,736。另用 rtc1 传递轮次和终轮标识。",
           "en": "G01 and G02 share a fresh job. Solo page calibration precedes a 663,552-token initial budget with a ceiling of 884,736. The rtc1 protocol carries turn and final-turn identity."
         }
@@ -518,6 +522,11 @@
           "date": "2026-12-27",
           "zh": "G02 · model-guided（先限流）· 直连 → 限流 104.97 → 215.69 token/s (+105.48%)",
           "en": "G02 · model-guided (RTC first) · Direct → RTC 104.97 → 215.69 token/s (+105.48%)"
+        },
+        {
+          "date": "2026-12-27",
+          "zh": "B01 · 固定预算 884,736（先直连）· 直连 → 限流 109.65 → 225.01 token/s (+105.21%)",
+          "en": "B01 · Fixed budget 884,736 (direct first) · Direct → RTC 109.65 → 225.01 token/s (+105.21%)"
         }
       ]
     },

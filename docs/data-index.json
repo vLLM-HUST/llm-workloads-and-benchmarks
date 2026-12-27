@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17185,
+  "file_count": 17193,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -1803,11 +1803,11 @@
       "path": "reports/controller-r11-20261227",
       "category": "reports-and-evidence",
       "write_policy": "preserve-raw-version-analysis",
-      "file_count": 45,
+      "file_count": 53,
       "formats": {
         ".gz": 1,
-        ".json": 34,
-        ".jsonl": 8,
+        ".json": 40,
+        ".jsonl": 10,
         ".md": 1,
         ".py": 1
       },
