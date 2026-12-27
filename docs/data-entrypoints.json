@@ -46,7 +46,9 @@
     "website-publication/data/controller-35b-two-devbox-20261125.json": "0c5ba2773878c4f52b7df51d6f8f67d57cd13b54a5821b58a3741e694fdc5033",
     "website-publication/data/controller-b1-discovery-20261104.json": "db68a500dd849ac57def229a96c79bd1a871143f88f612750b9d9222d551803e",
     "website-publication/data/controller-experiment-progress-v1.json": "c7f5be6d2c0c2fe38bdfb1808a1968a6472db9a51efdaaf5361bcf8ae3d4787a",
-    "website-publication/data/controller-product-results-v1.json": "f1010b4f83b69da4e53de3513fe88b235390c3fa6887bc5f67bbbf60f0f01bf4",
+    "website-publication/data/controller-product-results-v1.json": "7e8db89a376b18f4ef284441068be50fb46a41dfee130aaf8a95912df5046662",
+    "website-publication/data/controller-r11-ai-core-utilization-v1.json": "d17224f0898a5bc9a1a334133777ff60ef827f95d6a612dca01ea081a7dfd179",
+    "website-publication/data/controller-r11-streamed-heavy-load-v1.json": "516fae539dd2a68e66fb12242d2908859115ce877bfd2446f83b6956c5f58278",
     "website-publication/data/controller-r8-ai-core-utilization-v1.json": "c266151b857e1caec717e0d673db7ed616f08f970ce79db4abbde373dbbf5383",
     "website-publication/data/controller-r8-closed-loop-c8-v1.json": "f0da5a1f36b1cca127a95f00e81f50422c8f2b39efda1d71d2544a0b328e119d",
     "website-publication/data/controller-r8-context-tenant-v1.json": "faf4c421cb82933294e8a4701f124c7e289b19b0e4b3ecd309f75728bbe99724",
@@ -675,7 +677,25 @@
       "storage_paths": [
         "website-publication/data/controller-product-results-v1.json"
       ],
-      "sha256": "f1010b4f83b69da4e53de3513fe88b235390c3fa6887bc5f67bbbf60f0f01bf4",
+      "sha256": "7e8db89a376b18f4ef284441068be50fb46a41dfee130aaf8a95912df5046662",
+      "snapshot_publication_status": "not-in-snapshot"
+    },
+    {
+      "website_path": "data/controller-r11-ai-core-utilization-v1.json",
+      "benchmark_path": "website-publication/data/controller-r11-ai-core-utilization-v1.json",
+      "storage_paths": [
+        "website-publication/data/controller-r11-ai-core-utilization-v1.json"
+      ],
+      "sha256": "d17224f0898a5bc9a1a334133777ff60ef827f95d6a612dca01ea081a7dfd179",
+      "snapshot_publication_status": "not-in-snapshot"
+    },
+    {
+      "website_path": "data/controller-r11-streamed-heavy-load-v1.json",
+      "benchmark_path": "website-publication/data/controller-r11-streamed-heavy-load-v1.json",
+      "storage_paths": [
+        "website-publication/data/controller-r11-streamed-heavy-load-v1.json"
+      ],
+      "sha256": "516fae539dd2a68e66fb12242d2908859115ce877bfd2446f83b6956c5f58278",
       "snapshot_publication_status": "not-in-snapshot"
     },
     {
@@ -13072,6 +13092,14 @@
       "resolution": "tracked-evidence-path"
     },
     {
+      "target": "reports/controller-r11-20261227/README.md",
+      "consumers": [
+        "website-publication/data/controller-product-results-v1.json"
+      ],
+      "benchmark_path": "reports/controller-r11-20261227/README.md",
+      "resolution": "tracked-evidence-path"
+    },
+    {
       "target": "reports/controller-r8-20261118/README.md",
       "consumers": [
         "website-publication/data/controller-product-results-v1.json",
@@ -23010,8 +23038,8 @@
     }
   ],
   "counts": {
-    "publication_bindings": 313,
-    "references": 1551,
+    "publication_bindings": 315,
+    "references": 1552,
     "releases": 33,
     "assets": 478
   }

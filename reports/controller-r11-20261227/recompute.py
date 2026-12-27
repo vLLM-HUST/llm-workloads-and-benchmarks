@@ -61,8 +61,14 @@ def verify(folder):
 
 if __name__ == "__main__":
     assert __debug__, "Run with Python assertions enabled"
-    expected = "78e29e2a60ca71f9e87808cdea6277a4d353a6996e034398ea84267c377672a9"
+    receipts = ROOT.glob("myc-r11-*/[cd]*-receipt.json")
+    digests = {
+        f["sha256"]
+        for path in receipts
+        for f in read(path)["files"]
+        if f["name"] == "sessions.csv"
+    }
     with gzip.open(ROOT / "sessions.csv.gz") as source:
-        assert hashlib.sha256(source.read()).hexdigest() == expected
+        assert {hashlib.sha256(source.read()).hexdigest()} == digests
     for path in sorted(ROOT.glob("myc-r11-*/pair.json")):
         verify(path.parent)
