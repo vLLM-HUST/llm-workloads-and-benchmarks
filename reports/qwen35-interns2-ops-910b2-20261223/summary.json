@@ -1,0 +1,72 @@
+{
+  "report_id": "qwen35-interns2-ops-910b2-20261223",
+  "date": "2026-12-24",
+  "mod_id": "qwen35-interns2-ops",
+  "extension_id": "org.vllm-hust.qwen35-interns2-ops",
+  "pypi_package": "vllm-hust-qwen35-interns2-ops==0.3.1",
+  "pypi_url": "https://pypi.org/project/vllm-hust-qwen35-interns2-ops/0.3.1/",
+  "wheel": "vllm_hust_qwen35_interns2_ops-0.3.1-cp312-cp312-manylinux_2_34_aarch64.whl",
+  "wheel_sha256": "2fe64d7fbfef3b45442c01049cc2d9bcc252f5356989a944325126a15d917ef6",
+  "hardware": "Ascend 910B2 (TP=1 for Qwen3.5-9B; TP=2 for Qwen3.5-35B-A3B, Intern-S2-Preview, Sage-A1.5)",
+  "runtime": {
+    "cann": "9.1.0",
+    "torch_npu": "2.13.0.rc1",
+    "vllm": "0.28.1.post1.dev89+gf18cf80",
+    "vllm_hust_ext": ">=0.3.1.dev1",
+    "python": "3.12"
+  },
+  "declarative_031_results": {
+    "Qwen3.5-9B": {
+      "tp": 1,
+      "default_vs_b0_avg_delta_pct": 8.15,
+      "default_range_pct": "+6.85%..+9.06%",
+      "mtp_k3_vs_default_avg_delta_pct": 51.99,
+      "mtp_k3_peak_delta_pct": 86.75,
+      "mtp_k3_tpot_p95_avg_delta_pct": -42.13,
+      "exact_match": "8/8"
+    },
+    "Intern-S2-Preview": {
+      "tp": 2,
+      "default_4096_c8_tok_s": 278.6,
+      "default_14336_c4_tok_s": 159.77,
+      "mtp_k3_mbt4096_vs_default_avg_delta_pct": 38.5,
+      "mtp_k3_mbt4096_peak_delta_pct": 58.62,
+      "mtp_k3_mbt4096_tpot_p95_avg_delta_pct": -35.65,
+      "mtp_k3_mbt4096_4096_c8_tok_s": 320.89,
+      "exact_match": "8/8"
+    },
+    "Qwen3.5-35B-A3B": {
+      "tp": 2,
+      "default_vs_b0_avg_delta_pct": 12.34,
+      "default_vs_020_w8c_delta_pct": -0.13,
+      "mtp_k3_mbt4096_vs_default_avg_delta_pct": 35.88,
+      "mtp_k3_mbt4096_peak_delta_pct": 59.85,
+      "mtp_k3_mbt4096_tpot_p95_avg_delta_pct": -31.39,
+      "mtp_k3_mbt4096_1024_c8_tok_s": 397.28,
+      "exact_match": "8/8"
+    },
+    "Sage-A1.5": {
+      "tp": 2,
+      "default_vs_b0_avg_delta_pct": 2.97,
+      "default_1024_c8_delta_pct": 9.49,
+      "default_4096_c8_delta_pct": 8.18,
+      "mtp_k3_mbt4096_vs_default_avg_delta_pct": 33.76,
+      "mtp_k3_mbt4096_peak_delta_pct": 60.94,
+      "mtp_k3_mbt4096_tpot_p95_avg_delta_pct": -30.46,
+      "exact_match": "8/8"
+    }
+  },
+  "rejected_candidates": [
+    "moe_w8a8_dynamic (Wave 2A/5A: online 14K C4 TPOT +21.1% inversion due to ND<->NZ FormatCast)",
+    "gdn_inproj_unpack default-on (Wave 8A: online TTFT +3.3%..+21.5% inversion)",
+    "l2norm_ascendc standalone (Wave 9A: 0.10x-0.84x microbench regression)",
+    "se_merge default-on (Wave 9v2: online 8-case avg -3.14% vs W8C; kept opt-in)",
+    "static_wt_nz_matmul (Wave 10/10B: Prefill T=512..2048 0.85x-0.90x, online -2.76%/-4.10%)",
+    "vocab_parallel_argmax (Wave 11: TP=2 HCCS B=8 0.53x microbench regression)",
+    "npu_rms_norm decode l2norm (Wave 11: Eager 5.8x -> NPUGraph 30L 0.26x-0.67x inversion)",
+    "mc2_mm_all_reduce_base (Wave 11: Eager 2.23x -> NPUGraph 20L 0.51x-0.55x inversion)",
+    "npu_prefetch in NPUGraph (Wave 11: 24L M=1/8 0.94x-0.95x regression)",
+    "w8a16_weight_quant_batchmatmul (Wave 11: NPUGraph 0.42x-0.80x vs BF16)",
+    "multistream_overlap_shared_expert (Wave 13: incompatible with Qwen3.5 sigmoid shared_expert_gate)"
+  ]
+}
