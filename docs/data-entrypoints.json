@@ -46,8 +46,12 @@
     "website-publication/data/controller-35b-two-devbox-20261125.json": "0c5ba2773878c4f52b7df51d6f8f67d57cd13b54a5821b58a3741e694fdc5033",
     "website-publication/data/controller-b1-discovery-20261104.json": "db68a500dd849ac57def229a96c79bd1a871143f88f612750b9d9222d551803e",
     "website-publication/data/controller-experiment-progress-v1.json": "c7f5be6d2c0c2fe38bdfb1808a1968a6472db9a51efdaaf5361bcf8ae3d4787a",
-    "website-publication/data/controller-product-results-v1.json": "75f3a7ad6495b8e6d4cafece09a3992d6c722e696a1dac7302356786b9666991",
-    "website-publication/data/controller-r11-ai-core-utilization-v1.json": "d17224f0898a5bc9a1a334133777ff60ef827f95d6a612dca01ea081a7dfd179",
+    "website-publication/data/controller-product-results-v1.json": "db0653e1dece184641ccd4830e3329144d01d67a8dfdad4b886803c78ffb0a03",
+    "website-publication/data/controller-r11-ai-core-utilization-v1.json": "ee2cf7c92b8b9ad324cc34c6dcd20d71075bdbd2f76650566837cbe5acbfe072",
+    "website-publication/data/controller-r11-closed-loop-c8-v1.json": "bb9144cc5199757d5656f06869d4e26f7f1127eaf494bb14dbf808adf04b36bf",
+    "website-publication/data/controller-r11-context-tenant-v1.json": "6ee01fb6643844be00a42ee32a3cb928b84a35ed9f79d65424f646cd6c110439",
+    "website-publication/data/controller-r11-fixed-profiles-repeat-v1.json": "ba85e4d9d7a4fa0acd6a711ae5a7e8b1d5af1b954b1bb04cad5678b38be3ff9a",
+    "website-publication/data/controller-r11-mmlu256-service-compute-v1.json": "1d2caefab08af140f1396d789064e9d22556f6a94e7317d2981944137fce86f2",
     "website-publication/data/controller-r11-streamed-heavy-load-v1.json": "516fae539dd2a68e66fb12242d2908859115ce877bfd2446f83b6956c5f58278",
     "website-publication/data/controller-r8-ai-core-utilization-v1.json": "c266151b857e1caec717e0d673db7ed616f08f970ce79db4abbde373dbbf5383",
     "website-publication/data/controller-r8-closed-loop-c8-v1.json": "f0da5a1f36b1cca127a95f00e81f50422c8f2b39efda1d71d2544a0b328e119d",
@@ -678,7 +682,7 @@
       "storage_paths": [
         "website-publication/data/controller-product-results-v1.json"
       ],
-      "sha256": "75f3a7ad6495b8e6d4cafece09a3992d6c722e696a1dac7302356786b9666991",
+      "sha256": "db0653e1dece184641ccd4830e3329144d01d67a8dfdad4b886803c78ffb0a03",
       "snapshot_publication_status": "not-in-snapshot"
     },
     {
@@ -687,7 +691,43 @@
       "storage_paths": [
         "website-publication/data/controller-r11-ai-core-utilization-v1.json"
       ],
-      "sha256": "d17224f0898a5bc9a1a334133777ff60ef827f95d6a612dca01ea081a7dfd179",
+      "sha256": "ee2cf7c92b8b9ad324cc34c6dcd20d71075bdbd2f76650566837cbe5acbfe072",
+      "snapshot_publication_status": "not-in-snapshot"
+    },
+    {
+      "website_path": "data/controller-r11-closed-loop-c8-v1.json",
+      "benchmark_path": "website-publication/data/controller-r11-closed-loop-c8-v1.json",
+      "storage_paths": [
+        "website-publication/data/controller-r11-closed-loop-c8-v1.json"
+      ],
+      "sha256": "bb9144cc5199757d5656f06869d4e26f7f1127eaf494bb14dbf808adf04b36bf",
+      "snapshot_publication_status": "not-in-snapshot"
+    },
+    {
+      "website_path": "data/controller-r11-context-tenant-v1.json",
+      "benchmark_path": "website-publication/data/controller-r11-context-tenant-v1.json",
+      "storage_paths": [
+        "website-publication/data/controller-r11-context-tenant-v1.json"
+      ],
+      "sha256": "6ee01fb6643844be00a42ee32a3cb928b84a35ed9f79d65424f646cd6c110439",
+      "snapshot_publication_status": "not-in-snapshot"
+    },
+    {
+      "website_path": "data/controller-r11-fixed-profiles-repeat-v1.json",
+      "benchmark_path": "website-publication/data/controller-r11-fixed-profiles-repeat-v1.json",
+      "storage_paths": [
+        "website-publication/data/controller-r11-fixed-profiles-repeat-v1.json"
+      ],
+      "sha256": "ba85e4d9d7a4fa0acd6a711ae5a7e8b1d5af1b954b1bb04cad5678b38be3ff9a",
+      "snapshot_publication_status": "not-in-snapshot"
+    },
+    {
+      "website_path": "data/controller-r11-mmlu256-service-compute-v1.json",
+      "benchmark_path": "website-publication/data/controller-r11-mmlu256-service-compute-v1.json",
+      "storage_paths": [
+        "website-publication/data/controller-r11-mmlu256-service-compute-v1.json"
+      ],
+      "sha256": "1d2caefab08af140f1396d789064e9d22556f6a94e7317d2981944137fce86f2",
       "snapshot_publication_status": "not-in-snapshot"
     },
     {
@@ -23056,7 +23096,7 @@
     }
   ],
   "counts": {
-    "publication_bindings": 316,
+    "publication_bindings": 320,
     "references": 1553,
     "releases": 33,
     "assets": 478
