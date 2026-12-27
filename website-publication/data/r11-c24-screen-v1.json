@@ -1,0 +1,159 @@
+{
+  "schema": "r11-c24-screen-v1",
+  "scope": "development-only",
+  "release_authorized": false,
+  "engine": "2026.11.26.11",
+  "model": "Qwen3.5-9B",
+  "hardware": "2 × Ascend 910B2",
+  "dtype": "BF16",
+  "tp": 2,
+  "mtp": 2,
+  "concurrency": 24,
+  "max_output_tokens": 8192,
+  "dataset": "MMLU-Pro",
+  "unique_cases": 200,
+  "source": {
+    "revision": "7b5f8359ce10b1584b60cac53b61d9bce9314ddd",
+    "path": "reports/r11-isolated-1226/joint36.json",
+    "sha256": "6fbefee54c787170cdedd84a890a31fb2d64aba888e7b1329faf466d602092ce"
+  },
+  "planned": 4,
+  "completed": 3,
+  "rounds": [
+    {
+      "order": "ARGJ",
+      "arms": {
+        "A": {
+          "n": 200,
+          "correct": 153,
+          "length": 23,
+          "tokens": 719727,
+          "seconds": 470.2204414475709,
+          "ttft_p95": 2055.9781957417727,
+          "tpot_p95": 15.342252714669003,
+          "digest": "d33b32b69bc4aec67cd6f875cd1ca6ed1c621963afb89095ca1f7e19b15af96d"
+        },
+        "R": {
+          "n": 200,
+          "correct": 154,
+          "length": 24,
+          "tokens": 717529,
+          "seconds": 452.6887808665633,
+          "ttft_p95": 1976.9246559590101,
+          "tpot_p95": 14.445997893493226,
+          "digest": "de5a0f9da35eeb4cfa58da0bf6894a640cbaeddd3b028eb5650789e749c63233"
+        },
+        "G": {
+          "n": 200,
+          "correct": 150,
+          "length": 27,
+          "tokens": 727662,
+          "seconds": 447.0666887369007,
+          "ttft_p95": 1996.2146990001202,
+          "tpot_p95": 14.24890398148197,
+          "digest": "4be8e7dfd29f65d1035601288d3b43b2e86f176788f317ef175c7741b31c6fb6"
+        },
+        "J": {
+          "n": 200,
+          "correct": 150,
+          "length": 27,
+          "tokens": 728131,
+          "seconds": 439.14017930813134,
+          "ttft_p95": 1925.1987468451262,
+          "tpot_p95": 14.671760349602653,
+          "digest": "d0db26d9b1a5c36780c014ff4f88bafa90be0939d70680b425af0d1f65064feb"
+        }
+      }
+    },
+    {
+      "order": "JGRA",
+      "arms": {
+        "A": {
+          "n": 200,
+          "correct": 155,
+          "length": 21,
+          "tokens": 696383,
+          "seconds": 419.01554769463837,
+          "ttft_p95": 1941.356172785163,
+          "tpot_p95": 14.224204127895758,
+          "digest": "bf11870989378cd60fbe355af4deafd7fec09836dbd2c69c3ec4be7f86e5f586"
+        },
+        "R": {
+          "n": 200,
+          "correct": 155,
+          "length": 21,
+          "tokens": 721755,
+          "seconds": 460.9388375207782,
+          "ttft_p95": 1965.3550516813993,
+          "tpot_p95": 14.729579766164857,
+          "digest": "b2c784725be1a2f7bc5421fca86f870ce2fe7ec5d8c58ab680dc7c5692356249"
+        },
+        "G": {
+          "n": 200,
+          "correct": 156,
+          "length": 23,
+          "tokens": 718975,
+          "seconds": 438.9712941404432,
+          "ttft_p95": 1961.741678416729,
+          "tpot_p95": 15.164535333287906,
+          "digest": "908a7320a7871df73fdc5ac2d1ace38c97520c19328f3bbec7991453999ab3f5"
+        },
+        "J": {
+          "n": 200,
+          "correct": 152,
+          "length": 26,
+          "tokens": 720312,
+          "seconds": 470.61495970748365,
+          "ttft_p95": 1966.071605682373,
+          "tpot_p95": 15.143566085913738,
+          "digest": "c0d9c918108de5aa169f747a26f0767038b44620edcb288e220fe94a3ed08380"
+        }
+      }
+    },
+    {
+      "order": "RAJG",
+      "arms": {
+        "A": {
+          "n": 200,
+          "correct": 151,
+          "length": 26,
+          "tokens": 733008,
+          "seconds": 414.8312493953854,
+          "ttft_p95": 1993.8731715083122,
+          "tpot_p95": 14.22461218155948,
+          "digest": "17382e794c5b79b3a32d22320cd3d1ec1808edd5465b5231c37fbdb10abf4d04"
+        },
+        "R": {
+          "n": 200,
+          "correct": 152,
+          "length": 26,
+          "tokens": 713097,
+          "seconds": 447.7946063634008,
+          "ttft_p95": 2040.703060105443,
+          "tpot_p95": 14.089268770028136,
+          "digest": "20f4200f9f5e59e7ff18fb935a346ae13b4239d603689f8b2cf0055782e53850"
+        },
+        "G": {
+          "n": 200,
+          "correct": 149,
+          "length": 29,
+          "tokens": 718314,
+          "seconds": 452.8476917799562,
+          "ttft_p95": 1998.2890617102385,
+          "tpot_p95": 14.562320285316172,
+          "digest": "4d61436f8039e5250fdb1ed09b566e80a9a2b4b4bb4eef60b6cd779904e19363"
+        },
+        "J": {
+          "n": 200,
+          "correct": 151,
+          "length": 29,
+          "tokens": 728461,
+          "seconds": 427.2873199041933,
+          "ttft_p95": 1957.7176850289106,
+          "tpot_p95": 14.570462875753465,
+          "digest": "760049fe62a3511da06334a86b58258faee3b2b1e17c046335ef51fae4f38fee"
+        }
+      }
+    }
+  ]
+}
