@@ -1,0 +1,21 @@
+{
+  "myc-r11-p02-direct-heavy": [
+    1798346194.8859885,
+    1798346581.5220225,
+    {}
+  ],
+  "myc-r11-p02-rtc-heavy": [
+    1798345854.3488045,
+    1798346190.6732113,
+    {
+      "request_received": 336,
+      "admission_start": 336,
+      "admission_end_True": 336,
+      "response_headers_send_200": 336,
+      "response_body_send": 17937,
+      "backend_body_received": 336,
+      "last_frame": 336,
+      "request_finished": 336
+    }
+  ]
+}

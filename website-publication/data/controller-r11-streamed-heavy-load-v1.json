@@ -1,0 +1,41 @@
+{
+  "schema": "controller-r11-streamed-heavy-load/v1",
+  "engine_release": "full-answer-b1-20261126-r11",
+  "state_resident_seats": 54,
+  "direct": {
+    "elapsed_seconds": 396.7128,
+    "input_tokens": 5992408,
+    "output_tokens": 43516,
+    "requests": 336,
+    "output_tokens_per_second": 109.69144428916839,
+    "cached_input_percent": 10.197136109557293,
+    "mean_ttft_ms": 90586.28154761906,
+    "ttft_p95_ms": 211140.35,
+    "ttft_p99_ms": 269165.785,
+    "mean_tpot_ms": 109.09966837265017,
+    "tpot_p95_ms": 176.41182598039236,
+    "tpot_p99_ms": 218.78901921132498,
+    "tpot_requests": 336,
+    "mean_end_to_end_ms": 102777.30863095238,
+    "end_to_end_p95_ms": 238267.425,
+    "end_to_end_p99_ms": 295140.02
+  },
+  "controller": {
+    "elapsed_seconds": 345.4224,
+    "input_tokens": 5992408,
+    "output_tokens": 43516,
+    "requests": 336,
+    "output_tokens_per_second": 125.97909110700407,
+    "cached_input_percent": 22.90905425665275,
+    "mean_ttft_ms": 73603.07232142857,
+    "ttft_p95_ms": 232692.35,
+    "ttft_p99_ms": 294284.285,
+    "mean_tpot_ms": 106.57809388903934,
+    "tpot_p95_ms": 169.4025147928994,
+    "tpot_p99_ms": 237.09837719298204,
+    "tpot_requests": 336,
+    "mean_end_to_end_ms": 85730.59553571428,
+    "end_to_end_p95_ms": 254106.92499999996,
+    "end_to_end_p99_ms": 320008.1
+  }
+}

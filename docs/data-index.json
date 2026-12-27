@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17137,
+  "file_count": 17166,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -1796,6 +1796,24 @@
       "entrypoints": [
         "reports/controller-milestone-20261113/README.md",
         "reports/controller-milestone-20261113/SHA256SUMS"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/controller-r11-20261227",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 27,
+      "formats": {
+        ".gz": 1,
+        ".json": 20,
+        ".jsonl": 4,
+        ".md": 1,
+        ".py": 1
+      },
+      "entrypoint_count": 1,
+      "entrypoints": [
+        "reports/controller-r11-20261227/README.md"
       ],
       "entrypoints_truncated": false
     },
@@ -8359,12 +8377,12 @@
       "path": "website-publication/data",
       "category": "publication-source",
       "write_policy": "update-source-validate-publish",
-      "file_count": 317,
+      "file_count": 319,
       "formats": {
         ".csv": 1,
         ".gz": 9,
         ".html": 4,
-        ".json": 256,
+        ".json": 258,
         ".md": 7,
         ".part-000": 3,
         ".part-001": 1,
