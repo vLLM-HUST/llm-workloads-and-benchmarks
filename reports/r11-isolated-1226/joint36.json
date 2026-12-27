@@ -1,0 +1,1706 @@
+{
+  "completed": 3,
+  "planned": 4,
+  "release_authorized": false,
+  "repeated": {
+    "full": {
+      "mmlu-pro-01004": {
+        "A": {
+          "length": 2,
+          "wrong": 1
+        },
+        "G": {
+          "length": 2,
+          "wrong": 1
+        },
+        "J": {
+          "length": 3
+        },
+        "R": {
+          "length": 1,
+          "wrong": 2
+        }
+      },
+      "mmlu-pro-01065": {
+        "A": {
+          "correct": 2,
+          "length": 1
+        },
+        "G": {
+          "correct": 2,
+          "length": 1
+        },
+        "J": {
+          "correct": 2,
+          "length": 1
+        },
+        "R": {
+          "correct": 2,
+          "length": 1
+        }
+      },
+      "mmlu-pro-01250": {
+        "A": {
+          "correct": 2,
+          "length": 1
+        },
+        "G": {
+          "correct": 2,
+          "length": 1
+        },
+        "J": {
+          "correct": 1,
+          "length": 2
+        },
+        "R": {
+          "correct": 1,
+          "length": 2
+        }
+      },
+      "mmlu-pro-03350": {
+        "A": {
+          "correct": 3
+        },
+        "G": {
+          "correct": 3
+        },
+        "J": {
+          "correct": 3
+        },
+        "R": {
+          "correct": 3
+        }
+      },
+      "mmlu-pro-04892": {
+        "A": {
+          "correct": 1,
+          "length": 2
+        },
+        "G": {
+          "correct": 3
+        },
+        "J": {
+          "correct": 1,
+          "length": 2
+        },
+        "R": {
+          "length": 3
+        }
+      },
+      "mmlu-pro-05014": {
+        "A": {
+          "correct": 3
+        },
+        "G": {
+          "correct": 3
+        },
+        "J": {
+          "correct": 3
+        },
+        "R": {
+          "correct": 3
+        }
+      },
+      "mmlu-pro-07151": {
+        "A": {
+          "correct": 3
+        },
+        "G": {
+          "correct": 2,
+          "length": 1
+        },
+        "J": {
+          "correct": 2,
+          "length": 1
+        },
+        "R": {
+          "correct": 3
+        }
+      },
+      "mmlu-pro-07275": {
+        "A": {
+          "correct": 2,
+          "length": 1
+        },
+        "G": {
+          "length": 3
+        },
+        "J": {
+          "correct": 1,
+          "length": 1,
+          "wrong": 1
+        },
+        "R": {
+          "length": 3
+        }
+      },
+      "mmlu-pro-07461": {
+        "A": {
+          "correct": 3
+        },
+        "G": {
+          "correct": 3
+        },
+        "J": {
+          "correct": 3
+        },
+        "R": {
+          "correct": 3
+        }
+      },
+      "mmlu-pro-11546": {
+        "A": {
+          "correct": 2,
+          "wrong": 1
+        },
+        "G": {
+          "correct": 1,
+          "wrong": 2
+        },
+        "J": {
+          "correct": 2,
+          "wrong": 1
+        },
+        "R": {
+          "correct": 3
+        }
+      }
+    },
+    "probe": {
+      "mmlu-pro-01004": {
+        "A": {
+          "length": 1,
+          "wrong": 2
+        },
+        "G": {
+          "length": 2,
+          "wrong": 1
+        },
+        "J": {
+          "length": 1,
+          "wrong": 2
+        },
+        "R": {
+          "length": 2,
+          "wrong": 1
+        }
+      },
+      "mmlu-pro-01065": {
+        "A": {
+          "correct": 1,
+          "length": 2
+        },
+        "G": {
+          "correct": 2,
+          "length": 1
+        },
+        "J": {
+          "length": 3
+        },
+        "R": {
+          "length": 2,
+          "wrong": 1
+        }
+      },
+      "mmlu-pro-01250": {
+        "A": {
+          "correct": 2,
+          "length": 1
+        },
+        "G": {
+          "correct": 2,
+          "length": 1
+        },
+        "J": {
+          "correct": 2,
+          "length": 1
+        },
+        "R": {
+          "correct": 2,
+          "length": 1
+        }
+      },
+      "mmlu-pro-03350": {
+        "A": {
+          "correct": 3
+        },
+        "G": {
+          "correct": 3
+        },
+        "J": {
+          "correct": 3
+        },
+        "R": {
+          "correct": 3
+        }
+      },
+      "mmlu-pro-05014": {
+        "A": {
+          "correct": 3
+        },
+        "G": {
+          "correct": 3
+        },
+        "J": {
+          "correct": 3
+        },
+        "R": {
+          "correct": 3
+        }
+      },
+      "mmlu-pro-07151": {
+        "A": {
+          "correct": 2,
+          "wrong": 1
+        },
+        "G": {
+          "correct": 3
+        },
+        "J": {
+          "correct": 3
+        },
+        "R": {
+          "correct": 2,
+          "wrong": 1
+        }
+      },
+      "mmlu-pro-07275": {
+        "A": {
+          "correct": 2,
+          "length": 1
+        },
+        "G": {
+          "correct": 2,
+          "length": 1
+        },
+        "J": {
+          "correct": 3
+        },
+        "R": {
+          "correct": 2,
+          "length": 1
+        }
+      },
+      "mmlu-pro-07461": {
+        "A": {
+          "correct": 3
+        },
+        "G": {
+          "correct": 3
+        },
+        "J": {
+          "correct": 3
+        },
+        "R": {
+          "correct": 3
+        }
+      },
+      "mmlu-pro-11546": {
+        "A": {
+          "correct": 1,
+          "wrong": 2
+        },
+        "G": {
+          "correct": 2,
+          "length": 1
+        },
+        "J": {
+          "correct": 2,
+          "wrong": 1
+        },
+        "R": {
+          "correct": 1,
+          "wrong": 2
+        }
+      }
+    }
+  },
+  "rounds": [
+    {
+      "contrasts": {
+        "correct": {
+          "gdn": -3,
+          "gdn_after_ride": -4,
+          "interaction": -1,
+          "joint": -3,
+          "ride": 1,
+          "ride_after_gdn": 0
+        },
+        "length": {
+          "gdn": 4,
+          "gdn_after_ride": 3,
+          "interaction": -1,
+          "joint": 4,
+          "ride": 1,
+          "ride_after_gdn": 0
+        },
+        "rate": {
+          "gdn": 97.02021832343871,
+          "gdn_after_ride": 73.04512824679227,
+          "interaction": -23.97509007664644,
+          "joint": 127.46715900616414,
+          "ride": 54.422030759371864,
+          "ride_after_gdn": 30.446940682725426
+        },
+        "ttft_p95": {
+          "gdn": -59.76349674165249,
+          "gdn_after_ride": -51.72590911388397,
+          "interaction": 8.037587627768517,
+          "joint": -130.7794488966465,
+          "ride": -79.05353978276253,
+          "ride_after_gdn": -71.01595215499401
+        }
+      },
+      "full": {
+        "A": {
+          "admission": {
+            "prefill": 24,
+            "started_before_first": 24,
+            "streams": 24,
+            "wait_max_ms": 0.19504502415657043,
+            "wait_p95_ms": 0.06638467311859131,
+            "waits_over_10ms": 0
+          },
+          "changed": 51,
+          "correct": 153,
+          "digest": "d33b32b69bc4aec67cd6f875cd1ca6ed1c621963afb89095ca1f7e19b15af96d",
+          "e2e_p95": 114750.95389410853,
+          "early": 156,
+          "final_only": 17,
+          "focus": {
+            "mmlu-pro-01004": "length",
+            "mmlu-pro-01065": "correct",
+            "mmlu-pro-01250": "length",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "correct",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "correct"
+          },
+          "length": 23,
+          "n": 200,
+          "old": 152,
+          "old_only": 16,
+          "rate": 1530.6161463000728,
+          "resolved": 177,
+          "seconds": 470.2204414475709,
+          "sse_verified": true,
+          "tokens": 719727,
+          "tpot_p50": 14.051806919410849,
+          "tpot_p95": 15.342252714669003,
+          "ttft_p95": 2055.9781957417727,
+          "ttft_p99": 2717.6210936158895
+        },
+        "G": {
+          "admission": {
+            "prefill": 24,
+            "started_before_first": 24,
+            "streams": 24,
+            "wait_max_ms": 0.25417469441890717,
+            "wait_p95_ms": 0.0661313533782959,
+            "waits_over_10ms": 0
+          },
+          "changed": 57,
+          "correct": 150,
+          "digest": "4be8e7dfd29f65d1035601288d3b43b2e86f176788f317ef175c7741b31c6fb6",
+          "e2e_p95": 106921.7635076493,
+          "early": 149,
+          "final_only": 26,
+          "focus": {
+            "mmlu-pro-01004": "length",
+            "mmlu-pro-01065": "length",
+            "mmlu-pro-01250": "length",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "length",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "wrong"
+          },
+          "length": 27,
+          "n": 200,
+          "observed_replays": [
+            {
+              "12": 162,
+              "24": 501,
+              "3": 353,
+              "40": 459,
+              "48": 84,
+              "6": 681
+            },
+            {
+              "12": 162,
+              "24": 501,
+              "3": 321,
+              "40": 459,
+              "48": 84,
+              "6": 681
+            }
+          ],
+          "old": 136,
+          "old_only": 12,
+          "paired": {
+            "changed": 20,
+            "gain": 5,
+            "loss": 8
+          },
+          "rate": 1627.6363646235116,
+          "resolved": 173,
+          "seconds": 447.0666887369007,
+          "sse_verified": true,
+          "tokens": 727662,
+          "tpot_p50": 13.019337542295071,
+          "tpot_p95": 14.24890398148197,
+          "ttft_p95": 1996.2146990001202,
+          "ttft_p99": 2666.7247023433447
+        },
+        "J": {
+          "admission": {
+            "prefill": 16,
+            "started_before_first": 16,
+            "streams": 24,
+            "wait_max_ms": 1237.1681351214647,
+            "wait_p95_ms": 0.10405294597148895,
+            "waits_over_10ms": 8
+          },
+          "changed": 49,
+          "correct": 150,
+          "digest": "d0db26d9b1a5c36780c014ff4f88bafa90be0939d70680b425af0d1f65064feb",
+          "e2e_p95": 110161.48742102087,
+          "early": 147,
+          "final_only": 18,
+          "focus": {
+            "mmlu-pro-01004": "length",
+            "mmlu-pro-01065": "correct",
+            "mmlu-pro-01250": "length",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "length",
+            "mmlu-pro-07275": "length",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "wrong"
+          },
+          "length": 27,
+          "n": 200,
+          "observed_replays": [
+            {
+              "12": 104,
+              "24": 412,
+              "3": 328,
+              "40": 332,
+              "48": 272,
+              "6": 37
+            },
+            {
+              "12": 104,
+              "24": 412,
+              "3": 327,
+              "40": 332,
+              "48": 272,
+              "6": 37
+            }
+          ],
+          "old": 144,
+          "old_only": 12,
+          "paired": {
+            "changed": 18,
+            "gain": 6,
+            "loss": 9
+          },
+          "rate": 1658.083305306237,
+          "resolved": 173,
+          "seconds": 439.14017930813134,
+          "sse_verified": true,
+          "tokens": 728131,
+          "tpot_p50": 13.235848422485486,
+          "tpot_p95": 14.671760349602653,
+          "ttft_p95": 1925.1987468451262,
+          "ttft_p99": 2584.907976910472
+        },
+        "R": {
+          "admission": {
+            "prefill": 16,
+            "started_before_first": 16,
+            "streams": 24,
+            "wait_max_ms": 1291.2600114941597,
+            "wait_p95_ms": 0.08355081081390381,
+            "waits_over_10ms": 8
+          },
+          "changed": 55,
+          "correct": 154,
+          "digest": "de5a0f9da35eeb4cfa58da0bf6894a640cbaeddd3b028eb5650789e749c63233",
+          "e2e_p95": 104375.97657553852,
+          "early": 151,
+          "final_only": 25,
+          "focus": {
+            "mmlu-pro-01004": "wrong",
+            "mmlu-pro-01065": "correct",
+            "mmlu-pro-01250": "length",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "length",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "correct"
+          },
+          "length": 24,
+          "n": 200,
+          "old": 140,
+          "old_only": 11,
+          "paired": {
+            "changed": 16,
+            "gain": 5,
+            "loss": 4
+          },
+          "rate": 1585.0381770594447,
+          "resolved": 176,
+          "seconds": 452.6887808665633,
+          "sse_verified": true,
+          "tokens": 717529,
+          "tpot_p50": 12.999407019857214,
+          "tpot_p95": 14.445997893493226,
+          "ttft_p95": 1976.9246559590101,
+          "ttft_p99": 2640.642048791051
+        }
+      },
+      "order": "ARGJ",
+      "probe": {
+        "A": {
+          "admission": {
+            "prefill": 24,
+            "started_before_first": 24,
+            "streams": 24,
+            "wait_max_ms": 0.06972253322601318,
+            "wait_p95_ms": 0.052772462368011475,
+            "waits_over_10ms": 0
+          },
+          "changed": 9,
+          "correct": 19,
+          "digest": "4a71343ec7c3780ac75788f6347780211af2dab7aeaef61ba0e2c590c1f32a7f",
+          "e2e_p95": 90693.84835474193,
+          "early": 18,
+          "final_only": 5,
+          "focus": {
+            "mmlu-pro-01004": "wrong",
+            "mmlu-pro-01065": "length",
+            "mmlu-pro-01250": "correct",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "correct",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "wrong"
+          },
+          "length": 2,
+          "n": 24,
+          "old": 16,
+          "old_only": 2,
+          "rate": 897.8490509217154,
+          "resolved": 22,
+          "seconds": 97.04192470945418,
+          "sse_verified": true,
+          "tokens": 87129,
+          "tpot_p50": 12.079033355888749,
+          "tpot_p95": 14.777566210504432,
+          "ttft_p95": 2988.3943758904934,
+          "ttft_p99": 3100.1606564968824
+        },
+        "G": {
+          "admission": {
+            "prefill": 24,
+            "started_before_first": 24,
+            "streams": 24,
+            "wait_max_ms": 0.7060989737510681,
+            "wait_p95_ms": 0.05371123552322388,
+            "waits_over_10ms": 0
+          },
+          "changed": 8,
+          "correct": 19,
+          "digest": "c23b944f624aff06f77af970d16676d15f5344e94e764086f14a8ce3b39f0507",
+          "e2e_p95": 92888.8658862561,
+          "early": 18,
+          "final_only": 4,
+          "focus": {
+            "mmlu-pro-01004": "wrong",
+            "mmlu-pro-01065": "length",
+            "mmlu-pro-01250": "correct",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "length",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "correct"
+          },
+          "length": 3,
+          "n": 24,
+          "observed_replays": [
+            {
+              "12": 304,
+              "24": 1470,
+              "40": 512,
+              "48": 176,
+              "6": 176
+            },
+            {
+              "12": 304,
+              "24": 1470,
+              "40": 512,
+              "48": 177,
+              "6": 175
+            }
+          ],
+          "old": 18,
+          "old_only": 3,
+          "paired": {
+            "changed": 3,
+            "gain": 1,
+            "loss": 1
+          },
+          "rate": 882.5350766457881,
+          "resolved": 21,
+          "seconds": 93.01613292470574,
+          "sse_verified": true,
+          "tokens": 82090,
+          "tpot_p50": 11.652235242437166,
+          "tpot_p95": 13.851821045862154,
+          "ttft_p95": 2944.2133624106646,
+          "ttft_p99": 3053.58144082129
+        },
+        "J": {
+          "admission": {
+            "prefill": 16,
+            "started_before_first": 16,
+            "streams": 24,
+            "wait_max_ms": 1258.195649832487,
+            "wait_p95_ms": 1257.8014992177486,
+            "waits_over_10ms": 8
+          },
+          "changed": 6,
+          "correct": 20,
+          "digest": "7657bfcfd429004d05dbd68d6fbaf27657008f0685982af07bea8831b5529c8b",
+          "e2e_p95": 88805.19122444093,
+          "early": 20,
+          "final_only": 3,
+          "focus": {
+            "mmlu-pro-01004": "wrong",
+            "mmlu-pro-01065": "length",
+            "mmlu-pro-01250": "correct",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "correct",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "correct"
+          },
+          "length": 2,
+          "n": 24,
+          "observed_replays": [
+            {
+              "12": 184,
+              "24": 752,
+              "3": 286,
+              "40": 1155,
+              "48": 176,
+              "6": 99
+            },
+            {
+              "12": 184,
+              "24": 752,
+              "3": 287,
+              "40": 1155,
+              "48": 176,
+              "6": 99
+            }
+          ],
+          "old": 19,
+          "old_only": 2,
+          "paired": {
+            "changed": 1,
+            "gain": 1,
+            "loss": 0
+          },
+          "rate": 852.406133480107,
+          "resolved": 22,
+          "seconds": 97.21304991282523,
+          "sse_verified": true,
+          "tokens": 82865,
+          "tpot_p50": 12.147026995578445,
+          "tpot_p95": 14.613155967836866,
+          "ttft_p95": 2942.4965269863605,
+          "ttft_p99": 3049.9514676630497
+        },
+        "R": {
+          "admission": {
+            "prefill": 16,
+            "started_before_first": 16,
+            "streams": 24,
+            "wait_max_ms": 1261.4272646605968,
+            "wait_p95_ms": 1260.9753143042326,
+            "waits_over_10ms": 8
+          },
+          "changed": 7,
+          "correct": 19,
+          "digest": "58a29133ef006fb7abebccd3c834f4e78c24b8ab51fc66c070da58d83e258410",
+          "e2e_p95": 94069.92737948895,
+          "early": 17,
+          "final_only": 4,
+          "focus": {
+            "mmlu-pro-01004": "wrong",
+            "mmlu-pro-01065": "length",
+            "mmlu-pro-01250": "correct",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "correct",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "wrong"
+          },
+          "length": 2,
+          "n": 24,
+          "old": 15,
+          "old_only": 0,
+          "paired": {
+            "changed": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "rate": 797.4113267047003,
+          "resolved": 22,
+          "seconds": 101.86712588556111,
+          "sse_verified": true,
+          "tokens": 81230,
+          "tpot_p50": 12.516087728962711,
+          "tpot_p95": 14.889075943206855,
+          "ttft_p95": 2945.5578923225403,
+          "ttft_p99": 3055.613799020648
+        }
+      }
+    },
+    {
+      "contrasts": {
+        "correct": {
+          "gdn": 1,
+          "gdn_after_ride": -3,
+          "interaction": -4,
+          "joint": -3,
+          "ride": 0,
+          "ride_after_gdn": -4
+        },
+        "length": {
+          "gdn": 2,
+          "gdn_after_ride": 5,
+          "interaction": 3,
+          "joint": 5,
+          "ride": 0,
+          "ride_after_gdn": 3
+        },
+        "rate": {
+          "gdn": -24.086900919865684,
+          "gdn_after_ride": -35.26073274505711,
+          "interaction": -11.173831825191428,
+          "joint": -131.37418419874984,
+          "ride": -96.11345145369273,
+          "ride_after_gdn": -107.28728327888416
+        },
+        "ttft_p95": {
+          "gdn": 20.385505631566048,
+          "gdn_after_ride": 0.7165540009737015,
+          "interaction": -19.668951630592346,
+          "joint": 24.71543289721012,
+          "ride": 23.99887889623642,
+          "ride_after_gdn": 4.3299272656440735
+        }
+      },
+      "full": {
+        "A": {
+          "admission": {
+            "prefill": 24,
+            "started_before_first": 24,
+            "streams": 24,
+            "wait_max_ms": 0.09151920676231384,
+            "wait_p95_ms": 0.06401166319847107,
+            "waits_over_10ms": 0
+          },
+          "changed": 43,
+          "correct": 155,
+          "digest": "bf11870989378cd60fbe355af4deafd7fec09836dbd2c69c3ec4be7f86e5f586",
+          "e2e_p95": 102038.57072815299,
+          "early": 146,
+          "final_only": 15,
+          "focus": {
+            "mmlu-pro-01004": "wrong",
+            "mmlu-pro-01065": "length",
+            "mmlu-pro-01250": "correct",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "length",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "correct"
+          },
+          "length": 21,
+          "n": 200,
+          "old": 150,
+          "old_only": 10,
+          "rate": 1661.950263734595,
+          "resolved": 179,
+          "seconds": 419.01554769463837,
+          "sse_verified": true,
+          "tokens": 696383,
+          "tpot_p50": 12.923590765427631,
+          "tpot_p95": 14.224204127895758,
+          "ttft_p95": 1941.356172785163,
+          "ttft_p99": 2603.5031843930483
+        },
+        "G": {
+          "admission": {
+            "prefill": 24,
+            "started_before_first": 24,
+            "streams": 24,
+            "wait_max_ms": 0.22000260651111603,
+            "wait_p95_ms": 0.07143989205360413,
+            "waits_over_10ms": 0
+          },
+          "changed": 50,
+          "correct": 156,
+          "digest": "908a7320a7871df73fdc5ac2d1ace38c97520c19328f3bbec7991453999ab3f5",
+          "e2e_p95": 110976.41972638667,
+          "early": 139,
+          "final_only": 25,
+          "focus": {
+            "mmlu-pro-01004": "wrong",
+            "mmlu-pro-01065": "correct",
+            "mmlu-pro-01250": "correct",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "length",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "wrong"
+          },
+          "length": 23,
+          "n": 200,
+          "observed_replays": [
+            {
+              "12": 31,
+              "24": 489,
+              "3": 120,
+              "40": 215,
+              "48": 208,
+              "6": 85
+            },
+            {
+              "12": 31,
+              "24": 489,
+              "3": 114,
+              "40": 215,
+              "48": 208,
+              "6": 85
+            }
+          ],
+          "old": 139,
+          "old_only": 8,
+          "paired": {
+            "changed": 21,
+            "gain": 7,
+            "loss": 6
+          },
+          "rate": 1637.8633628147293,
+          "resolved": 177,
+          "seconds": 438.9712941404432,
+          "sse_verified": true,
+          "tokens": 718975,
+          "tpot_p50": 13.749067163448991,
+          "tpot_p95": 15.164535333287906,
+          "ttft_p95": 1961.741678416729,
+          "ttft_p99": 2623.9766720682383
+        },
+        "J": {
+          "admission": {
+            "prefill": 16,
+            "started_before_first": 16,
+            "streams": 24,
+            "wait_max_ms": 1278.1351059675217,
+            "wait_p95_ms": 0.1630038022994995,
+            "waits_over_10ms": 8
+          },
+          "changed": 46,
+          "correct": 152,
+          "digest": "c0d9c918108de5aa169f747a26f0767038b44620edcb288e220fe94a3ed08380",
+          "e2e_p95": 107854.22756150365,
+          "early": 145,
+          "final_only": 18,
+          "focus": {
+            "mmlu-pro-01004": "length",
+            "mmlu-pro-01065": "correct",
+            "mmlu-pro-01250": "correct",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "correct",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "correct"
+          },
+          "length": 26,
+          "n": 200,
+          "observed_replays": [
+            {
+              "12": 82,
+              "24": 634,
+              "3": 481,
+              "40": 196,
+              "48": 237,
+              "6": 1060
+            },
+            {
+              "12": 82,
+              "24": 634,
+              "3": 491,
+              "40": 196,
+              "48": 237,
+              "6": 1060
+            }
+          ],
+          "old": 143,
+          "old_only": 9,
+          "paired": {
+            "changed": 23,
+            "gain": 7,
+            "loss": 10
+          },
+          "rate": 1530.576079535845,
+          "resolved": 174,
+          "seconds": 470.61495970748365,
+          "sse_verified": true,
+          "tokens": 720312,
+          "tpot_p50": 13.408876482129756,
+          "tpot_p95": 15.143566085913738,
+          "ttft_p95": 1966.071605682373,
+          "ttft_p99": 2630.916839465499
+        },
+        "R": {
+          "admission": {
+            "prefill": 16,
+            "started_before_first": 16,
+            "streams": 24,
+            "wait_max_ms": 1274.6905237436295,
+            "wait_p95_ms": 0.07803179323673248,
+            "waits_over_10ms": 8
+          },
+          "changed": 48,
+          "correct": 155,
+          "digest": "b2c784725be1a2f7bc5421fca86f870ce2fe7ec5d8c58ab680dc7c5692356249",
+          "e2e_p95": 109994.46734599769,
+          "early": 140,
+          "final_only": 20,
+          "focus": {
+            "mmlu-pro-01004": "length",
+            "mmlu-pro-01065": "correct",
+            "mmlu-pro-01250": "correct",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "length",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "correct"
+          },
+          "length": 21,
+          "n": 200,
+          "old": 147,
+          "old_only": 12,
+          "paired": {
+            "changed": 19,
+            "gain": 6,
+            "loss": 6
+          },
+          "rate": 1565.8368122809022,
+          "resolved": 179,
+          "seconds": 460.9388375207782,
+          "sse_verified": true,
+          "tokens": 721755,
+          "tpot_p50": 13.534439266228308,
+          "tpot_p95": 14.729579766164857,
+          "ttft_p95": 1965.3550516813993,
+          "ttft_p99": 2628.7257205694914
+        }
+      },
+      "order": "JGRA",
+      "probe": {
+        "A": {
+          "admission": {
+            "prefill": 24,
+            "started_before_first": 24,
+            "streams": 24,
+            "wait_max_ms": 0.2005249261856079,
+            "wait_p95_ms": 0.06402097642421722,
+            "waits_over_10ms": 0
+          },
+          "changed": 6,
+          "correct": 20,
+          "digest": "e3259085fcc193ac0de457452ad3055839be34ea31775ad14d9a0688c8ed4dcc",
+          "e2e_p95": 91238.5268099606,
+          "early": 18,
+          "final_only": 4,
+          "focus": {
+            "mmlu-pro-01004": "length",
+            "mmlu-pro-01065": "correct",
+            "mmlu-pro-01250": "correct",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "correct",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "wrong"
+          },
+          "length": 2,
+          "n": 24,
+          "old": 17,
+          "old_only": 1,
+          "rate": 1136.2003789229548,
+          "resolved": 22,
+          "seconds": 91.71445629931986,
+          "sse_verified": true,
+          "tokens": 104206,
+          "tpot_p50": 11.58197816571778,
+          "tpot_p95": 15.918108546089359,
+          "ttft_p95": 2973.2545856386423,
+          "ttft_p99": 2973.2886366546154
+        },
+        "G": {
+          "admission": {
+            "prefill": 24,
+            "started_before_first": 24,
+            "streams": 24,
+            "wait_max_ms": 0.17207302153110504,
+            "wait_p95_ms": 0.08679181337356567,
+            "waits_over_10ms": 0
+          },
+          "changed": 9,
+          "correct": 19,
+          "digest": "5b062a29a6455571bf195f2d290e3ab1c7644e374807a23f4c48478d6a6a1d2c",
+          "e2e_p95": 93079.55324649811,
+          "early": 19,
+          "final_only": 5,
+          "focus": {
+            "mmlu-pro-01004": "length",
+            "mmlu-pro-01065": "correct",
+            "mmlu-pro-01250": "correct",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "correct",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "length"
+          },
+          "length": 4,
+          "n": 24,
+          "observed_replays": [
+            {
+              "12": 203,
+              "24": 734,
+              "3": 5,
+              "40": 303,
+              "48": 1030,
+              "6": 110
+            },
+            {
+              "12": 203,
+              "24": 734,
+              "3": 11,
+              "40": 303,
+              "48": 1030,
+              "6": 110
+            }
+          ],
+          "old": 15,
+          "old_only": 1,
+          "paired": {
+            "changed": 2,
+            "gain": 0,
+            "loss": 1
+          },
+          "rate": 1145.4501570104394,
+          "resolved": 20,
+          "seconds": 93.54488219693303,
+          "sse_verified": true,
+          "tokens": 107151,
+          "tpot_p50": 11.670392400474382,
+          "tpot_p95": 15.825224342875014,
+          "ttft_p95": 2993.4286400675774,
+          "ttft_p99": 2993.567291647196
+        },
+        "J": {
+          "admission": {
+            "prefill": 16,
+            "started_before_first": 16,
+            "streams": 24,
+            "wait_max_ms": 1352.1534148603678,
+            "wait_p95_ms": 1003.6296509206295,
+            "waits_over_10ms": 8
+          },
+          "changed": 6,
+          "correct": 18,
+          "digest": "82ff66f9a9d17178bd242b0c0acc2544d3f4d13b5b284090714821cacc8644c6",
+          "e2e_p95": 99182.49257840216,
+          "early": 17,
+          "final_only": 2,
+          "focus": {
+            "mmlu-pro-01004": "length",
+            "mmlu-pro-01065": "length",
+            "mmlu-pro-01250": "correct",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "correct",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "wrong"
+          },
+          "length": 4,
+          "n": 24,
+          "observed_replays": [
+            {
+              "12": 420,
+              "24": 660,
+              "3": 42,
+              "40": 575,
+              "48": 670,
+              "6": 51
+            },
+            {
+              "12": 420,
+              "24": 660,
+              "3": 45,
+              "40": 575,
+              "48": 670,
+              "6": 51
+            }
+          ],
+          "old": 17,
+          "old_only": 1,
+          "paired": {
+            "changed": 2,
+            "gain": 0,
+            "loss": 2
+          },
+          "rate": 1033.63518420305,
+          "resolved": 20,
+          "seconds": 100.71928818896413,
+          "sse_verified": true,
+          "tokens": 104107,
+          "tpot_p50": 12.3847993880067,
+          "tpot_p95": 16.47853906777568,
+          "ttft_p95": 3021.624678745866,
+          "ttft_p99": 3021.848628297448
+        },
+        "R": {
+          "admission": {
+            "prefill": 16,
+            "started_before_first": 16,
+            "streams": 24,
+            "wait_max_ms": 1277.586828917265,
+            "wait_p95_ms": 927.9437903314829,
+            "waits_over_10ms": 8
+          },
+          "changed": 6,
+          "correct": 18,
+          "digest": "0e587eae78bf9c553c298708c0eb6b01a43e2d4ac53abb74bed3f1c0bc265130",
+          "e2e_p95": 92440.65149128437,
+          "early": 15,
+          "final_only": 3,
+          "focus": {
+            "mmlu-pro-01004": "length",
+            "mmlu-pro-01065": "wrong",
+            "mmlu-pro-01250": "correct",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "correct",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "wrong"
+          },
+          "length": 3,
+          "n": 24,
+          "old": 16,
+          "old_only": 1,
+          "paired": {
+            "changed": 2,
+            "gain": 0,
+            "loss": 2
+          },
+          "rate": 1085.7294387992881,
+          "resolved": 21,
+          "seconds": 94.65525786392391,
+          "sse_verified": true,
+          "tokens": 102770,
+          "tpot_p50": 11.726119048614512,
+          "tpot_p95": 15.35029844626,
+          "ttft_p95": 2943.0356677621603,
+          "ttft_p99": 2943.199472501874
+        }
+      }
+    },
+    {
+      "contrasts": {
+        "correct": {
+          "gdn": -2,
+          "gdn_after_ride": -1,
+          "interaction": 1,
+          "joint": 0,
+          "ride": 1,
+          "ride_after_gdn": 2
+        },
+        "length": {
+          "gdn": 3,
+          "gdn_after_ride": 3,
+          "interaction": 0,
+          "joint": 3,
+          "ride": 0,
+          "ride_after_gdn": 0
+        },
+        "rate": {
+          "gdn": -180.78741159775177,
+          "gdn_after_ride": 112.38602879829295,
+          "interaction": 293.1734403960447,
+          "joint": -62.15235241780442,
+          "ride": -174.53838121609738,
+          "ride_after_gdn": 118.63505917994735
+        },
+        "ttft_p95": {
+          "gdn": 4.415890201926231,
+          "gdn_after_ride": -82.98537507653236,
+          "interaction": -87.4012652784586,
+          "joint": -36.15548647940159,
+          "ride": 46.829888597130775,
+          "ride_after_gdn": -40.57137668132782
+        }
+      },
+      "full": {
+        "A": {
+          "admission": {
+            "prefill": 24,
+            "started_before_first": 24,
+            "streams": 24,
+            "wait_max_ms": 0.10447204113006592,
+            "wait_p95_ms": 0.06755068898200989,
+            "waits_over_10ms": 0
+          },
+          "changed": 49,
+          "correct": 151,
+          "digest": "17382e794c5b79b3a32d22320cd3d1ec1808edd5465b5231c37fbdb10abf4d04",
+          "e2e_p95": 103749.03816729784,
+          "early": 143,
+          "final_only": 20,
+          "focus": {
+            "mmlu-pro-01004": "length",
+            "mmlu-pro-01065": "correct",
+            "mmlu-pro-01250": "correct",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "correct",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "wrong"
+          },
+          "length": 26,
+          "n": 200,
+          "old": 139,
+          "old_only": 8,
+          "rate": 1767.0028501188272,
+          "resolved": 174,
+          "seconds": 414.8312493953854,
+          "sse_verified": true,
+          "tokens": 733008,
+          "tpot_p50": 12.79833213339874,
+          "tpot_p95": 14.22461218155948,
+          "ttft_p95": 1993.8731715083122,
+          "ttft_p99": 2656.7584928125143
+        },
+        "G": {
+          "admission": {
+            "prefill": 24,
+            "started_before_first": 24,
+            "streams": 24,
+            "wait_max_ms": 0.24864450097084045,
+            "wait_p95_ms": 0.07293187081813812,
+            "waits_over_10ms": 0
+          },
+          "changed": 53,
+          "correct": 149,
+          "digest": "4d61436f8039e5250fdb1ed09b566e80a9a2b4b4bb4eef60b6cd779904e19363",
+          "e2e_p95": 107359.37685146928,
+          "early": 142,
+          "final_only": 20,
+          "focus": {
+            "mmlu-pro-01004": "length",
+            "mmlu-pro-01065": "correct",
+            "mmlu-pro-01250": "correct",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "length",
+            "mmlu-pro-07275": "length",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "correct"
+          },
+          "length": 29,
+          "n": 200,
+          "observed_replays": [
+            {
+              "12": 342,
+              "24": 553,
+              "3": 124,
+              "40": 237,
+              "48": 129,
+              "6": 1235
+            },
+            {
+              "12": 342,
+              "24": 553,
+              "3": 125,
+              "40": 237,
+              "48": 129,
+              "6": 1235
+            }
+          ],
+          "old": 139,
+          "old_only": 10,
+          "paired": {
+            "changed": 24,
+            "gain": 8,
+            "loss": 10
+          },
+          "rate": 1586.2154385210754,
+          "resolved": 171,
+          "seconds": 452.8476917799562,
+          "sse_verified": true,
+          "tokens": 718314,
+          "tpot_p50": 13.131263984785443,
+          "tpot_p95": 14.562320285316172,
+          "ttft_p95": 1998.2890617102385,
+          "ttft_p99": 2660.1046677678823
+        },
+        "J": {
+          "admission": {
+            "prefill": 16,
+            "started_before_first": 16,
+            "streams": 24,
+            "wait_max_ms": 1271.9046156853437,
+            "wait_p95_ms": 0.12575462460517883,
+            "waits_over_10ms": 8
+          },
+          "changed": 57,
+          "correct": 151,
+          "digest": "760049fe62a3511da06334a86b58258faee3b2b1e17c046335ef51fae4f38fee",
+          "e2e_p95": 108870.51675468683,
+          "early": 147,
+          "final_only": 25,
+          "focus": {
+            "mmlu-pro-01004": "length",
+            "mmlu-pro-01065": "length",
+            "mmlu-pro-01250": "length",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "wrong",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "correct"
+          },
+          "length": 29,
+          "n": 200,
+          "observed_replays": [
+            {
+              "12": 168,
+              "24": 293,
+              "3": 140,
+              "40": 414,
+              "48": 28,
+              "6": 6
+            },
+            {
+              "12": 168,
+              "24": 293,
+              "3": 140,
+              "40": 414,
+              "48": 28,
+              "6": 6
+            }
+          ],
+          "old": 136,
+          "old_only": 10,
+          "paired": {
+            "changed": 20,
+            "gain": 7,
+            "loss": 7
+          },
+          "rate": 1704.8504977010227,
+          "resolved": 171,
+          "seconds": 427.2873199041933,
+          "sse_verified": true,
+          "tokens": 728461,
+          "tpot_p50": 13.133708451601501,
+          "tpot_p95": 14.570462875753465,
+          "ttft_p95": 1957.7176850289106,
+          "ttft_p99": 2619.056461378932
+        },
+        "R": {
+          "admission": {
+            "prefill": 16,
+            "started_before_first": 16,
+            "streams": 24,
+            "wait_max_ms": 1354.8195604234934,
+            "wait_p95_ms": 0.0838208943605423,
+            "waits_over_10ms": 8
+          },
+          "changed": 46,
+          "correct": 152,
+          "digest": "20f4200f9f5e59e7ff18fb935a346ae13b4239d603689f8b2cf0055782e53850",
+          "e2e_p95": 105678.23347821832,
+          "early": 145,
+          "final_only": 19,
+          "focus": {
+            "mmlu-pro-01004": "wrong",
+            "mmlu-pro-01065": "length",
+            "mmlu-pro-01250": "length",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "length",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "correct"
+          },
+          "length": 26,
+          "n": 200,
+          "old": 142,
+          "old_only": 9,
+          "paired": {
+            "changed": 24,
+            "gain": 9,
+            "loss": 8
+          },
+          "rate": 1592.4644689027298,
+          "resolved": 174,
+          "seconds": 447.7946063634008,
+          "sse_verified": true,
+          "tokens": 713097,
+          "tpot_p50": 12.968845035261005,
+          "tpot_p95": 14.089268770028136,
+          "ttft_p95": 2040.703060105443,
+          "ttft_p99": 2702.6279903948307
+        }
+      },
+      "order": "RAJG",
+      "probe": {
+        "A": {
+          "admission": {
+            "prefill": 24,
+            "started_before_first": 24,
+            "streams": 24,
+            "wait_max_ms": 0.2168659120798111,
+            "wait_p95_ms": 0.19118376076221466,
+            "waits_over_10ms": 0
+          },
+          "changed": 8,
+          "correct": 13,
+          "digest": "6656d35ba64b59829ba2664c16f683e2a74dd21b8af6c524bb4ef699581be3f0",
+          "e2e_p95": 93200.87441056967,
+          "early": 15,
+          "final_only": 1,
+          "focus": {
+            "mmlu-pro-01004": "wrong",
+            "mmlu-pro-01065": "length",
+            "mmlu-pro-01250": "length",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "wrong",
+            "mmlu-pro-07275": "length",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "correct"
+          },
+          "length": 5,
+          "n": 24,
+          "old": 13,
+          "old_only": 1,
+          "rate": 1130.9505019257049,
+          "resolved": 19,
+          "seconds": 94.00411407835782,
+          "sse_verified": true,
+          "tokens": 106314,
+          "tpot_p50": 11.229777871923865,
+          "tpot_p95": 12.760010710453606,
+          "ttft_p95": 3349.0313217043877,
+          "ttft_p99": 3406.165087595582
+        },
+        "G": {
+          "admission": {
+            "prefill": 24,
+            "started_before_first": 24,
+            "streams": 24,
+            "wait_max_ms": 0.06896257400512695,
+            "wait_p95_ms": 0.049522146582603455,
+            "waits_over_10ms": 0
+          },
+          "changed": 8,
+          "correct": 17,
+          "digest": "1e0403d139cac4c6baa4097f270dc6f3e07c144c35fdc4b5cb9fa1885ca455bb",
+          "e2e_p95": 93150.46987496316,
+          "early": 19,
+          "final_only": 3,
+          "focus": {
+            "mmlu-pro-01004": "length",
+            "mmlu-pro-01065": "correct",
+            "mmlu-pro-01250": "length",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "correct",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "correct"
+          },
+          "length": 4,
+          "n": 24,
+          "observed_replays": [
+            {
+              "12": 124,
+              "24": 762,
+              "40": 1096,
+              "48": 130,
+              "6": 118
+            },
+            {
+              "12": 124,
+              "24": 762,
+              "40": 1096,
+              "48": 130,
+              "6": 119
+            }
+          ],
+          "old": 15,
+          "old_only": 1,
+          "paired": {
+            "changed": 5,
+            "gain": 4,
+            "loss": 0
+          },
+          "rate": 1106.8362649890435,
+          "resolved": 20,
+          "seconds": 93.43839127011597,
+          "sse_verified": true,
+          "tokens": 103421,
+          "tpot_p50": 11.549625749167557,
+          "tpot_p95": 13.537423599452254,
+          "ttft_p95": 3370.316207408905,
+          "ttft_p99": 3370.886819437146
+        },
+        "J": {
+          "admission": {
+            "prefill": 16,
+            "started_before_first": 16,
+            "streams": 24,
+            "wait_max_ms": 1298.4929364174604,
+            "wait_p95_ms": 1298.1064077466726,
+            "waits_over_10ms": 8
+          },
+          "changed": 9,
+          "correct": 16,
+          "digest": "3a1a853bb31fe4fd883d67ed4a71280a234189a877c4469edf2455a92ae5f00c",
+          "e2e_p95": 93631.52775913477,
+          "early": 19,
+          "final_only": 3,
+          "focus": {
+            "mmlu-pro-01004": "wrong",
+            "mmlu-pro-01065": "length",
+            "mmlu-pro-01250": "length",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "correct",
+            "mmlu-pro-07275": "correct",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "correct"
+          },
+          "length": 4,
+          "n": 24,
+          "observed_replays": [
+            {
+              "12": 55,
+              "24": 736,
+              "3": 93,
+              "40": 1120,
+              "48": 98,
+              "6": 90
+            },
+            {
+              "12": 55,
+              "24": 736,
+              "3": 91,
+              "40": 1120,
+              "48": 98,
+              "6": 90
+            }
+          ],
+          "old": 14,
+          "old_only": 1,
+          "paired": {
+            "changed": 3,
+            "gain": 3,
+            "loss": 0
+          },
+          "rate": 1091.5597266640173,
+          "resolved": 20,
+          "seconds": 96.38959502615035,
+          "sse_verified": true,
+          "tokens": 105215,
+          "tpot_p50": 11.768931664111864,
+          "tpot_p95": 13.69811326443945,
+          "ttft_p95": 3316.663082689047,
+          "ttft_p99": 3380.820417776704
+        },
+        "R": {
+          "admission": {
+            "prefill": 16,
+            "started_before_first": 16,
+            "streams": 24,
+            "wait_max_ms": 1292.0932359993458,
+            "wait_p95_ms": 1291.2533283233643,
+            "waits_over_10ms": 8
+          },
+          "changed": 7,
+          "correct": 13,
+          "digest": "fb7cf267c598d7a158a3be5910d007698602d978d2fa1b1c2132d758e4dc7603",
+          "e2e_p95": 93892.85709150136,
+          "early": 15,
+          "final_only": 0,
+          "focus": {
+            "mmlu-pro-01004": "length",
+            "mmlu-pro-01065": "length",
+            "mmlu-pro-01250": "length",
+            "mmlu-pro-03350": "correct",
+            "mmlu-pro-05014": "correct",
+            "mmlu-pro-07151": "wrong",
+            "mmlu-pro-07275": "length",
+            "mmlu-pro-07461": "correct",
+            "mmlu-pro-11546": "correct"
+          },
+          "length": 6,
+          "n": 24,
+          "old": 16,
+          "old_only": 3,
+          "paired": {
+            "changed": 1,
+            "gain": 0,
+            "loss": 0
+          },
+          "rate": 1145.8075258677309,
+          "resolved": 18,
+          "seconds": 94.33696110360324,
+          "sse_verified": true,
+          "tokens": 108092,
+          "tpot_p50": 11.49088311195137,
+          "tpot_p95": 12.984677137012975,
+          "ttft_p95": 3309.008978307247,
+          "ttft_p99": 3372.1853755414486
+        }
+      }
+    }
+  ],
+  "stopped_early": true
+}
