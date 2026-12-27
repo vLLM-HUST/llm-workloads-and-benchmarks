@@ -1,0 +1,1874 @@
+[
+  {
+    "started_unix": 1798350115.5052812,
+    "start": {
+      "monotonic": 2566056.510990345,
+      "wall": 1798350115.5052812
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566057.199965931,
+      "wall": 1798350116.1942565
+    },
+    "first_output_token": {
+      "monotonic": 2566057.199965931,
+      "wall": 1798350116.1942565
+    },
+    "last_token": {
+      "monotonic": 2566060.992620912,
+      "wall": 1798350119.9869123
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7381,
+      "total_tokens": 7512,
+      "completion_tokens": 131,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566061.02771749,
+      "wall": 1798350120.0220087
+    },
+    "elapsed_s": 4.51672714529559,
+    "stream_sha256": "f3099a19a5d5bc1289d4ba6aafca85e164bdee16e119a96e6aea113ffa37e2b8",
+    "case_sha256": "03be272557b73cef67821af7ce05ee2f9b3f0738d14ddcc3f612be980e70e354",
+    "request_sha256": "96305a58c414280feeff7fa73cb4f2928e23e33dedd099fb6d63ff232f92c9c9"
+  },
+  {
+    "started_unix": 1798350112.6404266,
+    "start": {
+      "monotonic": 2566053.646135682,
+      "wall": 1798350112.6404266
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566054.967729198,
+      "wall": 1798350113.96202
+    },
+    "first_output_token": {
+      "monotonic": 2566054.967729198,
+      "wall": 1798350113.96202
+    },
+    "last_token": {
+      "monotonic": 2566056.56253196,
+      "wall": 1798350115.556823
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 16182,
+      "total_tokens": 16320,
+      "completion_tokens": 138,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566056.566175643,
+      "wall": 1798350115.5604668
+    },
+    "elapsed_s": 2.920039961114526,
+    "stream_sha256": "d98a7f074111e6caa74ab3d95eeb4cbebd59d048a3634a7227d097a0a0256ecd",
+    "case_sha256": "0487daebd7e35513657ce8aca1b7e754ab2b3ff9ee9d37154136b5d4e9ab2d2a",
+    "request_sha256": "925b0916b762218723a2e3c58ba091031c4497bd5d918c01a958eb5d098183e4"
+  },
+  {
+    "started_unix": 1798350126.6691952,
+    "start": {
+      "monotonic": 2566067.674903696,
+      "wall": 1798350126.6691952
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566068.367820438,
+      "wall": 1798350127.3621113
+    },
+    "first_output_token": {
+      "monotonic": 2566068.367820438,
+      "wall": 1798350127.3621113
+    },
+    "last_token": {
+      "monotonic": 2566070.209240771,
+      "wall": 1798350129.2035317
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7230,
+      "total_tokens": 7264,
+      "completion_tokens": 34,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566070.211665517,
+      "wall": 1798350129.2059565
+    },
+    "elapsed_s": 2.5367618212476373,
+    "stream_sha256": "c5806d187ff2cfdc6820041abe8f1602c6f3c7fc3f0232c633fe15b8119714da",
+    "case_sha256": "06a5d3ef183a652cf385523930a0956bf46400464c74d405a92eb6b70f150385",
+    "request_sha256": "bd3081a202116460cf7d6d344c83b2b89184b47a55d8f97cb1549552305aada9"
+  },
+  {
+    "started_unix": 1798350136.9772081,
+    "start": {
+      "monotonic": 2566077.982917136,
+      "wall": 1798350136.9772081
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566078.658366045,
+      "wall": 1798350137.6526568
+    },
+    "first_output_token": {
+      "monotonic": 2566078.658366045,
+      "wall": 1798350137.6526568
+    },
+    "last_token": {
+      "monotonic": 2566079.666804267,
+      "wall": 1798350138.6610951
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7401,
+      "total_tokens": 7447,
+      "completion_tokens": 46,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566079.669263623,
+      "wall": 1798350138.6635547
+    },
+    "elapsed_s": 1.6863464871421456,
+    "stream_sha256": "32c8673d30dee9001c911b268492208584222efcc95a7331bd2e2914084b9a5e",
+    "case_sha256": "06ae77ea6ed84b1460a3bc923c3a3b8b077f13e0ae98841e83a39ef7deafd07b",
+    "request_sha256": "8b5b4dd9da0723d8b346be974d6656706a651dfeed7e3bc4f0c0cd62b2e5c0f2"
+  },
+  {
+    "started_unix": 1798350119.0998714,
+    "start": {
+      "monotonic": 2566060.105580558,
+      "wall": 1798350119.0998714
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566060.786932115,
+      "wall": 1798350119.7812228
+    },
+    "first_output_token": {
+      "monotonic": 2566060.786932115,
+      "wall": 1798350119.7812228
+    },
+    "last_token": {
+      "monotonic": 2566061.820733772,
+      "wall": 1798350120.8150249
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7477,
+      "total_tokens": 7531,
+      "completion_tokens": 54,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566061.822896396,
+      "wall": 1798350120.8171873
+    },
+    "elapsed_s": 1.7173158377408981,
+    "stream_sha256": "afef09a2e387bb0adc878ecf10d75fa45510ae3cf1661361f46073c15ff0d99d",
+    "case_sha256": "0c4c76e470e924c2e225ca54640521007439d6bd39728a31331ff4b3e7931cc3",
+    "request_sha256": "31729f2424bfe27d59d7061a8b796b5425cac4a03f73a0100b5fe58bc08163af"
+  },
+  {
+    "started_unix": 1798350134.3023636,
+    "start": {
+      "monotonic": 2566075.308072788,
+      "wall": 1798350134.3023636
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566076.302350058,
+      "wall": 1798350135.2966409
+    },
+    "first_output_token": {
+      "monotonic": 2566076.302350058,
+      "wall": 1798350135.2966409
+    },
+    "last_token": {
+      "monotonic": 2566078.947125311,
+      "wall": 1798350137.9414163
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7395,
+      "total_tokens": 7476,
+      "completion_tokens": 81,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566078.949364565,
+      "wall": 1798350137.9436555
+    },
+    "elapsed_s": 3.6412917766720057,
+    "stream_sha256": "942ff1519572095c9bc4d49191f13860b42f5d9421e702ff10e61ade677b6868",
+    "case_sha256": "1b55d11eb674ec0fc46c8eb6fa3bc4a6b9dc1599647231a51df3b14a32098e69",
+    "request_sha256": "6b41e87696bd0ce8abb28a997a90ae311d6b4913abbfe52d6ac37ba3dd1cac53"
+  },
+  {
+    "started_unix": 1798350137.9496446,
+    "start": {
+      "monotonic": 2566078.955353804,
+      "wall": 1798350137.9496446
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566079.612071731,
+      "wall": 1798350138.6063623
+    },
+    "first_output_token": {
+      "monotonic": 2566079.612071731,
+      "wall": 1798350138.6063623
+    },
+    "last_token": {
+      "monotonic": 2566083.058929755,
+      "wall": 1798350142.0532207
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7170,
+      "total_tokens": 7229,
+      "completion_tokens": 59,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566083.060997178,
+      "wall": 1798350142.055288
+    },
+    "elapsed_s": 4.105643373914063,
+    "stream_sha256": "2e7d44ea92096542155165801e714da490ae9f49b92a1e49c96e41909616115f",
+    "case_sha256": "1ff8e5c00a89f0f97d01b09393c38e29553f7f5fabd4c0c17bd18f995472610e",
+    "request_sha256": "c0a567211513642c9e1b80f51ef8f6365ccf561a57c8a0c88ce0d03c663b6808"
+  },
+  {
+    "started_unix": 1798350122.2376146,
+    "start": {
+      "monotonic": 2566063.243323644,
+      "wall": 1798350122.2376146
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566064.786896303,
+      "wall": 1798350123.781187
+    },
+    "first_output_token": {
+      "monotonic": 2566064.786896303,
+      "wall": 1798350123.781187
+    },
+    "last_token": {
+      "monotonic": 2566069.529988998,
+      "wall": 1798350128.52428
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 14263,
+      "total_tokens": 14383,
+      "completion_tokens": 120,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566069.534971841,
+      "wall": 1798350128.5292628
+    },
+    "elapsed_s": 6.291648196987808,
+    "stream_sha256": "69988079767b720d5d52d7add51e385202edfab448d1229dde0d51f5234d814f",
+    "case_sha256": "31336596b26f1b8694cd259c160782cd0c6308506594c793f903752fc5b52a22",
+    "request_sha256": "0762ad6ff08e4eee23f2a55417d47e8eca43cf2354b490b9028b7b0065318c40"
+  },
+  {
+    "started_unix": 1798350126.6737304,
+    "start": {
+      "monotonic": 2566067.679439465,
+      "wall": 1798350126.6737304
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566069.51031056,
+      "wall": 1798350128.5046012
+    },
+    "first_output_token": {
+      "monotonic": 2566069.51031056,
+      "wall": 1798350128.5046012
+    },
+    "last_token": {
+      "monotonic": 2566075.268597182,
+      "wall": 1798350134.2628884
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 16011,
+      "total_tokens": 16183,
+      "completion_tokens": 172,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566075.302899675,
+      "wall": 1798350134.2971907
+    },
+    "elapsed_s": 7.623460209928453,
+    "stream_sha256": "880d2012977a551e3c562799a5ad8d4cacdf5e3ae26b9a4b0b1f879aed24cc20",
+    "case_sha256": "366c8bd215b7d6cfc4a6bcbda108456803e42718e7b9df86b109c61cfce503d4",
+    "request_sha256": "deab3041554197e7d34cc38ec912701c6d4028a931257bc7fd63a59ca46f85a5"
+  },
+  {
+    "started_unix": 1798350101.8151662,
+    "start": {
+      "monotonic": 2566042.820874511,
+      "wall": 1798350101.8151662
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566045.979565133,
+      "wall": 1798350104.973856
+    },
+    "first_output_token": {
+      "monotonic": 2566045.979565133,
+      "wall": 1798350104.973856
+    },
+    "last_token": {
+      "monotonic": 2566051.684051874,
+      "wall": 1798350110.6783442
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7504,
+      "total_tokens": 7607,
+      "completion_tokens": 103,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566051.688254772,
+      "wall": 1798350110.6825457
+    },
+    "elapsed_s": 8.867380261421204,
+    "stream_sha256": "4b6e0356d7f68c8978d2a53db72b16687818f985539a15145547d261b726cb39",
+    "case_sha256": "3967db1f101c7b47d2f5cb3d47d76e6438893e862cd11f7b67bcb2dc99087525",
+    "request_sha256": "759e9a6363ed9aea58b2316f12cd6d8d676ecf0f8cdcce2c9fab56efe4387ad7"
+  },
+  {
+    "started_unix": 1798350101.8093023,
+    "start": {
+      "monotonic": 2566042.815010613,
+      "wall": 1798350101.8093023
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566043.524860885,
+      "wall": 1798350102.5191517
+    },
+    "first_output_token": {
+      "monotonic": 2566043.524860885,
+      "wall": 1798350102.5191517
+    },
+    "last_token": {
+      "monotonic": 2566045.692031815,
+      "wall": 1798350104.6863241
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7219,
+      "total_tokens": 7245,
+      "completion_tokens": 26,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566045.98217455,
+      "wall": 1798350104.9764657
+    },
+    "elapsed_s": 3.1671639373525977,
+    "stream_sha256": "c34af0e79b5e42ade42596a1b20b40c114eb92500189d6bb9dc798a15cd54c50",
+    "case_sha256": "40bf3ea0b02082ea965a439471985cc3999468987567d6037e15bd3e74b30f00",
+    "request_sha256": "27eb6dc8e85638c95f629e969ad5f886739688c0d1a8cfa7aabcf39e311c6a13"
+  },
+  {
+    "started_unix": 1798350132.6706653,
+    "start": {
+      "monotonic": 2566073.676373967,
+      "wall": 1798350132.6706653
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566075.03136194,
+      "wall": 1798350134.0256526
+    },
+    "first_output_token": {
+      "monotonic": 2566075.03136194,
+      "wall": 1798350134.0256526
+    },
+    "last_token": {
+      "monotonic": 2566102.049106553,
+      "wall": 1798350161.0433986
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7342,
+      "total_tokens": 9390,
+      "completion_tokens": 2048,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "end": {
+      "monotonic": 2566102.052625026,
+      "wall": 1798350161.0469158
+    },
+    "elapsed_s": 28.37625105911866,
+    "stream_sha256": "1a45da20706a35a3166b0bdec3cb5c6aa68e4b964acfc789bf5a19e1d3d96edf",
+    "case_sha256": "45c3badd18714edcf8326fcab622b0c52cc48daa3ceaf99f00f8b501c71e07a0",
+    "request_sha256": "9bb56a6dcad5663be7c606436fdaa3179c699a5043ab041d2a93efd31840c521"
+  },
+  {
+    "started_unix": 1798350141.0992339,
+    "start": {
+      "monotonic": 2566082.104942947,
+      "wall": 1798350141.0992339
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566083.058711704,
+      "wall": 1798350142.0530026
+    },
+    "first_output_token": {
+      "monotonic": 2566083.058711704,
+      "wall": 1798350142.0530026
+    },
+    "last_token": {
+      "monotonic": 2566086.000818688,
+      "wall": 1798350144.9951096
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7392,
+      "total_tokens": 7555,
+      "completion_tokens": 163,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566086.048458668,
+      "wall": 1798350145.0427494
+    },
+    "elapsed_s": 3.9435157207772136,
+    "stream_sha256": "a002b589a1f7c15c48e587c683f39b332a36d7e344183518999496384d96658d",
+    "case_sha256": "4d4ed96d742e43dfdaed667e420e73f51593790b82db48105abc34eac7be2d6c",
+    "request_sha256": "4c18a529dc698181cf529622301d760244db11474d56b7b1b0aabcdf83e15ea7"
+  },
+  {
+    "started_unix": 1798350129.2372172,
+    "start": {
+      "monotonic": 2566070.2429265,
+      "wall": 1798350129.2372172
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566071.54201969,
+      "wall": 1798350130.5363104
+    },
+    "first_output_token": {
+      "monotonic": 2566071.54201969,
+      "wall": 1798350130.5363104
+    },
+    "last_token": {
+      "monotonic": 2566072.712976058,
+      "wall": 1798350131.707267
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7214,
+      "total_tokens": 7273,
+      "completion_tokens": 59,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566072.715423464,
+      "wall": 1798350131.7097142
+    },
+    "elapsed_s": 2.4724969640374184,
+    "stream_sha256": "5d95df380db2c38a186ce3ddd3c23be35d717d28891eb8d92baa77a98d6e6317",
+    "case_sha256": "537d439aeebbbd40b0a8f8d34b93e18798a5c5e2516bf57e2d3a40a9d877628a",
+    "request_sha256": "748e6c6bad8bbf675b86e5bf13723b954b2ff143b8dcedb7194ae02b4868fda6"
+  },
+  {
+    "started_unix": 1798350134.431175,
+    "start": {
+      "monotonic": 2566075.436883915,
+      "wall": 1798350134.431175
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566077.672420439,
+      "wall": 1798350136.6667113
+    },
+    "first_output_token": {
+      "monotonic": 2566077.672420439,
+      "wall": 1798350136.6667113
+    },
+    "last_token": {
+      "monotonic": 2566079.831671568,
+      "wall": 1798350138.8259625
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 16294,
+      "total_tokens": 16398,
+      "completion_tokens": 104,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566079.83355536,
+      "wall": 1798350138.827846
+    },
+    "elapsed_s": 4.396671444643289,
+    "stream_sha256": "999c348809cf2476706a327836bf13ae45ec25a52d3141dcbf0ef25acb7beea5",
+    "case_sha256": "5c6c4d6fe95d883ef2801857843a597d62943880debdb2f0311377a9e4432f3a",
+    "request_sha256": "034081aa113c0db7d4889f93e7aa459ed93d3b3856725121230e56fb10f08fa4"
+  },
+  {
+    "started_unix": 1798350101.8295097,
+    "start": {
+      "monotonic": 2566042.835218684,
+      "wall": 1798350101.8295097
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566047.379110395,
+      "wall": 1798350106.3734012
+    },
+    "first_output_token": {
+      "monotonic": 2566047.379110395,
+      "wall": 1798350106.3734012
+    },
+    "last_token": {
+      "monotonic": 2566095.98274479,
+      "wall": 1798350154.9770358
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7402,
+      "total_tokens": 9450,
+      "completion_tokens": 2048,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "end": {
+      "monotonic": 2566095.987174029,
+      "wall": 1798350154.981465
+    },
+    "elapsed_s": 53.151955345179886,
+    "stream_sha256": "91199612ca48a7b5953d86b45448cdd86ee0e2ff933bfed556d30dc0cc9ea737",
+    "case_sha256": "633d958c9d89782048c3bfe75902d1bdfa183872319a829d9f76693ac4533fab",
+    "request_sha256": "8df15de3a12da1d920d0a6843560aefe6c747b1f64ccf9e83d7871df33554909"
+  },
+  {
+    "started_unix": 1798350129.2122152,
+    "start": {
+      "monotonic": 2566070.217924428,
+      "wall": 1798350129.2122152
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566072.123351527,
+      "wall": 1798350131.1176422
+    },
+    "first_output_token": {
+      "monotonic": 2566072.123351527,
+      "wall": 1798350131.1176422
+    },
+    "last_token": {
+      "monotonic": 2566082.093511683,
+      "wall": 1798350141.0878034
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 16265,
+      "total_tokens": 16502,
+      "completion_tokens": 237,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566082.098388794,
+      "wall": 1798350141.0926797
+    },
+    "elapsed_s": 11.880464365705848,
+    "stream_sha256": "95fc55d9e237f1b76838186a8b634d20ce1e34633ad874975776dcbaf82aa045",
+    "case_sha256": "66eba5e0baab4331c1af07cb52f592bfd6804b5bdfe7516037dbe448ab0ec2f2",
+    "request_sha256": "4d25c3d38cc9fd0fd2bed260bcf072178a17f8400440669ebfae85596bb1e945"
+  },
+  {
+    "started_unix": 1798350138.6696742,
+    "start": {
+      "monotonic": 2566079.675383162,
+      "wall": 1798350138.6696742
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566081.326763911,
+      "wall": 1798350140.3210547
+    },
+    "first_output_token": {
+      "monotonic": 2566081.326763911,
+      "wall": 1798350140.3210547
+    },
+    "last_token": {
+      "monotonic": 2566085.485638611,
+      "wall": 1798350144.4799294
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 15479,
+      "total_tokens": 15614,
+      "completion_tokens": 135,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566085.488081737,
+      "wall": 1798350144.4823725
+    },
+    "elapsed_s": 5.812698574736714,
+    "stream_sha256": "cb5c0bed3ae2f387c6acff9f87788b3aeee6882eb1ac0c678c77d1b3db190ffa",
+    "case_sha256": "6788dde2732be0c9600ef5e0e7b621542bbf25dd947422ea36abcdab16f7f95a",
+    "request_sha256": "c16a76e4f39ce5263f28ccb8c25d6205c87c76b230555361564e52951f76c997"
+  },
+  {
+    "started_unix": 1798350101.8190918,
+    "start": {
+      "monotonic": 2566042.824800626,
+      "wall": 1798350101.8190918
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566046.531155936,
+      "wall": 1798350105.5254467
+    },
+    "first_output_token": {
+      "monotonic": 2566046.531155936,
+      "wall": 1798350105.5254467
+    },
+    "last_token": {
+      "monotonic": 2566051.284567649,
+      "wall": 1798350110.2788587
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7711,
+      "total_tokens": 7798,
+      "completion_tokens": 87,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566051.287514158,
+      "wall": 1798350110.281805
+    },
+    "elapsed_s": 8.462713532149792,
+    "stream_sha256": "67c0f7bd7979179845a9c7857ad567c425f147ea2bf9b5884881166d96b72f23",
+    "case_sha256": "68a35fd3fb2dab3a3774d95d8959690a6eda83485284ba5a8348096f77553de4",
+    "request_sha256": "3500a0855984ae880e7c45d66e802f2e4a365b6b3e40a3a1992af4a10c9753b5"
+  },
+  {
+    "started_unix": 1798350101.8211782,
+    "start": {
+      "monotonic": 2566042.82688702,
+      "wall": 1798350101.8211782
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566046.258090812,
+      "wall": 1798350105.2523813
+    },
+    "first_output_token": {
+      "monotonic": 2566046.258090812,
+      "wall": 1798350105.2523813
+    },
+    "last_token": {
+      "monotonic": 2566049.827585803,
+      "wall": 1798350108.8218768
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7370,
+      "total_tokens": 7427,
+      "completion_tokens": 57,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566049.829894318,
+      "wall": 1798350108.8241854
+    },
+    "elapsed_s": 7.003007297869772,
+    "stream_sha256": "b5186a3c5db49c9bcac7a0476fa6dc62192e9709b181f5a48e7aeb8b0d7b58c4",
+    "case_sha256": "6aac43a06c2c182a7e55e8736b2a5ff3453dcf62bc7ec2d377ba08d1588a7e31",
+    "request_sha256": "b83023c5bfc931ec7759b6c6ab98c0f4b32c7bec20ae6b33ca6f4b43f4505745"
+  },
+  {
+    "started_unix": 1798350107.8364146,
+    "start": {
+      "monotonic": 2566048.842123321,
+      "wall": 1798350107.8364146
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566050.411616927,
+      "wall": 1798350109.4059076
+    },
+    "first_output_token": {
+      "monotonic": 2566050.411616927,
+      "wall": 1798350109.4059076
+    },
+    "last_token": {
+      "monotonic": 2566075.392416566,
+      "wall": 1798350134.3867078
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 15932,
+      "total_tokens": 16650,
+      "completion_tokens": 718,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566075.430671065,
+      "wall": 1798350134.4249618
+    },
+    "elapsed_s": 26.588547744322568,
+    "stream_sha256": "7d3d7960272f394f207607dc11bd054f7f00eb669bd2ceada37c7c81802ef38b",
+    "case_sha256": "6df44d67e17d11d0195b2bdc4dd69bde330b0a53ac63c352555c655561d8b9ed",
+    "request_sha256": "38a4c85afb4bc3c221d69958ea920e4692666b57af6aaf686340db7bd33a01f4"
+  },
+  {
+    "started_unix": 1798350125.5836766,
+    "start": {
+      "monotonic": 2566066.589385763,
+      "wall": 1798350125.5836766
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566067.26307358,
+      "wall": 1798350126.2573643
+    },
+    "first_output_token": {
+      "monotonic": 2566067.26307358,
+      "wall": 1798350126.2573643
+    },
+    "last_token": {
+      "monotonic": 2566067.661378518,
+      "wall": 1798350126.65567
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7218,
+      "total_tokens": 7256,
+      "completion_tokens": 38,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566067.668207272,
+      "wall": 1798350126.6624997
+    },
+    "elapsed_s": 1.0788215091452003,
+    "stream_sha256": "743a2a9143d55e30257de560bb69d44c97dd19cd181572794720c2ad10b02fdf",
+    "case_sha256": "797f21a8e40aba47b9fd7a8e872003b45f20f7861e8b10f5cb65c0132d952450",
+    "request_sha256": "29446714c30560df0ab6ad4dbb8c3cb6c71fb27da81962308197497b976a7d90"
+  },
+  {
+    "started_unix": 1798350122.6565068,
+    "start": {
+      "monotonic": 2566063.662215886,
+      "wall": 1798350122.6565068
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566066.473271649,
+      "wall": 1798350125.4675624
+    },
+    "first_output_token": {
+      "monotonic": 2566066.473271649,
+      "wall": 1798350125.4675624
+    },
+    "last_token": {
+      "monotonic": 2566073.666512753,
+      "wall": 1798350132.6608043
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 14970,
+      "total_tokens": 15178,
+      "completion_tokens": 208,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566073.669780844,
+      "wall": 1798350132.664072
+    },
+    "elapsed_s": 10.007564957719296,
+    "stream_sha256": "69c31b4a085955c489b44a60bf8278c0a33e997fb1e96ea9b10a399b664f2f0c",
+    "case_sha256": "7e7de0b104e4e79dd4d7dea4163a9685cf37d8034d812f75923b3f6835030b32",
+    "request_sha256": "8b0868eb81d1b9defb04bd9b9a705f08452d1c832e95f3061c356d9f21400513"
+  },
+  {
+    "started_unix": 1798350121.5551064,
+    "start": {
+      "monotonic": 2566062.56081522,
+      "wall": 1798350121.5551064
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566063.232719865,
+      "wall": 1798350122.2270105
+    },
+    "first_output_token": {
+      "monotonic": 2566063.232719865,
+      "wall": 1798350122.2270105
+    },
+    "last_token": {
+      "monotonic": 2566066.551521957,
+      "wall": 1798350125.545813
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7461,
+      "total_tokens": 7517,
+      "completion_tokens": 56,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566066.583433425,
+      "wall": 1798350125.5777245
+    },
+    "elapsed_s": 4.022618205286562,
+    "stream_sha256": "6b1e69a12ced56e4e483582b405fc18078f272bc5e2f4514e80a47b97d8f7949",
+    "case_sha256": "80987505381ccd1ac21af02c6b1b5df73c404fb7dc03716a9af599885e951493",
+    "request_sha256": "c6ac865d58004e0acc8dfa42242e07ee045294a8263fd4c8a5e5270b4ab6cff8"
+  },
+  {
+    "started_unix": 1798350120.0283043,
+    "start": {
+      "monotonic": 2566061.03401351,
+      "wall": 1798350120.0283043
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566061.704384096,
+      "wall": 1798350120.698675
+    },
+    "first_output_token": {
+      "monotonic": 2566061.704384096,
+      "wall": 1798350120.698675
+    },
+    "last_token": {
+      "monotonic": 2566063.653067286,
+      "wall": 1798350122.6473594
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7213,
+      "total_tokens": 7277,
+      "completion_tokens": 64,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566063.655808624,
+      "wall": 1798350122.6500998
+    },
+    "elapsed_s": 2.6217951136641204,
+    "stream_sha256": "432ccfcf4f3f9ed36e2fe9f05bc77ada9f404bd0339703b3b95dc30ee89b3230",
+    "case_sha256": "81080e6ebb49c0c71f61f3bed1c7d0cbcebd616c093cde6aa3d9bdad243c589d",
+    "request_sha256": "76b360b94a992b5c6dbf423b0dc13130c1629eb44f8008e72495b8bc3e0083bf"
+  },
+  {
+    "started_unix": 1798350116.4770808,
+    "start": {
+      "monotonic": 2566057.482789928,
+      "wall": 1798350116.4770808
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566059.38860762,
+      "wall": 1798350118.3828983
+    },
+    "first_output_token": {
+      "monotonic": 2566059.38860762,
+      "wall": 1798350118.3828983
+    },
+    "last_token": {
+      "monotonic": 2566062.549623447,
+      "wall": 1798350121.5439146
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 11528,
+      "total_tokens": 11692,
+      "completion_tokens": 164,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566062.554570559,
+      "wall": 1798350121.5488615
+    },
+    "elapsed_s": 5.071780630853027,
+    "stream_sha256": "b990b477ae7be26f907571d66e69c019ae91a1591080512c50301a018fd8789e",
+    "case_sha256": "8408de4f64c14a9617ccbc4244b528b87ed991390add369a8562192e6f500f31",
+    "request_sha256": "319b6ecdd826f3065919d65e436a8346150e258696b117f0107a497a0f0e30df"
+  },
+  {
+    "started_unix": 1798350131.7155752,
+    "start": {
+      "monotonic": 2566072.721284242,
+      "wall": 1798350131.7155752
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566074.24014193,
+      "wall": 1798350133.2344327
+    },
+    "first_output_token": {
+      "monotonic": 2566074.24014193,
+      "wall": 1798350133.2344327
+    },
+    "last_token": {
+      "monotonic": 2566075.298027123,
+      "wall": 1798350134.2923179
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7268,
+      "total_tokens": 7299,
+      "completion_tokens": 31,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566075.301945008,
+      "wall": 1798350134.2962358
+    },
+    "elapsed_s": 2.580660765990615,
+    "stream_sha256": "8497b5bb9cde8e12181a03bd47c64499058b2686e3d39cbfbd9f19b3da5cfc13",
+    "case_sha256": "85bd5c87697db5d6321152b8c369cf37c30ce9dafa5598a73caa9a8557e6a635",
+    "request_sha256": "637c591ffd8c2ee9ed18714d602b9b7e469ec55a0bef3445d263dbab92b36fcd"
+  },
+  {
+    "started_unix": 1798350101.8256242,
+    "start": {
+      "monotonic": 2566042.831333169,
+      "wall": 1798350101.8256242
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566048.762950846,
+      "wall": 1798350107.7572415
+    },
+    "first_output_token": {
+      "monotonic": 2566048.762950846,
+      "wall": 1798350107.7572415
+    },
+    "last_token": {
+      "monotonic": 2566057.198139379,
+      "wall": 1798350116.1924307
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 15655,
+      "total_tokens": 15989,
+      "completion_tokens": 334,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566057.475649192,
+      "wall": 1798350116.4699402
+    },
+    "elapsed_s": 14.644316023215652,
+    "stream_sha256": "39e09818d784fe30f47e5cfc43288f7ee2d0eee52eedb845942866723733e9e1",
+    "case_sha256": "86eecb44779dd144e149dea18e94880f20a2d6952bb1f0c4ba78487ddb318aae",
+    "request_sha256": "6efaa451390fd3f670f47145e1afa6bd22766e75142d306d990cffef8142bfd8"
+  },
+  {
+    "started_unix": 1798350110.3456287,
+    "start": {
+      "monotonic": 2566051.351337723,
+      "wall": 1798350110.3456287
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566052.104455426,
+      "wall": 1798350111.0987463
+    },
+    "first_output_token": {
+      "monotonic": 2566052.104455426,
+      "wall": 1798350111.0987463
+    },
+    "last_token": {
+      "monotonic": 2566053.584795583,
+      "wall": 1798350112.5790868
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 2065,
+      "total_tokens": 2117,
+      "completion_tokens": 52,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566053.640037612,
+      "wall": 1798350112.6343286
+    },
+    "elapsed_s": 2.288699889089912,
+    "stream_sha256": "c16b7454c1c534116cd22e9fb1e3782be0ab85dd494c14c125ad418353392984",
+    "case_sha256": "98121287b7af267246c36d36336ad7579604893baf600203d03a30500150c834",
+    "request_sha256": "88e662c5d3e78733643f1c62147fc8e7f5753618f71dda263c552b503e81c6dc"
+  },
+  {
+    "started_unix": 1798350123.2269573,
+    "start": {
+      "monotonic": 2566064.232666392,
+      "wall": 1798350123.2269573
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566066.181846226,
+      "wall": 1798350125.176137
+    },
+    "first_output_token": {
+      "monotonic": 2566066.181846226,
+      "wall": 1798350125.176137
+    },
+    "last_token": {
+      "monotonic": 2566067.614392343,
+      "wall": 1798350126.6086836
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7235,
+      "total_tokens": 7300,
+      "completion_tokens": 65,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566067.667114755,
+      "wall": 1798350126.6614058
+    },
+    "elapsed_s": 3.4344483632594347,
+    "stream_sha256": "61d41467d0ec63f4f1a3dbd1894551d7ada2d6a353e4454aff9b9d002ca78d6a",
+    "case_sha256": "9c781e15103f020ee6d674b2617949dd2c8939b9c7492c795e54d740f300eebd",
+    "request_sha256": "6c176f2c4940c062fbe629ae99a322feb42900669dec76d94975d3acfe990f18"
+  },
+  {
+    "started_unix": 1798350142.0614898,
+    "start": {
+      "monotonic": 2566083.067198729,
+      "wall": 1798350142.0614898
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566084.409454419,
+      "wall": 1798350143.4037452
+    },
+    "first_output_token": {
+      "monotonic": 2566084.409454419,
+      "wall": 1798350143.4037452
+    },
+    "last_token": {
+      "monotonic": 2566088.040369669,
+      "wall": 1798350147.0346606
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 16061,
+      "total_tokens": 16310,
+      "completion_tokens": 249,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566088.044442896,
+      "wall": 1798350147.0387337
+    },
+    "elapsed_s": 4.977244166657329,
+    "stream_sha256": "a59297c79547d3dec5ca020f22280c30edaf7910d1ff290e9686841935fb6588",
+    "case_sha256": "9e7155d315d64d7dd7caea8ad3ddb84d9c5ed58f1046075fba1180ef32abff6f",
+    "request_sha256": "4db69f70e8a8f7c0d72f69251a353720b1645b8a1fd16ef50c1f1fc686acea42"
+  },
+  {
+    "started_unix": 1798350101.8240628,
+    "start": {
+      "monotonic": 2566042.829771809,
+      "wall": 1798350101.8240628
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566046.810615912,
+      "wall": 1798350105.8049068
+    },
+    "first_output_token": {
+      "monotonic": 2566046.810615912,
+      "wall": 1798350105.8049068
+    },
+    "last_token": {
+      "monotonic": 2566048.833149352,
+      "wall": 1798350107.8274405
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7282,
+      "total_tokens": 7313,
+      "completion_tokens": 31,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566048.835389347,
+      "wall": 1798350107.8296802
+    },
+    "elapsed_s": 6.005617538001388,
+    "stream_sha256": "07df4a2b6dd063f3328f335fe58b8f4732f80b0309d255a174e73a40147bd494",
+    "case_sha256": "9fa70f4a6f9e384c37258d1bf859c13480e8ce5a3f7e34761fde6354c898f09e",
+    "request_sha256": "9cdf13566781b465c0c225aa718c24529407fa2197ca6487266fbfdd9e55ff03"
+  },
+  {
+    "started_unix": 1798350134.3060427,
+    "start": {
+      "monotonic": 2566075.311751732,
+      "wall": 1798350134.3060427
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566076.575201971,
+      "wall": 1798350135.5694928
+    },
+    "first_output_token": {
+      "monotonic": 2566076.575201971,
+      "wall": 1798350135.5694928
+    },
+    "last_token": {
+      "monotonic": 2566080.744388128,
+      "wall": 1798350139.73868
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7543,
+      "total_tokens": 7680,
+      "completion_tokens": 137,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566081.020779303,
+      "wall": 1798350140.0150702
+    },
+    "elapsed_s": 5.709027570672333,
+    "stream_sha256": "09dd9bda0c1a4771caad554663691cbd61363690d3b55a3f2eb09590a3478b4e",
+    "case_sha256": "a64c42a6312c76f1402549d9a0656286662c7254a60a9d118fa93fe06bbdbd97",
+    "request_sha256": "4ba3497cf4e200417745549c0d5d490711f12a39ad572adc80023d452e6a969b"
+  },
+  {
+    "started_unix": 1798350101.813717,
+    "start": {
+      "monotonic": 2566042.819425751,
+      "wall": 1798350101.813717
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566048.527728308,
+      "wall": 1798350107.5220191
+    },
+    "first_output_token": {
+      "monotonic": 2566048.527728308,
+      "wall": 1798350107.5220191
+    },
+    "last_token": {
+      "monotonic": 2566063.319190837,
+      "wall": 1798350122.3134818
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 16269,
+      "total_tokens": 16791,
+      "completion_tokens": 522,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566063.354123114,
+      "wall": 1798350122.348414
+    },
+    "elapsed_s": 20.5346973631531,
+    "stream_sha256": "703636fdd2b79abff9db66781f209048f3a37d48cbcada55dfda69e74381fd3b",
+    "case_sha256": "a9e1f06b4f051b0a2036954d0773b0dd692d9ba1fada4cecb155271816faa742",
+    "request_sha256": "a7c68e63b956c6ca07893c9d7bdac221a5b8eb8a519eff5ecbaa4afada0f9a4b"
+  },
+  {
+    "started_unix": 1798350115.57048,
+    "start": {
+      "monotonic": 2566056.576188778,
+      "wall": 1798350115.57048
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566058.311579943,
+      "wall": 1798350117.3058705
+    },
+    "first_output_token": {
+      "monotonic": 2566058.311579943,
+      "wall": 1798350117.3058705
+    },
+    "last_token": {
+      "monotonic": 2566060.097412315,
+      "wall": 1798350119.0917037
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7415,
+      "total_tokens": 7494,
+      "completion_tokens": 79,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566060.09959985,
+      "wall": 1798350119.0938907
+    },
+    "elapsed_s": 3.5234110718593,
+    "stream_sha256": "cb50ab47ff2da69ca630d552f8056cb2a903e9b82b78b07ef2a577b0610ea4e5",
+    "case_sha256": "ada2ac186436813f7facd764958490bcbc55777fb21f45f190d11a2cc99b8c9e",
+    "request_sha256": "ba2c2eb476f36674ef0c83c916e47c7585fdb055bbb92325559e926e77899a71"
+  },
+  {
+    "started_unix": 1798350131.6562152,
+    "start": {
+      "monotonic": 2566072.661924106,
+      "wall": 1798350131.6562152
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566074.535189747,
+      "wall": 1798350133.5294805
+    },
+    "first_output_token": {
+      "monotonic": 2566074.535189747,
+      "wall": 1798350133.5294805
+    },
+    "last_token": {
+      "monotonic": 2566077.973875508,
+      "wall": 1798350136.9681666
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 16187,
+      "total_tokens": 16274,
+      "completion_tokens": 87,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566077.976368384,
+      "wall": 1798350136.9706593
+    },
+    "elapsed_s": 5.314444277901202,
+    "stream_sha256": "301e65aaf80b07dcf9e79ea0c769b7281c16b8a6ebc053176f5a08c22c2adc2c",
+    "case_sha256": "b1225a8c146660d2568f1119e4f733c77c2639e4fa8f1ec37f897b67c34dd651",
+    "request_sha256": "a6bfe8bea10dfbf6dfde95482d017775ddc2476d9ee7c008b40833e589709732"
+  },
+  {
+    "started_unix": 1798350110.6881976,
+    "start": {
+      "monotonic": 2566051.693906708,
+      "wall": 1798350110.6881976
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566052.619749694,
+      "wall": 1798350111.6140404
+    },
+    "first_output_token": {
+      "monotonic": 2566052.619749694,
+      "wall": 1798350111.6140404
+    },
+    "last_token": {
+      "monotonic": 2566056.533952314,
+      "wall": 1798350115.5282435
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 6872,
+      "total_tokens": 7073,
+      "completion_tokens": 201,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566056.566042332,
+      "wall": 1798350115.5603333
+    },
+    "elapsed_s": 4.872135623823851,
+    "stream_sha256": "c320e37cb97500ff0d0de994b76ad8690d9292a3aa14c119e0195dc7a91f1a02",
+    "case_sha256": "b258c1f73b8131d26653ce65905e97ec5d0133cf9604d4134d01672fe5c07211",
+    "request_sha256": "ca0d87129674fa68db8d14df51abe8e8a1b583e16bbf4107c5d671a0316a1e99"
+  },
+  {
+    "started_unix": 1798350111.8554533,
+    "start": {
+      "monotonic": 2566052.861162232,
+      "wall": 1798350111.8554533
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566053.53351415,
+      "wall": 1798350112.5278049
+    },
+    "first_output_token": {
+      "monotonic": 2566053.53351415,
+      "wall": 1798350112.5278049
+    },
+    "last_token": {
+      "monotonic": 2566056.502026256,
+      "wall": 1798350115.4963179
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7321,
+      "total_tokens": 7493,
+      "completion_tokens": 172,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566056.505280538,
+      "wall": 1798350115.4995718
+    },
+    "elapsed_s": 3.6441183062270284,
+    "stream_sha256": "6d7361553da7f6142093826fe486db55d862a4f6982c1a7dd96bbd9e2e2c4e4c",
+    "case_sha256": "b8cdd5fa87f0b141c2eb29e66cfc5abb496e76b936ce13a5cba1f86e15220a85",
+    "request_sha256": "d9d0a326a3078cfb8a9737c7ab618206608e877ffc8624798d7c4179e40e80d8"
+  },
+  {
+    "started_unix": 1798350107.9971375,
+    "start": {
+      "monotonic": 2566049.002846795,
+      "wall": 1798350107.9971375
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566050.678840614,
+      "wall": 1798350109.6731312
+    },
+    "first_output_token": {
+      "monotonic": 2566050.678840614,
+      "wall": 1798350109.6731312
+    },
+    "last_token": {
+      "monotonic": 2566051.345334084,
+      "wall": 1798350110.339625
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7229,
+      "total_tokens": 7257,
+      "completion_tokens": 28,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566051.346801913,
+      "wall": 1798350110.3410926
+    },
+    "elapsed_s": 2.3439551177434623,
+    "stream_sha256": "0eb754ef2f5d22f10aa73914eaeee2b29506f24c52e06edf912d829ffd76f66f",
+    "case_sha256": "c2df10286f76413cf1917e90ed559b3ae779e8cab00aa80b18d5106936c7c773",
+    "request_sha256": "a07e0784e4aa3b6e0d739e61eee9e6c59c228578b83d4886e861763df9262cfb"
+  },
+  {
+    "started_unix": 1798350122.3539143,
+    "start": {
+      "monotonic": 2566063.35962355,
+      "wall": 1798350122.3539143
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566065.337073007,
+      "wall": 1798350124.331364
+    },
+    "first_output_token": {
+      "monotonic": 2566065.337073007,
+      "wall": 1798350124.331364
+    },
+    "last_token": {
+      "monotonic": 2566070.235979475,
+      "wall": 1798350129.2302704
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7444,
+      "total_tokens": 7579,
+      "completion_tokens": 135,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566070.237779857,
+      "wall": 1798350129.2320707
+    },
+    "elapsed_s": 6.878156307153404,
+    "stream_sha256": "c7a7dfbc9152b60ea17fc0f0e84dd856b92cbeb84e918d5f426ca523f0b972bb",
+    "case_sha256": "c32e4c71e00287b7e60f6c0b5230c826b3d0ec50cb819ff170a0ec816e8c5bee",
+    "request_sha256": "03bcf0e338dc286d8caf91bff3807c62094d8dbfd0cc24526558e6fcf5a65d4b"
+  },
+  {
+    "started_unix": 1798350140.0215564,
+    "start": {
+      "monotonic": 2566081.027265605,
+      "wall": 1798350140.0215564
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566082.506269364,
+      "wall": 1798350141.50056
+    },
+    "first_output_token": {
+      "monotonic": 2566082.506269364,
+      "wall": 1798350141.50056
+    },
+    "last_token": {
+      "monotonic": 2566087.349340029,
+      "wall": 1798350146.343631
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 13221,
+      "total_tokens": 13430,
+      "completion_tokens": 209,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566087.353552467,
+      "wall": 1798350146.3478434
+    },
+    "elapsed_s": 6.326286862138659,
+    "stream_sha256": "0e7426a73026a63ad7190108b737e02d5660000d4ae07b3f71921fb12d6e13b9",
+    "case_sha256": "c5be57343f78b44ae0e8a882581a80e12062b6a799e430a2f8beaf4a39573512",
+    "request_sha256": "cdf424694c7259b6bfea0f9c50e9250fa04547ff6bf409b5fd57b0a40a1a9200"
+  },
+  {
+    "started_unix": 1798350120.8233554,
+    "start": {
+      "monotonic": 2566061.829064296,
+      "wall": 1798350120.8233554
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566062.497089016,
+      "wall": 1798350121.4913797
+    },
+    "first_output_token": {
+      "monotonic": 2566062.497089016,
+      "wall": 1798350121.4913797
+    },
+    "last_token": {
+      "monotonic": 2566064.224236407,
+      "wall": 1798350123.2185276
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7202,
+      "total_tokens": 7250,
+      "completion_tokens": 48,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566064.226660553,
+      "wall": 1798350123.2209513
+    },
+    "elapsed_s": 2.3975962568074465,
+    "stream_sha256": "e201158c5fe0a7d88bbc403acf6db434d5a0568e49f36aec07ff1cd6a6d4520f",
+    "case_sha256": "ca001708657dd7e4310f623d5de387ad54013ec083197fb7535f157e36eaf3b4",
+    "request_sha256": "5e2e74a6ba9e369478268e3a0e2efc14ae11cef599094c31c48b42c416a6fc06"
+  },
+  {
+    "started_unix": 1798350138.833475,
+    "start": {
+      "monotonic": 2566079.839184206,
+      "wall": 1798350138.833475
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566081.540831682,
+      "wall": 1798350140.5351224
+    },
+    "first_output_token": {
+      "monotonic": 2566081.540831682,
+      "wall": 1798350140.5351224
+    },
+    "last_token": {
+      "monotonic": 2566096.548941479,
+      "wall": 1798350155.5432324
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7418,
+      "total_tokens": 8569,
+      "completion_tokens": 1151,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566096.552479122,
+      "wall": 1798350155.54677
+    },
+    "elapsed_s": 16.71329491585493,
+    "stream_sha256": "29bdcfbfe579674754416b9a55828029c9808e49e6242274ac8013f5c9acf827",
+    "case_sha256": "ce2e657c48484581dd7031782e895daeb412117a902209470896d1eda753af45",
+    "request_sha256": "c433d54c2a0c16edc606db4b63cdb7ac35a46f2526e6b06710dd353078a1b70b"
+  },
+  {
+    "started_unix": 1798350104.9823334,
+    "start": {
+      "monotonic": 2566045.988042338,
+      "wall": 1798350104.9823334
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566048.763305518,
+      "wall": 1798350107.7575963
+    },
+    "first_output_token": {
+      "monotonic": 2566048.763305518,
+      "wall": 1798350107.7575963
+    },
+    "last_token": {
+      "monotonic": 2566048.995612088,
+      "wall": 1798350107.9899027
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7366,
+      "total_tokens": 7391,
+      "completion_tokens": 25,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566048.997234848,
+      "wall": 1798350107.9915257
+    },
+    "elapsed_s": 3.0091925100423396,
+    "stream_sha256": "4f49e7aff1a19998ef058de3ee0b483722ab4902eed84e40602025a5ff19dec2",
+    "case_sha256": "ce8b9af6259f0b19aaf080d19bef916c61d569edcad66ac8fe5c248762e3f239",
+    "request_sha256": "893fe2ad73eea98d454d5da8f00bf1e2f06683e8e269f309a09c149e2500406c"
+  },
+  {
+    "started_unix": 1798350128.5358956,
+    "start": {
+      "monotonic": 2566069.541604594,
+      "wall": 1798350128.5358956
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566070.206662875,
+      "wall": 1798350129.2009535
+    },
+    "first_output_token": {
+      "monotonic": 2566070.206662875,
+      "wall": 1798350129.2009535
+    },
+    "last_token": {
+      "monotonic": 2566072.650590503,
+      "wall": 1798350131.644882
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7249,
+      "total_tokens": 7322,
+      "completion_tokens": 73,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566072.655514885,
+      "wall": 1798350131.6498058
+    },
+    "elapsed_s": 3.1139102913439274,
+    "stream_sha256": "dc328afb495f087b8c56d17b5bc3ac8cf870b2a3afe3ca9f6a245ad7798d88cc",
+    "case_sha256": "e26ec2c034d88582575173f4ae3791b63931bbea7cc4387c870df5f1d0a6ae51",
+    "request_sha256": "dacb43925be72436b9bb18de03e8b0562ff811a2fdb4502fc027e96bb2fd0463"
+  },
+  {
+    "started_unix": 1798350108.8300471,
+    "start": {
+      "monotonic": 2566049.835756186,
+      "wall": 1798350108.8300471
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566051.132854393,
+      "wall": 1798350110.1271453
+    },
+    "first_output_token": {
+      "monotonic": 2566051.132854393,
+      "wall": 1798350110.1271453
+    },
+    "last_token": {
+      "monotonic": 2566096.588489606,
+      "wall": 1798350155.5827804
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7234,
+      "total_tokens": 9282,
+      "completion_tokens": 2048,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "length",
+    "end": {
+      "monotonic": 2566096.591122153,
+      "wall": 1798350155.5854132
+    },
+    "elapsed_s": 46.75536596728489,
+    "stream_sha256": "34565677edc4adf757551df98bb1b6066b5e5e30227bbc5cd4f6f2f126976ac2",
+    "case_sha256": "ef2c8c9dfe91bc098efe37b004de642840bc88a3948729a728f11e41e43b1409",
+    "request_sha256": "a5af51f1bc280c7e6a7c90b243bbba8f45219e1c05c0c424617ff13d74c77693"
+  },
+  {
+    "started_unix": 1798350110.287821,
+    "start": {
+      "monotonic": 2566051.293530017,
+      "wall": 1798350110.287821
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566051.967441546,
+      "wall": 1798350110.9617324
+    },
+    "first_output_token": {
+      "monotonic": 2566051.967441546,
+      "wall": 1798350110.9617324
+    },
+    "last_token": {
+      "monotonic": 2566052.817865331,
+      "wall": 1798350111.8121564
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 7355,
+      "total_tokens": 7387,
+      "completion_tokens": 32,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566052.854973832,
+      "wall": 1798350111.8492646
+    },
+    "elapsed_s": 1.5614438150078058,
+    "stream_sha256": "de1cab173632e14915f929777c1d194a7e76e3efb7670edf3193d5125e2a2586",
+    "case_sha256": "f63f349f60de9210b239b87ecb46b183e8d57e32cd36599c410ff670b641bb8b",
+    "request_sha256": "d545eebe2437215ce6f95899524461686d6b8476720003cf7a39efc9a1652629"
+  },
+  {
+    "started_unix": 1798350115.5678253,
+    "start": {
+      "monotonic": 2566056.573534321,
+      "wall": 1798350115.5678253
+    },
+    "status": "ok",
+    "first_token": {
+      "monotonic": 2566058.598500047,
+      "wall": 1798350117.5927908
+    },
+    "first_output_token": {
+      "monotonic": 2566058.598500047,
+      "wall": 1798350117.5927908
+    },
+    "last_token": {
+      "monotonic": 2566063.229775086,
+      "wall": 1798350122.2240672
+    },
+    "http_status": 200,
+    "usage": {
+      "prompt_tokens": 11954,
+      "total_tokens": 12135,
+      "completion_tokens": 181,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0
+      }
+    },
+    "finish_reason": "stop",
+    "end": {
+      "monotonic": 2566063.235559854,
+      "wall": 1798350122.2298505
+    },
+    "elapsed_s": 6.6620255331508815,
+    "stream_sha256": "7a49ecdae8c113c0a83d5c03c06677824f0dd115b5dc2cc2b2e141517d22f17d",
+    "case_sha256": "f865defc6482565411ef22dd029f3168fe9518e8ad62b958d2ebf4dace8461f1",
+    "request_sha256": "ddcd15888909f8fe2196a479d7ea813edc824c4603cc5bd9ce0b8e13c091e51f"
+  }
+]

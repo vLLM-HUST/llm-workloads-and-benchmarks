@@ -1,0 +1,136 @@
+{
+  "native_efficiency_certified": false,
+  "arms": {
+    "direct": {
+      "rounds": [
+        {
+          "repetition": 1,
+          "requests": 200,
+          "input_tokens": 282265,
+          "output_tokens": 51200,
+          "request_records_sha256": "a3e8ccc1a34fafa192337c3a5c08d79e6cb6e60d094237eab0c62ada265836ea",
+          "elapsed_seconds": 48.892497476,
+          "matrix_components": {
+            "target_qkv_projection": 116338794168320,
+            "target_attention_output": 51180323471360,
+            "target_shared_expert": 82094283816960,
+            "target_router": 13735827435520,
+            "target_gdn_projection": 673571969433600,
+            "target_active_expert": 656754270535680
+          },
+          "target_matrix_work_lower_flops": 1593675468861440,
+          "fence_sha256": "251667e389d7178fb9f0551955c906b96bd6f87dfcc719660ff53e4cecc0c20c"
+        },
+        {
+          "repetition": 2,
+          "requests": 200,
+          "input_tokens": 282265,
+          "output_tokens": 51200,
+          "request_records_sha256": "d7ded132e8318435fde757f388f59dba7b060921312999c7413e60b76ff3326e",
+          "elapsed_seconds": 48.280706715,
+          "matrix_components": {
+            "target_qkv_projection": 116338794168320,
+            "target_attention_output": 51180323471360,
+            "target_shared_expert": 82094283816960,
+            "target_router": 13735827435520,
+            "target_gdn_projection": 673571969433600,
+            "target_active_expert": 656754270535680
+          },
+          "target_matrix_work_lower_flops": 1593675468861440,
+          "fence_sha256": "bfe25a7de1a2aa58acab0acfbbc3f2e0eb4b92775757c4a28778c37f3b3bceeb"
+        },
+        {
+          "repetition": 3,
+          "requests": 200,
+          "input_tokens": 282265,
+          "output_tokens": 51200,
+          "request_records_sha256": "547d6679aed7d7695606ea98886ad26e5a5831661489ce56e4dd8181df1b0446",
+          "elapsed_seconds": 48.098781538,
+          "matrix_components": {
+            "target_qkv_projection": 116338794168320,
+            "target_attention_output": 51180323471360,
+            "target_shared_expert": 82094283816960,
+            "target_router": 13735827435520,
+            "target_gdn_projection": 673571969433600,
+            "target_active_expert": 656754270535680
+          },
+          "target_matrix_work_lower_flops": 1593675468861440,
+          "fence_sha256": "f1353e9e7a080e28514df42c34d34e8996403a739329c4fe9231b228c4e7acaa"
+        }
+      ],
+      "output_tokens_per_second": 1057.3270491843873,
+      "synchronized_service_seconds": 145.271985729,
+      "target_matrix_tflops_per_card_lower": 16.455431453601673
+    },
+    "controller": {
+      "rounds": [
+        {
+          "repetition": 1,
+          "requests": 200,
+          "input_tokens": 282265,
+          "output_tokens": 51200,
+          "request_records_sha256": "8bf51a92fde4dc8492f2071a2bc11a7107dd31e076acbf3e1fa3dd1a46e4056d",
+          "elapsed_seconds": 48.459211842,
+          "matrix_components": {
+            "target_qkv_projection": 116338794168320,
+            "target_attention_output": 51180323471360,
+            "target_shared_expert": 82094283816960,
+            "target_router": 13735827435520,
+            "target_gdn_projection": 673571969433600,
+            "target_active_expert": 656754270535680
+          },
+          "target_matrix_work_lower_flops": 1593675468861440,
+          "fence_sha256": "ca00565f3590b24c8067d8b597217c74abc330d0736e0ab2cfbbbfa64d2ff9d5"
+        },
+        {
+          "repetition": 2,
+          "requests": 200,
+          "input_tokens": 282265,
+          "output_tokens": 51200,
+          "request_records_sha256": "b551b4fa4c17ba434545f8bc554ba7f72d575a466ac4fb75b57200c7ba4ac0c9",
+          "elapsed_seconds": 48.365095071,
+          "matrix_components": {
+            "target_qkv_projection": 116338794168320,
+            "target_attention_output": 51180323471360,
+            "target_shared_expert": 82094283816960,
+            "target_router": 13735827435520,
+            "target_gdn_projection": 673571969433600,
+            "target_active_expert": 656754270535680
+          },
+          "target_matrix_work_lower_flops": 1593675468861440,
+          "fence_sha256": "afce33ab2a5f214d798a1ef32a9b0cfe28d72f0b68b68b7c2b69a3abd5eac028"
+        },
+        {
+          "repetition": 3,
+          "requests": 200,
+          "input_tokens": 282265,
+          "output_tokens": 51200,
+          "request_records_sha256": "167a43270dfa76dcf6f1eee0b05872d1fc3c00f6d59db0989a3141e423e83827",
+          "elapsed_seconds": 47.864007887,
+          "matrix_components": {
+            "target_qkv_projection": 116338794168320,
+            "target_attention_output": 51180323471360,
+            "target_shared_expert": 82094283816960,
+            "target_router": 13735827435520,
+            "target_gdn_projection": 673571969433600,
+            "target_active_expert": 656754270535680
+          },
+          "target_matrix_work_lower_flops": 1593675468861440,
+          "fence_sha256": "b7abac1dae547f829f6ad03952cfc8c29375ea6998cfc47d2f8ba3c65f3e33c8"
+        }
+      ],
+      "output_tokens_per_second": 1061.5922938374013,
+      "synchronized_service_seconds": 144.6883148,
+      "target_matrix_tflops_per_card_lower": 16.521812467002068
+    }
+  },
+  "schema": "controller-r11-mmlu256-service-compute/v1",
+  "source_revision": "eb4c9f46764c8ebbb887b2548bdb42efe7f0f574",
+  "model_config_sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944",
+  "launch_command_sha256": "f3676ee352cbc09f2a1406e1f21dc61b8fc3bb604214915a0588e42a4b301e52",
+  "source_formula_sha256": "a4f3da1d62d0e1dc160e4499a87fe19df7c7f165ac2280221e816463b359ad66",
+  "engine_release": "full-answer-b1-20261126-r11",
+  "state_resident_seats": 54,
+  "accelerators": 2,
+  "metric": "Necessary target matrix work lower bound per accelerator over synchronized service time. Start after the initial rank barriers, stop after drain and the final barrier on both ranks."
+}
