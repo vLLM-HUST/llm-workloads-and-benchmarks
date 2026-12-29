@@ -1,0 +1,1691 @@
+run_four_datasets.py                            0%    0     0.0KB/s   --:-- ETA
+run_four_datasets.py                          100%   17KB 188.7KB/s   00:00    
+
+START B0/swe solver
+PUBLIC_TRACE_RESPONSE swe-trace-00-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-01-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-01-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-00-0 ok
+PUBLIC_TRACE_RESPONSE PUBLIC_TRACE_RESPONSEswe-trace-03-0 ok swe-trace-02-0
+ ok
+PUBLIC_TRACE_RESPONSE swe-trace-03-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-04-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-04-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-05-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-05-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-06-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-07-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-06-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-07-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-08-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-09-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-09-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-08-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-10-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-11-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-10-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-11-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-12-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-12-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-13-1 ok
+PUBLIC_TRACE_RESPONSEPUBLIC_TRACE_RESPONSE swe-trace-13-0 swe-trace-14-0 ok
+ ok
+PUBLIC_TRACE_RESPONSE swe-trace-14-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-15-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-15-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-16-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-16-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-17-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-17-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-18-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-18-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-19-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-20-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-20-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-21-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-22-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-22-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-19-1 ok
+PUBLIC_TRACE_RESPONSE PUBLIC_TRACE_RESPONSE swe-trace-23-1swe-trace-23-0 ok ok
+
+PUBLIC_TRACE_RESPONSE swe-trace-24-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-25-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-24-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-26-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-25-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-26-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-27-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-27-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-28-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-29-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-29-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-28-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-30-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-30-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-31-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-31-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-02-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-21-1 ok
+DONE B0/swe rc=0
+START B0/terminal solver
+PUBLIC_TRACE_RESPONSE terminal-trace-00-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-04-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-01-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-06-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-02-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-03-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-07-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-09-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-10-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-11-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-11-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-04-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-10-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-13-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-00-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-12-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-14-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-13-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-16-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-12-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-15-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-17-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-18-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-21-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-20-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-19-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-17-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-22-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-23-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-18-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-21-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-24-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-23-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-26-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-27-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-28-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-29-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-27-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-06-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-22-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-30-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-31-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-31-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-29-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-05-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-30-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-08-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-25-0 ok
+DONE B0/terminal rc=0
+START B0/frontier solver
+solver: 1/160
+solver: 2/160
+solver: 3/160
+solver: 4/160
+solver: 5/160
+solver: 6/160
+solver: 7/160
+solver: 8/160
+solver: 9/160
+solver: 10/160
+solver: 11/160
+solver: 12/160
+solver: 13/160
+solver: 14/160
+solver: 15/160
+solver: 16/160
+solver: 17/160
+solver: 18/160
+solver: 19/160
+solver: 20/160
+solver: 21/160
+solver: 22/160
+solver: 23/160
+solver: 24/160
+solver: 25/160
+solver: 26/160
+solver: 27/160
+solver: 28/160
+solver: 29/160
+solver: 30/160
+solver: 31/160
+solver: 32/160
+solver: 33/160
+solver: 34/160
+solver: 35/160
+solver: 36/160
+solver: 37/160
+solver: 38/160
+solver: 39/160
+solver: 40/160
+solver: 41/160
+solver: 42/160
+solver: 43/160
+solver: 44/160
+solver: 45/160
+solver: 46/160
+solver: 47/160
+solver: 48/160
+solver: 49/160
+solver: 50/160
+solver: 51/160
+solver: 52/160
+solver: 53/160
+solver: 54/160
+solver: 55/160
+solver: 56/160
+solver: 57/160
+solver: 58/160
+solver: 59/160
+solver: 60/160
+solver: 61/160
+solver: 62/160
+solver: 63/160
+solver: 64/160
+solver: 65/160
+solver: 66/160
+solver: 67/160
+solver: 68/160
+solver: 69/160
+solver: 70/160
+solver: 71/160
+solver: 72/160
+solver: 73/160
+solver: 74/160
+solver: 75/160
+solver: 76/160
+solver: 77/160
+solver: 78/160
+solver: 79/160
+solver: 80/160
+solver: 81/160
+solver: 82/160
+solver: 83/160
+solver: 84/160
+solver: 85/160
+solver: 86/160
+solver: 87/160
+solver: 88/160
+solver: 89/160
+solver: 90/160
+solver: 91/160
+solver: 92/160
+solver: 93/160
+solver: 94/160
+solver: 95/160
+solver: 96/160
+solver: 97/160
+solver: 98/160
+solver: 99/160
+solver: 100/160
+solver: 101/160
+solver: 102/160
+solver: 103/160
+solver: 104/160
+solver: 105/160
+solver: 106/160
+solver: 107/160
+solver: 108/160
+solver: 109/160
+solver: 110/160
+solver: 111/160
+solver: 112/160
+solver: 113/160
+solver: 114/160
+solver: 115/160
+solver: 116/160
+solver: 117/160
+solver: 118/160
+solver: 119/160
+solver: 120/160
+solver: 121/160
+solver: 122/160
+solver: 123/160
+solver: 124/160
+solver: 125/160
+solver: 126/160
+solver: 127/160
+solver: 128/160
+solver: 129/160
+solver: 130/160
+solver: 131/160
+solver: 132/160
+solver: 133/160
+solver: 134/160
+solver: 135/160
+solver: 136/160
+solver: 137/160
+solver: 138/160
+solver: 139/160
+solver: 140/160
+solver: 141/160
+solver: 142/160
+solver: 143/160
+solver: 144/160
+solver: 145/160
+solver: 146/160
+solver: 147/160
+solver: 148/160
+solver: 149/160
+solver: 150/160
+solver: 151/160
+solver: 152/160
+solver: 153/160
+solver: 154/160
+solver: 155/160
+solver: 156/160
+solver: 157/160
+solver: 158/160
+solver: 159/160
+solver: 160/160
+DONE B0/frontier rc=0
+START B1/swe solver
+PUBLIC_TRACE_RESPONSE swe-trace-00-1 ok
+PUBLIC_TRACE_RESPONSEPUBLIC_TRACE_RESPONSE swe-trace-00-0 swe-trace-01-0 ok ok
+
+PUBLIC_TRACE_RESPONSE swe-trace-01-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-02-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-02-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-03-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-03-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-04-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-05-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-04-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-06-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-05-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-07-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-06-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-08-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-07-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-09-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-09-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-08-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-10-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-11-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-10-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-11-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-12-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-12-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-14-0 PUBLIC_TRACE_RESPONSEok
+ swe-trace-13-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-13-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-15-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-14-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-15-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-16-1PUBLIC_TRACE_RESPONSE  swe-trace-16-0ok
+ ok
+PUBLIC_TRACE_RESPONSE swe-trace-17-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-17-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-18-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-18-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-19-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-20-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-20-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-21-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-22-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-22-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-19-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-23-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-23-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-26-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-25-0 ok
+PUBLIC_TRACE_RESPONSE PUBLIC_TRACE_RESPONSE swe-trace-24-1 swe-trace-24-0 okok
+
+PUBLIC_TRACE_RESPONSE swe-trace-26-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-25-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-27-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-27-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-28-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-29-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-30-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-30-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-29-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-28-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-31-0 ok
+PUBLIC_TRACE_RESPONSE swe-trace-31-1 ok
+PUBLIC_TRACE_RESPONSE swe-trace-21-1 ok
+DONE B1/swe rc=0
+START B1/terminal solver
+PUBLIC_TRACE_RESPONSE terminal-trace-00-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-03-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-06-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-04-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-01-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-02-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-07-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-09-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-10-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-11-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-04-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-11-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-10-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-13-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-12-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-00-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-14-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-16-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-15-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-12-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-13-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-17-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-20-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-19-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-17-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-18-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-21-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-23-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-22-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-18-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-21-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-24-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-23-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-26-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-27-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-28-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-29-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-27-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-06-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-31-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-30-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-31-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-29-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-25-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-22-1 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-05-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-08-0 ok
+PUBLIC_TRACE_RESPONSE terminal-trace-30-0 ok
+DONE B1/terminal rc=0
+START B1/frontier solver
+solver: 1/160
+solver: 2/160
+solver: 3/160
+solver: 4/160
+solver: 5/160
+solver: 6/160
+solver: 7/160
+solver: 8/160
+solver: 9/160
+solver: 10/160
+solver: 11/160
+solver: 12/160
+solver: 13/160
+solver: 14/160
+solver: 15/160
+solver: 16/160
+solver: 17/160
+solver: 18/160
+solver: 19/160
+solver: 20/160
+solver: 21/160
+solver: 22/160
+solver: 23/160
+solver: 24/160
+solver: 25/160
+solver: 26/160
+solver: 27/160
+solver: 28/160
+solver: 29/160
+solver: 30/160
+solver: 31/160
+solver: 32/160
+solver: 33/160
+solver: 34/160
+solver: 35/160
+solver: 36/160
+solver: 37/160
+solver: 38/160
+solver: 39/160
+solver: 40/160
+solver: 41/160
+solver: 42/160
+solver: 43/160
+solver: 44/160
+solver: 45/160
+solver: 46/160
+solver: 47/160
+solver: 48/160
+solver: 49/160
+solver: 50/160
+solver: 51/160
+solver: 52/160
+solver: 53/160
+solver: 54/160
+solver: 55/160
+solver: 56/160
+solver: 57/160
+solver: 58/160
+solver: 59/160
+solver: 60/160
+solver: 61/160
+solver: 62/160
+solver: 63/160
+solver: 64/160
+solver: 65/160
+solver: 66/160
+solver: 67/160
+solver: 68/160
+solver: 69/160
+solver: 70/160
+solver: 71/160
+solver: 72/160
+solver: 73/160
+solver: 74/160
+solver: 75/160
+solver: 76/160
+solver: 77/160
+solver: 78/160
+solver: 79/160
+solver: 80/160
+solver: 81/160
+solver: 82/160
+solver: 83/160
+solver: 84/160
+solver: 85/160
+solver: 86/160
+solver: 87/160
+solver: 88/160
+solver: 89/160
+solver: 90/160
+solver: 91/160
+solver: 92/160
+solver: 93/160
+solver: 94/160
+solver: 95/160
+solver: 96/160
+solver: 97/160
+solver: 98/160
+solver: 99/160
+solver: 100/160
+solver: 101/160
+solver: 102/160
+solver: 103/160
+solver: 104/160
+solver: 105/160
+solver: 106/160
+solver: 107/160
+solver: 108/160
+solver: 109/160
+solver: 110/160
+solver: 111/160
+solver: 112/160
+solver: 113/160
+solver: 114/160
+solver: 115/160
+solver: 116/160
+solver: 117/160
+solver: 118/160
+solver: 119/160
+solver: 120/160
+solver: 121/160
+solver: 122/160
+solver: 123/160
+solver: 124/160
+solver: 125/160
+solver: 126/160
+solver: 127/160
+solver: 128/160
+solver: 129/160
+solver: 130/160
+solver: 131/160
+solver: 132/160
+solver: 133/160
+solver: 134/160
+solver: 135/160
+solver: 136/160
+solver: 137/160
+solver: 138/160
+solver: 139/160
+solver: 140/160
+solver: 141/160
+solver: 142/160
+solver: 143/160
+solver: 144/160
+solver: 145/160
+solver: 146/160
+solver: 147/160
+solver: 148/160
+solver: 149/160
+solver: 150/160
+solver: 151/160
+solver: 152/160
+solver: 153/160
+solver: 154/160
+solver: 155/160
+solver: 156/160
+solver: 157/160
+solver: 158/160
+solver: 159/160
+solver: 160/160
+DONE B1/frontier rc=0
+START B0/hle solver
+solver: 1/200
+solver: 2/200
+solver: 3/200
+solver: 4/200
+solver: 5/200
+solver: 6/200
+solver: 7/200
+solver: 8/200
+solver: 9/200
+solver: 10/200
+solver: 11/200
+solver: 12/200
+solver: 13/200
+solver: 14/200
+solver: 15/200
+solver: 16/200
+solver: 17/200
+solver: 18/200
+solver: 19/200
+solver: 20/200
+solver: 21/200
+solver: 22/200
+solver: 23/200
+solver: 24/200
+solver: 25/200
+solver: 26/200
+solver: 27/200
+solver: 28/200
+solver: 29/200
+solver: 30/200
+solver: 31/200
+solver: 32/200
+solver: 33/200
+solver: 34/200
+solver: 35/200
+solver: 36/200
+solver: 37/200
+solver: 38/200
+solver: 39/200
+solver: 40/200
+solver: 41/200
+solver: 42/200
+solver: 43/200
+solver: 44/200
+solver: 45/200
+solver: 46/200
+solver: 47/200
+solver: 48/200
+solver: 49/200
+solver: 50/200
+solver: 51/200
+solver: 52/200
+solver: 53/200
+solver: 54/200
+solver: 55/200
+solver: 56/200
+solver: 57/200
+solver: 58/200
+solver: 59/200
+solver: 60/200
+solver: 61/200
+solver: 62/200
+solver: 63/200
+solver: 64/200
+solver: 65/200
+solver: 66/200
+solver: 67/200
+solver: 68/200
+solver: 69/200
+solver: 70/200
+solver: 71/200
+solver: 72/200
+solver: 73/200
+solver: 74/200
+solver: 75/200
+solver: 76/200
+solver: 77/200
+solver: 78/200
+solver: 79/200
+solver: 80/200
+solver: 81/200
+solver: 82/200
+solver: 83/200
+solver: 84/200
+solver: 85/200
+solver: 86/200
+solver: 87/200
+solver: 88/200
+solver: 89/200
+solver: 90/200
+solver: 91/200
+solver: 92/200
+solver: 93/200
+solver: 94/200
+solver: 95/200
+solver: 96/200
+solver: 97/200
+solver: 98/200
+solver: 99/200
+solver: 100/200
+solver: 101/200
+solver: 102/200
+solver: 103/200
+solver: 104/200
+solver: 105/200
+solver: 106/200
+solver: 107/200
+solver: 108/200
+solver: 109/200
+solver: 110/200
+solver: 111/200
+solver: 112/200
+solver: 113/200
+solver: 114/200
+solver: 115/200
+solver: 116/200
+solver: 117/200
+solver: 118/200
+solver: 119/200
+solver: 120/200
+solver: 121/200
+solver: 122/200
+solver: 123/200
+solver: 124/200
+solver: 125/200
+solver: 126/200
+solver: 127/200
+solver: 128/200
+solver: 129/200
+solver: 130/200
+solver: 131/200
+solver: 132/200
+solver: 133/200
+solver: 134/200
+solver: 135/200
+solver: 136/200
+solver: 137/200
+solver: 138/200
+solver: 139/200
+solver: 140/200
+solver: 141/200
+solver: 142/200
+solver: 143/200
+solver: 144/200
+solver: 145/200
+solver: 146/200
+solver: 147/200
+solver: 148/200
+solver: 149/200
+solver: 150/200
+solver: 151/200
+solver: 152/200
+solver: 153/200
+solver: 154/200
+solver: 155/200
+solver: 156/200
+solver: 157/200
+solver: 158/200
+solver: 159/200
+solver: 160/200
+solver: 161/200
+solver: 162/200
+solver: 163/200
+solver: 164/200
+solver: 165/200
+solver: 166/200
+solver: 167/200
+solver: 168/200
+solver: 169/200
+solver: 170/200
+solver: 171/200
+solver: 172/200
+solver: 173/200
+solver: 174/200
+solver: 175/200
+solver: 176/200
+solver: 177/200
+solver: 178/200
+solver: 179/200
+solver: 180/200
+solver: 181/200
+solver: 182/200
+solver: 183/200
+solver: 184/200
+solver: 185/200
+solver: 186/200
+solver: 187/200
+solver: 188/200
+solver: 189/200
+solver: 190/200
+solver: 191/200
+solver: 192/200
+solver: 193/200
+solver: 194/200
+solver: 195/200
+solver: 196/200
+solver: 197/200
+solver: 198/200
+solver: 199/200
+solver: 200/200
+DONE B0/hle rc=0
+START B1/hle solver
+solver: 1/200
+solver: 2/200
+solver: 3/200
+solver: 4/200
+solver: 5/200
+solver: 6/200
+solver: 7/200
+solver: 8/200
+solver: 9/200
+solver: 10/200
+solver: 11/200
+solver: 12/200
+solver: 13/200
+solver: 14/200
+solver: 15/200
+solver: 16/200
+solver: 17/200
+solver: 18/200
+solver: 19/200
+solver: 20/200
+solver: 21/200
+solver: 22/200
+solver: 23/200
+solver: 24/200
+solver: 25/200
+solver: 26/200
+solver: 27/200
+solver: 28/200
+solver: 29/200
+solver: 30/200
+solver: 31/200
+solver: 32/200
+solver: 33/200
+solver: 34/200
+solver: 35/200
+solver: 36/200
+solver: 37/200
+solver: 38/200
+solver: 39/200
+solver: 40/200
+solver: 41/200
+solver: 42/200
+solver: 43/200
+solver: 44/200
+solver: 45/200
+solver: 46/200
+solver: 47/200
+solver: 48/200
+solver: 49/200
+solver: 50/200
+solver: 51/200
+solver: 52/200
+solver: 53/200
+solver: 54/200
+solver: 55/200
+solver: 56/200
+solver: 57/200
+solver: 58/200
+solver: 59/200
+solver: 60/200
+solver: 61/200
+solver: 62/200
+solver: 63/200
+solver: 64/200
+solver: 65/200
+solver: 66/200
+solver: 67/200
+solver: 68/200
+solver: 69/200
+solver: 70/200
+solver: 71/200
+solver: 72/200
+solver: 73/200
+solver: 74/200
+solver: 75/200
+solver: 76/200
+solver: 77/200
+solver: 78/200
+solver: 79/200
+solver: 80/200
+solver: 81/200
+solver: 82/200
+solver: 83/200
+solver: 84/200
+solver: 85/200
+solver: 86/200
+solver: 87/200
+solver: 88/200
+solver: 89/200
+solver: 90/200
+solver: 91/200
+solver: 92/200
+solver: 93/200
+solver: 94/200
+solver: 95/200
+solver: 96/200
+solver: 97/200
+solver: 98/200
+solver: 99/200
+solver: 100/200
+solver: 101/200
+solver: 102/200
+solver: 103/200
+solver: 104/200
+solver: 105/200
+solver: 106/200
+solver: 107/200
+solver: 108/200
+solver: 109/200
+solver: 110/200
+solver: 111/200
+solver: 112/200
+solver: 113/200
+solver: 114/200
+solver: 115/200
+solver: 116/200
+solver: 117/200
+solver: 118/200
+solver: 119/200
+solver: 120/200
+solver: 121/200
+solver: 122/200
+solver: 123/200
+solver: 124/200
+solver: 125/200
+solver: 126/200
+solver: 127/200
+solver: 128/200
+solver: 129/200
+solver: 130/200
+solver: 131/200
+solver: 132/200
+solver: 133/200
+solver: 134/200
+solver: 135/200
+solver: 136/200
+solver: 137/200
+solver: 138/200
+solver: 139/200
+solver: 140/200
+solver: 141/200
+solver: 142/200
+solver: 143/200
+solver: 144/200
+solver: 145/200
+solver: 146/200
+solver: 147/200
+solver: 148/200
+solver: 149/200
+solver: 150/200
+solver: 151/200
+solver: 152/200
+solver: 153/200
+solver: 154/200
+solver: 155/200
+solver: 156/200
+solver: 157/200
+solver: 158/200
+solver: 159/200
+solver: 160/200
+solver: 161/200
+solver: 162/200
+solver: 163/200
+solver: 164/200
+solver: 165/200
+solver: 166/200
+solver: 167/200
+solver: 168/200
+solver: 169/200
+solver: 170/200
+solver: 171/200
+solver: 172/200
+solver: 173/200
+solver: 174/200
+solver: 175/200
+solver: 176/200
+solver: 177/200
+solver: 178/200
+solver: 179/200
+solver: 180/200
+solver: 181/200
+solver: 182/200
+solver: 183/200
+solver: 184/200
+solver: 185/200
+solver: 186/200
+solver: 187/200
+solver: 188/200
+solver: 189/200
+solver: 190/200
+solver: 191/200
+solver: 192/200
+solver: 193/200
+solver: 194/200
+solver: 195/200
+solver: 196/200
+solver: 197/200
+solver: 198/200
+solver: 199/200
+solver: 200/200
+DONE B1/hle rc=0
+START judge/frontier-B0
+judge: 1/160
+judge: 2/160
+judge: 3/160
+judge: 4/160
+judge: 5/160
+judge: 6/160
+judge: 7/160
+judge: 8/160
+judge: 9/160
+judge: 10/160
+judge: 11/160
+judge: 12/160
+judge: 13/160
+judge: 14/160
+judge: 15/160
+judge: 16/160
+judge: 17/160
+judge: 18/160
+judge: 19/160
+judge: 20/160
+judge: 21/160
+judge: 22/160
+judge: 23/160
+judge: 24/160
+judge: 25/160
+judge: 26/160
+judge: 27/160
+judge: 28/160
+judge: 29/160
+judge: 30/160
+judge: 31/160
+judge: 32/160
+judge: 33/160
+judge: 34/160
+judge: 35/160
+judge: 36/160
+judge: 37/160
+judge: 38/160
+judge: 39/160
+judge: 40/160
+judge: 41/160
+judge: 42/160
+judge: 43/160
+judge: 44/160
+judge: 45/160
+judge: 46/160
+judge: 47/160
+judge: 48/160
+judge: 49/160
+judge: 50/160
+judge: 51/160
+judge: 52/160
+judge: 53/160
+judge: 54/160
+judge: 55/160
+judge: 56/160
+judge: 57/160
+judge: 58/160
+judge: 59/160
+judge: 60/160
+judge: 61/160
+judge: 62/160
+judge: 63/160
+judge: 64/160
+judge: 65/160
+judge: 66/160
+judge: 67/160
+judge: 68/160
+judge: 69/160
+judge: 70/160
+judge: 71/160
+judge: 72/160
+judge: 73/160
+judge: 74/160
+judge: 75/160
+judge: 76/160
+judge: 77/160
+judge: 78/160
+judge: 79/160
+judge: 80/160
+judge: 81/160
+judge: 82/160
+judge: 83/160
+judge: 84/160
+judge: 85/160
+judge: 86/160
+judge: 87/160
+judge: 88/160
+judge: 89/160
+judge: 90/160
+judge: 91/160
+judge: 92/160
+judge: 93/160
+judge: 94/160
+judge: 95/160
+judge: 96/160
+judge: 97/160
+judge: 98/160
+judge: 99/160
+judge: 100/160
+judge: 101/160
+judge: 102/160
+judge: 103/160
+judge: 104/160
+judge: 105/160
+judge: 106/160
+judge: 107/160
+judge: 108/160
+judge: 109/160
+judge: 110/160
+judge: 111/160
+judge: 112/160
+judge: 113/160
+judge: 114/160
+judge: 115/160
+judge: 116/160
+judge: 117/160
+judge: 118/160
+judge: 119/160
+judge: 120/160
+judge: 121/160
+judge: 122/160
+judge: 123/160
+judge: 124/160
+judge: 125/160
+judge: 126/160
+judge: 127/160
+judge: 128/160
+judge: 129/160
+judge: 130/160
+judge: 131/160
+judge: 132/160
+judge: 133/160
+judge: 134/160
+judge: 135/160
+judge: 136/160
+judge: 137/160
+judge: 138/160
+judge: 139/160
+judge: 140/160
+judge: 141/160
+judge: 142/160
+judge: 143/160
+judge: 144/160
+judge: 145/160
+judge: 146/160
+judge: 147/160
+judge: 148/160
+judge: 149/160
+judge: 150/160
+judge: 151/160
+judge: 152/160
+judge: 153/160
+judge: 154/160
+judge: 155/160
+judge: 156/160
+judge: 157/160
+judge: 158/160
+judge: 159/160
+judge: 160/160
+DONE judge/frontier-B0 rc=0
+START judge/frontier-B1
+judge: 1/160
+judge: 2/160
+judge: 3/160
+judge: 4/160
+judge: 5/160
+judge: 6/160
+judge: 7/160
+judge: 8/160
+judge: 9/160
+judge: 10/160
+judge: 11/160
+judge: 12/160
+judge: 13/160
+judge: 14/160
+judge: 15/160
+judge: 16/160
+judge: 17/160
+judge: 18/160
+judge: 19/160
+judge: 20/160
+judge: 21/160
+judge: 22/160
+judge: 23/160
+judge: 24/160
+judge: 25/160
+judge: 26/160
+judge: 27/160
+judge: 28/160
+judge: 29/160
+judge: 30/160
+judge: 31/160
+judge: 32/160
+judge: 33/160
+judge: 34/160
+judge: 35/160
+judge: 36/160
+judge: 37/160
+judge: 38/160
+judge: 39/160
+judge: 40/160
+judge: 41/160
+judge: 42/160
+judge: 43/160
+judge: 44/160
+judge: 45/160
+judge: 46/160
+judge: 47/160
+judge: 48/160
+judge: 49/160
+judge: 50/160
+judge: 51/160
+judge: 52/160
+judge: 53/160
+judge: 54/160
+judge: 55/160
+judge: 56/160
+judge: 57/160
+judge: 58/160
+judge: 59/160
+judge: 60/160
+judge: 61/160
+judge: 62/160
+judge: 63/160
+judge: 64/160
+judge: 65/160
+judge: 66/160
+judge: 67/160
+judge: 68/160
+judge: 69/160
+judge: 70/160
+judge: 71/160
+judge: 72/160
+judge: 73/160
+judge: 74/160
+judge: 75/160
+judge: 76/160
+judge: 77/160
+judge: 78/160
+judge: 79/160
+judge: 80/160
+judge: 81/160
+judge: 82/160
+judge: 83/160
+judge: 84/160
+judge: 85/160
+judge: 86/160
+judge: 87/160
+judge: 88/160
+judge: 89/160
+judge: 90/160
+judge: 91/160
+judge: 92/160
+judge: 93/160
+judge: 94/160
+judge: 95/160
+judge: 96/160
+judge: 97/160
+judge: 98/160
+judge: 99/160
+judge: 100/160
+judge: 101/160
+judge: 102/160
+judge: 103/160
+judge: 104/160
+judge: 105/160
+judge: 106/160
+judge: 107/160
+judge: 108/160
+judge: 109/160
+judge: 110/160
+judge: 111/160
+judge: 112/160
+judge: 113/160
+judge: 114/160
+judge: 115/160
+judge: 116/160
+judge: 117/160
+judge: 118/160
+judge: 119/160
+judge: 120/160
+judge: 121/160
+judge: 122/160
+judge: 123/160
+judge: 124/160
+judge: 125/160
+judge: 126/160
+judge: 127/160
+judge: 128/160
+judge: 129/160
+judge: 130/160
+judge: 131/160
+judge: 132/160
+judge: 133/160
+judge: 134/160
+judge: 135/160
+judge: 136/160
+judge: 137/160
+judge: 138/160
+judge: 139/160
+judge: 140/160
+judge: 141/160
+judge: 142/160
+judge: 143/160
+judge: 144/160
+judge: 145/160
+judge: 146/160
+judge: 147/160
+judge: 148/160
+judge: 149/160
+judge: 150/160
+judge: 151/160
+judge: 152/160
+judge: 153/160
+judge: 154/160
+judge: 155/160
+judge: 156/160
+judge: 157/160
+judge: 158/160
+judge: 159/160
+judge: 160/160
+DONE judge/frontier-B1 rc=0
+START judge/hle-B0
+judge: 1/200
+judge: 2/200
+judge: 3/200
+judge: 4/200
+judge: 5/200
+judge: 6/200
+judge: 7/200
+judge: 8/200
+judge: 9/200
+judge: 10/200
+judge: 11/200
+judge: 12/200
+judge: 13/200
+judge: 14/200
+judge: 15/200
+judge: 16/200
+judge: 17/200
+judge: 18/200
+judge: 19/200
+judge: 20/200
+judge: 21/200
+judge: 22/200
+judge: 23/200
+judge: 24/200
+judge: 25/200
+judge: 26/200
+judge: 27/200
+judge: 28/200
+judge: 29/200
+judge: 30/200
+judge: 31/200
+judge: 32/200
+judge: 33/200
+judge: 34/200
+judge: 35/200
+judge: 36/200
+judge: 37/200
+judge: 38/200
+judge: 39/200
+judge: 40/200
+judge: 41/200
+judge: 42/200
+judge: 43/200
+judge: 44/200
+judge: 45/200
+judge: 46/200
+judge: 47/200
+judge: 48/200
+judge: 49/200
+judge: 50/200
+judge: 51/200
+judge: 52/200
+judge: 53/200
+judge: 54/200
+judge: 55/200
+judge: 56/200
+judge: 57/200
+judge: 58/200
+judge: 59/200
+judge: 60/200
+judge: 61/200
+judge: 62/200
+judge: 63/200
+judge: 64/200
+judge: 65/200
+judge: 66/200
+judge: 67/200
+judge: 68/200
+judge: 69/200
+judge: 70/200
+judge: 71/200
+judge: 72/200
+judge: 73/200
+judge: 74/200
+judge: 75/200
+judge: 76/200
+judge: 77/200
+judge: 78/200
+judge: 79/200
+judge: 80/200
+judge: 81/200
+judge: 82/200
+judge: 83/200
+judge: 84/200
+judge: 85/200
+judge: 86/200
+judge: 87/200
+judge: 88/200
+judge: 89/200
+judge: 90/200
+judge: 91/200
+judge: 92/200
+judge: 93/200
+judge: 94/200
+judge: 95/200
+judge: 96/200
+judge: 97/200
+judge: 98/200
+judge: 99/200
+judge: 100/200
+judge: 101/200
+judge: 102/200
+judge: 103/200
+judge: 104/200
+judge: 105/200
+judge: 106/200
+judge: 107/200
+judge: 108/200
+judge: 109/200
+judge: 110/200
+judge: 111/200
+judge: 112/200
+judge: 113/200
+judge: 114/200
+judge: 115/200
+judge: 116/200
+judge: 117/200
+judge: 118/200
+judge: 119/200
+judge: 120/200
+judge: 121/200
+judge: 122/200
+judge: 123/200
+judge: 124/200
+judge: 125/200
+judge: 126/200
+judge: 127/200
+judge: 128/200
+judge: 129/200
+judge: 130/200
+judge: 131/200
+judge: 132/200
+judge: 133/200
+judge: 134/200
+judge: 135/200
+judge: 136/200
+judge: 137/200
+judge: 138/200
+judge: 139/200
+judge: 140/200
+judge: 141/200
+judge: 142/200
+judge: 143/200
+judge: 144/200
+judge: 145/200
+judge: 146/200
+judge: 147/200
+judge: 148/200
+judge: 149/200
+judge: 150/200
+judge: 151/200
+judge: 152/200
+judge: 153/200
+judge: 154/200
+judge: 155/200
+judge: 156/200
+judge: 157/200
+judge: 158/200
+judge: 159/200
+judge: 160/200
+judge: 161/200
+judge: 162/200
+judge: 163/200
+judge: 164/200
+judge: 165/200
+judge: 166/200
+judge: 167/200
+judge: 168/200
+judge: 169/200
+judge: 170/200
+judge: 171/200
+judge: 172/200
+judge: 173/200
+judge: 174/200
+judge: 175/200
+judge: 176/200
+judge: 177/200
+judge: 178/200
+judge: 179/200
+judge: 180/200
+judge: 181/200
+judge: 182/200
+judge: 183/200
+judge: 184/200
+judge: 185/200
+judge: 186/200
+judge: 187/200
+judge: 188/200
+judge: 189/200
+judge: 190/200
+judge: 191/200
+judge: 192/200
+judge: 193/200
+judge: 194/200
+judge: 195/200
+judge: 196/200
+judge: 197/200
+judge: 198/200
+judge: 199/200
+judge: 200/200
+DONE judge/hle-B0 rc=0
+START judge/hle-B1
+judge: 1/200
+judge: 2/200
+judge: 3/200
+judge: 4/200
+judge: 5/200
+judge: 6/200
+judge: 7/200
+judge: 8/200
+judge: 9/200
+judge: 10/200
+judge: 11/200
+judge: 12/200
+judge: 13/200
+judge: 14/200
+judge: 15/200
+judge: 16/200
+judge: 17/200
+judge: 18/200
+judge: 19/200
+judge: 20/200
+judge: 21/200
+judge: 22/200
+judge: 23/200
+judge: 24/200
+judge: 25/200
+judge: 26/200
+judge: 27/200
+judge: 28/200
+judge: 29/200
+judge: 30/200
+judge: 31/200
+judge: 32/200
+judge: 33/200
+judge: 34/200
+judge: 35/200
+judge: 36/200
+judge: 37/200
+judge: 38/200
+judge: 39/200
+judge: 40/200
+judge: 41/200
+judge: 42/200
+judge: 43/200
+judge: 44/200
+judge: 45/200
+judge: 46/200
+judge: 47/200
+judge: 48/200
+judge: 49/200
+judge: 50/200
+judge: 51/200
+judge: 52/200
+judge: 53/200
+judge: 54/200
+judge: 55/200
+judge: 56/200
+judge: 57/200
+judge: 58/200
+judge: 59/200
+judge: 60/200
+judge: 61/200
+judge: 62/200
+judge: 63/200
+judge: 64/200
+judge: 65/200
+judge: 66/200
+judge: 67/200
+judge: 68/200
+judge: 69/200
+judge: 70/200
+judge: 71/200
+judge: 72/200
+judge: 73/200
+judge: 74/200
+judge: 75/200
+judge: 76/200
+judge: 77/200
+judge: 78/200
+judge: 79/200
+judge: 80/200
+judge: 81/200
+judge: 82/200
+judge: 83/200
+judge: 84/200
+judge: 85/200
+judge: 86/200
+judge: 87/200
+judge: 88/200
+judge: 89/200
+judge: 90/200
+judge: 91/200
+judge: 92/200
+judge: 93/200
+judge: 94/200
+judge: 95/200
+judge: 96/200
+judge: 97/200
+judge: 98/200
+judge: 99/200
+judge: 100/200
+judge: 101/200
+judge: 102/200
+judge: 103/200
+judge: 104/200
+judge: 105/200
+judge: 106/200
+judge: 107/200
+judge: 108/200
+judge: 109/200
+judge: 110/200
+judge: 111/200
+judge: 112/200
+judge: 113/200
+judge: 114/200
+judge: 115/200
+judge: 116/200
+judge: 117/200
+judge: 118/200
+judge: 119/200
+judge: 120/200
+judge: 121/200
+judge: 122/200
+judge: 123/200
+judge: 124/200
+judge: 125/200
+judge: 126/200
+judge: 127/200
+judge: 128/200
+judge: 129/200
+judge: 130/200
+judge: 131/200
+judge: 132/200
+judge: 133/200
+judge: 134/200
+judge: 135/200
+judge: 136/200
+judge: 137/200
+judge: 138/200
+judge: 139/200
+judge: 140/200
+judge: 141/200
+judge: 142/200
+judge: 143/200
+judge: 144/200
+judge: 145/200
+judge: 146/200
+judge: 147/200
+judge: 148/200
+judge: 149/200
+judge: 150/200
+judge: 151/200
+judge: 152/200
+judge: 153/200
+judge: 154/200
+judge: 155/200
+judge: 156/200
+judge: 157/200
+judge: 158/200
+judge: 159/200
+judge: 160/200
+judge: 161/200
+judge: 162/200
+judge: 163/200
+judge: 164/200
+judge: 165/200
+judge: 166/200
+judge: 167/200
+judge: 168/200
+judge: 169/200
+judge: 170/200
+judge: 171/200
+judge: 172/200
+judge: 173/200
+judge: 174/200
+judge: 175/200
+judge: 176/200
+judge: 177/200
+judge: 178/200
+judge: 179/200
+judge: 180/200
+judge: 181/200
+judge: 182/200
+judge: 183/200
+judge: 184/200
+judge: 185/200
+judge: 186/200
+judge: 187/200
+judge: 188/200
+judge: 189/200
+judge: 190/200
+judge: 191/200
+judge: 192/200
+judge: 193/200
+judge: 194/200
+judge: 195/200
+judge: 196/200
+judge: 197/200
+judge: 198/200
+judge: 199/200
+judge: 200/200
+DONE judge/hle-B1 rc=0

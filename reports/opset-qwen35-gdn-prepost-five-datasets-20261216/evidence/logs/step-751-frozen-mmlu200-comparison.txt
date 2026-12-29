@@ -1,0 +1,7 @@
+Command exited with code 0.
+
+Command output:
+
+B0_frozen  mmlu200: acc=146/200 (73.00%) agg_tps=830.7 ttft_m=374.7s tpot_m=26.70ms wall=852.5s
+B1_frozen  mmlu200: acc=149/200 (74.50%) agg_tps=825.6 ttft_m=369.6s tpot_m=27.14ms wall=821.2s
+Agreement B0 vs B1: both=129, only_B0=17, only_B1=20

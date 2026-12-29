@@ -1,0 +1,224 @@
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.0.rc1                            Version: 26.0.rc1                                                    |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 0     910B2               | OK            | 89.0                 40                      0    / 0                |
+| 0                         | 0000:C1:00.0  | 0                    0    / 0                3439 / 65536            |
++===========================+===============+======================================================================+
+| 2     910B2               | OK            | 91.4                 41                      0    / 0                |
+| 0                         | 0000:C2:00.0  | 0                    0    / 0                3428 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
+| No running processes found in NPU 0                                                                              |
++===========================+===============+======================================================================+
+| No running processes found in NPU 2                                                                              |
++===========================+===============+======================================================================+
+[W1215 15:05:15.682958169 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+{"name": "4096-warmup", "start": {"monotonic": 2779813.082003423, "wall": 1797347409.56844, "monotonic_after": 2779813.082005393}, "submission_deadline_monotonic": 2779873.082003423, "end": {"monotonic": 2779879.932913733, "wall": 1797347476.4193494, "monotonic_after": 2779879.932914293}, "seconds": 60, "requests": 56, "failed": 0}
+{"name": "4096-formal", "start": {"monotonic": 2779879.933390316, "wall": 1797347476.4198263, "monotonic_after": 2779879.933391076}, "submission_deadline_monotonic": 2780179.933390316, "end": {"monotonic": 2780187.070341822, "wall": 1797347783.5567775, "monotonic_after": 2780187.070342342}, "seconds": 300, "requests": 259, "failed": 0}
+{"name": "16384-warmup", "start": {"monotonic": 2780187.071308345, "wall": 1797347783.557744, "monotonic_after": 2780187.071309085}, "submission_deadline_monotonic": 2780247.071308345, "end": {"monotonic": 2780255.216149152, "wall": 1797347851.7025847, "monotonic_after": 2780255.216149612}, "seconds": 60, "requests": 32, "failed": 0}
+{"name": "16384-formal", "start": {"monotonic": 2780255.216550891, "wall": 1797347851.7029865, "monotonic_after": 2780255.216551431}, "submission_deadline_monotonic": 2780555.216550891, "end": {"monotonic": 2780561.694896351, "wall": 1797348158.1813319, "monotonic_after": 2780561.694896841}, "seconds": 300, "requests": 144, "failed": 0}
+{"case": 15, "success": true, "finish_reason": "stop"}
+{"case": 3, "success": true, "finish_reason": "stop"}
+{"case": 6, "success": true, "finish_reason": "stop"}
+{"case": 19, "success": true, "finish_reason": "stop"}
+{"case": 16, "success": true, "finish_reason": "stop"}
+{"case": 13, "success": true, "finish_reason": "stop"}
+{"case": 11, "success": true, "finish_reason": "stop"}
+{"case": 14, "success": true, "finish_reason": "stop"}
+{"case": 4, "success": true, "finish_reason": "stop"}
+{"case": 20, "success": true, "finish_reason": "stop"}
+{"case": 12, "success": true, "finish_reason": "stop"}
+{"case": 17, "success": true, "finish_reason": "stop"}
+{"case": 7, "success": true, "finish_reason": "stop"}
+{"case": 10, "success": true, "finish_reason": "stop"}
+{"case": 23, "success": true, "finish_reason": "stop"}
+{"case": 30, "success": true, "finish_reason": "stop"}
+{"case": 1, "success": true, "finish_reason": "stop"}
+{"case": 21, "success": true, "finish_reason": "stop"}
+{"case": 39, "success": true, "finish_reason": "stop"}
+{"case": 47, "success": true, "finish_reason": "stop"}
+{"case": 2, "success": true, "finish_reason": "stop"}
+{"case": 0, "success": true, "finish_reason": "stop"}
+{"case": 9, "success": true, "finish_reason": "stop"}
+{"case": 24, "success": true, "finish_reason": "stop"}
+{"case": 37, "success": true, "finish_reason": "stop"}
+{"case": 36, "success": true, "finish_reason": "stop"}
+{"case": 42, "success": true, "finish_reason": "stop"}
+{"case": 55, "success": true, "finish_reason": "stop"}
+{"case": 45, "success": true, "finish_reason": "stop"}
+{"case": 32, "success": true, "finish_reason": "stop"}
+{"case": 54, "success": true, "finish_reason": "stop"}
+{"case": 38, "success": true, "finish_reason": "stop"}
+{"case": 27, "success": true, "finish_reason": "stop"}
+{"case": 33, "success": true, "finish_reason": "stop"}
+{"case": 18, "success": true, "finish_reason": "stop"}
+{"case": 44, "success": true, "finish_reason": "stop"}
+{"case": 50, "success": true, "finish_reason": "stop"}
+{"case": 57, "success": true, "finish_reason": "stop"}
+{"case": 52, "success": true, "finish_reason": "stop"}
+{"case": 25, "success": true, "finish_reason": "stop"}
+{"case": 5, "success": true, "finish_reason": "stop"}
+{"case": 35, "success": true, "finish_reason": "stop"}
+{"case": 53, "success": true, "finish_reason": "stop"}
+{"case": 62, "success": true, "finish_reason": "stop"}
+{"case": 48, "success": true, "finish_reason": "stop"}
+{"case": 22, "success": true, "finish_reason": "stop"}
+{"case": 31, "success": true, "finish_reason": "stop"}
+{"case": 64, "success": true, "finish_reason": "stop"}
+{"case": 61, "success": true, "finish_reason": "stop"}
+{"case": 40, "success": true, "finish_reason": "stop"}
+{"case": 65, "success": true, "finish_reason": "stop"}
+{"case": 76, "success": true, "finish_reason": "stop"}
+{"case": 46, "success": true, "finish_reason": "stop"}
+{"case": 28, "success": true, "finish_reason": "stop"}
+{"case": 63, "success": true, "finish_reason": "stop"}
+{"case": 26, "success": true, "finish_reason": "stop"}
+{"case": 60, "success": true, "finish_reason": "stop"}
+{"case": 72, "success": true, "finish_reason": "stop"}
+{"case": 75, "success": true, "finish_reason": "stop"}
+{"case": 56, "success": true, "finish_reason": "stop"}
+{"case": 85, "success": true, "finish_reason": "stop"}
+{"case": 80, "success": true, "finish_reason": "stop"}
+{"case": 87, "success": true, "finish_reason": "stop"}
+{"case": 49, "success": true, "finish_reason": "stop"}
+{"case": 58, "success": true, "finish_reason": "stop"}
+{"case": 78, "success": true, "finish_reason": "stop"}
+{"case": 8, "success": true, "finish_reason": "length"}
+{"case": 29, "success": true, "finish_reason": "length"}
+{"case": 90, "success": true, "finish_reason": "stop"}
+{"case": 88, "success": true, "finish_reason": "stop"}
+{"case": 43, "success": true, "finish_reason": "stop"}
+{"case": 89, "success": true, "finish_reason": "stop"}
+{"case": 92, "success": true, "finish_reason": "stop"}
+{"case": 34, "success": true, "finish_reason": "stop"}
+{"case": 95, "success": true, "finish_reason": "stop"}
+{"case": 74, "success": true, "finish_reason": "stop"}
+{"case": 81, "success": true, "finish_reason": "stop"}
+{"case": 79, "success": true, "finish_reason": "stop"}
+{"case": 94, "success": true, "finish_reason": "stop"}
+{"case": 41, "success": true, "finish_reason": "length"}
+{"case": 100, "success": true, "finish_reason": "stop"}
+{"case": 86, "success": true, "finish_reason": "stop"}
+{"case": 91, "success": true, "finish_reason": "stop"}
+{"case": 51, "success": true, "finish_reason": "length"}
+{"case": 69, "success": true, "finish_reason": "stop"}
+{"case": 96, "success": true, "finish_reason": "stop"}
+{"case": 99, "success": true, "finish_reason": "stop"}
+{"case": 97, "success": true, "finish_reason": "stop"}
+{"case": 59, "success": true, "finish_reason": "length"}
+{"case": 66, "success": true, "finish_reason": "length"}
+{"case": 67, "success": true, "finish_reason": "length"}
+{"case": 68, "success": true, "finish_reason": "length"}
+{"case": 70, "success": true, "finish_reason": "length"}
+{"case": 71, "success": true, "finish_reason": "length"}
+{"case": 73, "success": true, "finish_reason": "length"}
+{"case": 84, "success": true, "finish_reason": "stop"}
+{"case": 112, "success": true, "finish_reason": "stop"}
+{"case": 101, "success": true, "finish_reason": "stop"}
+{"case": 77, "success": true, "finish_reason": "length"}
+{"case": 83, "success": true, "finish_reason": "stop"}
+{"case": 123, "success": true, "finish_reason": "stop"}
+{"case": 104, "success": true, "finish_reason": "stop"}
+{"case": 109, "success": true, "finish_reason": "stop"}
+{"case": 82, "success": true, "finish_reason": "length"}
+{"case": 93, "success": true, "finish_reason": "stop"}
+{"case": 129, "success": true, "finish_reason": "stop"}
+{"case": 127, "success": true, "finish_reason": "stop"}
+{"case": 119, "success": true, "finish_reason": "stop"}
+{"case": 130, "success": true, "finish_reason": "stop"}
+{"case": 121, "success": true, "finish_reason": "stop"}
+{"case": 102, "success": true, "finish_reason": "stop"}
+{"case": 110, "success": true, "finish_reason": "stop"}
+{"case": 132, "success": true, "finish_reason": "stop"}
+{"case": 118, "success": true, "finish_reason": "stop"}
+{"case": 105, "success": true, "finish_reason": "stop"}
+{"case": 134, "success": true, "finish_reason": "stop"}
+{"case": 107, "success": true, "finish_reason": "stop"}
+{"case": 125, "success": true, "finish_reason": "stop"}
+{"case": 108, "success": true, "finish_reason": "stop"}
+{"case": 117, "success": true, "finish_reason": "stop"}
+{"case": 113, "success": true, "finish_reason": "stop"}
+{"case": 142, "success": true, "finish_reason": "stop"}
+{"case": 147, "success": true, "finish_reason": "stop"}
+{"case": 106, "success": true, "finish_reason": "stop"}
+{"case": 135, "success": true, "finish_reason": "stop"}
+{"case": 139, "success": true, "finish_reason": "stop"}
+{"case": 120, "success": true, "finish_reason": "stop"}
+{"case": 141, "success": true, "finish_reason": "stop"}
+{"case": 131, "success": true, "finish_reason": "stop"}
+{"case": 136, "success": true, "finish_reason": "stop"}
+{"case": 143, "success": true, "finish_reason": "stop"}
+{"case": 144, "success": true, "finish_reason": "stop"}
+{"case": 149, "success": true, "finish_reason": "stop"}
+{"case": 145, "success": true, "finish_reason": "stop"}
+{"case": 98, "success": true, "finish_reason": "length"}
+{"case": 148, "success": true, "finish_reason": "stop"}
+{"case": 137, "success": true, "finish_reason": "stop"}
+{"case": 116, "success": true, "finish_reason": "stop"}
+{"case": 151, "success": true, "finish_reason": "stop"}
+{"case": 155, "success": true, "finish_reason": "stop"}
+{"case": 156, "success": true, "finish_reason": "stop"}
+{"case": 103, "success": true, "finish_reason": "length"}
+{"case": 111, "success": true, "finish_reason": "stop"}
+{"case": 140, "success": true, "finish_reason": "stop"}
+{"case": 163, "success": true, "finish_reason": "stop"}
+{"case": 162, "success": true, "finish_reason": "stop"}
+{"case": 168, "success": true, "finish_reason": "stop"}
+{"case": 165, "success": true, "finish_reason": "stop"}
+{"case": 161, "success": true, "finish_reason": "stop"}
+{"case": 166, "success": true, "finish_reason": "stop"}
+{"case": 158, "success": true, "finish_reason": "stop"}
+{"case": 126, "success": true, "finish_reason": "stop"}
+{"case": 150, "success": true, "finish_reason": "stop"}
+{"case": 173, "success": true, "finish_reason": "stop"}
+{"case": 172, "success": true, "finish_reason": "stop"}
+{"case": 179, "success": true, "finish_reason": "stop"}
+{"case": 154, "success": true, "finish_reason": "stop"}
+{"case": 133, "success": true, "finish_reason": "stop"}
+{"case": 114, "success": true, "finish_reason": "length"}
+{"case": 115, "success": true, "finish_reason": "length"}
+{"case": 180, "success": true, "finish_reason": "stop"}
+{"case": 174, "success": true, "finish_reason": "stop"}
+{"case": 189, "success": true, "finish_reason": "stop"}
+{"case": 185, "success": true, "finish_reason": "stop"}
+{"case": 178, "success": true, "finish_reason": "stop"}
+{"case": 146, "success": true, "finish_reason": "stop"}
+{"case": 191, "success": true, "finish_reason": "stop"}
+{"case": 122, "success": true, "finish_reason": "stop"}
+{"case": 175, "success": true, "finish_reason": "stop"}
+{"case": 182, "success": true, "finish_reason": "stop"}
+{"case": 164, "success": true, "finish_reason": "stop"}
+{"case": 159, "success": true, "finish_reason": "stop"}
+{"case": 184, "success": true, "finish_reason": "stop"}
+{"case": 128, "success": true, "finish_reason": "stop"}
+{"case": 152, "success": true, "finish_reason": "stop"}
+{"case": 194, "success": true, "finish_reason": "stop"}
+{"case": 177, "success": true, "finish_reason": "stop"}
+{"case": 176, "success": true, "finish_reason": "stop"}
+{"case": 192, "success": true, "finish_reason": "stop"}
+{"case": 188, "success": true, "finish_reason": "stop"}
+{"case": 183, "success": true, "finish_reason": "stop"}
+{"case": 195, "success": true, "finish_reason": "stop"}
+{"case": 160, "success": true, "finish_reason": "stop"}
+{"case": 153, "success": true, "finish_reason": "stop"}
+{"case": 124, "success": true, "finish_reason": "length"}
+{"case": 186, "success": true, "finish_reason": "stop"}
+{"case": 170, "success": true, "finish_reason": "stop"}
+{"case": 199, "success": true, "finish_reason": "stop"}
+{"case": 198, "success": true, "finish_reason": "stop"}
+{"case": 157, "success": true, "finish_reason": "stop"}
+{"case": 196, "success": true, "finish_reason": "stop"}
+{"case": 190, "success": true, "finish_reason": "stop"}
+{"case": 138, "success": true, "finish_reason": "length"}
+{"case": 171, "success": true, "finish_reason": "stop"}
+{"case": 193, "success": true, "finish_reason": "stop"}
+{"case": 197, "success": true, "finish_reason": "stop"}
+{"case": 187, "success": true, "finish_reason": "stop"}
+{"case": 167, "success": true, "finish_reason": "length"}
+{"case": 169, "success": true, "finish_reason": "length"}
+{"case": 181, "success": true, "finish_reason": "stop"}

@@ -1,0 +1,116 @@
+{
+  "bundle_id": "opset-qwen35-gdn-prepost-five-datasets-20261216",
+  "generated_at_utc": "2026-12-29T13:44:33.587653+00:00",
+  "file_count": 20,
+  "total_bytes": 197753,
+  "sealed_raw_dirs_origin_cluster": [
+    "coder-9450:/root/exp-gdn-prepost-frozen-mmlu",
+    "coder-9450:/root/exp-gdn-prepost-four-datasets",
+    "coder-9450:/root/exp-gdn-chunk-layout-singleop",
+    "coder-9450:/root/exp-gdn-stacked-small",
+    "coder-9450:/root/exp-gdn-npu02-b1"
+  ],
+  "archive_source": "local_preserved_execution_logs_and_server_summaries",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6321,
+      "sha256": "0c4eca004a74e96ab95ab9b48579f73a650f9e7442eba38948f8231f90fefed3"
+    },
+    {
+      "path": "evidence/chunk_layout_negative_control.json",
+      "bytes": 2948,
+      "sha256": "a395943c046c09ecec985539cc140df07ecbaf53051de0b26339dc0bc4e22d7f"
+    },
+    {
+      "path": "evidence/four_datasets_summary.json",
+      "bytes": 6161,
+      "sha256": "d343bf45c63e38fa673f9090b13be8c6c5bd15984f35acb63502bf60bfeaebbe"
+    },
+    {
+      "path": "evidence/frozen_mmlu_c8_summary.json",
+      "bytes": 7895,
+      "sha256": "71548819250a70d3a4a458192da86a12d2783341640d4c0253a2a3c0fcdb99f6"
+    },
+    {
+      "path": "evidence/logs/step-448-chunk-layout-ablation.txt",
+      "bytes": 2202,
+      "sha256": "7a431c2cab271853c995f36e716f31169487dc7d6a47703f6a0f99c4d20ea1f6"
+    },
+    {
+      "path": "evidence/logs/step-466-chunk-layout-same-card-control.txt",
+      "bytes": 826,
+      "sha256": "f606219e4311aa89dd26a9c57d9834a2ce476b224b4fc99a476871c108a8b5dd"
+    },
+    {
+      "path": "evidence/logs/step-627-npu67-smi.txt",
+      "bytes": 25288,
+      "sha256": "6df3637273a4cc8a5ed6f7b3dac83f4256fc25359b750b3556950c1a833e7ce1"
+    },
+    {
+      "path": "evidence/logs/step-667-b0-frozen-startup.txt",
+      "bytes": 6321,
+      "sha256": "ff2b603c3a71f1001a62dda1913ac7fbd062b4478fef01b196bba3739012549a"
+    },
+    {
+      "path": "evidence/logs/step-688-four-datasets-prepare.txt",
+      "bytes": 311,
+      "sha256": "466b88c2c66e2c77694eac963869254d05d8fb1d0bceb180ce7dd24d4b5ba7dd"
+    },
+    {
+      "path": "evidence/logs/step-696-mtp2-cudagraph-stats.txt",
+      "bytes": 4174,
+      "sha256": "38c8600d7d5ea030442427e7d0831b80718d6b0c5678f28c57af479140feffa1"
+    },
+    {
+      "path": "evidence/logs/step-746-frozen-c8-comparison.txt",
+      "bytes": 410,
+      "sha256": "2de58af59f1694129b50732a049829690cd0535fd7caafa25647a0e7c6e17508"
+    },
+    {
+      "path": "evidence/logs/step-751-frozen-mmlu200-comparison.txt",
+      "bytes": 291,
+      "sha256": "89d93c0668597f2e817c03ae8c18896bdd202c5f7751b0fa868183efe8e44fa5"
+    },
+    {
+      "path": "evidence/logs/step-761-four-datasets-final-summary.txt",
+      "bytes": 1848,
+      "sha256": "7609a828cf38c8f9a80759718547088462c8ddd9f72828a53083c7c1d68d7248"
+    },
+    {
+      "path": "evidence/logs/task-418-chunk-layout-stacked-npu02.log",
+      "bytes": 12642,
+      "sha256": "a524656978f13246f34dff748dcff425cb7980f4de12fcd97c6b5c497cd44e22"
+    },
+    {
+      "path": "evidence/logs/task-458-prepost-control-npu02.log",
+      "bytes": 14862,
+      "sha256": "658f04d313f535e61cf962e27c58e92973fdce114438bd1b2cb4e539dfedc48b"
+    },
+    {
+      "path": "evidence/logs/task-639-frozen-mmlu-B0-and-preinstall-B1.log",
+      "bytes": 25160,
+      "sha256": "1c6f960bd3b3571ad91d15dd39e6dcecac03c5077e3ccb48331c99e9370b87f9"
+    },
+    {
+      "path": "evidence/logs/task-709-four-datasets-B0-and-preinstall-B1.log",
+      "bytes": 31581,
+      "sha256": "a0754f12e8b66f78daf3ed4ff3706f1f4108982eebc024a6093486732f875ebf"
+    },
+    {
+      "path": "evidence/logs/task-739-frozen-mmlu-B1-verified.log",
+      "bytes": 12982,
+      "sha256": "da1ca1e08f94526c93019a8f244e5770d2bf2520e984f2c41268ba65e0bd3871"
+    },
+    {
+      "path": "evidence/logs/task-752-four-datasets-B1-verified.log",
+      "bytes": 15710,
+      "sha256": "5bd7be927fadbcab9fb51420fd2e39bd9c317bf4518fafcd28082b453764d81a"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 19820,
+      "sha256": "74ba4cff96c39f0681ad91925d70576e6337cbd3d2a454140615ee71c388c1e6"
+    }
+  ]
+}

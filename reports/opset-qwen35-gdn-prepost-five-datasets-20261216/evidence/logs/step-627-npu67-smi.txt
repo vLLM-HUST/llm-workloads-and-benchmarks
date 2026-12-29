@@ -1,0 +1,301 @@
+Duration: 28s
+Command exited with code 0.
+
+Command output:
+👋 Your workspace is outdated! Update it here: https://coder-9450.sage.org.ai/@user/hust-shzhou
+
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.0.rc1                            Version: 26.0.rc1                                                    |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 6     910B2               | OK            | 97.1                 40                      0    / 0                |
+| 0                         | 0000:82:00.0  | 0                    0    / 0                3436 / 65536            |
++===========================+===============+======================================================================+
+| 7     910B2               | OK            | 96.6                 40                      0    / 0                |
+| 0                         | 0000:42:00.0  | 0                    0    / 0                3435 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
+| No running processes found in NPU 6                                                                              |
++===========================+===============+======================================================================+
+| No running processes found in NPU 7                                                                              |
++===========================+===============+======================================================================+
+=== DATA ===
+/data/shared_upload:
+total 912
+drwxrwxrwt 218 root   root   16384 Dec 15 17:19 .
+drwxr-xr-x   5 root   root    4096 Dec 16 11:00 ..
+drwxr-xr-x   4 root   root      43 Nov  3 02:11 .Trash-0
+drwxr-xr-x   3 root   root     132 Oct 10 12:09 .adm-qwen35-hf-cache
+drwx------  12 root   root    4096 Nov 25 21:39 .forl0-cp-0clayyqx
+drwx------   2 root   root       6 Nov 26 03:44 .forl0-cp-24tg2t94
+drwx------   8 root   root     128 Nov 26 00:45 .forl0-cp-3hl2hg4n
+drwx------  20 root   root    4096 Nov 26 06:13 .forl0-cp-9l6yv6_2
+drwx------   4 root   root      48 Nov 26 06:04 .forl0-cp-jizyhwa_
+drwx------  12 root   root    4096 Nov 26 05:37 .forl0-cp-kewvhir5
+drwx------   4 root   root      48 Nov 26 06:21 .forl0-cp-mcbsiqvo
+drwx------   8 root   root     128 Nov 26 06:16 .forl0-cp-ockgjpp7
+drwx------  21 root   root    4096 Nov 26 00:11 .forl0-verified-objects-45kgcd96
+drwx------  33 root   root    4096 Nov 25 21:04 .forl0-verified-objects-c_z2y2y3
+drwxr-xr-x   2 root   root       6 Nov 19 08:27 .hc_dir_116628
+drwxr-xr-x   3 root   root      77 Oct 29 13:11 .incoming
+-r--r--r--   1 root   root      37 Oct 30 04:34 .npc-workspace-data-backend
+-rw-------   1 root   root       0 Dec  6 13:04 .swarmevolve-convex14-nine-pairs.lock
+-rw-------   1 root   root       0 Dec  6 10:19 .swarmevolve-recovery-ac0228a09473-start.lock
+drwxr-xr-x   2 root   root    4096 Oct 31 04:22 Qwen2.5-14B-Instruct-1M
+drwxr-xr-x   2 root   root    4096 Oct 31 06:42 Qwen2.5-14B-Instruct-1M-plainrope
+drwxr-xr-x   2 root   root    4096 Oct 31 08:54 Qwen2.5-7B-Instruct-1M
+drwxr-xr-x   2 root   root    4096 Oct 31 08:56 Qwen2.5-7B-Instruct-1M-plainrope
+drwxr-xr-x   3 root   root    4096 Oct 10 12:09 Qwen3.5-35B-A3B
+-rw-r--r--   1 root   root     478 Oct  1 08:45 README.txt
+drwxr-xr-x   3 root   root      30 Oct 20 18:37 SpecSLO
+drwxr-xr-x   3 root   root    4096 Oct 15 18:10 anise_github_download_checks_20261016
+drwxr-xr-x  15 root   root    4096 Oct 15 17:58 anise_github_download_verification_20261016
+drwxr-xr-x   4 root   root    4096 Oct 15 19:25 anise_hust_publication_verification_20261016
+drwxr-xr-x   2 root   root    4096 Oct 15 18:47 anise_local_leftover_review_20261016
+drwxr-xr-x   2 root   root    4096 Oct 15 18:28 anise_main_alignment_20261016
+drwx------  15 root   root    4096 Oct 15 16:26 anise_repository_handover_20261015
+drwx------  53   1004   1004 12288 Dec 16 08:34 answerpatch-1216-b5f73b
+drwxr-xr-x   2 root   root    4096 Nov 13 13:03 ascend-profiling-migration-20261113-32032-to-32091
+drwx------   4 root   root      30 Nov 17 14:11 astropy-intern-s2-20261117-qDNinI
+drwxr-xr-x   3 root   root      26 Oct 20 03:50 bidkv2-env
+drwx------   4 root   root     123 Oct 14 17:25 codex_anise_lifecycle_20261015_85c2a0d5
+drwx------   2 root   root      67 Dec  4 05:03 convex14-cohort-a-native-source.37qbAp
+drwx------   2 root   root       6 Dec  4 05:01 convex14-cohort-a-native-source.mXJGi6
+drwx------   2 root   root      65 Dec  4 04:24 convex14-summary-actual-source.6Q984z
+drwx------   2 root   root      52 Dec  4 04:35 convex14-summary-host-path.nuFxGY
+drwx------   2 root   root      63 Dec  4 04:21 convex14-summary-speed-handoff.QQ9weA
+drwx------   2 root   root       6 Dec  4 04:20 convex14-summary-speed-handoff.VFjC21
+drwxr-xr-x  12 root   root    4096 Nov 16 08:24 cybber695
+drwx------   7 root   root     115 Nov 25 09:03 deeplink-midterm-repro-01-20261121
+drwx------ 113 root   root   32768 Nov 20 05:40 engine-r9-20261119-Mk8aee
+-rw-r--r--   1 root   root   19233 Dec  5 04:13 g4-final-prompt-e2e86bc534a4.zip
+drwxr-xr-x   3 root   root    4096 Oct 24 11:15 gdn-delayed-update-0.1.16-20261024
+drwx------   3 root   root      40 Nov 11 14:42 gennova-ascend-prefill-model.KqVyiVin
+drwx------   5 root   root    4096 Nov  4 07:32 gennova-container-shutdown-20261104
+drwxr-xr-x   2 root   root      72 Nov  1 12:06 gennova-gemma4-build-13c09854d
+drwxr-xr-x   4 root   root      84 Nov  2 01:00 gennova-gemma4-it-20261101
+drwxr-xr-x   2 root   root    4096 Nov  1 13:07 gennova-gemma4-sglang-20261101
+drwxr-xr-x   8 root   root    4096 Nov  1 09:51 gennova-model-coverage-20261101
+drwx------   4 root   root      35 Nov  5 01:31 gennova-shuhao-20261105
+drwx------  21 root   root    4096 Nov 22 04:03 gennova-website-audit-rebuild-20261122-r1
+drwx------   6 root   root      83 Oct 30 18:06 hust-cj-terminalbench-analysis-20261031
+lrwxrwxrwx   1 root   root      52 Oct 30 04:18 hust-fjj-256GB -> hust-fjj-256GB--12364c7a-42ec-4b16-97c1-16089dd6d478
+drwxr-xr-x   6 root   root     117 Nov 16 16:06 hust-wmq
+drwxr-xr-x   6 root   root     154 Oct 13 02:39 hust-zlf
+drwxr-xr-x   9 root   root    4096 Nov 20 17:35 hust-zrc-acceptance
+drwx------  10 root   root    4096 Nov 19 03:48 intern-qwen-parity-20261119-VJpNte
+drwx------  18 root   root    4096 Nov 19 01:11 intern-s2-full-r8-20261119-ByjtPQ
+drwxr-xr-x   3 root   root      49 Nov  1 11:40 jingyuan-intern-saturated-20261101
+drwxr-xr-x   3 root   root      18 Nov  4 14:43 jingyuan-models-rescued-20261104
+drwxr-xr-x   2 root   root    4096 Nov  4 14:52 jingyuan-nemotron-bf77c3174f68
+-rw-r--r--   1 root   root      55 Dec  3 13:26 latest-swarmevolve-acl-joint-32029.txt
+-rw-r--r--   1 root   root      58 Dec  3 13:34 latest-swarmevolve-acl-joint-r1-32029.txt
+-rw-r--r--   1 root   root      58 Dec  3 13:47 latest-swarmevolve-acl-joint-r2-32029.txt
+-rw-r--r--   1 root   root      62 Dec  3 12:20 latest-swarmevolve-convex14-all-acl-32029.txt
+-rw-r--r--   1 root   root      69 Dec  4 01:57 latest-swarmevolve-convex14-capacity-retry-32058.txt
+-rw-r--r--   1 root   root      72 Dec  4 02:29 latest-swarmevolve-convex14-capacity-retry-r2-32058.txt
+-rw-r--r--   1 root   root      70 Dec  4 04:48 latest-swarmevolve-convex14-cohort-792a601f-32058.txt
+-rw-r--r--   1 root   root      71 Dec  4 04:59 latest-swarmevolve-convex14-cohort-fusion-ab-32058.txt
+-rw-r--r--   1 root   root      61 Dec  6 04:35 latest-swarmevolve-convex14-expand-32036.txt
+-rw-r--r--   1 root   root      57 Dec  3 11:48 latest-swarmevolve-convex14-g3-32029.txt
+-rw-r--r--   1 root   root      69 Dec  3 14:42 latest-swarmevolve-convex14-mixed-reuse-32029.txt
+
+-rw-------   1 root   root      59 Dec  6 13:04 latest-swarmevolve-convex14-nine-pairs.txt
+-rw-r--r--   1 root   root      73 Dec  3 15:50 latest-swarmevolve-convex14-paired-three-seeds-32029.txt
+-rw-r--r--   1 root   root      86 Dec  5 19:09 latest-swarmevolve-convex14-three-paired-32029.txt
+-rw-r--r--   1 root   root      74 Dec  3 15:42 latest-swarmevolve-convex14-uniform-three-seeds-32029.txt
+-rw-r--r--   1 root   root      62 Dec  3 05:12 latest-swarmevolve-dev10-32032.txt
+-rw-r--r--   1 root   root      61 Dec  4 11:29 latest-swarmevolve-g4-convex14-60m-32085.txt
+-rw-r--r--   1 root   root      68 Dec  5 08:24 latest-swarmevolve-g4-cursor-formal-42-44-32046.txt
+-rw-r--r--   1 root   root      67 Dec  4 11:52 latest-swarmevolve-g4-fused-convex14-60m-32085.txt
+-rw-r--r--   1 root   root      57 Dec  5 04:13 latest-swarmevolve-g4-summary-prompt-32046.txt
+-rw-r--r--   1 root   root      64 Dec  5 04:52 latest-swarmevolve-g4-summary-prompt-hbm935-32046.txt
+-rw-r--r--   1 root   root      64 Dec  5 05:17 latest-swarmevolve-g4-summary-prompt-hbm960-32046.txt
+-rw-r--r--   1 root   root      61 Dec  4 11:06 latest-swarmevolve-native-A-32085.txt
+-rw-r--r--   1 root   root      59 Dec  3 11:25 latest-swarmevolve-q32-all-graph-32029.txt
+-rw-r--r--   1 root   root      66 Dec  4 10:40 latest-swarmevolve-q32-cohort-fusion-ab-32085.txt
+-rw-r--r--   1 root   root      52 Dec  3 10:38 latest-swarmevolve-q32-g3-32029.txt
+-rw-r--r--   1 root   root      59 Dec  3 11:11 latest-swarmevolve-q32-g3-native-32029.txt
+-rw-------   1 root   root      55 Dec  7 15:35 latest-swarmevolve-r11-dev12-32053.txt
+-rw-------   1 root   root      51 Dec  6 10:19 latest-swarmevolve-recovery-ac0228a09473.txt
+drwx------  16 root   root    4096 Nov 27 08:26 lightweight-vllm-stage3-20261127-0iqt_8we
+drwx------  60 root   root   12288 Nov 28 12:02 lightweight-vllm-stage3-cell-20261128-oq1oozdo
+drwxr-xr-x  30 root   root    4096 Dec  1 12:27 lightweight-vllm-stage3-expression-20261201
+drwxr-xr-x  11 root   root    4096 Dec  2 12:18 lightweight-vllm-stage3-mint-20261202
+drwx------  39 root   root    8192 Nov 28 07:53 lightweight-vllm-stage3-msa-20261127-fdtc36bv
+drwxr-xr-x   5 root   root     161 Dec  1 11:36 lightweight-vllm-stage3-remaining-assets-20261201
+drwx------  10 root   root    4096 Nov 27 10:03 lightweight-vllm-stage3-segmentnt-20261127-jj55rk84
+drwxr-xr-x   4 root   root      35 Oct 15 04:40 lumi-dataset-validation-20261015
+drwxr-xr-x   9 root   root     187 Nov 26 08:04 models
+drwx------   2 root   root    4096 Nov 17 15:28 myc-b1-delay-r80-9450-1117
+drwx------  14 root   root    4096 Dec  1 04:12 pr75-dec01.kd0zrd2N
+drwx------  12 root   root    4096 Dec  2 02:00 pr80-dec01.1APdqrPD
+drwx------  10 root   root    4096 Dec  2 12:47 pr80-dec02-9a25ea0.In3CGtSF
+drwx------  10 root   root    4096 Dec  3 03:39 pr80-dev15-66c76d6.vdBXvyYb
+drwx------  48 root   root    8192 Nov 22 14:49 r10-v2-supplement-20261122.BbVR5c
+drwx------ 371 root   root   20480 Dec 13 05:34 r12-shuhao-1206
+drwxr-xr-x  11 root   root    4096 Nov 16 12:17 scopelens-analyst-packet-20261116-r1
+drwx------   4 nobody nobody   117 Nov 14 12:15 scopelens-reviewer-full-final-permission-20261114
+drwx------   4 nobody nobody   150 Nov 14 12:01 scopelens-reviewer-full-records-20261114
+drwx------   4 nobody nobody   185 Nov 14 12:52 scopelens-reviewer-full-v5-permission-20261114
+drwx------   5 nobody nobody  4096 Nov 14 12:57 scopelens-reviewer-full-v6-permission-20261114
+drwx------   5 nobody nobody  4096 Nov 14 13:02 scopelens-reviewer-full-v7-permission-20261114
+drwx------   5 nobody nobody  4096 Nov 14 13:06 scopelens-reviewer-full-v8-permission-20261114
+drwxr-xr-x   6 root   root     175 Oct 12 15:43 specslo-numerical
+drwxr-xr-x  11 root   root    4096 Dec 10 13:15 stress-s3-open-admission-gate
+drwxr-xr-x  10 root   root    4096 Dec 10 14:42 stress-s3-open-admission-gate-p2
+drwxr-xr-x  39 root   root    4096 Dec 12 20:57 stress-s3-open-gate-deadline
+drwxr-xr-x   3 root   root      55 Dec 13 10:44 stress-s3-open-gate-joint
+drwxr-xr-x  40 root   root    4096 Dec 12 14:57 stress-s3-open-gate-p0p1
+drwxr-xr-x   3 root   root      89 Dec 13 09:45 stress-s3-open-gate-p3
+drwxr-xr-x  41 root   root    4096 Dec 12 08:49 stress-s3-open-gate-screening
+drwxr-xr-x   8 root   root    4096 Dec  9 19:52 stress-s3-open-kvslo-fusion
+drwx------   6 root   root    4096 Dec  3 13:48 swarmevolve-acl-joint-32029.6wE6tX
+drwx------   3 root   root    4096 Dec  3 13:36 swarmevolve-acl-joint-r1-32029.AflMJm
+drwx------   5 root   root    4096 Dec  3 14:11 swarmevolve-acl-joint-r2-32029.LF2MNu
+drwx------   6 root   root    4096 Nov 27 18:06 swarmevolve-batch15-32061.iWjtzu
+drwx------   6 root   root    4096 Nov 27 18:37 swarmevolve-batch15-final-32061.YqfWml
+drwx------   6 root   root    4096 Nov 27 18:18 swarmevolve-batch15-retry-32061.ldT5rs
+drwx------   5 root   root    4096 Nov 28 04:46 swarmevolve-boundary-32087.5ZtSJr
+drwx------   8 root   root    4096 Dec  3 12:44 swarmevolve-convex14-all-acl-32029.0aje6q
+drwx------   3 root   root    4096 Dec  4 02:30 swarmevolve-convex14-capacity-retry-32058.CT4DJH
+drwx------   3 root   root    4096 Dec  4 06:21 swarmevolve-convex14-capacity-retry-r2-32058.y9HHcj
+drwx------   5 root   root    4096 Dec  4 04:56 swarmevolve-convex14-cohort-792a601f-32058.CjUrb2
+drwx------  13 root   root    4096 Dec  4 10:05 swarmevolve-convex14-cohort-fusion-ab-32058.sUvrVH
+drwx------   8 root   root    4096 Dec  6 09:20 swarmevolve-convex14-expand-32036.PD0bt2
+drwx------  10 root   root    4096 Dec  3 12:12 swarmevolve-convex14-g3-32029.VOTmbh
+drwx------   2 root   root    4096 Dec  3 13:38 swarmevolve-convex14-joint-preflight-32029.BiLdyZ
+drwx------   3 root   root     120 Dec  9 08:15 swarmevolve-convex14-metadata-32053.hyyxwD
+drwx------   4 root   root    4096 Dec  3 14:42 swarmevolve-convex14-mixed-reuse-32029.wTegWF
+drwx------   5 root   root    4096 Dec  3 15:18 swarmevolve-convex14-mixed-reuse-r1-32029.fd19dP
+drwx------  10 root   root    4096 Dec  7 08:39 swarmevolve-convex14-nine-pairs.yjj3cZ
+drwx------   5 root   root    4096 Dec  6 13:03 swarmevolve-convex14-paired-three-seeds-32029.ju5hFn
+drwx------   7 root   root    4096 Dec  5 19:09 swarmevolve-convex14-three-paired-32029.5STtLl
+drwx------   3 root   root    4096 Dec  3 16:13 swarmevolve-convex14-uniform-three-seeds-32029.qp6HCq
+drwx------  34 root   root    8192 Dec  3 08:02 swarmevolve-dev10-validation-32032.PBH4VR
+drwx------   6 root   root    4096 Nov 28 05:24 swarmevolve-feedback-ab-32087.6sXFx6
+drwx------   3 root   root    4096 Dec  4 11:52 swarmevolve-g4-convex14-60m-32085.VHkTDu
+drwx------   5 root   root    4096 Dec  5 08:06 swarmevolve-g4-cursor-fix-32046.Vn5m3d
+drwx------   5 root   root    4096 Dec  5 15:30 swarmevolve-g4-cursor-formal-42-44-32046.KBF2I0
+drwx------   6 root   root    4096 Dec  5 08:20 swarmevolve-g4-cursor-r10-32046.7Sci0I
+drwx------   3 root   root    4096 Dec  4 14:59 swarmevolve-g4-fused-convex14-60m-32085.ykB0KI
+drwx------   3 root   root     110 Dec  7 13:57 swarmevolve-g4-install-check.5jQzCX0z
+drwx------   4 root   root     127 Dec  7 14:09 swarmevolve-g4-install-check.O4Xz4WqB
+drwx------   4 root   root     127 Dec  7 14:07 swarmevolve-g4-install-check.Rq6GweDi
+drwx------   4 root   root     127 Dec  7 14:11 swarmevolve-g4-install-check.gszt2snA
+drwx------   3 root   root     110 Dec  7 14:00 swarmevolve-g4-install-check.lyolPG68
+drwx------   3 root   root    4096 Dec  7 15:15 swarmevolve-g4-installed-logical-32028.Bwdp5cBm
+drwx------   3 root   root    4096 Dec  7 14:57 swarmevolve-g4-installed-retry-32028.K4M4RXKb
+drwx------   4 root   root    4096 Dec  7 14:44 swarmevolve-g4-installed-smoke-32028.51PF4VRm
+drwx------   3 root   root    4096 Dec  5 05:14 swarmevolve-g4-summary-prompt-hbm935.hAIgH0
+drwx------   4 root   root    4096 Dec  5 07:49 swarmevolve-g4-summary-prompt-hbm960.32RA9I
+drwx------   5 root   root    4096 Dec  5 04:50 swarmevolve-g4-summary-prompt.h0FQEZ
+drwx------  19 root   root    4096 Dec  1 11:04 swarmevolve-gdn-pair-32047-run.7LjaVh
+drwx------   8 root   root    4096 Nov 26 16:55 swarmevolve-heilbronn-20261126-32029
+drwx------   7 root   root    4096 Nov 27 03:38 swarmevolve-heilbronn-compact-paper-20261127-32043
+drwx------   8 root   root    4096 Nov 27 08:25 swarmevolve-heilbronn-effect-pilot-20261127-32043
+drwx------   7 root   root    4096 Nov 27 08:33 swarmevolve-heilbronn-effect-pilot-20261127-32043-direct
+drwx------   5 root   root    4096 Nov 27 05:09 swarmevolve-heilbronn-hybridization-20261127-32043
+drwx------   6 root   root    4096 Nov 27 05:21 swarmevolve-heilbronn-hybridization-20261127-32043-scored
+drwx------   8 root   root    4096 Nov 27 17:59 swarmevolve-heilbronn-managed-32061.YQxxJ6
+drwx------   7 root   root    4096 Nov 27 03:15 swarmevolve-heilbronn-paper-20261127-32043
+drwx------   9 root   root    4096 Nov 27 07:03 swarmevolve-heilbronn-paper-schedule-20261127-32043
+drwx------   4 root   root    4096 Nov 27 06:32 swarmevolve-heilbronn-paper-schedule-20261127-32043-hybrid-seed
+drwx------  22 root   root    4096 Dec  3 02:56 swarmevolve-heilbronn-paperprefix-32032.6Std5p
+drwx------   5 root   root    4096 Nov 27 04:21 swarmevolve-heilbronn-parent-kv-20261127-32043
+drwx------   7 root   root    4096 Nov 27 04:54 swarmevolve-heilbronn-parent-kv-two-rounds-20261127-32043
+drwx------   3 root   root    4096 Dec  4 11:05 swarmevolve-latest-native-A-32085.Cq55XC
+drwx------   5 root   root    4096 Dec  4 11:23 swarmevolve-latest-native-A-32085.TUcjit
+drwx------   2 root   root    4096 Nov 28 05:40 swarmevolve-manager-imports-32087.FDXY23
+drwx------   4 root   root    4096 Dec  1 05:31 swarmevolve-mmlu-cap-32094.1LQyus
+drwx------   4 root   root    4096 Dec  1 04:52 swarmevolve-mmlu-gdn-pair-20261201.EdXDvU
+drwx------   4 root   root    4096 Nov 30 11:51 swarmevolve-mmlu-onebatch45-32044.fGZq9v
+drwx------   2 root   root      57 Dec  1 05:31 swarmevolve-mmlu-pr13-execution.xW1kWe
+drwx------   2 root   root       6 Dec  1 05:31 swarmevolve-mmlu-q32-review.eH4GzA
+drwx------   9 root   root    4096 Dec  1 05:31 swarmevolve-mmlu-quality-32039.GWoCRX
+drwx------   7 root   root    4096 Dec  1 05:31 swarmevolve-mmlu-swarm45-32044.8goq0j
+drwx------   2 root   root     133 Nov 28 10:00 swarmevolve-mmlu-util-32039.vTE6tH
+drwx------   7 root   root    4096 Nov 28 07:29 swarmevolve-mmlupro-32087.TDBxig
+drwx------   3 root   root    4096 Nov 28 09:53 swarmevolve-mmlupro-logits-32039.LL6yTC
+drwx------   7 root   root    4096 Nov 28 09:22 swarmevolve-mmlupro-scaled-32039.Gf9mtk
+drwx------  11 root   root    4096 Nov 27 11:46 swarmevolve-mod-smoke-32043.L3GEzv
+drwx------   8 root   root    4096 Nov 28 07:08 swarmevolve-paired-1200-32087.ZA6rGv
+drwx------   2 root   root     105 Nov 28 09:02 swarmevolve-paired-1200-review.MRbqeG
+drwx------   2 root   root       6 Nov 28 09:02 swarmevolve-paired-1200-review.nxM3ZI
+drwx------   5 root   root    4096 Nov 28 03:09 swarmevolve-paired-32087.ktnDsF
+drwx------  25 root   root    4096 Dec 10 03:24 swarmevolve-paper-ab-32069.V8NY8B
+drwx------   6 root   root    4096 Dec  3 11:35 swarmevolve-q32-all-graph-32029.P6uihi
+drwx------   7 root   root    4096 Dec  2 07:16 swarmevolve-q32-all-opt-32032.LmhXXX
+drwx------   7 root   root    4096 Dec  2 07:05 swarmevolve-q32-all-opt-32032.c56BKf
+drwx------   8 root   root    4096 Dec  4 10:52 swarmevolve-q32-cohort-fusion-ab-32085.UheHcd
+drwx------   7 root   root    4096 Dec  2 05:42 swarmevolve-q32-combined-32032.w3CwTs
+drwx------   8 root   root    4096 Dec  3 11:07 swarmevolve-q32-g3-32029.FhPNsy
+drwx------   6 root   root    4096 Dec  3 11:20 swarmevolve-q32-g3-native-32029.mJuaB2
+drwx------   7 root   root    4096 Dec  2 06:52 swarmevolve-q32-routine-32032.4UiGAu
+drwx------   7 root   root    4096 Dec  2 06:11 swarmevolve-q32-summary-ownership-32032.QvJCgs
+drwx------   7 root   root    4096 Dec  2 07:52 swarmevolve-q32-summary-readback-r2.bsw1F6
+drwx------   6 root   root    4096 Dec  2 07:39 swarmevolve-q32-summary-readback.3oeF0n
+drwx------   5 root   root    4096 Dec  7 15:29 swarmevolve-r11-32028.sFkM6o
+drwx------   2 root   root     110 Dec  9 05:56 swarmevolve-r11-32053-20261209.YPIo6h
+drwx------   6 root   root    4096 Dec  7 15:19 swarmevolve-r11-cpu.Xe5fSz
+drwx------   4 root   root    4096 Dec  7 15:29 swarmevolve-r11-dev12-32028.pRo3sK
+drwx------  11 root   root    4096 Dec  9 02:37 swarmevolve-r11-dev12-32053.prbrzX
+drwx------   2 root   root     133 Dec  8 05:18 swarmevolve-r11-evidence-index.zjbfGIWI
+drwx------   2 root   root     118 Dec  8 05:33 swarmevolve-r11-sdk-evidence.sIKHipdz
+drwx------   6 root   root    4096 Dec  6 12:48 swarmevolve-recovery-r8.kVPWIG
+drwx------   2 root   root    4096 Dec  8 05:38 swarmevolve-release-cdn.gw8r2xxa
+drwx------   2 root   root    4096 Dec  8 05:33 swarmevolve-release-roundtrip.YPQnacmn
+drwx------   2 root   root      57 Dec  1 05:31 swarmevolve-scale-review-32047.RzyXXg
+drwx------   7 root   root    4096 Nov 28 04:00 swarmevolve-short-32087.LTnqze
+drwx------   5 root   root    4096 Nov 28 04:23 swarmevolve-short-retry-32087.UwgcWS
+drwx------   2 root   root     171 Dec  8 08:18 swarmevolve-speed-release-check.zaLmHbQC
+drwx------   2 root   root     167 Dec  8 12:28 swarmevolve-speed2-release-check.cypU7RjK
+drwx------   8 root   root    4096 Dec  3 08:27 swarmevolve-summary-window-r1-32032.7ON9je
+drwx------   6 root   root     151 Oct 30 04:52 sync-smoke-8499816d--1f24607b-6c69-413f-a57d-fef76890cbc3
+drwxr-xr-x   2 root   root      36 Nov  5 08:58 terminalbench-alternative-9450-20261105
+drwxr-xr-x  25 root   root    4096 Nov  5 04:57 terminalbench-cj-9443-20261104
+drwxr-xr-x  10 root   root    4096 Nov  6 01:14 terminalbench-migration-9450-20261105
+drwxr-xr-x  22 root   root    4096 Nov 14 11:44 vllm-hust-third-party-self-run-20261112
+drwxr-xr-x   2 root   root    4096 Oct 30 05:39 vllmhust-device-locks
+drwxr-xr-x   3 root   root      22 Oct 28 23:11 vspec-eval
+drwx------   3 root   root      69 Nov 13 07:03 workspace-0626ff55-2c9f-41b8-b10d-959ce69d8af4
+drwx------ 233 root   root   16384 Nov 25 16:30 workspace-118988e7-28ed-4552-849e-44ff1a987ea8
+drwx------   6 root   root     109 Oct 30 05:25 workspace-1cccd41e-6913-4268-ae7e-11138cac8d81
+drwx------   6 root   root     151 Oct 30 04:59 workspace-1f24607b-6c69-413f-a57d-fef76890cbc3
+drwx------   7 root   root    4096 Nov 15 14:16 workspace-25b76f32-321d-4c3f-8272-5e574211c202
+drwx------   4 root   root      93 Nov 26 11:26 workspace-4721f26c-13f6-4816-819f-669593e0f4db
+drwx------   2 root   root      39 Nov  5 06:14 workspace-53b0d629-52c7-49d1-91bb-7a160c0f219f
+drwx------   2 root   root      39 Nov  5 06:20 workspace-65c0e147-9e52-4292-9eaa-81166ad115d3
+drwx------   2 root   root      39 Nov 11 07:49 workspace-70ec7324-8f87-4389-9472-a5ab24384a31
+drwx------   2 root   root      54 Nov  8 02:08 workspace-7be53a65-9ff7-47f5-800f-317cef5e0059
+drwx------   2 root   root      31 Nov 20 03:24 workspace-9f523fad-c488-4b13-8352-5f836971ba33
+drwx------   2 root   root      39 Nov 18 08:47 workspace-c97da871-125d-40c4-a628-fbc5b7b9458c
+drwx------  24 root   root    4096 Nov  7 16:54 workspace-d1789ca9-7257-4ae9-b984-5016ff410e9a
+drwxr-xr-x 406 root   root   24576 Nov 30 04:31 workspace-eff9d567-21d6-4cbd-999e-2f3b066fddf6
+drwx------   2 root   root      39 Dec  8 07:24 workspace-f121d1a6-6dec-4be7-9008-fff7a2f4b83e
+drwx------   2 root   root      31 Nov  8 09:52 workspace-f2d32a6a-321e-42be-93a6-9bea6bb1f4ea
+drwx------   2 root   root      39 Oct 31 05:42 workspace-f31b385a-f103-4a41-954b-4ffafacaa6bf
+drwx------  12 root   root    4096 Nov 23 17:17 xincai
+
+/data/shared_upload/engine-r9-20261119-Mk8aee/source/protocols:
+total 740
+drwxr-xr-x  2 root root   4096 Nov 19 09:59 .
+drwxr-xr-x 18 root root   4096 Nov 19 11:39 ..
+-rw-rw-rw-  1 root root   7906 Nov 19 09:59 PUBLIC-AGENT-TRACE-SCOPE.md
+-rw-rw-rw-  1 root root   1868 Nov 19 09:59 evaluation-entry-contract-v1.json
+-rw-rw-rw-  1 root root  49204 Nov 19 09:59 hle-fixed200.json
+-rw-rw-rw-  1 root root   1894 Nov 19 09:59 hle-judge-grammar-v2.json
+-rw-rw-rw-  1 root root   1189 Nov 19 09:59 hle-judge-whitespace-v1.json
+-rw-rw-rw-  1 root root  55590 Nov 19 09:59 mmlu-fixed200.json
+-rw-rw-rw-  1 root root 381603 Nov 19 09:59 public-agent-trace-fixed32-v1.json
+-rw-rw-rw-  1 root root 202763 Nov 19 09:59 public-agent-trace-source-selection-v1.json
+-rw-rw-rw-  1 root root   1559 Nov 19 09:59 r8-release-acceptance.json
+-rw-rw-rw-  1 root root   1203 Nov 19 09:58 r9-release-acceptance.json
+-rw-rw-rw-  1 root root    985 Nov 19 09:59 serving-warmup-v1.json
+-rw-rw-rw-  1 root root   1281 Nov 19 09:59 serving-warmup-v2.json
+-rw-rw-rw-  1 root root   6980 Nov 19 09:59 swe-agent-v110-tools.json
+-rw-r--r--  1 root root   2881 Nov 19 11:39 task-warmup-v3-c8-compatibility.json

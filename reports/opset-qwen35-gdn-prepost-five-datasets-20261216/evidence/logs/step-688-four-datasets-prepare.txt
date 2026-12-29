@@ -1,0 +1,11 @@
+Command exited with code 0.
+
+Command output:
+
+
+run_four_datasets.py                            0%    0     0.0KB/s   --:-- ETA
+run_four_datasets.py                          100%   16KB 180.6KB/s   00:00    
+
+PREPARED frontier: tasks=160 sha=863e66e8b39b
+PREPARED hle: tasks=200 sha=5180b7a25764
+PREPARE_ONLY_OK

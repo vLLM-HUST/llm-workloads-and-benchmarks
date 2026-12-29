@@ -1,0 +1,283 @@
+{
+  "bundle_id": "opset-qwen35-gdn-prepost-five-datasets-20261216",
+  "optimization_id": "qwen35-gdn-prepost-fusion",
+  "profile": "five-datasets-20261113-v1 frozen-text",
+  "hardware": {
+    "accelerator": "2x Huawei Ascend 910B2 (64GB HBM)",
+    "physical_cards": [
+      6,
+      7
+    ],
+    "logical_devices": "ASCEND_RT_VISIBLE_DEVICES=0,1",
+    "tensor_parallel_size": 2
+  },
+  "server_config": {
+    "model": "/models/Qwen3.5-35B-A3B",
+    "dtype": "bfloat16",
+    "max_model_len": 65536,
+    "max_num_seqs": 24,
+    "max_num_batched_tokens": 4096,
+    "kv_cache_memory_bytes": 21474836480,
+    "enable_prefix_caching": true,
+    "enable_chunked_prefill": true,
+    "async_scheduling": true,
+    "mamba_cache_mode": "align",
+    "speculative_config": {
+      "method": "mtp",
+      "num_speculative_tokens": 2
+    },
+    "compilation_config": {
+      "mode": 3,
+      "cudagraph_mode": "FULL_AND_PIECEWISE"
+    },
+    "cudagraph_capture_sizes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      64,
+      72
+    ],
+    "seed": 17,
+    "omp_num_threads": 4,
+    "disable_custom_all_reduce": true,
+    "enforce_eager": false
+  },
+  "c8_qualification": {
+    "B0_phases": [
+      {
+        "name": "4096-warmup",
+        "start": {
+          "monotonic": 12620311.990615396,
+          "wall": 1797419387.8269444,
+          "monotonic_after": 12620311.990617497
+        },
+        "submission_deadline_monotonic": 12620371.990615396,
+        "end": {
+          "monotonic": 12620374.61661518,
+          "wall": 1797419450.4529428,
+          "monotonic_after": 12620374.61661559
+        },
+        "seconds": 60,
+        "requests": 16,
+        "failed": 0
+      },
+      {
+        "name": "4096-formal",
+        "start": {
+          "monotonic": 12620374.616987688,
+          "wall": 1797419450.4533155,
+          "monotonic_after": 12620374.616988398
+        },
+        "submission_deadline_monotonic": 12620674.616987688,
+        "end": {
+          "monotonic": 12620678.115455125,
+          "wall": 1797419753.951783,
+          "monotonic_after": 12620678.115455732
+        },
+        "seconds": 300,
+        "requests": 230,
+        "failed": 0
+      },
+      {
+        "name": "16384-warmup",
+        "start": {
+          "monotonic": 12620678.116443569,
+          "wall": 1797419753.9527717,
+          "monotonic_after": 12620678.116444536
+        },
+        "submission_deadline_monotonic": 12620738.116443569,
+        "end": {
+          "monotonic": 12620744.561116964,
+          "wall": 1797419820.397445,
+          "monotonic_after": 12620744.561117563
+        },
+        "seconds": 60,
+        "requests": 16,
+        "failed": 0
+      },
+      {
+        "name": "16384-formal",
+        "start": {
+          "monotonic": 12620744.561518695,
+          "wall": 1797419820.3978467,
+          "monotonic_after": 12620744.561519535
+        },
+        "submission_deadline_monotonic": 12621044.561518695,
+        "end": {
+          "monotonic": 12621051.670261385,
+          "wall": 1797420127.5065892,
+          "monotonic_after": 12621051.670261825
+        },
+        "seconds": 300,
+        "requests": 79,
+        "failed": 0
+      }
+    ],
+    "B1_phases": [
+      {
+        "name": "4096-warmup",
+        "start": {
+          "monotonic": 12642452.481658963,
+          "wall": 1797441528.317988,
+          "monotonic_after": 12642452.481661065
+        },
+        "submission_deadline_monotonic": 12642512.481658963,
+        "end": {
+          "monotonic": 12642517.907981588,
+          "wall": 1797441593.7443094,
+          "monotonic_after": 12642517.907982187
+        },
+        "seconds": 60,
+        "requests": 12,
+        "failed": 0
+      },
+      {
+        "name": "4096-formal",
+        "start": {
+          "monotonic": 12642517.908367043,
+          "wall": 1797441593.7446952,
+          "monotonic_after": 12642517.908367913
+        },
+        "submission_deadline_monotonic": 12642817.908367043,
+        "end": {
+          "monotonic": 12642821.072431818,
+          "wall": 1797441896.9087596,
+          "monotonic_after": 12642821.072432298
+        },
+        "seconds": 300,
+        "requests": 241,
+        "failed": 0
+      },
+      {
+        "name": "16384-warmup",
+        "start": {
+          "monotonic": 12642821.073247978,
+          "wall": 1797441896.9095762,
+          "monotonic_after": 12642821.073248837
+        },
+        "submission_deadline_monotonic": 12642881.073247978,
+        "end": {
+          "monotonic": 12642885.318454998,
+          "wall": 1797441961.154783,
+          "monotonic_after": 12642885.318455597
+        },
+        "seconds": 60,
+        "requests": 16,
+        "failed": 0
+      },
+      {
+        "name": "16384-formal",
+        "start": {
+          "monotonic": 12642885.318820147,
+          "wall": 1797441961.155148,
+          "monotonic_after": 12642885.318820866
+        },
+        "submission_deadline_monotonic": 12643185.318820147,
+        "end": {
+          "monotonic": 12643189.192804413,
+          "wall": 1797442265.0291324,
+          "monotonic_after": 12643189.192804905
+        },
+        "seconds": 300,
+        "requests": 83,
+        "failed": 0
+      }
+    ],
+    "4096-formal": {
+      "B0": {
+        "completed": 230,
+        "failed": 0,
+        "output_tokens_per_second": 196.27,
+        "ttft_mean_ms": 1547.2,
+        "tpot_mean_ms": 35.16,
+        "e2e_mean_s": 10.51
+      },
+      "B1": {
+        "completed": 241,
+        "failed": 0,
+        "output_tokens_per_second": 205.65,
+        "ttft_mean_ms": 1332.8,
+        "tpot_mean_ms": 34.03,
+        "e2e_mean_s": 10.01
+      },
+      "delta_pct": {
+        "completed": 4.78,
+        "output_tokens_per_second": 4.78,
+        "ttft_mean_ms": -13.86,
+        "tpot_mean_ms": -3.21,
+        "e2e_mean_s": -4.76
+      }
+    },
+    "16384-formal": {
+      "B0": {
+        "completed": 79,
+        "failed": 0,
+        "output_tokens_per_second": 67.41,
+        "ttft_mean_ms": 6597.2,
+        "tpot_mean_ms": 95.43,
+        "e2e_mean_s": 30.93
+      },
+      "B1": {
+        "completed": 83,
+        "failed": 0,
+        "output_tokens_per_second": 70.83,
+        "ttft_mean_ms": 5603.5,
+        "tpot_mean_ms": 92.31,
+        "e2e_mean_s": 29.14
+      },
+      "delta_pct": {
+        "completed": 5.06,
+        "output_tokens_per_second": 5.07,
+        "ttft_mean_ms": -15.06,
+        "tpot_mean_ms": -3.27,
+        "e2e_mean_s": -5.79
+      }
+    }
+  },
+  "mmlu_fixed200": {
+    "protocol": "mmlu-fixed200.json",
+    "planned": 200,
+    "B0": {
+      "completed": 200,
+      "failed": 0,
+      "correct": 146,
+      "accuracy": 0.73,
+      "wall_seconds": 852.5,
+      "output_tokens_per_second": 830.7,
+      "ttft_mean_s": 374.7,
+      "tpot_mean_ms": 26.7
+    },
+    "B1": {
+      "completed": 200,
+      "failed": 0,
+      "correct": 149,
+      "accuracy": 0.745,
+      "wall_seconds": 821.2,
+      "output_tokens_per_second": 825.6,
+      "ttft_mean_s": 369.6,
+      "tpot_mean_ms": 27.14
+    },
+    "paired_agreement": {
+      "both_correct": 129,
+      "only_B0_correct": 17,
+      "only_B1_correct": 20,
+      "accuracy_delta_pp": 1.5
+    },
+    "delta_pct": {
+      "wall_seconds": -3.67,
+      "output_tokens_per_second": -0.61,
+      "ttft_mean_s": -1.36,
+      "tpot_mean_ms": 1.65
+    }
+  },
+  "pre_reinstall_incident_disclosure": {
+    "note": "An earlier B1 attempt in task-639/task-709 ran immediately after a container rootfs reset where editable install of vllm-hust-opset in site-packages had been cleared, so operator_optimizations did not load (effectively running B0 twice: 4096=232 vs 230, 16384=79 vs 79, TPOT +1.99%). After reinstalling vllm-hust-opset (29/29 pytest passed) and adding a fail-closed plugin entry-point assertion in run_small_mmlu200.py and run_four_datasets.py, B1 was cleanly re-run in task-739 and task-752 on the exact same NPU 6,7 cards."
+  }
+}

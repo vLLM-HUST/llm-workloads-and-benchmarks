@@ -1,0 +1,253 @@
+{
+  "standard": "five-datasets-20261113-v1",
+  "hardware": {
+    "accelerator": "2x Huawei Ascend 910B2 (64GB HBM)",
+    "physical_cards": [
+      6,
+      7
+    ]
+  },
+  "contracts": {
+    "swe": {
+      "planned": 64,
+      "contract_sha256_prefix": "7de53d169654"
+    },
+    "terminal": {
+      "planned": 48,
+      "contract_sha256_prefix": "591ca858377f"
+    },
+    "frontier": {
+      "planned": 160,
+      "contract_sha256_prefix": "863e66e8b39b"
+    },
+    "hle": {
+      "planned": 200,
+      "contract_sha256_prefix": "5180b7a25764"
+    }
+  },
+  "datasets": {
+    "swe": {
+      "graph_mode": "FULL_AND_PIECEWISE",
+      "mtp": 2,
+      "quality_measured": false,
+      "B0": {
+        "completed": 64,
+        "failed": 0,
+        "wall_seconds": 287.9,
+        "output_tokens": 8172,
+        "output_tokens_per_second": 28.4,
+        "ttft_mean_ms": 12500.6,
+        "tpot_mean_ms": 270.74,
+        "tpot_excluded": 0
+      },
+      "B1": {
+        "completed": 64,
+        "failed": 0,
+        "wall_seconds": 281.5,
+        "output_tokens": 8174,
+        "output_tokens_per_second": 29.0,
+        "ttft_mean_ms": 13521.3,
+        "tpot_mean_ms": 246.05,
+        "tpot_excluded": 0
+      },
+      "delta_pct": {
+        "wall_seconds": -2.23,
+        "output_tokens_per_second": 2.31,
+        "ttft_mean_ms": 8.16,
+        "tpot_mean_ms": -9.12
+      }
+    },
+    "terminal": {
+      "graph_mode": "FULL_AND_PIECEWISE",
+      "mtp": 2,
+      "quality_measured": false,
+      "B0": {
+        "completed": 48,
+        "failed": 0,
+        "wall_seconds": 155.2,
+        "output_tokens": 13941,
+        "output_tokens_per_second": 89.8,
+        "ttft_mean_ms": 7328.8,
+        "tpot_mean_ms": 92.44,
+        "tpot_excluded": 0
+      },
+      "B1": {
+        "completed": 48,
+        "failed": 0,
+        "wall_seconds": 147.8,
+        "output_tokens": 13804,
+        "output_tokens_per_second": 93.4,
+        "ttft_mean_ms": 7104.8,
+        "tpot_mean_ms": 84.9,
+        "tpot_excluded": 0
+      },
+      "delta_pct": {
+        "wall_seconds": -4.73,
+        "output_tokens_per_second": 3.94,
+        "ttft_mean_ms": -3.06,
+        "tpot_mean_ms": -8.16
+      }
+    },
+    "frontier": {
+      "graph_mode": "FULL_AND_PIECEWISE",
+      "mtp": 2,
+      "judge": "pinned B1 xgrammar (disable_any_whitespace=true)",
+      "B0": {
+        "completed": 160,
+        "failed": 0,
+        "wall_seconds": 1702.1,
+        "output_tokens": 1200710,
+        "output_tokens_per_second": 705.4,
+        "ttft_mean_ms": 2031.4,
+        "tpot_mean_ms": 21.68,
+        "tpot_excluded": 0,
+        "quality": {
+          "olympiad": {
+            "correct": 61,
+            "total": 100,
+            "rate": 0.61,
+            "invalid_judge": 4
+          },
+          "research_ge7": {
+            "passed": 4,
+            "total": 60,
+            "rate": 0.0667,
+            "invalid_judge": 3
+          }
+        }
+      },
+      "B1": {
+        "completed": 160,
+        "failed": 0,
+        "wall_seconds": 1654.3,
+        "output_tokens": 1192184,
+        "output_tokens_per_second": 720.7,
+        "ttft_mean_ms": 1973.4,
+        "tpot_mean_ms": 21.64,
+        "tpot_excluded": 0,
+        "quality": {
+          "olympiad": {
+            "correct": 61,
+            "total": 100,
+            "rate": 0.61,
+            "invalid_judge": 5
+          },
+          "research_ge7": {
+            "passed": 3,
+            "total": 60,
+            "rate": 0.05,
+            "invalid_judge": 3
+          }
+        }
+      },
+      "delta_pct": {
+        "wall_seconds": -2.81,
+        "output_tokens_per_second": 2.16,
+        "ttft_mean_ms": -2.86,
+        "tpot_mean_ms": -0.21
+      }
+    },
+    "hle": {
+      "graph_mode": "FULL_DECODE_ONLY",
+      "cudagraph_capture_sizes": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "multimodal": {
+        "image": 1,
+        "video": 0
+      },
+      "mtp": 0,
+      "judge": "pinned B1 xgrammar (xgrammar-bounded-whitespace-confidence-v2)",
+      "B0": {
+        "completed": 200,
+        "failed": 0,
+        "wall_seconds": 3999.8,
+        "output_tokens": 2246391,
+        "output_tokens_per_second": 561.6,
+        "ttft_mean_ms": 1952.3,
+        "tpot_mean_ms": 28.34,
+        "tpot_excluded": 0,
+        "quality": {
+          "overall": {
+            "correct": 54,
+            "total": 200,
+            "rate": 0.27,
+            "invalid_judge": 4
+          },
+          "strata": {
+            "gold_text": {
+              "correct": 11,
+              "total": 64,
+              "rate": 0.172
+            },
+            "gold_image": {
+              "correct": 3,
+              "total": 10,
+              "rate": 0.3
+            },
+            "revision_text": {
+              "correct": 38,
+              "total": 113,
+              "rate": 0.336
+            },
+            "revision_image": {
+              "correct": 2,
+              "total": 13,
+              "rate": 0.154
+            }
+          }
+        }
+      },
+      "B1": {
+        "completed": 200,
+        "failed": 0,
+        "wall_seconds": 3544.9,
+        "output_tokens": 2110147,
+        "output_tokens_per_second": 595.3,
+        "ttft_mean_ms": 2264.5,
+        "tpot_mean_ms": 26.78,
+        "tpot_excluded": 0,
+        "quality": {
+          "overall": {
+            "correct": 50,
+            "total": 200,
+            "rate": 0.25,
+            "invalid_judge": 3
+          },
+          "strata": {
+            "gold_text": {
+              "correct": 14,
+              "total": 64,
+              "rate": 0.219
+            },
+            "gold_image": {
+              "correct": 1,
+              "total": 10,
+              "rate": 0.1
+            },
+            "revision_text": {
+              "correct": 32,
+              "total": 113,
+              "rate": 0.283
+            },
+            "revision_image": {
+              "correct": 3,
+              "total": 13,
+              "rate": 0.231
+            }
+          }
+        }
+      },
+      "delta_pct": {
+        "wall_seconds": -11.37,
+        "output_tokens_per_second": 5.99,
+        "ttft_mean_ms": 15.99,
+        "tpot_mean_ms": -5.49
+      }
+    }
+  }
+}
