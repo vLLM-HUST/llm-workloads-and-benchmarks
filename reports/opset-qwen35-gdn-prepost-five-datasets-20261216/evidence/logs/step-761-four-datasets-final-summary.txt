@@ -1,0 +1,25 @@
+Command exited with code 0.
+
+Command output:
+
+=== 4-DATASET PERFORMANCE (REAL B1 vs B0, NPU 6,7) ===
+swe        B0: ok= 64/ 64 wall= 287.9s out_toks=   8172 out_tps=  28.4 ttft_m= 12500.6ms tpot_m=270.74ms (excl=0)
+swe        B1: ok= 64/ 64 wall= 281.5s out_toks=   8174 out_tps=  29.0 ttft_m= 13521.3ms tpot_m=246.05ms (excl=0)
+  DELTA B1 vs B0: wall=-2.23% out_tps=+2.31% ttft=+8.16% tpot=-9.12%
+terminal   B0: ok= 48/ 48 wall= 155.2s out_toks=  13941 out_tps=  89.8 ttft_m=  7328.8ms tpot_m=92.44ms (excl=0)
+terminal   B1: ok= 48/ 48 wall= 147.8s out_toks=  13804 out_tps=  93.4 ttft_m=  7104.8ms tpot_m=84.90ms (excl=0)
+  DELTA B1 vs B0: wall=-4.73% out_tps=+3.94% ttft=-3.06% tpot=-8.16%
+frontier   B0: ok=160/160 wall=1702.1s out_toks=1200710 out_tps= 705.4 ttft_m=  2031.4ms tpot_m=21.68ms (excl=0)
+frontier   B1: ok=160/160 wall=1654.3s out_toks=1192184 out_tps= 720.7 ttft_m=  1973.4ms tpot_m=21.64ms (excl=0)
+  DELTA B1 vs B0: wall=-2.81% out_tps=+2.16% ttft=-2.86% tpot=-0.21%
+hle        B0: ok=200/200 wall=3999.8s out_toks=2246391 out_tps= 561.6 ttft_m=  1952.3ms tpot_m=28.34ms (excl=0)
+hle        B1: ok=200/200 wall=3544.9s out_toks=2110147 out_tps= 595.3 ttft_m=  2264.5ms tpot_m=26.78ms (excl=0)
+  DELTA B1 vs B0: wall=-11.37% out_tps=+5.99% ttft=+15.99% tpot=-5.49%
+
+=== FRONTIERSCIENCE QUALITY (160 tasks) ===
+  frontier B0: olympiad: 61/100 (61.00%, inv=4) | research: 4/60 (6.67%, inv=3)
+  frontier B1: olympiad: 61/100 (61.00%, inv=5) | research: 3/60 (5.00%, inv=3)
+
+=== HLE-VERIFIED QUALITY (200 tasks) ===
+  hle B0: overall=54/200 (27.00%, inv=4) | gold_image: 3/10 (30.0%) | gold_text: 11/64 (17.2%) | revision_image: 2/13 (15.4%) | revision_text: 38/113 (33.6%)
+  hle B1: overall=50/200 (25.00%, inv=3) | gold_image: 1/10 (10.0%) | gold_text: 14/64 (21.9%) | revision_image: 3/13 (23.1%) | revision_text: 32/113 (28.3%)

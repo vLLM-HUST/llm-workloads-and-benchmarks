@@ -1,0 +1,8 @@
+Command exited with code 0.
+
+Command output:
+
+B0_frozen  4096-formal  ok=230 out_tps=196.27 ttft_m= 1547.2ms tpot_m=35.16ms e2e_m=10.51s
+B0_frozen  16384-formal ok= 79 out_tps= 67.41 ttft_m= 6597.2ms tpot_m=95.43ms e2e_m=30.93s
+B1_frozen  4096-formal  ok=241 out_tps=205.65 ttft_m= 1332.8ms tpot_m=34.03ms e2e_m=10.01s
+B1_frozen  16384-formal ok= 83 out_tps= 70.83 ttft_m= 5603.5ms tpot_m=92.31ms e2e_m=29.14s

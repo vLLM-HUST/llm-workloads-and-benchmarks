@@ -1,0 +1,31 @@
+Duration: 31s
+Command exited with code 0.
+
+Command output:
+
+	   NPU0       NPU2       CPU Affinity
+NPU0       X          HCCS       144-167
+NPU2       HCCS       X          144-167
+
+Legend:
+
+  X    = Self
+  SYS  = Path traversing PCIe and NUMA nodes. Nodes are connected through SMP, such as QPI, UPI.
+  PHB  = Path traversing PCIe and the PCIe host bridge of a CPU.
+  PIX  = Path traversing a single PCIe switch
+  PXB  = Path traversing multipul PCIe switches
+  HCCS = Connection traversing HCCS.
+  NA   = Unknown relationship.
+[W1215 14:57:15.616518290 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+[W1215 14:57:21.380812846 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+INFO 12-15 14:57:22 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 12-15 14:57:22 [__init__.py:46] - ascend -> vllm_ascend:register
+INFO 12-15 14:57:22 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-15 14:57:22 [__init__.py:238] Platform plugin ascend is activated
+INFO 12-15 14:57:22 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+T=  64 | Eager(us): nat= 384.8 dead= 234.0(1.64x) triton= 251.9(1.53x) | Graph(us): nat= 131.2 dead= 100.6(1.30x) triton=  17.5(7.48x)
+T= 256 | Eager(us): nat= 410.8 dead= 227.5(1.81x) triton= 252.3(1.63x) | Graph(us): nat= 161.7 dead= 115.2(1.40x) triton=  20.2(8.00x)
+T= 512 | Eager(us): nat= 426.3 dead= 230.3(1.85x) triton= 255.4(1.67x) | Graph(us): nat= 175.9 dead= 126.5(1.39x) triton=  24.3(7.23x)
+T=1024 | Eager(us): nat= 417.4 dead= 230.1(1.81x) triton= 258.2(1.62x) | Graph(us): nat= 200.9 dead= 135.9(1.48x) triton=  28.9(6.95x)
+T=2048 | Eager(us): nat= 406.3 dead= 219.2(1.85x) triton= 258.0(1.57x) | Graph(us): nat= 225.3 dead= 145.7(1.55x) triton=  38.7(5.82x)
+T=4096 | Eager(us): nat= 426.4 dead= 219.5(1.94x) triton= 256.5(1.66x) | Graph(us): nat= 431.4 dead= 164.4(2.62x) triton=  59.5(7.25x)

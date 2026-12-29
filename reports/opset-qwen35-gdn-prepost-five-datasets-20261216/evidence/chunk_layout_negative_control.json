@@ -1,0 +1,115 @@
+{
+  "optimization_id": "qwen35-gdn-chunk-layout-opt",
+  "decision": "not_promoted_default_off",
+  "reason": "Strong bit-exact NPUGraph microbenchmark speedup (5.82x-8.00x across T=64..4096), but vllm::qwen_gdn_attention_core runs eagerly as a splitting_op during prefill in FULL_AND_PIECEWISE, capping E2E prefill savings at ~5.1ms/step (~0.4% TTFT, 0% decode), below shared-host jitter (+/-5%).",
+  "singleop_ablation_npu0": [
+    {
+      "T": 64,
+      "graph_native_us": 131.2,
+      "graph_dead_only_us": 100.6,
+      "graph_triton_us": 17.5,
+      "graph_speedup": 7.48,
+      "eager_speedup": 1.53
+    },
+    {
+      "T": 256,
+      "graph_native_us": 161.7,
+      "graph_dead_only_us": 115.2,
+      "graph_triton_us": 20.2,
+      "graph_speedup": 8.0,
+      "eager_speedup": 1.63
+    },
+    {
+      "T": 512,
+      "graph_native_us": 175.9,
+      "graph_dead_only_us": 126.5,
+      "graph_triton_us": 24.3,
+      "graph_speedup": 7.23,
+      "eager_speedup": 1.67
+    },
+    {
+      "T": 1024,
+      "graph_native_us": 200.9,
+      "graph_dead_only_us": 135.9,
+      "graph_triton_us": 28.9,
+      "graph_speedup": 6.95,
+      "eager_speedup": 1.62
+    },
+    {
+      "T": 2048,
+      "graph_native_us": 225.3,
+      "graph_dead_only_us": 145.7,
+      "graph_triton_us": 38.7,
+      "graph_speedup": 5.82,
+      "eager_speedup": 1.57
+    },
+    {
+      "T": 4096,
+      "graph_native_us": 431.4,
+      "graph_dead_only_us": 164.4,
+      "graph_triton_us": 59.5,
+      "graph_speedup": 7.25,
+      "eager_speedup": 1.66
+    }
+  ],
+  "same_card_control_npu02_legacy_small": {
+    "physical_cards": [
+      0,
+      2
+    ],
+    "B1_prepost_only": {
+      "4096-formal": {
+        "completed": 259,
+        "out_tps": 221.01,
+        "ttft_mean_ms": 1163.2,
+        "tpot_mean_ms": 32.15,
+        "e2e_mean_s": 9.36
+      },
+      "16384-formal": {
+        "completed": 144,
+        "out_tps": 122.88,
+        "ttft_mean_ms": 2754.0,
+        "tpot_mean_ms": 55.89,
+        "e2e_mean_s": 17.01
+      },
+      "mmlu200": {
+        "correct": 150,
+        "total": 200,
+        "accuracy": 0.75,
+        "agg_tps": 611.4,
+        "tpot_mean_ms": 47.31,
+        "wall_s": 1127.1
+      }
+    },
+    "B2_prepost_plus_chunk_layout": {
+      "4096-formal": {
+        "completed": 240,
+        "out_tps": 204.8,
+        "ttft_mean_ms": 1206.5,
+        "tpot_mean_ms": 34.98,
+        "e2e_mean_s": 10.13
+      },
+      "16384-formal": {
+        "completed": 136,
+        "out_tps": 116.05,
+        "ttft_mean_ms": 2903.0,
+        "tpot_mean_ms": 58.72,
+        "e2e_mean_s": 17.88
+      },
+      "mmlu200": {
+        "correct": 143,
+        "total": 200,
+        "accuracy": 0.715,
+        "agg_tps": 589.4,
+        "tpot_mean_ms": 48.21,
+        "wall_s": 1193.0
+      }
+    },
+    "host_contention_evidence": {
+      "B1_compile_s": 15.74,
+      "B2_compile_s": 17.01,
+      "B1_capture_full_it_s": 1.85,
+      "B2_capture_full_it_s": 1.76
+    }
+  }
+}

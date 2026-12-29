@@ -1,0 +1,14 @@
+Command exited with code 0.
+
+Command output:
+
+=== QUALIFICATION (SAME NPU 0,2) ===
+B1_prepost(0,2)    4096-formal  ok=259 out_tps=221.01 ttft_m= 1163.2ms p95= 1396.2ms tpot_m=32.15ms e2e_m= 9.36s
+B1_prepost(0,2)    16384-formal ok=144 out_tps=122.88 ttft_m= 2754.0ms p95= 3012.7ms tpot_m=55.89ms e2e_m=17.01s
+B2_stacked(0,2)    4096-formal  ok=240 out_tps=204.80 ttft_m= 1206.5ms p95= 1398.8ms tpot_m=34.98ms e2e_m=10.13s
+B2_stacked(0,2)    16384-formal ok=136 out_tps=116.05 ttft_m= 2903.0ms p95= 3140.0ms tpot_m=58.72ms e2e_m=17.88s
+
+=== MMLU-FIXED200 (SAME NPU 0,2) ===
+B1_prepost(0,2)    mmlu200      acc=150/200 (75.00%) agg_tps=611.4 tpot_m=47.31ms wall=1127.1s
+B2_stacked(0,2)    mmlu200      acc=143/200 (71.50%) agg_tps=589.4 tpot_m=48.21ms wall=1193.0s
+Agreement B1(0,2) vs B2(0,2): both=125, only_B1=25, only_B2=18
