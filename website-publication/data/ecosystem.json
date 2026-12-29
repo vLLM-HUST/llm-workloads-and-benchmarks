@@ -7177,7 +7177,7 @@
       "public_effect_status": "measured",
       "public_effect_zh": "与不同卡、不同时间的 R11 比，H 在 32K 并发 8 时吞吐提升 17.65%，4K 下降 11.73%。32K TPOT P95、P99 跨窗比为 2.161 和 2.099，超过 1.25。",
       "public_effect_en": "Against R11 on other cards and dates, H raised 32K throughput by 17.65% at concurrency 8. At 4K it fell 11.73%. At 32K, P95 and P99 TPOT ratios across windows reached 2.161 and 2.099, above the 1.25 limit.",
-      "public_effect_url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/main/reports/r11-h-910b2-20261229/README.md",
+      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/918d0c4a50e833841843724796e06132aa2b1be1/reports/r11-h-910b2-20261229/README.md",
       "catalog_scope": "hust"
     }
   ],
