@@ -7153,8 +7153,8 @@
         }
       ],
       "advisors": [],
-      "summary_zh": "面向双卡昇腾 910B2，先给解码预留位置，再将长提示混合批次预算从 1536 提至 3072。组合包含 V6 融合专家算子和 P0 本地记录，默认关闭。",
-      "summary_en": "On two Ascend 910B2 devices, P1 reserves decode slots before raising the mixed batch limit from 1536 to 3072 for long prompts. The default-off package includes the V6 fused expert kernel and P0 local logging.",
+      "summary_zh": "双卡 910B2 上先预留解码位置，将长提示混合预算从 1536 提至 3072。默认关闭。",
+      "summary_en": "On two 910B2s, H reserves decode slots and raises the mixed limit to 3072. Off by default.",
       "evidence_level": "hardware_verified",
       "compatibility": {
         "status": "experimental",
@@ -7168,16 +7168,17 @@
         "models": [
           "Qwen3.5-35B-A3B BF16"
         ],
-        "requirements_zh": "仅限 TP2、EP1、FULL 图和 MTP2。需显式启用，使用配套研究启动器。全局上限 4096，符合条件的长提示与解码共存时启用 P1。",
-        "requirements_en": "Requires the opt-in research launcher with TP2, EP1, FULL graphs and MTP2. The global limit stays at 4096. P1 applies when eligible long prompts share a batch with decoding."
+        "requirements_zh": "V6 融合专家算子、P0 本地记录与 P1 调度须用专用启动器显式启用。仅限 TP2、EP1、FULL 图和 MTP2。全局上限 4096，符合条件的长提示与解码共存时启用 P1。4.3 结题未达标。",
+        "requirements_en": "Use the research launcher to enable the V6 fused expert kernel, P0 local logging and P1 scheduling on TP2, EP1, FULL graphs and MTP2. P1 raises the mixed limit from 1536 to 3072 when eligible long prompts share a batch with decoding. The global limit stays at 4096. The final 4.3 target was missed."
       },
       "catalog_independent": true,
       "catalog_independent_reason_zh": "共用引擎仓库，独立登记版本、入口和适用条件。",
       "catalog_independent_reason_en": "This engine repository tracks a distinct manifest, entry point and scope for each MOD.",
       "public_effect_status": "measured",
-      "public_effect_zh": "与不同时间、不同卡上的历史 R11 比较，32K 并发 8 的输出吞吐从 73.12 升至 86.02 token/s（+17.65%），4K 下降 11.73%。32K 的 TPOT P95 和 P99 跨窗比分别为 2.161 和 2.099，均超过 1.25。结果限于完整组合，未通过 4.3 结题要求。",
-      "public_effect_en": "Against historical R11 on different devices and dates, output at 32K and concurrency 8 rose from 73.12 to 86.02 tokens/s (+17.65%). At 4K it fell 11.73%. At 32K, the P95 and P99 TPOT ratios across windows were 2.161 and 2.099. Both exceed the 1.25 final limit for 4.3. These results apply to the full combination only.",
-      "public_effect_url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/main/reports/r11-h-910b2-20261229/README.md"
+      "public_effect_zh": "与不同卡、不同时间的 R11 比，H 在 32K 并发 8 时吞吐提升 17.65%，4K 下降 11.73%。32K TPOT P95、P99 跨窗比为 2.161 和 2.099，超过 1.25。",
+      "public_effect_en": "Against R11 on other cards and dates, H raised 32K throughput by 17.65% at concurrency 8. At 4K it fell 11.73%. At 32K, P95 and P99 TPOT ratios across windows reached 2.161 and 2.099, above the 1.25 limit.",
+      "public_effect_url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/main/reports/r11-h-910b2-20261229/README.md",
+      "catalog_scope": "hust"
     }
   ],
   "distribution_plans": {
