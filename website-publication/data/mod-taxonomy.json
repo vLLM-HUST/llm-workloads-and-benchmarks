@@ -1031,6 +1031,16 @@
       ],
       "lifecycle": "implemented_restricted",
       "evidence": "functionally_validated"
+    },
+    "r11-v6-p0-p1": {
+      "kind": "runtime_mod",
+      "capability": "prefill_optimization",
+      "phases": [
+        "prefill",
+        "decode"
+      ],
+      "lifecycle": "implemented_restricted",
+      "evidence": "measured_mixed"
     }
   }
 }

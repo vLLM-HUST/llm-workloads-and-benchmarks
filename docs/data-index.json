@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17214,
+  "file_count": 17217,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -4568,6 +4568,22 @@
       "entrypoint_count": 1,
       "entrypoints": [
         "reports/r11-35b-synthetic-c8-20261230/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/r11-h-910b2-20261229",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 3,
+      "formats": {
+        ".json": 1,
+        ".md": 1,
+        ".py": 1
+      },
+      "entrypoint_count": 1,
+      "entrypoints": [
+        "reports/r11-h-910b2-20261229/README.md"
       ],
       "entrypoints_truncated": false
     },

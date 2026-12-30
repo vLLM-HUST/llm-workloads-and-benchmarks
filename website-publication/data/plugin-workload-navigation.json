@@ -456,6 +456,12 @@
     ],
     "scientist-vllm": [
       "service_cold_start"
+    ],
+    "r11-v6-p0-p1": [
+      "long_context",
+      "prefill_heavy",
+      "moe",
+      "latency_slo"
     ]
   }
 }

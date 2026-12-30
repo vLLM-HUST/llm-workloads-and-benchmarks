@@ -7116,6 +7116,69 @@
         "bio-compose",
         "component-graph-runtime"
       ]
+    },
+    {
+      "id": "r11-v6-p0-p1",
+      "name": "R11 H MoE Fusion and Scheduling",
+      "catalog_mark": "R11H",
+      "name_en": "R11 H MoE Fusion and Scheduling",
+      "name_zh": "R11 H 三位置 MoE 融合与调度",
+      "artifact_type": "runtime_component",
+      "system_role": "scheduler_policy_research",
+      "integration_contracts": [],
+      "integration_surfaces": [
+        "vllm.general_plugins",
+        "worker_extension_cls"
+      ],
+      "execution_planes": [
+        "scheduler",
+        "worker",
+        "device"
+      ],
+      "deployment_topology": "in_process",
+      "delivery_model": "source_mod",
+      "ownership": "original_contributor_maintained",
+      "repository_relationship": "organization_native",
+      "maturity": "experimental",
+      "canonical_repository": "https://github.com/vLLM-HUST/vllm-hust-engine",
+      "repository_visibility": "private",
+      "public_surface": true,
+      "maintainers": [
+        "xiehanlong834-gif"
+      ],
+      "maintainer_profiles": [
+        {
+          "login": "xiehanlong834-gif",
+          "name": "谢汉龙"
+        }
+      ],
+      "advisors": [],
+      "summary_zh": "V6 在三位置图上省去 24 条路由的输入重排。32K 持续投递期间未出现这种图。P1 另调长提示混合预算。默认关闭。",
+      "summary_en": "V6 skips input reordering for 24 routes in a three-position graph. No such graph replayed during sustained 32K arrivals. P1 tunes mixed batches separately. Off by default.",
+      "evidence_level": "hardware_verified",
+      "compatibility": {
+        "status": "experimental",
+        "host": "vLLM-HUST R11",
+        "versions": [
+          "0.1.0 · full-answer-b1-20261126-r11"
+        ],
+        "platforms": [
+          "Ascend 910B2"
+        ],
+        "models": [
+          "Qwen3.5-35B-A3B BF16"
+        ],
+        "requirements_zh": "V6 融合专家算子、P0 本地记录与 P1 调度须用专用启动器显式启用。仅限 TP2、EP1、FULL 图和 MTP2。全局上限 4096，符合条件的长提示与解码共存时，P1 将混合预算从 1536 提至 3072。4.3 结题未达标。",
+        "requirements_en": "Use the research launcher to enable the V6 fused expert kernel, P0 local logging and P1 scheduling on TP2, EP1, FULL graphs and MTP2. P1 raises the mixed limit from 1536 to 3072 when eligible long prompts share a batch with decoding. The global limit stays at 4096. The final 4.3 target was missed."
+      },
+      "catalog_independent": true,
+      "catalog_independent_reason_zh": "共用引擎仓库，独立登记版本、入口和适用条件。",
+      "catalog_independent_reason_en": "This engine repository tracks a distinct manifest, entry point and scope for each MOD.",
+      "public_effect_status": "measured",
+      "public_effect_zh": "与不同卡、不同时间的 R11 比，H 在 32K 并发 8 时吞吐提升 17.65%，4K 下降 11.73%。32K TPOT P95、P99 跨窗比为 2.161 和 2.099，超过 1.25。",
+      "public_effect_en": "Against R11 on other cards and dates, H raised 32K throughput by 17.65% at concurrency 8. At 4K it fell 11.73%. At 32K, P95 and P99 TPOT ratios across windows reached 2.161 and 2.099, above the 1.25 limit.",
+      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/b0ee5a5c41e294ce6ce7be11b200930bf2bf40b2/reports/r11-h-910b2-20261229/README.md",
+      "catalog_scope": "hust"
     }
   ],
   "distribution_plans": {
