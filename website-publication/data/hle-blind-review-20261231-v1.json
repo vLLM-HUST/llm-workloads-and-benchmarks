@@ -1,0 +1,173 @@
+{
+  "schema": "hle-blind-review/v1",
+  "date": "2026-12-31",
+  "formal_pair": false,
+  "score_updates": 0,
+  "passes": 2,
+  "scope": "final_answer_only",
+  "ledger_sha256": "f678187521761a3cc791d09a68228bc561070ccafd6b6e7640c19a266947d8d5",
+  "decisions_sha256": "14028c33d33853caee76503c1ab74ffc23ad969af7359f2db9c1c5479e8692aa",
+  "review_sha256": "410d33ae42a3440a6ada77974689f4bdae10953df3fefa2eacb76e7a91e84a35",
+  "added": {
+    "n": 9,
+    "capped_correct": 3,
+    "review_correct": [
+      3,
+      3
+    ],
+    "differences": [
+      0,
+      0
+    ],
+    "split": 0,
+    "to_correct": 0,
+    "to_incorrect": 0
+  },
+  "combined": {
+    "n": 13,
+    "capped_correct": 4,
+    "review_correct": [
+      3,
+      3
+    ],
+    "differences": [
+      1,
+      1
+    ],
+    "split": 0,
+    "to_correct": 0,
+    "to_incorrect": 1
+  },
+  "rows": [
+    {
+      "run": "official-0.23.0",
+      "probe": 1,
+      "hit": false,
+      "capped": "correct",
+      "reviews": [
+        "incorrect",
+        "incorrect"
+      ]
+    },
+    {
+      "run": "official-0.23.0",
+      "probe": 2,
+      "hit": false,
+      "capped": "incorrect",
+      "reviews": [
+        "incorrect",
+        "incorrect"
+      ]
+    },
+    {
+      "run": "candidate-0.28.0rc1-source",
+      "probe": 1,
+      "hit": false,
+      "capped": "incorrect",
+      "reviews": [
+        "incorrect",
+        "incorrect"
+      ]
+    },
+    {
+      "run": "candidate-0.28.0rc1-source",
+      "probe": 2,
+      "hit": true,
+      "capped": "incorrect",
+      "reviews": [
+        "incorrect",
+        "incorrect"
+      ]
+    },
+    {
+      "run": "official-0.30.0",
+      "probe": 1,
+      "hit": true,
+      "capped": "correct",
+      "reviews": [
+        "correct",
+        "correct"
+      ]
+    },
+    {
+      "run": "official-0.30.0",
+      "probe": 2,
+      "hit": true,
+      "capped": "incorrect",
+      "reviews": [
+        "incorrect",
+        "incorrect"
+      ]
+    },
+    {
+      "run": "r4B0",
+      "probe": 1,
+      "hit": false,
+      "capped": "incorrect",
+      "reviews": [
+        "incorrect",
+        "incorrect"
+      ]
+    },
+    {
+      "run": "r4B0",
+      "probe": 2,
+      "hit": true,
+      "capped": "incorrect",
+      "reviews": [
+        "incorrect",
+        "incorrect"
+      ]
+    },
+    {
+      "run": "r4B0",
+      "probe": 3,
+      "hit": true,
+      "capped": "incorrect",
+      "reviews": [
+        "incorrect",
+        "incorrect"
+      ]
+    },
+    {
+      "run": "r4B1",
+      "probe": 1,
+      "hit": true,
+      "capped": "incorrect",
+      "reviews": [
+        "incorrect",
+        "incorrect"
+      ]
+    },
+    {
+      "run": "r4B1",
+      "probe": 2,
+      "hit": true,
+      "capped": "correct",
+      "reviews": [
+        "correct",
+        "correct"
+      ]
+    },
+    {
+      "run": "r4B1",
+      "probe": 3,
+      "hit": true,
+      "capped": "incorrect",
+      "reviews": [
+        "incorrect",
+        "incorrect"
+      ]
+    },
+    {
+      "run": "r4B1",
+      "probe": 4,
+      "hit": true,
+      "capped": "correct",
+      "reviews": [
+        "correct",
+        "correct"
+      ]
+    }
+  ]
+}

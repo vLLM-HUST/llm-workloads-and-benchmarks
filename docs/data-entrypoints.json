@@ -134,6 +134,7 @@
     "website-publication/data/full-answer-compute-20261101.json": "968372d760fa41cdbafc87a452cae67494538d94ee6f4b82ad52492620643a21",
     "website-publication/data/greedy-bf16-native-20261123/summary.json": "93d7fc43ae581f998ad48e32966df60d590007d19bd6b709060e66c58a59bdbe",
     "website-publication/data/greedy-bf16-v2-20261124/summary.json": "25164b4bea59dce65c33229a4629acd28682d7d1b8f323340bc43e5a5aa80557",
+    "website-publication/data/hle-blind-review-20261231-v1.json": "535df6a744ef9f53128a3777dd51ee8782d3b7f0305522a672a33cc525e2f17b",
     "website-publication/data/hle-judge-recheck-20261230-v1.json": "c5e6af390ade5fe7049eec3b633b25b02bee451a5e221337f293a56d1510592e",
     "website-publication/data/hle-reasoning-cap-20261230-v1.json": "c669412ff017648466407a7b99632314c35fec6b93b85a779ad43a45cb781042",
     "website-publication/data/hle-verified-20261015/bench-manifest.json.gz": "4e50b8fd370c96f20731374527f45208b93281970482952315f3fa29063cf109",
@@ -1471,6 +1472,15 @@
         "website-publication/data/greedy-bf16-v2-20261124/summary.json"
       ],
       "sha256": "25164b4bea59dce65c33229a4629acd28682d7d1b8f323340bc43e5a5aa80557",
+      "snapshot_publication_status": "not-in-snapshot"
+    },
+    {
+      "website_path": "data/hle-blind-review-20261231-v1.json",
+      "benchmark_path": "website-publication/data/hle-blind-review-20261231-v1.json",
+      "storage_paths": [
+        "website-publication/data/hle-blind-review-20261231-v1.json"
+      ],
+      "sha256": "535df6a744ef9f53128a3777dd51ee8782d3b7f0305522a672a33cc525e2f17b",
       "snapshot_publication_status": "not-in-snapshot"
     },
     {
@@ -23214,7 +23224,7 @@
     }
   ],
   "counts": {
-    "publication_bindings": 325,
+    "publication_bindings": 326,
     "references": 1561,
     "releases": 33,
     "assets": 478
