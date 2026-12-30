@@ -1,0 +1,105 @@
+{
+  "schema": "deeplinkengine-official-draft-envelope-audit/v1",
+  "version": "0.30.0",
+  "calls_per_rank": 870,
+  "rank_count": 2,
+  "row_counts": {
+    "selected_prefix": 15195,
+    "full_query_advance": 4147
+  },
+  "first_full_query_advance": {
+    "window": "478aa1f906d64589abfd81528726de1c",
+    "call": 5,
+    "wave": 5,
+    "row": 0,
+    "request": "5fc3a2154fc65680da0e8d26117e6ae2a943ebd4bd9480332e78da24c1e663f0",
+    "begin": 0,
+    "sample_index": 0,
+    "query_stop": 3,
+    "selected_position": 1381,
+    "first_pass_query_positions": [
+      1381,
+      1382,
+      1383
+    ],
+    "observed_step0_kv_extent": 1384,
+    "observed_step1_kv_extent": 1385,
+    "expected_selected_prefix_kv_extent": 1383,
+    "observed_step0_query_end": 3,
+    "observed_step1_query_end": 1,
+    "source_derived_second_step_write_position": 1382,
+    "actual_slot_values_or_kernel_access_trace_observed": false,
+    "raw_length_planes_modified": false,
+    "extra_reported_positions": [
+      1383,
+      1384
+    ],
+    "final_position_without_current_call_writer": 1384
+  },
+  "retained_output_reachability": {
+    "retained_logits": 32121,
+    "direct_widened_roots": 2605,
+    "widened_full_attention_calls": 2605,
+    "widened_calls_not_needed_for_retained_output": 1542,
+    "first_widened_full_attention_call": {
+      "window": "478aa1f906d64589abfd81528726de1c",
+      "call": 5,
+      "wave": 5,
+      "row": 0,
+      "request": "5fc3a2154fc65680da0e8d26117e6ae2a943ebd4bd9480332e78da24c1e663f0",
+      "begin": 0,
+      "sample_index": 0,
+      "query_stop": 3,
+      "selected_position": 1381,
+      "first_pass_query_positions": [
+        1381,
+        1382,
+        1383
+      ],
+      "observed_step0_kv_extent": 1384,
+      "observed_step1_kv_extent": 1385,
+      "expected_selected_prefix_kv_extent": 1383,
+      "observed_step0_query_end": 3,
+      "observed_step1_query_end": 1,
+      "source_derived_second_step_write_position": 1382,
+      "actual_slot_values_or_kernel_access_trace_observed": false,
+      "raw_length_planes_modified": false,
+      "extra_reported_positions": [
+        1383,
+        1384
+      ],
+      "final_position_without_current_call_writer": 1384
+    },
+    "scope": "reachability_in_logical_projection_only"
+  },
+  "remaining_evidence": "actual_second_step_read_mask_or_request_owned_tail_slot_provenance",
+  "original_length_planes_modified": false,
+  "physical_kernel_reads_observed": false,
+  "source_runtime_applicability_certified": false,
+  "necessary_work_certified": false,
+  "companion_seal_sha256": "d0d43825b810dbeb09ebe1e3d7aa97e8a067a725485633fde29d43628912d45c",
+  "source_family": "official-ascend-qwen35-mtp2/0.30.0/v1",
+  "source_identities": {
+    "vllm-workspace/vllm-ascend/vllm_ascend/spec_decode/llm_base_proposer.py": {
+      "expected_sha256": "b4925648562de8cffd7bf678bf695d512c184d70484b949c42a40897793b8b07",
+      "actual_sdk_sha256": null
+    },
+    "vllm-workspace/vllm-ascend/vllm_ascend/attention/attention_v1.py": {
+      "expected_sha256": "bea4e410f797557e29cedbb495024147606e74b0e056d725194760ca69296eba",
+      "actual_sdk_sha256": null
+    }
+  },
+  "selected_companion_evidence_sha256": {
+    "native-plan.json": "01075524628e28195a25b1885b50407e59f2bac2a2cfe33f1f64136d485012e3",
+    "receipt.json": "08ff93ef831864ec7ec0f5dbb13c71c7540856e6453a6bb8e09b514e21ca2250",
+    "client/companion-receipt.json": "e9fd695bf0516557b16e3b62043f687d9e98eae6bb895a783ea0632b19fbdb81",
+    "token-workload.json": "fa045457c96cfc0483c7aff2d34241e8dc553fc5cb4a8824c5f4412b3a1524c4",
+    "client/raw-work/core-end.json": "65211efc97abae47d93d343a8ba3c661a298f16a026b711eeec23a74a5720019",
+    "client/raw-work/workers-end.json": "172f3a61d024df9adf4965fd589c77075cd9594391b6bd0748be30dd4f8d7006",
+    "client/raw-work/rank-0-drafts.jsonl": "750b70408bef5a58049d186b8e1b61d6507847a89503025a9f1d20fa52e28eb1",
+    "client/raw-work/rank-1-drafts.jsonl": "750b70408bef5a58049d186b8e1b61d6507847a89503025a9f1d20fa52e28eb1",
+    "client/raw-work/scheduler-waves.jsonl": "db1a8e66805dfa12cf584a03bfcbb08507cb2a2a552e37a07b12e1a66e9de202",
+    "client/raw-work/rank-0-waves.jsonl": "4df46b4f4c774c297c83a7403e75516d1446c645f548da023e52db48a74b5d56",
+    "client/raw-work/rank-1-waves.jsonl": "4df46b4f4c774c297c83a7403e75516d1446c645f548da023e52db48a74b5d56"
+  }
+}
