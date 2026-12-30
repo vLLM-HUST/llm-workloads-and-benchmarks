@@ -276,6 +276,7 @@
     "website-publication/data/r10-stable-patched-b0-ft-20261123-v1/report.json": "9f7030a96c824825e66fe7d0b62af1eb11bc7464d12ebeacad752b0d693bc245",
     "website-publication/data/r10-unintegrated-mods-20261124/summary.json": "783c5b3f893a0094b3e82f7e5f74ebbfe7bcfd461a51c8d2e1e3c2dc9718160c",
     "website-publication/data/r10-v2-assessment-20261122.json": "3a755da18489d98dd16f6539ea1d695a52c9122e9f13fa9fb4412e468faf2d05",
+    "website-publication/data/r11-35b-synthetic-c8-20261230-v1.json": "83dcd0845c910f609d955f951a7771bad008f007cca752946eb8598a7df167c6",
     "website-publication/data/r11-c24-screen-v1.json": "2a89ae587290acb4cd84c4d9683c755daf232db064be5bc113f27241bc1c349f",
     "website-publication/data/r8-compute-reference-20261119-v2/compute-reference/matched-reference-pair.json": "fef1f015501b1b6b78ee344e3222c793ebc70338e0bc9e4c25b27d9d7c8b6bcb",
     "website-publication/data/r8-compute-reference-20261119-v2/compute-reference/necessary-work-audit.json": "cb959a7c6e3a360782dc57415177991be6e84d71f8c83210ba6c1d1fb1acf4ee",
@@ -2712,6 +2713,15 @@
         "website-publication/data/r10-v2-assessment-20261122.json"
       ],
       "sha256": "3a755da18489d98dd16f6539ea1d695a52c9122e9f13fa9fb4412e468faf2d05",
+      "snapshot_publication_status": "not-in-snapshot"
+    },
+    {
+      "website_path": "data/r11-35b-synthetic-c8-20261230-v1.json",
+      "benchmark_path": "website-publication/data/r11-35b-synthetic-c8-20261230-v1.json",
+      "storage_paths": [
+        "website-publication/data/r11-35b-synthetic-c8-20261230-v1.json"
+      ],
+      "sha256": "83dcd0845c910f609d955f951a7771bad008f007cca752946eb8598a7df167c6",
       "snapshot_publication_status": "not-in-snapshot"
     },
     {
@@ -9547,7 +9557,8 @@
     {
       "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/c78d19ee59ee907d737c40674d58b3977c72997d/reports/r11-35b-steady-mixed-1536-full-20261126/summary.json",
       "consumers": [
-        "website-publication/data/engine-release-history-v1.json"
+        "website-publication/data/engine-release-history-v1.json",
+        "website-publication/data/r11-35b-synthetic-c8-20261230-v1.json"
       ],
       "resolution": "literal-external-link-not-fetched"
     },
@@ -13861,6 +13872,22 @@
         "website-publication/data/r10-contiguous-restore-fixed-five-20261121/summary.json"
       ],
       "benchmark_path": "reports/r10-native-rms-fixed-five-20261121/summary.json",
+      "resolution": "tracked-evidence-path"
+    },
+    {
+      "target": "reports/r11-35b-steady-mixed-1536-full-20261126/summary.json",
+      "consumers": [
+        "website-publication/data/r11-35b-synthetic-c8-20261230-v1.json"
+      ],
+      "benchmark_path": "reports/r11-35b-steady-mixed-1536-full-20261126/summary.json",
+      "resolution": "tracked-evidence-path"
+    },
+    {
+      "target": "reports/r11-35b-synthetic-c8-20261230/timings.json",
+      "consumers": [
+        "website-publication/data/r11-35b-synthetic-c8-20261230-v1.json"
+      ],
+      "benchmark_path": "reports/r11-35b-synthetic-c8-20261230/timings.json",
       "resolution": "tracked-evidence-path"
     },
     {
@@ -23096,8 +23123,8 @@
     }
   ],
   "counts": {
-    "publication_bindings": 320,
-    "references": 1553,
+    "publication_bindings": 321,
+    "references": 1555,
     "releases": 33,
     "assets": 478
   }
