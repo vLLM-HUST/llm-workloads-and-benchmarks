@@ -10,6 +10,7 @@ on:
       - 'tests/bio_embeddings_*.py'
       - 'tests/fixtures/bio_embeddings/**'
       - 'docs/BIO_EMBEDDINGS.zh-CN.md'
+      - 'reports/biovllm-g01-g10-20261230/**'
       - 'tests/test_bio*.py'
       - 'tests/bio_delivery_review.py'
       - 'tests/fixtures/bio_delivery/**'
@@ -53,6 +54,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - name: Replay the sealed client windows and timing controls offline
+        working-directory: reports/biovllm-g01-g10-20261230
+        run: |
+          sha256sum --check --strict SHA256SUMS
+          python -IBS verify.py
       - name: Build base wheel and install without extras in an empty venv
         run: |
           python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheels" .

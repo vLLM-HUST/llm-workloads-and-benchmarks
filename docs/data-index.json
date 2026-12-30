@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17238,
+  "file_count": 17246,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -1660,6 +1660,26 @@
       "entrypoint_count": 1,
       "entrypoints": [
         "reports/betterscale-warm-c32-microflow-20261020/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/biovllm-g01-g10-20261230",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 8,
+      "formats": {
+        ".json": 4,
+        ".md": 1,
+        ".py": 1,
+        ".zip": 1,
+        "[no extension]": 1
+      },
+      "entrypoint_count": 3,
+      "entrypoints": [
+        "reports/biovllm-g01-g10-20261230/README.md",
+        "reports/biovllm-g01-g10-20261230/SHA256SUMS",
+        "reports/biovllm-g01-g10-20261230/manifest.json"
       ],
       "entrypoints_truncated": false
     },
