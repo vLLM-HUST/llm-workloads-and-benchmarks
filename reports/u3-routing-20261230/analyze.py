@@ -1,8 +1,11 @@
-import gzip
-
 """Audit every selection against the eight worker timelines. Run without -O."""
 
-import csv, json, math, random, statistics as st, sys
+import gzip
+import csv
+import json
+import math
+import random
+import sys
 from pathlib import Path
 
 assert __debug__
@@ -169,9 +172,9 @@ def analyze(events, d, partial=False):
     if not partial:
         assert len(trials) == 20 and len(rows) == 1280 and len(seen) == 128
         assert set(waves) == {"5-warm-rr4"} | {
-            f"{r}-{l}-{m}"
+            f"{r}-{load}-{m}"
             for r in range(2)
-            for l in ["steady", "burst"]
+            for load in ["steady", "burst"]
             for m in ["rr4", "p2c4", "jsq4", "jsq2", "jsq1"]
         }
     print("requests", len(rows), "different", sum(1 - r["same"] for r in rows))
@@ -206,8 +209,8 @@ if __name__ == "__main__":
     path = Path(sys.argv[1])
     analyze(
         [
-            json.loads(l)
-            for l in (
+            json.loads(line)
+            for line in (
                 gzip.decompress(path.read_bytes()).decode()
                 if path.suffix == ".gz"
                 else path.read_text()

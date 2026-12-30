@@ -1,4 +1,5 @@
-import csv, sys
+import csv
+import sys
 from pathlib import Path
 
 d = Path(sys.argv[1])

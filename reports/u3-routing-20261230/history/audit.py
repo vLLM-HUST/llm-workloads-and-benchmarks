@@ -1,5 +1,7 @@
 from pathlib import Path
-import csv, statistics as st, math, collections
+import csv
+import statistics as st
+import math
 
 root = Path(__file__).resolve().parent
 
@@ -79,7 +81,10 @@ for n in [88, 32]:
             for policy in ["static", "dynamic"]:
                 z = [x for x in data if x["wave"] >= w and x["policy"] == policy]
                 tail = sorted(z, key=lambda x: -x["http"])[: len(z) // 20]
-                high = lambda x: x["prior_min"] >= 2
+
+                def high(x):
+                    return x["prior_min"] >= 2
+
                 h = [x for x in z if high(x)]
                 diff = [x for x in h if x["other_upper"] <= 1]
                 if w == 2:
@@ -117,11 +122,14 @@ for n in [88, 32]:
                                 else "",
                             )
                         )
-                m = lambda a, k: (
-                    round(st.median(x[k] for x in a), 2)
-                    if a and a[0][k] != None
-                    else ""
-                )
+
+                def m(a, k):
+                    return (
+                        round(st.median(x[k] for x in a), 2)
+                        if a and a[0][k] is not None
+                        else ""
+                    )
+
                 v = dict(
                     cards=n,
                     margin_us=margin,
@@ -178,7 +186,10 @@ for n in (88, 32):
         [audit([x for x in rows if x["wave"] == w], 1000, True) for w in (2, 4, 7)], []
     )
     assert all(x["policy"] == "dynamic" for x in z)
-    flag = lambda x: x["prior_min"] >= 2 and x["other_upper"] <= 1
+
+    def flag(x):
+        return x["prior_min"] >= 2 and x["other_upper"] <= 1
+
     tail = sorted(z, key=lambda x: -x["http"])[: len(z) // 20]
     print(
         n,
