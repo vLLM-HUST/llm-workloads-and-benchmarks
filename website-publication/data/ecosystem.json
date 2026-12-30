@@ -7119,10 +7119,10 @@
     },
     {
       "id": "r11-v6-p0-p1",
-      "name": "R11 H Long-Prompt Scheduling",
+      "name": "R11 H MoE Fusion and Scheduling",
       "catalog_mark": "R11H",
-      "name_en": "R11 H Long-Prompt Scheduling",
-      "name_zh": "R11 H 长提示混合调度",
+      "name_en": "R11 H MoE Fusion and Scheduling",
+      "name_zh": "R11 H 三位置 MoE 融合与调度",
       "artifact_type": "runtime_component",
       "system_role": "scheduler_policy_research",
       "integration_contracts": [],
@@ -7153,8 +7153,8 @@
         }
       ],
       "advisors": [],
-      "summary_zh": "双卡 910B2 上先预留解码位置，将长提示混合预算从 1536 提至 3072。默认关闭。",
-      "summary_en": "On two 910B2s, H reserves decode slots and raises the mixed limit to 3072. Off by default.",
+      "summary_zh": "V6 在三位置图上省去 24 条路由的输入重排。32K 持续投递期间未出现这种图。P1 另调长提示混合预算。默认关闭。",
+      "summary_en": "V6 skips input reordering for 24 routes in a three-position graph. No such graph replayed during sustained 32K arrivals. P1 tunes mixed batches separately. Off by default.",
       "evidence_level": "hardware_verified",
       "compatibility": {
         "status": "experimental",
@@ -7168,7 +7168,7 @@
         "models": [
           "Qwen3.5-35B-A3B BF16"
         ],
-        "requirements_zh": "V6 融合专家算子、P0 本地记录与 P1 调度须用专用启动器显式启用。仅限 TP2、EP1、FULL 图和 MTP2。全局上限 4096，符合条件的长提示与解码共存时启用 P1。4.3 结题未达标。",
+        "requirements_zh": "V6 融合专家算子、P0 本地记录与 P1 调度须用专用启动器显式启用。仅限 TP2、EP1、FULL 图和 MTP2。全局上限 4096，符合条件的长提示与解码共存时，P1 将混合预算从 1536 提至 3072。4.3 结题未达标。",
         "requirements_en": "Use the research launcher to enable the V6 fused expert kernel, P0 local logging and P1 scheduling on TP2, EP1, FULL graphs and MTP2. P1 raises the mixed limit from 1536 to 3072 when eligible long prompts share a batch with decoding. The global limit stays at 4096. The final 4.3 target was missed."
       },
       "catalog_independent": true,
@@ -7177,7 +7177,7 @@
       "public_effect_status": "measured",
       "public_effect_zh": "与不同卡、不同时间的 R11 比，H 在 32K 并发 8 时吞吐提升 17.65%，4K 下降 11.73%。32K TPOT P95、P99 跨窗比为 2.161 和 2.099，超过 1.25。",
       "public_effect_en": "Against R11 on other cards and dates, H raised 32K throughput by 17.65% at concurrency 8. At 4K it fell 11.73%. At 32K, P95 and P99 TPOT ratios across windows reached 2.161 and 2.099, above the 1.25 limit.",
-      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/918d0c4a50e833841843724796e06132aa2b1be1/reports/r11-h-910b2-20261229/README.md",
+      "public_effect_url": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/b0ee5a5c41e294ce6ce7be11b200930bf2bf40b2/reports/r11-h-910b2-20261229/README.md",
       "catalog_scope": "hust"
     }
   ],

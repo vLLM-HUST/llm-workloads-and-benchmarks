@@ -90,7 +90,7 @@
     "website-publication/data/dataset_validation_qwen35_tp2_matrix.json": "8ac9f3d688d8543a75f3de70e69d3009a21ea48d1f1ed784be15f2fc2f8c4aa4",
     "website-publication/data/dataset_validation_v1.b0.json": "806660ab87d26bd426bcaddacc30e9bc030028f57c0ea62b23c8560eb7298584",
     "website-publication/data/dataset_validation_v1.empty.json": "c2ee55aa22a212142b7b313d2b178acf8c4bf8ba713a1d98b87e34914fe10ef5",
-    "website-publication/data/ecosystem.json": "9c96f0a7f95d71032c4f4f70225f7982b61af67dd68abef2d42e7152389938ff",
+    "website-publication/data/ecosystem.json": "3adc987a2c3ed7d51d3a39f7391b14241e7a266204be11dfd5f3998b7a35c35e",
     "website-publication/data/engine-release-history-v1.json": "0a8aa523215b36760eed4daf3d3d36ecf7c3d8c3ce764c0d9c104780a139db16",
     "website-publication/data/examples/frontier-submission/README.md": "fd9b6dd05694594a5473e604932e646569c5937bc76678a8710d62e019590311",
     "website-publication/data/examples/frontier-submission/evidence.json": "54b69199c24872c6638263a3afefd60a5dc167c93e6648d6b00c98884670e086",
@@ -1080,7 +1080,7 @@
       "storage_paths": [
         "website-publication/data/ecosystem.json"
       ],
-      "sha256": "9c96f0a7f95d71032c4f4f70225f7982b61af67dd68abef2d42e7152389938ff",
+      "sha256": "3adc987a2c3ed7d51d3a39f7391b14241e7a266204be11dfd5f3998b7a35c35e",
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
@@ -9407,13 +9407,6 @@
       "resolution": "literal-external-link-not-fetched"
     },
     {
-      "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/918d0c4a50e833841843724796e06132aa2b1be1/reports/r11-h-910b2-20261229/README.md",
-      "consumers": [
-        "website-publication/data/ecosystem.json"
-      ],
-      "resolution": "literal-external-link-not-fetched"
-    },
-    {
       "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/9c184c6b5836b71099450d3cd4c20071f5d5d6a9/reports/vllm-hust-midterm-20261019/中期测试报告.md",
       "consumers": [
         "website-publication/data/midterm-v065.json",
@@ -9469,6 +9462,13 @@
     },
     {
       "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/aee47f13128015b60eedff6781de9785b611359c/website-publication/data/r10-plugin-paired-mmlu10-20261125/summary.json#L60",
+      "consumers": [
+        "website-publication/data/ecosystem.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
+      "target": "https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/b0ee5a5c41e294ce6ce7be11b200930bf2bf40b2/reports/r11-h-910b2-20261229/README.md",
       "consumers": [
         "website-publication/data/ecosystem.json"
       ],
