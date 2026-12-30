@@ -16,6 +16,9 @@ Qwen3.5-35B-A3B、BF16、双 Ascend 910B2、TP2。判据、样本及计时以
 
 正式判定使用固定 0.18。0.23 和 0.30 在发布目录中按独立观测列示，其长上下文与四租户使用 Terminal-Bench 2.1 的五条任务历史。
 
+- [HLE 裁判解释限长与独立复核](../reports/hle-reasoning-cap-20261230/README.md)对照 13 份未决与 136 份存档答卷，保留正式成绩。
+- [HLE 原答卷复判](../reports/hle-judge-recheck-20261230/README.md)列明 0.23、0.28 源码候选、0.30 与历史 R4
+  两侧的原判、复判和未决原因。
 - [R11 与四版 B0 的覆盖复核](../reports/r11-comparison-coverage-20261230/README.md)列明各批次、评分分母与尾时延来源。
 - [0.30 原版 4.1 核验说明](../reports/b0-030-ft-audit-20261230/README.md)区分采集器适配、原版 MTP2 长度偏差和独立补丁复测。
 - [R10 稳定包对两版补丁 B0 的原生 F/T](../reports/r10-stable-patched-b0-ft-20261123-v1/README.md)使用同一组 R10

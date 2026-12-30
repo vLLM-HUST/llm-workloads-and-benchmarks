@@ -1,0 +1,388 @@
+{
+  "schema": "hle-reasoning-cap/v1",
+  "date": "2026-12-30",
+  "judge": "full-answer-b1-20261117-r8",
+  "formal_pair": false,
+  "score_updates": 0,
+  "decisions_sha256": "14028c33d33853caee76503c1ab74ffc23ad969af7359f2db9c1c5479e8692aa",
+  "ledger_sha256": "f678187521761a3cc791d09a68228bc561070ccafd6b6e7640c19a266947d8d5",
+  "max_tokens": 8192,
+  "limit_chars": 1024,
+  "requests": 596,
+  "retries": 0,
+  "excluded_pilot": 17,
+  "target": {
+    "n": 13,
+    "A1": [
+      0,
+      2,
+      11
+    ],
+    "B1": [
+      4,
+      9,
+      0
+    ],
+    "A2": [
+      2,
+      6,
+      5
+    ],
+    "B2": [
+      4,
+      9,
+      0
+    ],
+    "hits": [
+      5,
+      9
+    ],
+    "any_hit": 9,
+    "repeated_at_limit": 14,
+    "same_B": 13,
+    "flips": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "repeat_flips": [
+      0,
+      0
+    ]
+  },
+  "main": {
+    "n": 120,
+    "A1": [
+      34,
+      85,
+      1
+    ],
+    "B1": [
+      34,
+      86,
+      0
+    ],
+    "A2": [
+      34,
+      85,
+      1
+    ],
+    "B2": [
+      34,
+      86,
+      0
+    ],
+    "hits": [
+      1,
+      3
+    ],
+    "any_hit": 3,
+    "repeated_at_limit": 2,
+    "same_B": 120,
+    "flips": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "repeat_flips": [
+      0,
+      0
+    ]
+  },
+  "extra": {
+    "n": 16,
+    "A1": [
+      3,
+      13,
+      0
+    ],
+    "B1": [
+      3,
+      13,
+      0
+    ],
+    "A2": [
+      1,
+      14,
+      1
+    ],
+    "B2": [
+      4,
+      12,
+      0
+    ],
+    "hits": [
+      0,
+      2
+    ],
+    "any_hit": 2,
+    "repeated_at_limit": 0,
+    "same_B": 15,
+    "flips": [
+      0,
+      0,
+      2,
+      0
+    ],
+    "repeat_flips": [
+      1,
+      1
+    ]
+  },
+  "stress": {
+    "n": 20,
+    "A1": [
+      5,
+      15,
+      0
+    ],
+    "B1": [
+      5,
+      15,
+      0
+    ],
+    "A2": [
+      3,
+      16,
+      1
+    ],
+    "B2": [
+      6,
+      14,
+      0
+    ],
+    "hits": [
+      0,
+      3
+    ],
+    "any_hit": 3,
+    "repeated_at_limit": 0,
+    "same_B": 19,
+    "flips": [
+      0,
+      0,
+      2,
+      0
+    ],
+    "repeat_flips": [
+      1,
+      1
+    ]
+  },
+  "stress_min_exclusive": 768,
+  "overlap": 4,
+  "runs": {
+    "official-0.23.0": {
+      "n": 2,
+      "A1": [
+        0,
+        0,
+        2
+      ],
+      "B1": [
+        1,
+        1,
+        0
+      ],
+      "A2": [
+        0,
+        1,
+        1
+      ],
+      "B2": [
+        1,
+        1,
+        0
+      ],
+      "hits": [
+        0,
+        0
+      ],
+      "any_hit": 0,
+      "repeated_at_limit": 0,
+      "same_B": 2,
+      "flips": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeat_flips": [
+        0,
+        0
+      ]
+    },
+    "candidate-0.28.0rc1-source": {
+      "n": 2,
+      "A1": [
+        0,
+        1,
+        1
+      ],
+      "B1": [
+        0,
+        2,
+        0
+      ],
+      "A2": [
+        0,
+        1,
+        1
+      ],
+      "B2": [
+        0,
+        2,
+        0
+      ],
+      "hits": [
+        0,
+        1
+      ],
+      "any_hit": 1,
+      "repeated_at_limit": 1,
+      "same_B": 2,
+      "flips": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeat_flips": [
+        0,
+        0
+      ]
+    },
+    "official-0.30.0": {
+      "n": 2,
+      "A1": [
+        0,
+        0,
+        2
+      ],
+      "B1": [
+        1,
+        1,
+        0
+      ],
+      "A2": [
+        0,
+        0,
+        2
+      ],
+      "B2": [
+        1,
+        1,
+        0
+      ],
+      "hits": [
+        2,
+        2
+      ],
+      "any_hit": 2,
+      "repeated_at_limit": 4,
+      "same_B": 2,
+      "flips": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeat_flips": [
+        0,
+        0
+      ]
+    },
+    "r4B0": {
+      "n": 3,
+      "A1": [
+        0,
+        0,
+        3
+      ],
+      "B1": [
+        0,
+        3,
+        0
+      ],
+      "A2": [
+        0,
+        2,
+        1
+      ],
+      "B2": [
+        0,
+        3,
+        0
+      ],
+      "hits": [
+        2,
+        2
+      ],
+      "any_hit": 2,
+      "repeated_at_limit": 4,
+      "same_B": 3,
+      "flips": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeat_flips": [
+        0,
+        0
+      ]
+    },
+    "r4B1": {
+      "n": 4,
+      "A1": [
+        0,
+        1,
+        3
+      ],
+      "B1": [
+        2,
+        2,
+        0
+      ],
+      "A2": [
+        2,
+        2,
+        0
+      ],
+      "B2": [
+        2,
+        2,
+        0
+      ],
+      "hits": [
+        1,
+        4
+      ],
+      "any_hit": 4,
+      "repeated_at_limit": 5,
+      "same_B": 4,
+      "flips": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeat_flips": [
+        0,
+        0
+      ]
+    }
+  },
+  "review": {
+    "passes": 2,
+    "scope": "final_answer_only",
+    "checked": 4,
+    "matched": 0,
+    "unmatched": 4,
+    "disagreements": 1,
+    "omitted_branch": 1,
+    "held": 9
+  }
+}
