@@ -254,3 +254,5 @@ Graph Coverage 同卡十题吞吐 +15.42%，P95 TTFT -10.24%，P95 TPOT -9.31%�
 [U3 输出投影诊断](../u3-projection-1227/README.md)复算 #893 的合批轨迹，分开统计同一步与不同步请求的待填位置。仅估算投影行数，未新增推理实测或 MOD。
 
 [U3 在线排队分解](../u3-projection-1227/deadlines.md)复算 14 轮历史记录，区分客户端等待和 HTTP 时间。未新增硬件测试。
+
+[U3 剩余成本诊断](../u3-projection-1227/step-cost.md)从一次 fast 采集核对掩码比例估计的偏差，未新增跨机预测实测。
