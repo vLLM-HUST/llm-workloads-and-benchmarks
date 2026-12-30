@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17209,
+  "file_count": 17212,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -5982,10 +5982,10 @@
       "path": "reports/u3-projection-1227",
       "category": "reports-and-evidence",
       "write_policy": "preserve-raw-version-analysis",
-      "file_count": 2,
+      "file_count": 5,
       "formats": {
-        ".csv": 1,
-        ".md": 1
+        ".csv": 3,
+        ".md": 2
       },
       "entrypoint_count": 1,
       "entrypoints": [
