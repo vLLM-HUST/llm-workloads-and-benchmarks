@@ -403,3 +403,111 @@ def test_existing_source_bundle_contains_review_dependencies():
     for path in FIXTURES.glob("*.json"):
         assert f"source/tests/fixtures/bio_delivery/{path.name}" in names
     assert "source/src/vllm_hust_benchmark/bio_io.py" in names
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize(
+    "arrival,first,end,allowed",
+    [
+        (1, 3, 4, False),
+        (1, 5, 8, False),
+        (1, None, 4, False),
+        (7, 7, 8, False),
+        (6, 6, 6, True),
+        (1, 7, 8, True),
+        (1, None, 8, True),
+    ],
+)
+def test_shared_send_bounds_all_members(reverse, arrival, first, end, allowed):
+    plan, events = data("plan"), data("events")
+    plan["manifest"][1]["arrival"] = arrival
+    a, b = events["attempts"]
+    a.update(sent=6, first=7, end=8)
+    b.pop("sent")
+    b.update(first=first, end=end)
+    if reverse:
+        events["attempts"].reverse()
+    if not allowed:
+        with pytest.raises(Invalid, match="request_conflict"):
+            run(plan, events)
+        return
+    observed = run(plan, events)
+    assert observed["counts"]["complete_groups"] == 1
+    assert observed["timings"]["arrival_to_send"]["observed"] == 1
+    assert observed["timings"]["send_to_delivery"]["observed"] == 1
+    assert observed["timings"]["arrival_to_delivery"]["observed"] == 2
+    assert observed["results"][1]["attempts"][0]["sent"] is None
+
+
+def test_missing_shared_send_is_not_a_sample():
+    plan, events = data("plan"), data("events")
+    for row in events["attempts"]:
+        del row["sent"]
+    report = run(plan, events)
+    assert report["timings"]["arrival_to_send"]["observed"] == 0
+    assert report["timings"]["send_to_delivery"]["observed"] == 0
+    assert report["counts"]["complete_groups"] == 1
+
+
+def test_inconsistent_interval_without_any_known_send():
+    plan, events = data("plan"), data("events")
+    plan["manifest"][1]["arrival"] = 6
+    for row in events["attempts"]:
+        del row["sent"]
+    events["attempts"][1]["first"] = 7
+    with pytest.raises(Invalid, match="request_conflict"):
+        run(plan, events)
+
+
+@pytest.mark.parametrize("cross_group", [True, False])
+def test_shared_possible_delivery_depends_on_bounds_not_row(cross_group):
+    rng = random.Random(20261230)
+    for _ in range(80):
+        plan, events = data("plan"), data("events")
+        due = rng.randint(1, 8)
+        arrival = rng.randint(1, 8)
+        sent = rng.choice([None, rng.randint(arrival, 8)])
+        first = rng.choice([None, rng.randint(max(arrival, sent or 0), 9)])
+        plan["manifest"][0]["due"] = due
+        plan["manifest"][1].update(
+            arrival=arrival, group="other" if cross_group else "demo"
+        )
+        a, b = events["attempts"]
+        a.update(outcome="unfinished", fields=[], first=first, end=None)
+        b.update(first=None, end=10)
+        events["quality"].pop(0)
+        possible = any(
+            t >= arrival and sent in (None, t) and (first is None or t <= first <= due)
+            for t in range(1, due + 1)
+        )
+        expected = "unknown" if possible else "not_met"
+        for a["sent"], b["sent"] in [(sent, None), (None, sent)]:
+            report = run(plan, events)
+            events["attempts"].reverse()
+            assert run(plan, events) == report
+            assert report["groups"][0]["state"] == expected
+            assert report["counts"]["unknown_groups"] == int(possible)
+            assert report["counts"]["planned_results"] == 2
+            assert report["counts"]["group_count"] == 1 + cross_group
+            assert report["results"][0]["reasons"] == ["missing_terminal"]
+            assert report["results"][0]["attempts"][0]["sent"] == a["sent"]
+            assert report["timings"]["arrival_to_send"]["observed"] == int(
+                sent is not None
+            )
+            assert report["timings"]["send_to_delivery"]["observed"] == int(
+                b["sent"] is not None
+            )
+
+
+@pytest.mark.parametrize("arrival,state", [(3, "unknown"), (4, "not_met")])
+def test_no_member_has_any_clock_reading(arrival, state):
+    plan, events = data("plan"), data("events")
+    plan["manifest"][0]["due"] = 3
+    plan["manifest"][1]["arrival"] = arrival
+    for row in events["attempts"]:
+        row.update(fields=[], outcome="unfinished", first=None, sent=None, end=None)
+    events["quality"].clear()
+    result = run(plan, events)
+    assert result["results"][0]["state"] == state
+    assert result["results"][1]["state"] == "unknown"
+    assert result["timings"]["without_delivery"] == 2

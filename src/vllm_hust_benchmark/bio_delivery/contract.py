@@ -166,6 +166,26 @@ def read(plan_bytes, event_bytes):
                 )
         attempts[key] = item
 
+    # A physical request has one send instant. Intersect all member bounds
+    # after parsing, so input order cannot conceal a contradiction. Never
+    # copy an inferred timestamp into an observation or its latency samples.
+    lower, upper = {}, {}
+    for item in attempts.values():
+        key = item.request
+        if key is None:
+            continue
+        lower[key] = max(lower.get(key, 0), targets[item.result].arrival)
+        for stamp in (item.first, item.end):
+            if stamp is not None:
+                upper[key] = min(upper.get(key, stamp), stamp)
+    # A known send collapses the feasible interval to a single point.
+    earliest_send = lower | sent_at
+    for key, earliest in lower.items():
+        require(
+            earliest <= earliest_send[key] <= upper.get(key, 2**63 - 1),
+            "request_conflict",
+        )
+
     quality = {}
     for row in array(doc.get("quality", [])):
         record(row, "attempt criterion verdict")
@@ -188,4 +208,4 @@ def read(plan_bytes, event_bytes):
         if release is not None:
             require(tick(release) > begin, "invalid_interval")
         intervals.append((name(row["device"]), begin, release))
-    return unit, targets, attempts, quality, intervals
+    return unit, targets, attempts, quality, intervals, earliest_send

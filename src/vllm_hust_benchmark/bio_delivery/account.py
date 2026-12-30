@@ -70,7 +70,7 @@ def judge(target, row, verdict):
     return reasons
 
 
-def result_row(target, attempts, quality, ids, requests):
+def result_row(target, attempts, quality, ids, requests, earliest_send):
     # Arrival order in a file is not evidence of delivery order.
     rows = []
     eligible = None
@@ -90,8 +90,14 @@ def result_row(target, attempts, quality, ids, requests):
                     eligible = (row.end, ids[key])
                 if verdict == "unknown" and row.end <= target.due:
                     uncertain = True
-        if row.outcome == "unfinished" and (row.first or row.sent or 0) <= target.due:
-            uncertain = True
+        if row.outcome == "unfinished":
+            # Feasibility only. An inferred lower bound is never a timing sample.
+            bound = max(
+                earliest_send.get(row.request, target.arrival),
+                row.sent or 0,
+                row.first or 0,
+            )
+            uncertain |= bound <= target.due
         rows.append(
             dict(
                 attempt=ids[key],
@@ -171,7 +177,9 @@ def timings(results):
 
 
 def account(plan_bytes: bytes, event_bytes: bytes) -> dict:
-    unit, targets, attempts, quality, intervals = read(plan_bytes, event_bytes)
+    unit, targets, attempts, quality, intervals, earliest_send = read(
+        plan_bytes, event_bytes
+    )
     group_ids = aliases((t.group for t in targets.values()), "g")
     attempt_ids = aliases(attempts, "a")
     requests = aliases((r.request for r in attempts.values() if r.request), "q")
@@ -183,7 +191,9 @@ def account(plan_bytes: bytes, event_bytes: bytes) -> dict:
     for key, label in aliases(targets, "r").items():
         target = targets[key]
         group = group_ids[target.group]
-        item = result_row(target, by_result[key], quality, attempt_ids, requests)
+        item = result_row(
+            target, by_result[key], quality, attempt_ids, requests, earliest_send
+        )
         item.update(result=label, group=group)
         results.append(item)
         members[group].append(item)
