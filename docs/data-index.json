@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17230,
+  "file_count": 17251,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -6054,6 +6054,28 @@
         "reports/u2-ops-internlumina-910b2-20261217/SHA256SUMS",
         "reports/u2-ops-internlumina-910b2-20261217/manifest.json",
         "reports/u2-ops-internlumina-910b2-20261217/summary.json"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/u3-routing-20261230",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 21,
+      "formats": {
+        ".csv": 11,
+        ".gz": 1,
+        ".log": 1,
+        ".md": 3,
+        ".py": 3,
+        ".svg": 1,
+        "[no extension]": 1
+      },
+      "entrypoint_count": 3,
+      "entrypoints": [
+        "reports/u3-routing-20261230/README.md",
+        "reports/u3-routing-20261230/SHA256SUMS",
+        "reports/u3-routing-20261230/history/README.md"
       ],
       "entrypoints_truncated": false
     },
