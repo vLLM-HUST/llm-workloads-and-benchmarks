@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17219,
+  "file_count": 17225,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -2290,6 +2290,23 @@
       "entrypoints": [
         "reports/historical-recovery-evidence/reruns/1aa7cd10b7-03ae1d03db-random-latency/leaderboard_manifest.json",
         "reports/historical-recovery-evidence/reruns/bcf2be9612-e18643f8a4-random-latency/leaderboard_manifest.json"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/hle-judge-recheck-20261230",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 5,
+      "formats": {
+        ".csv": 1,
+        ".json": 2,
+        ".md": 1,
+        ".py": 1
+      },
+      "entrypoint_count": 1,
+      "entrypoints": [
+        "reports/hle-judge-recheck-20261230/README.md"
       ],
       "entrypoints_truncated": false
     },
@@ -8422,12 +8439,12 @@
       "path": "website-publication/data",
       "category": "publication-source",
       "write_policy": "update-source-validate-publish",
-      "file_count": 327,
+      "file_count": 328,
       "formats": {
         ".csv": 1,
         ".gz": 9,
         ".html": 4,
-        ".json": 266,
+        ".json": 267,
         ".md": 7,
         ".part-000": 3,
         ".part-001": 1,

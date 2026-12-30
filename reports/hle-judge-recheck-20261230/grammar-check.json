@@ -1,0 +1,29 @@
+{
+  "backend_sha256": "d5452b55e7dba4bb06e47d22ee9ac7cb2c478f65a303cc17b826601b812e0c22",
+  "xgrammar": "0.2.3",
+  "suffixes": {
+    "strict_value": 89,
+    "after_confidence": 4
+  },
+  "lengths": [
+    7829,
+    16270
+  ],
+  "schema_sha256": "4c7573da96ec9cfcb08ef115a4316372a1438d85297ea025d6a7b4b4bb9cef4f",
+  "disable_any_whitespace=False": {
+    "normal": true,
+    "valid_space_inside_string": true,
+    "accepted_insertions": {
+      "strict_value": 89,
+      "after_confidence": 4
+    }
+  },
+  "disable_any_whitespace=True": {
+    "normal": true,
+    "valid_space_inside_string": true,
+    "accepted_insertions": {
+      "strict_value": 0,
+      "after_confidence": 0
+    }
+  }
+}
