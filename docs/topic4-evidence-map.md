@@ -26,6 +26,9 @@ Qwen3.5-35B-A3B、BF16、双 Ascend 910B2、TP2。判据、样本及计时以
 [`steady-mixed-1536` 全量证据](../reports/r11-35b-steady-mixed-1536-full-20261126/README.md)包含本轮原生计时、参考分母复算、固定五项、按原
 1.25× 通过的 32K TPOT 五窗口及四租户成本。四项结题均达成。
 
+[2026-12-30 双卡合成 C8 补测](../reports/r11-35b-synthetic-c8-20261230/README.md)另列直连 R11 的 4K 和 16K
+观测。与原版 0.30 使用不同物理卡，未配对，不参与正式判定。
+
 ## r10 3072 修订版的 V5 4.3 证据
 
 [闭环连续压测配对与 4K 四租户回归](../reports/r10-3072-context-20261124/README.md)记录 Qwen3.5-35B-A3B BF16 TP2 的

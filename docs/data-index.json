@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17207,
+  "file_count": 17212,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -4542,6 +4542,22 @@
       "entrypoints_truncated": false
     },
     {
+      "path": "reports/r11-35b-synthetic-c8-20261230",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 4,
+      "formats": {
+        ".json": 1,
+        ".md": 1,
+        ".py": 2
+      },
+      "entrypoint_count": 1,
+      "entrypoints": [
+        "reports/r11-35b-synthetic-c8-20261230/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
       "path": "reports/r11-isolated-1226",
       "category": "reports-and-evidence",
       "write_policy": "preserve-raw-version-analysis",
@@ -8377,12 +8393,12 @@
       "path": "website-publication/data",
       "category": "publication-source",
       "write_policy": "update-source-validate-publish",
-      "file_count": 324,
+      "file_count": 325,
       "formats": {
         ".csv": 1,
         ".gz": 9,
         ".html": 4,
-        ".json": 263,
+        ".json": 264,
         ".md": 7,
         ".part-000": 3,
         ".part-001": 1,
