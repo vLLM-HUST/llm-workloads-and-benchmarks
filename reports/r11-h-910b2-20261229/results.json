@@ -2,7 +2,7 @@
   "schema": "vllm-hust/r11-h-public-research-comparison-v1",
   "mod_id": "r11-v6-p0-p1",
   "mod_version": "0.1.0",
-  "engine_submission_commit": "ed3794a33937afa8b97c624e9b5cc79901a4b0d5",
+  "engine_submission_commit": "d6087e35ef52d8000ff9bfb2a7a38c524ed4bb09",
   "candidate": "V6+P0+P1 (3072)",
   "status": "research_comparison",
   "timed_executions": 12,
