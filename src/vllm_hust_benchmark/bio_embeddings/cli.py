@@ -14,7 +14,7 @@ from .replay import rebuild
 from .workload import digest, freeze
 
 
-def verify(root, expected):
+def read_archive(root, expected):
     require(root.is_dir() and not root.is_symlink(), "invalid_directory")
     index = read_file(root / "seal.json")
     require(digest(index) == expected, "seal_digest")
@@ -27,6 +27,33 @@ def verify(root, expected):
         == set(originals) | set(reports) | {"seal.json"},
         "archive_members",
     )
+    return index, originals, stats, reports
+
+
+def publish(stage, contents):
+    index = seal(contents)
+    for key, body in (contents | {"seal.json": index}).items():
+        (stage / key).write_bytes(body)
+    return digest(index)
+
+
+def reanalyze(root, expected, output):
+    """Authenticate the original archive, keeping its derived reports separate."""
+    index, originals, stats, reports = read_archive(root, expected)
+    stored = {key: read_file(root / key) for key in reports}
+    require(seal(originals | stored) == index, "file_digest")
+    with publishing(output, (root,)) as stage:
+        fresh = publish(stage, originals | reports)
+    return dict(
+        source_seal_sha256=expected,
+        seal_sha256=fresh,
+        diagnostics=stats,
+        changed=sorted(k for k, v in reports.items() if stored[k] != v),
+    )
+
+
+def verify(root, expected):
+    index, originals, stats, reports = read_archive(root, expected)
     require(seal(originals | reports) == index, "replay_mismatch")
     require(
         all(read_file(root / key) == raw for key, raw in reports.items()),
@@ -46,10 +73,8 @@ def run(args, plan, payloads):
         capture = encode(data)
         stats, reports = rebuild(raw, capture)
         contents = {"workload.json": raw, "capture.json": capture} | reports
-        index = seal(contents)
-        for key, body in (contents | {"seal.json": index}).items():
-            (stage / key).write_bytes(body)
-    return dict(seal_sha256=digest(index), diagnostics=stats)
+        fresh = publish(stage, contents)
+    return dict(seal_sha256=fresh, diagnostics=stats)
 
 
 def main(argv=None):
@@ -62,13 +87,15 @@ def main(argv=None):
         ("idle", "Exercise scheduler only"),
         ("run", "Measure an authorized endpoint"),
         ("verify", "Recompute from sealed client evidence"),
+        ("reanalyze", "Rebuild earlier observations into a new archive"),
     ):
         cmd = commands.add_parser(name, help=help_text)
         cmd.add_argument("input", type=Path)
         if name != "freeze":
             cmd.add_argument("--sha256", required=True)
-        if name in ("run", "idle"):
+        if name in ("run", "idle", "reanalyze"):
             cmd.add_argument("--output", required=True, type=Path)
+        if name in ("run", "idle"):
             cmd.add_argument(
                 "--observe", action="store_true", help="Sample event-loop lag"
             )
@@ -82,6 +109,8 @@ def main(argv=None):
     try:
         if args.command == "verify":
             result = verify(args.input, args.sha256)
+        elif args.command == "reanalyze":
+            result = reanalyze(args.input, args.sha256, args.output)
         else:
             plan, payloads = freeze(read_file(args.input))
             if args.command == "freeze":

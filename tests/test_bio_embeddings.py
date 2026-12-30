@@ -234,3 +234,44 @@ def test_replay_rejects_invalid_receipts_and_keeps_boundary():
         del broken["cases"][0][0][key]
         with pytest.raises(Invalid):
             rebuild(raw, cli.encode(broken))
+
+
+@pytest.mark.parametrize(
+    "raw,reason",
+    [
+        ({"error": {"metadata": {"data": [{"embedding": [1, 0]}]}}}, "unauthorized"),
+        ([{"detail": {"embeddings": []}}], "unauthorized"),
+        (
+            {"error": {"message": "busy", "param": "embedding", "info": {"retry": 2}}},
+            "http",
+        ),
+        ({"detail": [{"loc": ["input"], "msg": "embedding unavailable"}]}, "http"),
+        ({"error": {"data": {"quota": 42}}}, "http"),
+        ({"error": "busy", "private": 1}, "unauthorized"),
+        ({"error": "embedding: [1,0]"}, "http"),
+    ],
+)
+def test_error_payload_and_opaque_diagnostics(raw, reason):
+    assert workload.error_reason(cli.encode(raw)) == reason
+
+
+@pytest.mark.parametrize(
+    "change", ["entry", "usage", "top", "other_level", "second_member"]
+)
+def test_extra_is_not_hidden_by_another_shape_error(change):
+    plan, _ = workload.freeze(SOURCE.read_bytes())
+    entry = dict(object="embedding", index=0)
+    body = dict(object="list", model="test-only", data=[entry])
+    if change == "entry":
+        entry.update(private=123)
+    elif change == "usage":
+        body.update(usage={"private": 1})
+    elif change == "top":
+        del body["model"]
+        body["private"] = True
+    elif change == "other_level":
+        del body["object"]
+        entry["private"] = 1
+    else:
+        body["data"].append({"private": True})
+    assert workload.response(cli.encode(body), plan) == {"reason": "unauthorized"}

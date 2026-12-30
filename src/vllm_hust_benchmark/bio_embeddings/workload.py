@@ -1,7 +1,8 @@
 """Turn a private input into a frozen, replayable public measurement contract."""
 
 from hashlib import sha256
-from math import fsum, sqrt
+from decimal import Decimal, localcontext
+from math import lcm
 import re
 
 from ..bio_delivery.contract import Invalid, array, decode, record, require, tick
@@ -41,17 +42,36 @@ def vector(values, dimensions):
         len(array(values)) == dimensions and all(number(v) for v in values),
         "invalid_vector",
     )
-    require(fsum(v * v for v in values) > 0, "zero_norm")
+    require(any(values), "zero_norm")
     return values
 
 
-def cosine(left, right):
-    def unit(v):
-        scale = sqrt(fsum(x * x for x in v))
-        return [x / scale for x in v]
+def _integral_direction(values):
+    # str() matches the canonical JSON representation of each frozen number.
+    # Scaling a whole vector by one positive constant preserves its direction.
+    ratios = [Decimal(str(v)).as_integer_ratio() for v in values]
+    scale = lcm(*(d for _, d in ratios))
+    return [n * (scale // d) for n, d in ratios]
 
-    score = fsum(x * y for x, y in zip(unit(left), unit(right)))
-    return max(-1.0, min(1.0, score))
+
+def similarity(left, right, minimum):
+    """Return a display score and an exact verdict, including negative limits."""
+    x, y = _integral_direction(left), _integral_direction(right)
+    dot = sum(a * b for a, b in zip(x, y, strict=True))
+    squared = sum(a * a for a in x) * sum(b * b for b in y)
+    require(squared > 0, "zero_norm")
+    p, q = Decimal(str(minimum)).as_integer_ratio()
+    # t * abs(t) is increasing across zero. This removes the square root
+    # without losing the direction of a negative threshold comparison.
+    passes = dot * abs(dot) * q * q >= p * abs(p) * squared
+    with localcontext() as ctx:
+        ctx.prec = 50
+        score = float(Decimal(dot) / Decimal(squared).sqrt())
+    return score, passes
+
+
+def cosine(left, right):
+    return similarity(left, right, 0)[0]
 
 
 def check(plan):
@@ -134,10 +154,57 @@ def freeze(raw):
     return plan, payloads
 
 
+def error_reason(raw):
+    """Inspect structured fields only. Never interpret or retain message strings."""
+    try:
+        envelope = decode(raw)
+    except Invalid:
+        return "http"
+    if isinstance(envelope, dict) and envelope.keys() - {
+        "error",
+        "message",
+        "detail",
+        "code",
+        "type",
+    }:
+        return "unauthorized"
+    # Diagnostic metadata is opaque, except for explicit result keys. This
+    # applies to non-standard arrays as well as nested error envelopes.
+    pending = [envelope]
+    while pending:
+        node = pending.pop()
+        if isinstance(node, dict):
+            if node.keys() & {"embedding", "embeddings"}:
+                return "unauthorized"
+            pending.extend(node.values())
+        elif isinstance(node, list):
+            pending.extend(node)
+    return "http"
+
+
+def _approved_keys(obj):
+    # Inspect every identifiable level before a missing key, wrong model,
+    # or bad member can short-circuit the unauthorized-field decision.
+    if not isinstance(obj, dict):
+        return
+    require(obj.keys() <= {"object", "data", "model", "usage"}, "unexpected_key")
+    counts = obj.get("usage")
+    if isinstance(counts, dict):
+        require(counts.keys() <= {"prompt_tokens", "total_tokens"}, "unexpected_key")
+    items = obj.get("data")
+    if isinstance(items, list):
+        for entry in items:
+            if isinstance(entry, dict):
+                require(
+                    entry.keys() <= {"object", "index", "embedding"}, "unexpected_key"
+                )
+
+
 def response(raw, plan):
     """Keep only approved data. A service cannot submit its own verdict."""
     try:
         obj = decode(raw)
+        _approved_keys(obj)
         record(obj, "object data model", "usage")
         require(
             obj["object"] == "list" and text(obj["model"], 512) == plan["model_sha256"],

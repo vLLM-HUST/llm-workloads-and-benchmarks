@@ -1,12 +1,15 @@
 """Rebuild the caller report exclusively from a frozen plan and redacted observations."""
 
+from bisect import bisect_left
 from collections import Counter
 from datetime import datetime
+import re
 
 from ..bio_delivery.account import account, distribution
 from ..bio_delivery.cli import encode, summary
 from ..bio_delivery.contract import Invalid, array, decode, record, require, tick
-from .workload import MS, check, check_digest, cosine, digest, vector
+from .policy import check_schedule, check_timer, release
+from .workload import MS, check, check_digest, similarity, digest, vector
 
 CRITERION = "cosine-v1"
 SKIPS = ("capacity", "window", "stopped", "idle")
@@ -19,7 +22,7 @@ def validate_row(row, plan, case, earliest, stop, window, idle):
     record(
         row,
         "start end reason request_sha256",
-        "sent first status vector response_sha256",
+        "sent first status vector response_sha256 settled",
     )
     require(row["request_sha256"] == case["request_sha256"], "request_mismatch")
     start, end = tick(row["start"]), tick(row["end"])
@@ -67,14 +70,27 @@ def validate(plan, data):
         "schema utc endpoint_sha256 observe samples warmup cases warmup_ns drained_ns cleanup_end_ns plan_sha256",
     )
     require(
-        data["schema"] == "bio.embedding-capture.v1"
+        data["schema"] in ("bio.embedding-capture.v1", "bio.embedding-capture.v2")
         and data["plan_sha256"] == digest(encode(plan)),
         "capture_version",
     )
+    # Avoid version-specific fromisoformat extensions. A timestamp labels
+    # the capture; elapsed time always comes from monotonic clocks.
+    stamp = data["utc"]
+    require(
+        isinstance(stamp, str)
+        and re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}:[0-9]{2}"
+            r"(?:\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])",
+            stamp,
+        ),
+        "invalid_clock",
+    )
     try:
-        require(datetime.fromisoformat(data["utc"]).tzinfo is not None, "invalid_clock")
-    except (TypeError, ValueError):
+        datetime.fromisoformat(stamp[:19])
+    except ValueError:
         raise Invalid("invalid_clock") from None
+    version2 = data["schema"] == "bio.embedding-capture.v2"
     cfg = plan["limits"]
     window = cfg["window_ms"] * MS
     idle = data["endpoint_sha256"] is None
@@ -90,7 +106,8 @@ def validate(plan, data):
     for row in rows:
         require(not failed, "preflight_failed")
         validate_row(row, plan, plan["cases"][0], previous, warm, 2**63, idle)
-        previous = row["end"]
+        check_timer(row, cfg, warm, warm=True, version2=version2)
+        previous = release(row)
         failed = row["reason"] != "complete"
     require(len(rows) <= count and (failed or len(rows) == count), "missing_warmup")
     require(type(data["observe"]) is bool, "invalid_observer")
@@ -107,34 +124,18 @@ def validate(plan, data):
         target = (pair[1] // step + 1) * step
     require(not data["observe"] or target >= window, "missing_sample")
     require(len(array(data["cases"])) == len(plan["cases"]), "missing_cases")
-    drain = window + cfg["drain_ms"] * MS
     for case, rows in zip(plan["cases"], data["cases"]):
         at = case["arrival_ms"] * MS
-        cancel = case.get("cancel_ms", drain // MS + 1) * MS
+        cancel = case["cancel_ms"] * MS if "cancel_ms" in case else None
         require(
             1 <= len(array(rows)) <= (1 if idle else cfg["max_attempts"]),
             "attempt_count",
         )
-        for i, row in enumerate(rows):
+        for row in rows:
             validate_row(row, plan, case, at, stop, window, idle)
-            require(not failed or row["reason"] == "stopped", "preflight_failed")
-            if i:
-                prev = rows[i - 1]
-                require(
-                    prev["reason"] == "http"
-                    and prev["status"] in (429, 503)
-                    and at < min(cancel, window),
-                    "invalid_retry",
-                )
-            if "sent" in row:
-                limit = min(drain, cancel, row["start"] + cfg["timeout_ms"] * MS)
-                require(
-                    row["sent"] < limit
-                    and (row["end"] <= limit or row["reason"] in ABORTS),
-                    "after_cutoff",
-                )
+            check_timer(row, cfg, stop, cancel=cancel, version2=version2)
             at = row["end"] + cfg["backoff_ms"] * MS
-    return idle
+    return idle, check_schedule(plan, data, failed)
 
 
 def outcome(row):
@@ -182,8 +183,10 @@ def translate(plan, data):
                 score = None
                 verdict = "unknown"
                 if "reference" in case:
-                    score = cosine(row["vector"], case["reference"])
-                    verdict = "pass" if score >= plan["min_cosine"] else "fail"
+                    score, passes = similarity(
+                        row["vector"], case["reference"], plan["min_cosine"]
+                    )
+                    verdict = "pass" if passes else "fail"
                 scores.append(dict(attempt=key, cosine=score))
                 quality.append(dict(attempt=key, criterion=CRITERION, verdict=verdict))
             attempts.append(item)
@@ -199,7 +202,50 @@ def translate(plan, data):
     return frozen, events, scores
 
 
-def diagnostics(plan, data, idle):
+def monitoring(cfg, data):
+    """Bound possible interference by sample intervals, never by the peer's clock."""
+    step = cfg["sample_ms"] * MS
+    window = cfg["window_ms"] * MS
+    tolerance = cfg["max_lag_ms"] * MS
+    # A delayed sampler advances to the next grid point after it wakes.
+    # Count missing grid points even if the p99 hides a single long stall.
+    skipped = over = 0
+    spans = []
+    for target, actual in data["samples"]:
+        lost = (min(actual, window - 1) - target) // step
+        skipped += lost
+        late = actual - target > tolerance
+        over += late
+        if late or lost:
+            spans.append((target, actual))
+    affected, outside = [], []
+    for i, group in enumerate(data["cases"], 1):
+        for j, row in enumerate(group, 1):
+            if "sent" not in row or row["sent"] == row["end"]:
+                continue
+            label = f"r{i:04d}.{j}"
+            if row["end"] > window:
+                outside.append(label)
+            # Spans are sorted and disjoint. Check the last one starting
+            # strictly before end; abutting intervals do not overlap.
+            pos = bisect_left(spans, (row["end"],))
+            if pos and spans[pos - 1][1] > row["sent"]:
+                affected.append(label)
+    return dict(
+        mode="off"
+        if not data["observe"]
+        else "sampled"
+        if data["samples"]
+        else "no_ticks",
+        skipped_ticks=skipped,
+        over_limit=over,
+        affected_attempts=affected,
+        beyond_window=outside,
+        attribution="not_established",
+    )
+
+
+def diagnostics(plan, data, idle, evidence):
     cfg = plan["limits"]
     cases = data["cases"]
     n = len(cases)
@@ -216,7 +262,10 @@ def diagnostics(plan, data, idle):
     ]
     late = sum(v > cfg["max_lag_ms"] * MS for v in (wake if idle else lag))
     samples = data["samples"]
+    monitor = monitoring(cfg, data)
     stats = dict(
+        schema="bio.embedding-diagnostics.v3",
+        monitoring=monitor,
         clock="monotonic_ns",
         kind=plan["kind"],
         idle=idle,
@@ -235,13 +284,38 @@ def diagnostics(plan, data, idle):
         cleanup_ns=data["cleanup_end_ns"] - data["drained_ns"],
     )
     if idle:
-        return stats | dict(scope="scheduler_only", distorted=bool(late))
+        return stats | dict(
+            scope="scheduler_only",
+            distorted=bool(late or monitor["over_limit"] or monitor["skipped_ticks"]),
+        )
     missed = Counter(items[0]["reason"] for items in cases if "sent" not in items[0])
     sent = sum("sent" in r for r in rows)
     skipped_retries = sum("sent" not in r for items in cases for r in items[1:])
-    distorted = bool(late or missed or skipped_retries)
+    retries = []
+    late_retry_results = []
+    for index, items in enumerate(cases, 1):
+        for previous, current in zip(items, items[1:]):
+            if "sent" not in current:
+                continue
+            due = previous["end"] + cfg["backoff_ms"] * MS
+            extra = current["sent"] - due
+            retries.append(extra)
+            if extra > cfg["max_lag_ms"] * MS:
+                late_retry_results.append(f"r{index:04d}")
+    distorted = bool(
+        late
+        or missed
+        or skipped_retries
+        or late_retry_results
+        or monitor["affected_attempts"]
+    )
+    restricted = distorted or evidence == "insufficient"
     return stats | dict(
-        scope="diagnostic_only" if distorted else "caller_observation",
+        scope="diagnostic_only" if restricted else "caller_observation",
+        policy_evidence=evidence,
+        retry_lag=distribution(retries, len(retries) + skipped_retries),
+        late_retries=len(late_retry_results),
+        late_retry_results=sorted(set(late_retry_results)),
         distorted=distorted,
         sent_results=len(lag),
         missed=n - len(lag),
@@ -267,12 +341,29 @@ def describe(stats, report=None):
     lines = [
         f"# 文本嵌入 · {mode}",
         "",
-        f"计划 {stats['planned']} 项，超出迟发容限 {stats['late']} 项。",
+        f"计划 {stats['planned']} 项，首次调度或发送超出迟发容限 {stats['late']} 项。",
     ]
+    monitor = stats["monitoring"]
+    if monitor["mode"] == "sampled":
+        lines.append(
+            f"采样超限 {monitor['over_limit']} 次，跳过 {monitor['skipped_ticks']} 个采样点，与收包重叠的尝试 {len(monitor['affected_attempts'])} 次。"
+        )
+    else:
+        lines.append("没有事件循环采样证据，无法排除客户端停顿。")
+    if report:
+        lines.append(
+            f"跨出采样窗口的尝试 {len(monitor['beyond_window'])} 次。仅报告客户端时延，不能据此归因到服务端。"
+        )
     if stats["distorted"]:
         lines.append("发压失真。仅供诊断，不能据此评价服务。")
     metrics = {"调度唤醒偏差": stats["wake"], "采样偏差": stats["samples"]}
     if report:
+        if stats["policy_evidence"] == "insufficient":
+            lines.append("相同时刻的先后证据不足。仅供诊断，不能据此评价服务。")
+        lines.append(
+            f"重试迟发 {stats['late_retries']} 次，受影响结果为 {', '.join(stats['late_retry_results']) or '无'}。"
+        )
+        metrics["退避结束至重试发送"] = stats["retry_lag"]
         lines.append(
             f"已发 {stats['sent_results']} 项，未发 {stats['missed']} 项。含重试实际发送 {stats['attempts_sent']} 次，"
             f"排空期间收齐 {stats['in_drain']} 项。独立参考覆盖 {stats['references']}/{stats['planned']}。"
@@ -297,8 +388,8 @@ def describe(stats, report=None):
 def rebuild(plan_raw, capture_raw):
     plan, data = decode(plan_raw), decode(capture_raw)
     check(plan)
-    idle = validate(plan, data)
-    stats = diagnostics(plan, data, idle)
+    idle, evidence = validate(plan, data)
+    stats = diagnostics(plan, data, idle, evidence)
     files = {"diagnostics.json": encode(stats)}
     report = None
     if not idle:

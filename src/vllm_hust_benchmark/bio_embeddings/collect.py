@@ -7,8 +7,9 @@ import re
 from time import monotonic_ns
 from urllib.parse import urlsplit
 
-from ..bio_delivery.contract import Invalid, decode, require
-from .workload import MS, digest, response
+from ..bio_delivery.contract import Invalid, require
+from .workload import MS, digest, error_reason, response
+from .policy import cutoff, dispatch_skip
 
 MAX_BYTES = 512 * 1024
 
@@ -75,20 +76,7 @@ async def exchange(client, url, payload, plan, row, now, guard):
             if reply.status_code == 200:
                 row.update(response(bytes(body), plan))
             else:
-                row.update(reason="http")
-                # An error envelope must not smuggle payload fields past a retry.
-                try:
-                    error = decode(bytes(body))
-                except Invalid:
-                    error = None
-                if isinstance(error, dict) and error.keys() - {
-                    "error",
-                    "message",
-                    "detail",
-                    "code",
-                    "type",
-                }:
-                    row.update(reason="unauthorized")
+                row.update(reason=error_reason(bytes(body)))
     except httpx.InvalidURL:
         raise Invalid("invalid_endpoint") from None
     except httpx.RequestError:
@@ -102,10 +90,10 @@ async def request(
     def guard(stamp):
         if stopped():
             return "stopped"
+        if stamp >= deadline and deadline < window:
+            return expiry
         if stamp >= window:
             return "window"
-        if stamp >= deadline:
-            return expiry
         return None
 
     start = now()
@@ -165,6 +153,7 @@ async def measure(data, plan, payloads, client=None, url=None):
                 "timeout",
                 stopped,
             )
+            row["settled"] = warm_clock()
             data["warmup"].append(row)
             if row["reason"] != "complete":
                 # Failed preflight must never drive the scheduled workload.
@@ -198,30 +187,15 @@ async def measure(data, plan, payloads, client=None, url=None):
             if client is None:
                 row.update(reason="idle", end=start)
                 return
-            if (
-                stopped()
-                or start >= window
-                or active >= cfg["concurrency"]
-                or start >= cancel
-            ):
-                reason = (
-                    "stopped"
-                    if stopped()
-                    else "window"
-                    if start >= window
-                    else "cancelled"
-                    if start >= cancel
-                    else "capacity"
-                )
+            reason = dispatch_skip(
+                start, window, cancel, stopped(), active >= cfg["concurrency"]
+            )
+            if reason:
                 row.update(reason=reason, end=start)
                 return
             active += 1
             try:
-                deadline, expiry = min(
-                    (drain, "drain"),
-                    (cancel, "cancelled"),
-                    (start + timeout, "timeout"),
-                )
+                deadline, expiry = cutoff(start, timeout, drain, cancel)
                 await request(
                     client,
                     url,
@@ -236,7 +210,10 @@ async def measure(data, plan, payloads, client=None, url=None):
                 )
             finally:
                 active -= 1
-            if row["reason"] != "complete":
+            # A body may be fully received before the request releases its slot.
+            # Record when dispatch actually accounts the failure, on the same clock.
+            row["settled"] = now()
+            if row["reason"] not in ("complete", "window", "stopped"):
                 errors += 1
             at = row["end"] + cfg["backoff_ms"] * MS
             if (
@@ -257,7 +234,7 @@ async def measure(data, plan, payloads, client=None, url=None):
 
 async def collect(plan, payloads, observe, base=None, key_env=None):
     data = dict(
-        schema="bio.embedding-capture.v1",
+        schema="bio.embedding-capture.v2",
         utc=datetime.now(timezone.utc).isoformat(),
         endpoint_sha256=None,
         observe=observe,

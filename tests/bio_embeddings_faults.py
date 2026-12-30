@@ -18,7 +18,7 @@ SOURCE = FIXTURES / "controlled.json"
 
 
 @contextmanager
-def peer(key):
+def peer(key, received=None):
     hits = Counter()
 
     class Handler(BaseHTTPRequestHandler):
@@ -35,6 +35,8 @@ def peer(key):
             )
             assert body == dict(input=token, model="test-only", encoding_format="float")
             hits[token] += 1
+            if received is not None:
+                received()
             if token in ("slow", "late"):
                 time.sleep(0.36)
             if token in ("cancel", "timeout"):
