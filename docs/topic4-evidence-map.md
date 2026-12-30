@@ -16,6 +16,7 @@ Qwen3.5-35B-A3B、BF16、双 Ascend 910B2、TP2。判据、样本及计时以
 
 正式判定使用固定 0.18。0.23 和 0.30 在发布目录中按独立观测列示，其长上下文与四租户使用 Terminal-Bench 2.1 的五条任务历史。
 
+- [0.30 原版 4.1 核验说明](../reports/b0-030-ft-audit-20261230/README.md)区分采集器适配、原版 MTP2 长度偏差和独立补丁复测。
 - [R10 稳定包对两版补丁 B0 的原生 F/T](../reports/r10-stable-patched-b0-ft-20261123-v1/README.md)使用同一组 R10
   三轮原生计时，分别对照 0.23.0 和 0.30.0 的补丁变体。按该配对报告引用 F、T 和有效算力区间。4.1 资格仍按对应工况的独立参考分母核验。
 - [B0 0.28 RC 源码候选观测](../website-publication/data/official-b0-028-source-full-report-20261123-v1/observations.json)
