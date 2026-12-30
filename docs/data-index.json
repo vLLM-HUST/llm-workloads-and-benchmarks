@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17225,
+  "file_count": 17230,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -2325,6 +2325,23 @@
       "entrypoints": [
         "reports/hle-native018-completed-20261026/README.md",
         "reports/hle-native018-completed-20261026/SHA256SUMS"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/hle-reasoning-cap-20261230",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 4,
+      "formats": {
+        ".csv": 1,
+        ".json": 1,
+        ".md": 1,
+        ".py": 1
+      },
+      "entrypoint_count": 1,
+      "entrypoints": [
+        "reports/hle-reasoning-cap-20261230/README.md"
       ],
       "entrypoints_truncated": false
     },
@@ -8439,12 +8456,12 @@
       "path": "website-publication/data",
       "category": "publication-source",
       "write_policy": "update-source-validate-publish",
-      "file_count": 328,
+      "file_count": 329,
       "formats": {
         ".csv": 1,
         ".gz": 9,
         ".html": 4,
-        ".json": 267,
+        ".json": 268,
         ".md": 7,
         ".part-000": 3,
         ".part-001": 1,
