@@ -7,6 +7,7 @@ from math import isclose
 from pathlib import Path
 
 from extract_tails import extract
+from full_tails import extract_full
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "website-publication/data"
@@ -25,7 +26,7 @@ def read(path, record=None):
     return json.loads(raw)
 
 
-def build(archive):
+def build(archive, fullraw):
     catalog = read(DATA / "engine-release-history-v1.json")
     entry = next(i for i in catalog["entries"] if i["id"] == "r11")
     supplement = read(DATA / "r11-35b-synthetic-c8-20261230-v1.json")
@@ -183,6 +184,16 @@ def build(archive):
 
     replay = read(DATA / ORIGINALS / "replay-receipt.json")["baselines"]
     tails = extract(ROOT, archive)
+    full = extract_full(ROOT, fullraw)
+    for version, extra_rows in full.items():
+        for key, row in extra_rows.items():
+            row["source"]["url"] = (
+                "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/releases/download/official-b0-0.23-0.30-fullraw-20261122-v1/archive-manifest.json"
+            )
+            for field, previous in tails[version].get(key, {}).items():
+                if field != "source":
+                    assert isclose(row[field], previous)
+            tails[version][key] = row
     for desc in catalog["comparison_baselines"]:
         version = desc["id"]
         source = desc["observations"]
@@ -235,11 +246,16 @@ def build(archive):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, help="Public 0.23 continuous C8 tar.gz")
+    parser.add_argument(
+        "fullraw",
+        type=Path,
+        help="Folder with the 0.23 and 0.30 public volumes and manifest",
+    )
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
     if not __debug__:
         raise RuntimeError("Verification requires assertions")
-    raw = build(args.archive)
+    raw = build(args.archive, args.fullraw)
     if args.write:
         OUT.write_bytes(raw)
     assert OUT.read_bytes() == raw

@@ -2,8 +2,8 @@
 
 Use extract(checkout_root, portable_c8_tar_gz). No model, network or Git required.
 The SWE / Terminal values are the original finite-sample linear percentiles.
-Synthetic C8 uses nearest ranks. Only the 0.23 archive includes per-request SSE.
-The 0.28 / 0.30 receipts expose P95 only, so P99 is absent for those four rows.
+Synthetic C8 uses nearest ranks. This step reads the portable 0.23 SSE archive.
+The 0.28 / 0.30 receipts expose P95 only. full_tails.py adds P99 from 0.30 streams.
 """
 
 from __future__ import annotations

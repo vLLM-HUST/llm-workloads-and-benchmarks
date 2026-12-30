@@ -186,14 +186,34 @@
         "estimated_cny_per_million_output_tokens": 1.8326483553572521,
         "output_tokens": 1220197,
         "requests": 160,
-        "source_seal_sha256": "be43c1fe1bafe79d661df41e4ccaf7dbb54dad1a1aed5fb2edc9378ac2b439a2"
+        "source": {
+          "bytes": 21980551,
+          "path": "archive-manifest.json",
+          "sha256": "fb26481a7255c0010c65b4b339e60c55c3eaf21a2f40311ca5cebafe28453fb3",
+          "url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/releases/download/official-b0-0.23-0.30-fullraw-20261122-v1/archive-manifest.json"
+        },
+        "source_seal_sha256": "be43c1fe1bafe79d661df41e4ccaf7dbb54dad1a1aed5fb2edc9378ac2b439a2",
+        "tpot_p95_ms": 21.736187513701015,
+        "tpot_p99_ms": 22.899906608493097,
+        "ttft_p95_ms": 1356.4998439978808,
+        "ttft_p99_ms": 1770.173582015559
       },
       "hle": {
         "duration_seconds": 2672.4887085949304,
         "estimated_cny_per_million_output_tokens": 1.731013010832816,
         "output_tokens": 2233633,
         "requests": 200,
-        "source_seal_sha256": "3278ee489069304dc2f6f2820075c95e237c7a5cacdfd2b19eb9bcfbbf227b65"
+        "source": {
+          "bytes": 21980551,
+          "path": "archive-manifest.json",
+          "sha256": "fb26481a7255c0010c65b4b339e60c55c3eaf21a2f40311ca5cebafe28453fb3",
+          "url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/releases/download/official-b0-0.23-0.30-fullraw-20261122-v1/archive-manifest.json"
+        },
+        "source_seal_sha256": "3278ee489069304dc2f6f2820075c95e237c7a5cacdfd2b19eb9bcfbbf227b65",
+        "tpot_p95_ms": 24.012591227168038,
+        "tpot_p99_ms": 27.213394324495763,
+        "ttft_p95_ms": 1053.792021004483,
+        "ttft_p99_ms": 1271.7123680049554
       },
       "mmlu": {
         "ai_core_sample_mean_percent": 56.50471698113208,
@@ -202,9 +222,17 @@
         "output_tokens": 672254,
         "requests": 200,
         "samples_per_card": 106,
+        "source": {
+          "bytes": 21980551,
+          "path": "archive-manifest.json",
+          "sha256": "fb26481a7255c0010c65b4b339e60c55c3eaf21a2f40311ca5cebafe28453fb3",
+          "url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/releases/download/official-b0-0.23-0.30-fullraw-20261122-v1/archive-manifest.json"
+        },
         "source_seal_sha256": "7f6b10975c1797472e66e30d9a507a9958d137f0d46e44d8c9165f8ecba250de",
         "tpot_p95_ms": 25.93134525803283,
-        "ttft_p95_ms": 591799.7789450455
+        "tpot_p99_ms": 27.084188792127463,
+        "ttft_p95_ms": 591799.7789450455,
+        "ttft_p99_ms": 611566.2255019415
       },
       "real-context-16384-formal": {
         "ai_core_window_mean_percent": 56.636381275334415,
@@ -296,13 +324,16 @@
         "requests": 157,
         "samples_per_card": 46,
         "source": {
-          "bytes": 18652,
-          "path": "website-publication/data/official-b0-original-sse-replay-20261125-v1/replay-receipt.json",
-          "sha256": "ab53675b995725c3665abb18913a83b4a729745d5587a46af964294045e1a334"
+          "bytes": 21980551,
+          "path": "archive-manifest.json",
+          "sha256": "fb26481a7255c0010c65b4b339e60c55c3eaf21a2f40311ca5cebafe28453fb3",
+          "url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/releases/download/official-b0-0.23-0.30-fullraw-20261122-v1/archive-manifest.json"
         },
         "source_seal_sha256": "830ccec4375074cf48763f682ad88efb5ebd222ddcc608b674625c00f9b91b31",
         "tpot_p95_ms": 55.32418769400786,
-        "ttft_p95_ms": 5229.396912036464
+        "tpot_p99_ms": 56.47772055292758,
+        "ttft_p95_ms": 5229.396912036464,
+        "ttft_p99_ms": 9840.72262502741
       },
       "4096-formal": {
         "ai_core_sample_mean_percent": 41.90217391304348,
@@ -312,27 +343,50 @@
         "requests": 293,
         "samples_per_card": 46,
         "source": {
-          "bytes": 18652,
-          "path": "website-publication/data/official-b0-original-sse-replay-20261125-v1/replay-receipt.json",
-          "sha256": "ab53675b995725c3665abb18913a83b4a729745d5587a46af964294045e1a334"
+          "bytes": 21980551,
+          "path": "archive-manifest.json",
+          "sha256": "fb26481a7255c0010c65b4b339e60c55c3eaf21a2f40311ca5cebafe28453fb3",
+          "url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/releases/download/official-b0-0.23-0.30-fullraw-20261122-v1/archive-manifest.json"
         },
         "source_seal_sha256": "830ccec4375074cf48763f682ad88efb5ebd222ddcc608b674625c00f9b91b31",
         "tpot_p95_ms": 31.79833475253819,
-        "ttft_p95_ms": 1441.9607920572162
+        "tpot_p99_ms": 32.85792736455287,
+        "ttft_p95_ms": 1441.9607920572162,
+        "ttft_p99_ms": 2723.136364016682
       },
       "frontier": {
         "duration_seconds": 1579.4396461689612,
         "estimated_cny_per_million_output_tokens": 1.8199831567321516,
         "output_tokens": 1255544,
         "requests": 160,
-        "source_seal_sha256": "9e31401a078091fa03d978bb382b23096aa79afc9f4e22ec97269d17d3e3bafc"
+        "source": {
+          "bytes": 21980551,
+          "path": "archive-manifest.json",
+          "sha256": "fb26481a7255c0010c65b4b339e60c55c3eaf21a2f40311ca5cebafe28453fb3",
+          "url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/releases/download/official-b0-0.23-0.30-fullraw-20261122-v1/archive-manifest.json"
+        },
+        "source_seal_sha256": "9e31401a078091fa03d978bb382b23096aa79afc9f4e22ec97269d17d3e3bafc",
+        "tpot_p95_ms": 21.11563791372356,
+        "tpot_p99_ms": 21.582720832324867,
+        "ttft_p95_ms": 826.0831229854375,
+        "ttft_p99_ms": 1191.426401026547
       },
       "hle": {
         "duration_seconds": 2686.7919941010186,
         "estimated_cny_per_million_output_tokens": 1.7249220641199057,
         "output_tokens": 2253517,
         "requests": 200,
-        "source_seal_sha256": "dcda389b1b040f99bde945ef8f7c343a7581515e516ef62151100d0b3a678401"
+        "source": {
+          "bytes": 21980551,
+          "path": "archive-manifest.json",
+          "sha256": "fb26481a7255c0010c65b4b339e60c55c3eaf21a2f40311ca5cebafe28453fb3",
+          "url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/releases/download/official-b0-0.23-0.30-fullraw-20261122-v1/archive-manifest.json"
+        },
+        "source_seal_sha256": "dcda389b1b040f99bde945ef8f7c343a7581515e516ef62151100d0b3a678401",
+        "tpot_p95_ms": 23.226725526369552,
+        "tpot_p99_ms": 25.16432904197531,
+        "ttft_p95_ms": 877.5825649499893,
+        "ttft_p99_ms": 1178.9261100348085
       },
       "mmlu": {
         "ai_core_sample_mean_percent": 58.8125,
@@ -341,9 +395,17 @@
         "output_tokens": 679774,
         "requests": 200,
         "samples_per_card": 104,
+        "source": {
+          "bytes": 21980551,
+          "path": "archive-manifest.json",
+          "sha256": "fb26481a7255c0010c65b4b339e60c55c3eaf21a2f40311ca5cebafe28453fb3",
+          "url": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/releases/download/official-b0-0.23-0.30-fullraw-20261122-v1/archive-manifest.json"
+        },
         "source_seal_sha256": "7cba09ad04803d7b7d0a1af2d0ccba04e06eaf97c88cedaa417f279b92000337",
         "tpot_p95_ms": 25.06154679819509,
-        "ttft_p95_ms": 578711.4892869722
+        "tpot_p99_ms": 25.794166212415057,
+        "ttft_p95_ms": 578711.4892869722,
+        "ttft_p99_ms": 601929.347997997
       },
       "real-context-16384-formal": {
         "ai_core_window_mean_percent": 58.03043222547822,
