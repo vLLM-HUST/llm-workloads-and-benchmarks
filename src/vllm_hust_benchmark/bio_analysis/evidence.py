@@ -1,13 +1,11 @@
 """Bounded evidence paths and all-or-nothing output directories."""
 
-from contextlib import contextmanager
 import math
-import os
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from ..bio_acquire import require
 from ..bio_catalog import digest
+from ..bio_io import publishing as publishing
 
 
 def child(root, relative):
@@ -61,19 +59,3 @@ def close(actual, expected):
         math.isclose(actual, expected, rel_tol=1e-10, abs_tol=1e-9),
         f"Measurement differs ({actual}, {expected})",
     )
-
-
-@contextmanager
-def publishing(dest, inputs=()):
-    require(not os.path.lexists(dest), f"Output already exists: {dest}")
-    require(
-        not any(dest.resolve().is_relative_to(p.resolve()) for p in inputs),
-        "Output must lie outside inputs",
-    )
-    dest.parent.mkdir(exist_ok=True, parents=True)
-    with TemporaryDirectory(dir=dest.parent, prefix=".bio-analysis-") as tmp:
-        stage = Path(tmp) / "output"
-        stage.mkdir()
-        yield stage
-        require(not os.path.lexists(dest), "Output created during analysis")
-        stage.rename(dest)

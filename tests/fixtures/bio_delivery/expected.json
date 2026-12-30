@@ -1,0 +1,364 @@
+{
+  "H1": {
+    "complete_groups": 1,
+    "completed_at": [
+      8
+    ],
+    "group_count": 1,
+    "on_time_unique": 2,
+    "qualified_at": [
+      4,
+      8
+    ],
+    "qualified_unique": 2,
+    "reasons": [
+      [
+        "failed",
+        "late",
+        "repeat_delivery"
+      ],
+      []
+    ],
+    "total_device_time": 11,
+    "unknown_groups": 0,
+    "visible_device_time": 11
+  },
+  "H2": {
+    "complete_groups": 0,
+    "completed_at": [
+      6,
+      null
+    ],
+    "group_count": 2,
+    "on_time_unique": 0,
+    "qualified_at": [
+      6,
+      null
+    ],
+    "qualified_unique": 1,
+    "reasons": [
+      [
+        "failed",
+        "late"
+      ],
+      [
+        "repeat_delivery",
+        "unauthorized_fields"
+      ]
+    ],
+    "total_device_time": null,
+    "unknown_groups": 0,
+    "visible_device_time": 3
+  },
+  "H3": {
+    "complete_groups": 0,
+    "completed_at": [
+      null
+    ],
+    "group_count": 1,
+    "on_time_unique": 0,
+    "qualified_at": [
+      null,
+      null
+    ],
+    "qualified_unique": 0,
+    "reasons": [
+      [
+        "quality_unknown"
+      ],
+      [
+        "no_record"
+      ]
+    ],
+    "total_device_time": null,
+    "unknown_groups": 1,
+    "visible_device_time": null
+  },
+  "H4": {
+    "complete_groups": 1,
+    "completed_at": [
+      null,
+      3
+    ],
+    "group_count": 2,
+    "on_time_unique": 2,
+    "qualified_at": [
+      1,
+      null,
+      3
+    ],
+    "qualified_unique": 2,
+    "reasons": [
+      [],
+      [
+        "not_sent"
+      ],
+      []
+    ],
+    "total_device_time": 6,
+    "unknown_groups": 0,
+    "visible_device_time": 6
+  },
+  "T01": {
+    "complete_groups": 1,
+    "completed_at": [
+      10
+    ],
+    "group_count": 1,
+    "on_time_unique": 2,
+    "qualified_at": [
+      8,
+      10
+    ],
+    "qualified_unique": 2,
+    "reasons": [
+      [],
+      []
+    ],
+    "total_device_time": 22,
+    "unknown_groups": 0,
+    "visible_device_time": 22
+  },
+  "T02": {
+    "complete_groups": 0,
+    "completed_at": [
+      11
+    ],
+    "group_count": 1,
+    "on_time_unique": 1,
+    "qualified_at": [
+      8,
+      11
+    ],
+    "qualified_unique": 2,
+    "reasons": [
+      [],
+      [
+        "late"
+      ]
+    ],
+    "total_device_time": 22,
+    "unknown_groups": 0,
+    "visible_device_time": 22
+  },
+  "T03": {
+    "complete_groups": 0,
+    "completed_at": [
+      null
+    ],
+    "group_count": 1,
+    "on_time_unique": 1,
+    "qualified_at": [
+      8,
+      null
+    ],
+    "qualified_unique": 1,
+    "reasons": [
+      [],
+      [
+        "not_sent"
+      ]
+    ],
+    "total_device_time": 22,
+    "unknown_groups": 0,
+    "visible_device_time": 22
+  },
+  "T04": {
+    "complete_groups": 1,
+    "completed_at": [
+      10
+    ],
+    "group_count": 1,
+    "on_time_unique": 2,
+    "qualified_at": [
+      9,
+      10
+    ],
+    "qualified_unique": 2,
+    "reasons": [
+      [
+        "failed"
+      ],
+      []
+    ],
+    "total_device_time": 22,
+    "unknown_groups": 0,
+    "visible_device_time": 22
+  },
+  "T05": {
+    "complete_groups": 1,
+    "completed_at": [
+      8
+    ],
+    "group_count": 1,
+    "on_time_unique": 2,
+    "qualified_at": [
+      7,
+      8
+    ],
+    "qualified_unique": 2,
+    "reasons": [
+      [
+        "repeat_delivery"
+      ],
+      []
+    ],
+    "total_device_time": 22,
+    "unknown_groups": 0,
+    "visible_device_time": 22
+  },
+  "T06": {
+    "complete_groups": 0,
+    "completed_at": [
+      null
+    ],
+    "group_count": 1,
+    "on_time_unique": 1,
+    "qualified_at": [
+      7,
+      null
+    ],
+    "qualified_unique": 1,
+    "reasons": [
+      [],
+      [
+        "quality_unknown"
+      ]
+    ],
+    "total_device_time": 22,
+    "unknown_groups": 1,
+    "visible_device_time": 22
+  },
+  "T07": {
+    "complete_groups": 0,
+    "completed_at": [
+      null
+    ],
+    "group_count": 1,
+    "on_time_unique": 1,
+    "qualified_at": [
+      null,
+      9
+    ],
+    "qualified_unique": 1,
+    "reasons": [
+      [
+        "repeat_delivery",
+        "unauthorized_fields"
+      ],
+      []
+    ],
+    "total_device_time": 22,
+    "unknown_groups": 0,
+    "visible_device_time": 22
+  },
+  "T08": {
+    "complete_groups": 1,
+    "completed_at": [
+      10
+    ],
+    "group_count": 1,
+    "on_time_unique": 2,
+    "qualified_at": [
+      8,
+      10
+    ],
+    "qualified_unique": 2,
+    "reasons": [
+      [],
+      []
+    ],
+    "total_device_time": 20,
+    "unknown_groups": 0,
+    "visible_device_time": 20
+  },
+  "T09": {
+    "complete_groups": 1,
+    "completed_at": [
+      10
+    ],
+    "group_count": 1,
+    "on_time_unique": 2,
+    "qualified_at": [
+      8,
+      10
+    ],
+    "qualified_unique": 2,
+    "reasons": [
+      [],
+      []
+    ],
+    "total_device_time": null,
+    "unknown_groups": 0,
+    "visible_device_time": 11
+  },
+  "T10": {
+    "complete_groups": 0,
+    "completed_at": [
+      null
+    ],
+    "group_count": 1,
+    "on_time_unique": 1,
+    "qualified_at": [
+      6,
+      null
+    ],
+    "qualified_unique": 1,
+    "reasons": [
+      [],
+      [
+        "missing_terminal"
+      ]
+    ],
+    "total_device_time": 22,
+    "unknown_groups": 1,
+    "visible_device_time": 22
+  },
+  "T11": {
+    "complete_groups": 0,
+    "completed_at": [
+      null
+    ],
+    "group_count": 1,
+    "on_time_unique": 1,
+    "qualified_at": [
+      6,
+      null
+    ],
+    "qualified_unique": 1,
+    "reasons": [
+      [],
+      [
+        "quality_failed"
+      ]
+    ],
+    "total_device_time": 22,
+    "unknown_groups": 0,
+    "visible_device_time": 22
+  },
+  "T12": {
+    "complete_groups": 1,
+    "completed_at": [
+      11,
+      6
+    ],
+    "group_count": 2,
+    "on_time_unique": 2,
+    "qualified_at": [
+      8,
+      11,
+      6
+    ],
+    "qualified_unique": 3,
+    "reasons": [
+      [],
+      [
+        "late"
+      ],
+      []
+    ],
+    "total_device_time": 22,
+    "unknown_groups": 0,
+    "visible_device_time": 22
+  }
+}

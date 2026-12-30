@@ -10,7 +10,6 @@ import tarfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from vllm_hust_benchmark.bio_report import render_markdown, summarize
 from vllm_hust_benchmark.models import render_parameter_flags
 
 BENCHMARK_ROOT = Path(__file__).resolve().parents[2]
@@ -98,6 +97,7 @@ def source_snapshot(scientist, registry=None):
         scientist_files[str(path.relative_to(scientist))] = file_digest(path)
     benchmark_files += [
         "src/vllm_hust_benchmark/bio_registry.py",
+        "src/vllm_hust_benchmark/bio_io.py",
         "src/vllm_hust_benchmark/bio_interfaces.py",
         "src/vllm_hust_benchmark/data/bio_registry.schema.json",
         "tests/test_bio_registry.py",
@@ -176,6 +176,8 @@ def child_command(args, scientist, mode, item):
 
 
 def run(args, scientist):
+    from .bio_report import render_markdown, summarize
+
     from experiments.benchmark.audit import (
         check_assets,
         run_process,
@@ -502,6 +504,8 @@ def run(args, scientist):
 
 
 def verify(output, scientist):
+    from .bio_report import render_markdown, summarize
+
     from experiments.benchmark.contracts import file_digest
 
     from vllm_hust_benchmark.bio_report import read_json
@@ -626,6 +630,10 @@ def verify(output, scientist):
 
 
 def main():
+    if sys.argv[1:2] == ["delivery"]:
+        from .bio_delivery.cli import main as delivery_main
+
+        return delivery_main(sys.argv[2:])
     if sys.argv[1:2] == ["service"]:
         from .bio_service.cli import main as service_main
 
@@ -680,7 +688,7 @@ def main():
             return platform_main()
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="Also available: list, plan, preflight, resume, review, calibrate, qualify, compare, analyze, study, history, analytics, service. Use bio-benchmark analytics --help for offline reports and packages.",
+        epilog="Also available: delivery, list, plan, preflight, resume, review, calibrate, qualify, compare, analyze, study, history, analytics, service. Use bio-benchmark analytics --help for offline reports and packages.",
     )
     parser.add_argument("command", choices=["check", "run", "verify", "report"])
     parser.add_argument(
@@ -754,6 +762,8 @@ def main():
             parser.error(
                 "--destination is required for an independent report reconstruction"
             )
+        from .bio_report import render_markdown, summarize
+
         summary = summarize(args.output)
         args.destination.mkdir(parents=True, exist_ok=False)
         write_json(args.destination / "summary.json", summary)

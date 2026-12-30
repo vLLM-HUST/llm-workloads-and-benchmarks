@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17219,
+  "file_count": 17224,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -1165,11 +1165,11 @@
       "path": "docs",
       "category": "contracts-and-guides",
       "write_policy": "edit-contract-with-tests",
-      "file_count": 69,
+      "file_count": 70,
       "formats": {
         ".json": 9,
         ".jsonl": 1,
-        ".md": 59
+        ".md": 60
       },
       "entrypoint_count": 0,
       "entrypoints": [],
@@ -8387,6 +8387,18 @@
         "submissions/stable-trend-m3-visionarena-1aa7cd10b7-03ae1d03db-20260816/repeats/npu3/leaderboard_manifest.json",
         "submissions/stable-trend-m3-visionarena-1aa7cd10b7-03ae1d03db-20260816/repeats/npu5/leaderboard_manifest.json"
       ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "tests/fixtures/bio_delivery",
+      "category": "synthetic-test-fixtures",
+      "write_policy": "test-only-not-measurement",
+      "file_count": 4,
+      "formats": {
+        ".json": 4
+      },
+      "entrypoint_count": 0,
+      "entrypoints": [],
       "entrypoints_truncated": false
     },
     {

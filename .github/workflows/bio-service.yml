@@ -5,7 +5,11 @@ on:
       - 'src/vllm_hust_benchmark/bio*.py'
       - 'src/vllm_hust_benchmark/bio_service/**'
       - 'src/vllm_hust_benchmark/bio_analysis/**'
+      - 'src/vllm_hust_benchmark/bio_delivery/**'
       - 'tests/test_bio*.py'
+      - 'tests/bio_delivery_review.py'
+      - 'tests/fixtures/bio_delivery/**'
+      - 'docs/BIO_DELIVERY.zh-CN.md'
       - '.github/workflows/bio-service.yml'
       - 'pyproject.toml'
   workflow_dispatch:
@@ -32,3 +36,30 @@ jobs:
         with:
           name: bio-pr
           path: ${{ runner.temp }}/bio-pr/latest.json
+
+  offline-delivery:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build base wheel and install without extras in an empty venv
+        run: |
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheels" .
+          python -m venv "$RUNNER_TEMP/client"
+          "$RUNNER_TEMP/client/bin/python" -m pip install --no-index --no-deps "$RUNNER_TEMP"/wheels/*.whl
+      - name: Check delivery, reversed order and sealed replay against independent counts
+        run: |
+          python -IBS tests/bio_delivery_review.py "$RUNNER_TEMP/review" --python "$RUNNER_TEMP/client/bin/python"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-delivery-${{ matrix.python }}
+          path: ${{ runner.temp }}/review
+          if-no-files-found: error
