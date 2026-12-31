@@ -1,0 +1,26 @@
+{
+  "manifest": [
+    {
+      "arrival": 1,
+      "criterion": "exact-v1",
+      "due": 10,
+      "fields": [
+        "text"
+      ],
+      "group": "demo",
+      "result": "alpha"
+    },
+    {
+      "arrival": 1,
+      "criterion": "exact-v1",
+      "due": 10,
+      "fields": [
+        "text"
+      ],
+      "group": "demo",
+      "result": "beta"
+    }
+  ],
+  "schema": "bio.delivery-plan.v1",
+  "unit": "tick"
+}

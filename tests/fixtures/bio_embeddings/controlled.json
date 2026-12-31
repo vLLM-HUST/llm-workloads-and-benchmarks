@@ -1,0 +1,149 @@
+{
+  "schema": "bio.embedding-input.v1",
+  "kind": "controlled",
+  "model": "test-only",
+  "reference_sha256": "f6c5e34e5695b28952e6089efbee82052c9f9ea2564e8f0951af268ee786fb21",
+  "dimensions": 2,
+  "min_cosine": 0.99,
+  "limits": {
+    "window_ms": 950,
+    "drain_ms": 300,
+    "warmup": 1,
+    "timeout_ms": 540,
+    "concurrency": 16,
+    "max_attempts": 2,
+    "backoff_ms": 50,
+    "max_lag_ms": 150,
+    "sample_ms": 20,
+    "stop_errors": 32
+  },
+  "cases": [
+    {
+      "group": 1,
+      "input": "normal",
+      "arrival_ms": 0,
+      "due_ms": 900,
+      "reference": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": 1,
+      "input": "slow",
+      "arrival_ms": 20,
+      "due_ms": 220,
+      "reference": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": 2,
+      "input": "fast",
+      "arrival_ms": 40,
+      "due_ms": 900,
+      "reference": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": 2,
+      "input": "reject",
+      "arrival_ms": 60,
+      "due_ms": 900,
+      "reference": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": 3,
+      "input": "retry",
+      "arrival_ms": 80,
+      "due_ms": 900,
+      "reference": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": 3,
+      "input": "timeout",
+      "arrival_ms": 100,
+      "due_ms": 900,
+      "reference": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": 4,
+      "input": "cancel",
+      "arrival_ms": 120,
+      "due_ms": 900,
+      "reference": [
+        1,
+        0
+      ],
+      "cancel_ms": 400
+    },
+    {
+      "group": 4,
+      "input": "wrong",
+      "arrival_ms": 140,
+      "due_ms": 900,
+      "reference": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": 5,
+      "input": "missing",
+      "arrival_ms": 160,
+      "due_ms": 900
+    },
+    {
+      "group": 5,
+      "input": "extra",
+      "arrival_ms": 180,
+      "due_ms": 900,
+      "reference": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": 6,
+      "input": "corrupt",
+      "arrival_ms": 200,
+      "due_ms": 900,
+      "reference": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": 6,
+      "input": "redirect",
+      "arrival_ms": 220,
+      "due_ms": 900,
+      "reference": [
+        1,
+        0
+      ]
+    },
+    {
+      "group": 7,
+      "input": "late",
+      "arrival_ms": 740,
+      "due_ms": 950,
+      "reference": [
+        1,
+        0
+      ]
+    }
+  ]
+}

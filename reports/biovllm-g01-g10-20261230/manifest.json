@@ -1,0 +1,287 @@
+{
+  "archive": {
+    "bytes": 273377,
+    "expanded_bytes": 855300,
+    "members": 54,
+    "sha256": "affc052865b1752fd7fe8bf269a13fc86fce516ef1886104a4a065dde43459ba"
+  },
+  "files": {
+    "frozen.txt": {
+      "bytes": 65,
+      "sha256": "3ae458a90e7f2dd340f37e426df8d79150f73dbf5759cfb92410a0aef5c45794",
+      "source": "inspection/portable/frozen.txt"
+    },
+    "idle/off/capture.json": {
+      "bytes": 1969,
+      "sha256": "50ee98639baa7f81d514a3a7c1f52340bcefdbc44b84b087d9d69c52912dc8c5",
+      "source": "inspection/portable/results/idle/off/capture.json"
+    },
+    "idle/off/diagnostics.json": {
+      "bytes": 687,
+      "sha256": "b4ed6c3ca2e6928d7a9848ab406122077eaa5bbf61959024178f5c0af9e86136",
+      "source": "inspection/portable/results/idle/off/diagnostics.json"
+    },
+    "idle/off/seal.json": {
+      "bytes": 590,
+      "sha256": "5c998bb8dafb9260e30c5ceb0f7eaac9fc0d5ffb378ace2fcdaf6d3e29af6df1",
+      "source": "inspection/portable/results/idle/off/seal.json"
+    },
+    "idle/off/summary.md": {
+      "bytes": 317,
+      "sha256": "3291f8a2118a5956dde4da100c96303cb9966579b6739e9c663bc8278f06887c",
+      "source": "inspection/portable/results/idle/off/summary.md"
+    },
+    "idle/off/workload.json": {
+      "bytes": 94796,
+      "sha256": "2ff98b1d52ec0a59a56a4b7f97ef6229cf7b8f9c663cc3f275fec0a71f00ec83",
+      "source": "inspection/portable/results/idle/off/workload.json"
+    },
+    "idle/on/capture.json": {
+      "bytes": 8056,
+      "sha256": "1b09155747c6c117306f716c4afd8778596d6e49b3779beb33a3844b6e8692dc",
+      "source": "inspection/portable/results/idle/on/capture.json"
+    },
+    "idle/on/diagnostics.json": {
+      "bytes": 699,
+      "sha256": "9996979f80284d2121753b8d39e86a676da903eed33204630999c8af2efa5800",
+      "source": "inspection/portable/results/idle/on/diagnostics.json"
+    },
+    "idle/on/seal.json": {
+      "bytes": 590,
+      "sha256": "7cb670737816cfbebd79f0b502498ace4a4ce9095646b35ef3e4a4b734046bc0",
+      "source": "inspection/portable/results/idle/on/seal.json"
+    },
+    "idle/on/summary.md": {
+      "bytes": 344,
+      "sha256": "440a842a43fe9c9241d6686377da41080ef4266134be0c276d177e7bd4283984",
+      "source": "inspection/portable/results/idle/on/summary.md"
+    },
+    "idle/on/workload.json": {
+      "bytes": 94796,
+      "sha256": "2ff98b1d52ec0a59a56a4b7f97ef6229cf7b8f9c663cc3f275fec0a71f00ec83",
+      "source": "inspection/portable/results/idle/on/workload.json"
+    },
+    "oracle.py": {
+      "bytes": 3434,
+      "sha256": "5be253707858663683c55b196a4984387d72f2b7640728fabaa7a6bf4949779a",
+      "source": "inspection/proof/v2/inputs/oracle.py"
+    },
+    "plan.txt": {
+      "bytes": 275,
+      "sha256": "ccdee1133108d38cb426648e966947371f5d674f2bda7e32edae66b9fdf5e96e",
+      "source": "inspection/proof/plan.txt"
+    },
+    "protocol/controlled.json": {
+      "bytes": 2412,
+      "sha256": "911efcbc3034691feb092a08d1031a27d92baf0527016d8fd208ace56460b58d",
+      "source": "inspection/fixtures/bio_embeddings/controlled.json"
+    },
+    "protocol/controlled/capture.json": {
+      "bytes": 8773,
+      "sha256": "121c36e4d01c745c5cd0d1a7cb40deade712e28eacc4b3529a1be7ba7b2db161",
+      "source": "inspection/ci-312/controlled/capture.json"
+    },
+    "protocol/controlled/diagnostics.json": {
+      "bytes": 1254,
+      "sha256": "459fb0da1ac8a69daa11d980d2ba55ebf727531d5d2a68d29de1ee5852f8a49d",
+      "source": "inspection/ci-312/controlled/diagnostics.json"
+    },
+    "protocol/controlled/events.json": {
+      "bytes": 4076,
+      "sha256": "337dbf5302531b1515e544215e0fae064e1b35ab15ee4f3aeb2ece051d695a9c",
+      "source": "inspection/ci-312/controlled/events.json"
+    },
+    "protocol/controlled/plan.json": {
+      "bytes": 2585,
+      "sha256": "651d834a23f63ff55692db770e272d7a102610df2de0d62bf3ff2db9763f7db9",
+      "source": "inspection/ci-312/controlled/plan.json"
+    },
+    "protocol/controlled/report.json": {
+      "bytes": 10108,
+      "sha256": "d2f9569e8c603702b81f6bab02b39c0e5c557988900682582503662083e3620a",
+      "source": "inspection/ci-312/controlled/report.json"
+    },
+    "protocol/controlled/scores.json": {
+      "bytes": 375,
+      "sha256": "adbd132629d33e5286d40a35460fe326b50d583bd606f20ecb9efd06dbe038e7",
+      "source": "inspection/ci-312/controlled/scores.json"
+    },
+    "protocol/controlled/seal.json": {
+      "bytes": 1117,
+      "sha256": "b16957b61768b768f6f5a4980c5a167466c772de0530e279a677427155e12bd2",
+      "source": "inspection/ci-312/controlled/seal.json"
+    },
+    "protocol/controlled/summary.md": {
+      "bytes": 2567,
+      "sha256": "7a3b8112f771890052d4cf3ec3e7c9c8354568671f1c981c1fc09a3b0771d230",
+      "source": "inspection/ci-312/controlled/summary.md"
+    },
+    "protocol/controlled/workload.json": {
+      "bytes": 4518,
+      "sha256": "502df78412796ad40b153a0e95cf406c898ca576f449dd9f8e6413093417594e",
+      "source": "inspection/ci-312/controlled/workload.json"
+    },
+    "protocol/protocol-noisy/capture.json": {
+      "bytes": 8729,
+      "sha256": "58c358722612de6bf2ce02fc55749095c6abf8297eebfd0ebb719150dd0076ce",
+      "source": "inspection/ci-312/protocol-noisy/capture.json"
+    },
+    "protocol/protocol-noisy/diagnostics.json": {
+      "bytes": 1328,
+      "sha256": "7ab23ebfd251d9863c52f778b6b6ebe5a462c45b912711ae6435705662cda2ae",
+      "source": "inspection/ci-312/protocol-noisy/diagnostics.json"
+    },
+    "protocol/protocol-noisy/events.json": {
+      "bytes": 4074,
+      "sha256": "58aa0124c8074090b7355c95ed002d1df6f7664b79ab92f23036247018e42332",
+      "source": "inspection/ci-312/protocol-noisy/events.json"
+    },
+    "protocol/protocol-noisy/plan.json": {
+      "bytes": 2585,
+      "sha256": "651d834a23f63ff55692db770e272d7a102610df2de0d62bf3ff2db9763f7db9",
+      "source": "inspection/ci-312/protocol-noisy/plan.json"
+    },
+    "protocol/protocol-noisy/report.json": {
+      "bytes": 10105,
+      "sha256": "8f48cd4c025bdbab457421ab2755fc1aadbd1943d824451ac876ca2adfb19859",
+      "source": "inspection/ci-312/protocol-noisy/report.json"
+    },
+    "protocol/protocol-noisy/scores.json": {
+      "bytes": 375,
+      "sha256": "adbd132629d33e5286d40a35460fe326b50d583bd606f20ecb9efd06dbe038e7",
+      "source": "inspection/ci-312/protocol-noisy/scores.json"
+    },
+    "protocol/protocol-noisy/seal.json": {
+      "bytes": 1117,
+      "sha256": "6a7679653f348eb1f9e838aa7900889480a79dd59a3fbaeac76686453b9b02c8",
+      "source": "inspection/ci-312/protocol-noisy/seal.json"
+    },
+    "protocol/protocol-noisy/summary.md": {
+      "bytes": 2632,
+      "sha256": "48ce9e306624f15493ba675b944ee9c9d1109fd35993a7904516bffc99eeb441",
+      "source": "inspection/ci-312/protocol-noisy/summary.md"
+    },
+    "protocol/protocol-noisy/workload.json": {
+      "bytes": 4518,
+      "sha256": "502df78412796ad40b153a0e95cf406c898ca576f449dd9f8e6413093417594e",
+      "source": "inspection/ci-312/protocol-noisy/workload.json"
+    },
+    "public.json": {
+      "bytes": 93682,
+      "sha256": "51735e8f964f7496b5f8ae8a27bda83cbeedb37d655ceea0a47e7c62acb06766",
+      "source": "inspection/portable/public.json"
+    },
+    "real/off/capture.json": {
+      "bytes": 125850,
+      "sha256": "1a9f6f5a4d7d0ca3f0d24aa0964229150054b8ccbbf9e38fee7b7725d3c2cce7",
+      "source": "inspection/portable/results/real/off/capture.json"
+    },
+    "real/off/diagnostics.json": {
+      "bytes": 1110,
+      "sha256": "aeb0a34fadd50b03004a3ea82aa0dd8f7bedc617ea97253906cd9c86399ca9da",
+      "source": "inspection/portable/results/real/off/diagnostics.json"
+    },
+    "real/off/events.json": {
+      "bytes": 2909,
+      "sha256": "30b669b7aafab3bcf2c19eb8a456ff0b59028735d04743c235079c4a283761e7",
+      "source": "inspection/portable/results/real/off/events.json"
+    },
+    "real/off/plan.json": {
+      "bytes": 1630,
+      "sha256": "f775a2ff1dfad52958c7a375a9cde76e6e5d4ec1779e992652f4b538d0cf5c4b",
+      "source": "inspection/portable/results/real/off/plan.json"
+    },
+    "real/off/report.json": {
+      "bytes": 6077,
+      "sha256": "fc2a621205b6e44ee7d935a4938f95292057faf9ef09b07b661e9bf2c1ba68bc",
+      "source": "inspection/portable/results/real/off/report.json"
+    },
+    "real/off/scores.json": {
+      "bytes": 547,
+      "sha256": "abeae50b2d82f74fdb5e6493847a936716dd4f96437a7cf0c2f7164f5a2a73c4",
+      "source": "inspection/portable/results/real/off/scores.json"
+    },
+    "real/off/seal.json": {
+      "bytes": 1119,
+      "sha256": "393f9a2f51df622179f74cee549bb5a3501fc0a9f97349a0c5ad592d9839efac",
+      "source": "inspection/portable/results/real/off/seal.json"
+    },
+    "real/off/summary.md": {
+      "bytes": 2098,
+      "sha256": "787dedd96685b76bc5265ca2b29f638615249c9dc29b103b8e556ccc4b65c381",
+      "source": "inspection/portable/results/real/off/summary.md"
+    },
+    "real/off/workload.json": {
+      "bytes": 94796,
+      "sha256": "2ff98b1d52ec0a59a56a4b7f97ef6229cf7b8f9c663cc3f275fec0a71f00ec83",
+      "source": "inspection/portable/results/real/off/workload.json"
+    },
+    "real/on/capture.json": {
+      "bytes": 131935,
+      "sha256": "77605919d0618613b62e0fd66d8905f5191019c351a4b20f635a53fc5ff8432c",
+      "source": "inspection/portable/results/real/on/capture.json"
+    },
+    "real/on/diagnostics.json": {
+      "bytes": 1120,
+      "sha256": "cd5e53ff347987c82101fac1119d86d913b19c5c242e750c97ac5a4bab39b501",
+      "source": "inspection/portable/results/real/on/diagnostics.json"
+    },
+    "real/on/events.json": {
+      "bytes": 2909,
+      "sha256": "e0b1bc26934b381b26bf5b2a6b2373625681dd1ea79932faef464c8308cb649b",
+      "source": "inspection/portable/results/real/on/events.json"
+    },
+    "real/on/plan.json": {
+      "bytes": 1630,
+      "sha256": "f775a2ff1dfad52958c7a375a9cde76e6e5d4ec1779e992652f4b538d0cf5c4b",
+      "source": "inspection/portable/results/real/on/plan.json"
+    },
+    "real/on/report.json": {
+      "bytes": 6077,
+      "sha256": "bb70eea19da6bc7da892d649314a9187f5a0ea919e5d604a2263af4e0c9d8921",
+      "source": "inspection/portable/results/real/on/report.json"
+    },
+    "real/on/scores.json": {
+      "bytes": 547,
+      "sha256": "abeae50b2d82f74fdb5e6493847a936716dd4f96437a7cf0c2f7164f5a2a73c4",
+      "source": "inspection/portable/results/real/on/scores.json"
+    },
+    "real/on/seal.json": {
+      "bytes": 1119,
+      "sha256": "6aec119cafa0561347f8d7d2fbee943ac13eda7176011f24bfd9d81f0dd88db9",
+      "source": "inspection/portable/results/real/on/seal.json"
+    },
+    "real/on/summary.md": {
+      "bytes": 2123,
+      "sha256": "4eff9ed8185760bbfde699a702eba9aa6423023c089a5017e55098510f6b20a1",
+      "source": "inspection/portable/results/real/on/summary.md"
+    },
+    "real/on/workload.json": {
+      "bytes": 94796,
+      "sha256": "2ff98b1d52ec0a59a56a4b7f97ef6229cf7b8f9c663cc3f275fec0a71f00ec83",
+      "source": "inspection/portable/results/real/on/workload.json"
+    },
+    "receipts.json": {
+      "bytes": 329,
+      "sha256": "d1ef2314c2b635b0d36f7d54e0fffdb311a3f5a44a1f559f03c37121cb709975",
+      "source": "inspection/portable/receipts.json"
+    },
+    "reference.json": {
+      "bytes": 1505,
+      "sha256": "e6df7005ae3a4e575c07d6b1273818926f7161ac820472a7145e9ed69b63d26b",
+      "source": "inspection/portable/reference.json"
+    },
+    "rules.md": {
+      "bytes": 1526,
+      "sha256": "7f7740285d91fa52263fb5ac79a00b758b353dde242d50767b71e89254c6fcbd",
+      "source": "inspection/proof/original-policy.md"
+    }
+  },
+  "review_artifacts": {
+    "01": "180d0d71735fa28f070e6b25d54aec707e9317ad27186ac5b7be09939622969d",
+    "02": "c0412732e44b8b2a0d4f9531ea69f35b2e0b4affd9c757c5cca410351040aaf8",
+    "03": "b102c86e8609f5287d3c2c8d257eecec6d004470467c8c4fe54c333f8b0c3af2",
+    "04": "27b45e126850c5ff2198609802c809f2352cc86c6126431534c3ba450c405527"
+  },
+  "review_tree": "68bc0bd22ae56293c8e61af018b945de8fff8848"
+}

@@ -5,7 +5,16 @@ on:
       - 'src/vllm_hust_benchmark/bio*.py'
       - 'src/vllm_hust_benchmark/bio_service/**'
       - 'src/vllm_hust_benchmark/bio_analysis/**'
+      - 'src/vllm_hust_benchmark/bio_delivery/**'
+      - 'src/vllm_hust_benchmark/bio_embeddings/**'
+      - 'tests/bio_embeddings_*.py'
+      - 'tests/fixtures/bio_embeddings/**'
+      - 'docs/BIO_EMBEDDINGS.zh-CN.md'
+      - 'reports/biovllm-g01-g10-20261230/**'
       - 'tests/test_bio*.py'
+      - 'tests/bio_delivery_review.py'
+      - 'tests/fixtures/bio_delivery/**'
+      - 'docs/BIO_DELIVERY.zh-CN.md'
       - '.github/workflows/bio-service.yml'
       - 'pyproject.toml'
   workflow_dispatch:
@@ -32,3 +41,54 @@ jobs:
         with:
           name: bio-pr
           path: ${{ runner.temp }}/bio-pr/latest.json
+
+  offline-delivery:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Replay the sealed client windows and timing controls offline
+        working-directory: reports/biovllm-g01-g10-20261230
+        run: |
+          sha256sum --check --strict SHA256SUMS
+          python -IBS verify.py
+      - name: Build base wheel and install without extras in an empty venv
+        run: |
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheels" .
+          python -m venv "$RUNNER_TEMP/client"
+          "$RUNNER_TEMP/client/bin/python" -m pip install --no-index --no-deps "$RUNNER_TEMP"/wheels/*.whl
+      - name: Check delivery, reversed order and sealed replay against independent counts
+        run: |
+          python -IBS tests/bio_delivery_review.py "$RUNNER_TEMP/review" --python "$RUNNER_TEMP/client/bin/python"
+      - name: Check the isolated client against a loopback fault server
+        run: |
+          client="$RUNNER_TEMP/client/bin/python"
+          "$client" -m pip install 'httpx>=0.28.1,<0.30'
+          out="$RUNNER_TEMP/review/controlled"
+          python -IBS tests/bio_embeddings_faults.py "$out" "$client" > "$RUNNER_TEMP/review/receipt.json"
+          seal=$(python -IBS -c "import json,sys; print(json.load(sys.stdin)['seal_sha256'])" < "$RUNNER_TEMP/review/receipt.json")
+          python -IBS tests/bio_embeddings_review.py "$out" "$seal" --input tests/fixtures/bio_embeddings/controlled.json > "$RUNNER_TEMP/review/independent.json"
+      - name: Exercise receipt ordering, protocol boundaries and independent audit against the wheel
+        run: |
+          client="$RUNNER_TEMP/client/bin/python"
+          "$client" -m pip install 'pytest>=8'
+          "$client" -IB -m pytest -q tests/test_bio_receipt_semantics.py tests/test_bio_embeddings.py \
+            --junitxml="$RUNNER_TEMP/review/receipts.xml"
+      - name: Compare normal traffic, late send, delayed peer and receive stall controls
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+        run: |
+          "$RUNNER_TEMP/client/bin/python" -B tests/bio_embeddings_monitor.py "$RUNNER_TEMP/review/timing" \
+            > "$RUNNER_TEMP/review/timing.jsonl"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-delivery-${{ matrix.python }}
+          path: ${{ runner.temp }}/review
+          if-no-files-found: error
