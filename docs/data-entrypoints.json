@@ -257,6 +257,8 @@
     "website-publication/data/plugin-performance.json": "e32d200694c1f48f0bc422ba3bff545c98f94b4686f8cff50ff68ee77806425c",
     "website-publication/data/plugin-workload-navigation.json": "552ae26a21a1f3366c055444d7c285bc549d2a6d2797b93e35b53a2cda64eb29",
     "website-publication/data/plugin-workshop-metadata.json": "ac54a5efc175b29b51ea1cd023cefd71ec727a57709d9a1d84335d03a4a19d22",
+    "website-publication/data/public-reproduction-v1/recompute.py": "c397f74cfcef267b733e24c8640860d3ffa0c64780981b9bad2d15e07e83177f",
+    "website-publication/data/public-reproduction-v1/records.json": "9c1d7e9ba6b6b6455b2f6897289349a4ce35cad0f1178db8a613c59316bb26bb",
     "website-publication/data/qwen35-9b-reference-41-dag.json": "53b0ac2cd821ed562e5ec42825416325a47c38cad5dd99c18bef2dc8d4c93fe0",
     "website-publication/data/qwen35-9b-reference-41.json": "e92e3de4f107614e0a19adc0610dd36986d4189c2339152f55cab9f7de65bc51",
     "website-publication/data/r10-35b-paired-full-20261125/acceptance.json": "10453cce812b734e1ce64b857d25bfa0a29df8906d614079999668f9003ec176",
@@ -2553,6 +2555,24 @@
       "snapshot_publication_status": "changed-since-snapshot"
     },
     {
+      "website_path": "data/public-reproduction-v1/recompute.py",
+      "benchmark_path": "website-publication/data/public-reproduction-v1/recompute.py",
+      "storage_paths": [
+        "website-publication/data/public-reproduction-v1/recompute.py"
+      ],
+      "sha256": "c397f74cfcef267b733e24c8640860d3ffa0c64780981b9bad2d15e07e83177f",
+      "snapshot_publication_status": "not-in-snapshot"
+    },
+    {
+      "website_path": "data/public-reproduction-v1/records.json",
+      "benchmark_path": "website-publication/data/public-reproduction-v1/records.json",
+      "storage_paths": [
+        "website-publication/data/public-reproduction-v1/records.json"
+      ],
+      "sha256": "9c1d7e9ba6b6b6455b2f6897289349a4ce35cad0f1178db8a613c59316bb26bb",
+      "snapshot_publication_status": "not-in-snapshot"
+    },
+    {
       "website_path": "data/qwen35-9b-reference-41-dag.json",
       "benchmark_path": "website-publication/data/qwen35-9b-reference-41-dag.json",
       "storage_paths": [
@@ -3867,6 +3887,22 @@
       "resolution": "mapped"
     },
     {
+      "target": "/data/context-tenant-a01-20261115/analysis-v1.json",
+      "consumers": [
+        "website-publication/data/public-reproduction-v1/records.json"
+      ],
+      "benchmark_path": "website-publication/data/context-tenant-a01-20261115/analysis-v1.json",
+      "resolution": "mapped"
+    },
+    {
+      "target": "/data/engine-release-history-v1.json",
+      "consumers": [
+        "website-publication/data/public-reproduction-v1/records.json"
+      ],
+      "benchmark_path": "website-publication/data/engine-release-history-v1.json",
+      "resolution": "mapped"
+    },
+    {
       "target": "/data/gcy/quant-Qwen3.5-35B-A3B/logs/ab-w4a8max_swe_metrics_20261016T082702Z.tsv",
       "consumers": [
         "website-publication/data/leaderboard_frontier_swe_evidence.json.publication.json"
@@ -3994,6 +4030,46 @@
       ],
       "benchmark_path": null,
       "resolution": "unmapped-embedded-path"
+    },
+    {
+      "target": "/data/optimization-exploration-20261115-v1/tradeoff.json",
+      "consumers": [
+        "website-publication/data/public-reproduction-v1/records.json"
+      ],
+      "benchmark_path": "website-publication/data/optimization-exploration-20261115-v1/tradeoff.json",
+      "resolution": "mapped"
+    },
+    {
+      "target": "/data/r8-context-tenant-20261119/summary-public-v1.json",
+      "consumers": [
+        "website-publication/data/public-reproduction-v1/records.json"
+      ],
+      "benchmark_path": "website-publication/data/r8-context-tenant-20261119/summary-public-v1.json",
+      "resolution": "mapped"
+    },
+    {
+      "target": "/data/r8-continuous-20261117/summary-v1.json",
+      "consumers": [
+        "website-publication/data/public-reproduction-v1/records.json"
+      ],
+      "benchmark_path": "website-publication/data/r8-continuous-20261117/summary-v1.json",
+      "resolution": "mapped"
+    },
+    {
+      "target": "/data/r9-intern-native-20261120/summary.json",
+      "consumers": [
+        "website-publication/data/public-reproduction-v1/records.json"
+      ],
+      "benchmark_path": "website-publication/data/r9-intern-native-20261120/summary.json",
+      "resolution": "mapped"
+    },
+    {
+      "target": "/data/r9-qwen-partial-20261121/summary.json",
+      "consumers": [
+        "website-publication/data/public-reproduction-v1/records.json"
+      ],
+      "benchmark_path": "website-publication/data/r9-qwen-partial-20261121/summary.json",
+      "resolution": "mapped"
     },
     {
       "target": "/data/shared_upload/workspace-eff9d567-21d6-4cbd-999e-2f3b066fddf6/vllm-hust-optimization-20261115/r8-reference-certification-20261119-r1/automatic-submission-v2-r1/compute-reference",
@@ -7375,6 +7451,48 @@
       "resolution": "literal-external-link-not-fetched"
     },
     {
+      "target": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/74a6e9a09482233dc5ab7d9a6bb57e2ea71d3e4b/archive/mod-git-20261022/website-source-vllm-hust-website/snapshot/docs/FRONTIER-QWEN35-KV-MATERIALIZATION.md",
+      "consumers": [
+        "website-publication/data/public-reproduction-v1/records.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
+      "target": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/74a6e9a09482233dc5ab7d9a6bb57e2ea71d3e4b/archive/mod-targeted-20261023/manager-experiments/snapshot/experiments/real_mod_composition/artifacts/h2-remaining-surfaces-oracle-20261013/snapshots/scheduler-policy-lab-README.md",
+      "consumers": [
+        "website-publication/data/public-reproduction-v1/records.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
+      "target": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/74a6e9a09482233dc5ab7d9a6bb57e2ea71d3e4b/reports/opset-qwen35-gdn-prepost-20261215/README.md",
+      "consumers": [
+        "website-publication/data/public-reproduction-v1/records.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
+      "target": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/74a6e9a09482233dc5ab7d9a6bb57e2ea71d3e4b/reports/tech-outcomes-20261117/pegaflow/five-results-v1/README.md",
+      "consumers": [
+        "website-publication/data/public-reproduction-v1/records.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
+      "target": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/e759add873a1f0a3d2f54b004c2eb650fc811245/archive/mod-git-20261022/website-source-vllm-hust-bidkv/snapshot/results/qwen35-evoscientist-20260929/README.md#high-concurrency-kv-pressure-result",
+      "consumers": [
+        "website-publication/data/public-reproduction-v1/records.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
+      "target": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/e759add873a1f0a3d2f54b004c2eb650fc811245/archive/mod-git-20261022/website-source-vllm-hust-website/snapshot/docs/FRONTIER-QWEN35-PEGAFLOW.md",
+      "consumers": [
+        "website-publication/data/public-reproduction-v1/records.json"
+      ],
+      "resolution": "literal-external-link-not-fetched"
+    },
+    {
       "target": "https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/commit/e8aeb8cc72b8fc27a3998d474f89296e19fed203",
       "consumers": [
         "website-publication/data/version_meta.json"
@@ -10559,6 +10677,7 @@
     {
       "target": "https://github.com/vLLM-HUST/vllm-hust-docs/blob/main/operations/extension-manager-support-matrix-20260901.md",
       "consumers": [
+        "website-publication/data/public-reproduction-v1/records.json",
         "website:plugins.html"
       ],
       "resolution": "literal-external-link-not-fetched"
@@ -23254,8 +23373,8 @@
     }
   ],
   "counts": {
-    "publication_bindings": 329,
-    "references": 1561,
+    "publication_bindings": 331,
+    "references": 1574,
     "releases": 33,
     "assets": 478
   }
