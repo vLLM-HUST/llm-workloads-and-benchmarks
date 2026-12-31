@@ -1,0 +1,48 @@
+{
+  "dataset": "infinitebench",
+  "task": "math_find",
+  "source_url": "https://huggingface.co/datasets/xinrongzhang2022/InfiniteBench/blob/90f0394333616266d9fe85824ceaf505093cbaa5/math_find.jsonl",
+  "repo": "xinrongzhang2022/InfiniteBench",
+  "revision": "90f0394333616266d9fe85824ceaf505093cbaa5",
+  "source_path": "math_find.jsonl",
+  "source_sha256": "f4f98f7a949636f9d6cf0e56cd2702429cd68defcdcedd4b21a497e1d56a5cf0",
+  "source_bytes": 41316181,
+  "source_hash_origin": "computed_full_file_matched_published_lfs",
+  "available_records": 350,
+  "count": 200,
+  "selection": "First 200 in source order. Build the official math_find prompt, then encode separately for each model and concatenate the first and last 15872 tokens. Decode without special tokens. Performance diagnostic only, not full context or accuracy.",
+  "method_references": [
+    "https://github.com/OpenBMB/InfiniteBench/blob/51d9b37b0f1790ead936df2243abbf7f0420e439/src/eval_utils.py#L328-L338",
+    "https://github.com/OpenBMB/InfiniteBench/blob/51d9b37b0f1790ead936df2243abbf7f0420e439/src/prompt.py#L10",
+    "https://github.com/OpenBMB/InfiniteBench/blob/51d9b37b0f1790ead936df2243abbf7f0420e439/src/eval_chatglm.py#L26-L45"
+  ],
+  "context": 32768,
+  "input_token_limit": 31744,
+  "tokenizers": "0.21.4",
+  "models": {
+    "14b": {
+      "file": "infinitebench-14b.jsonl",
+      "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "model": "Qwen/Qwen2.5-14B-Instruct",
+      "tokenizer_url": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct/blob/main/tokenizer.json",
+      "input_sha256": "96e1857e713fdef9f510184838e830e6b469a1974af9473e1c57596a9c0e745c",
+      "input_bytes": 6376200,
+      "original_min": 116169,
+      "original_max": 120031,
+      "truncated_min": 31743,
+      "truncated_max": 31744
+    },
+    "35b": {
+      "file": "infinitebench-35b.jsonl",
+      "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "model": "Qwen/Qwen3.5-35B-A3B",
+      "tokenizer_url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/blob/main/tokenizer.json",
+      "input_sha256": "17ad87bd448e09d40b7bbf0467595c0b23ad522bd3b25d484af7aa6dda6a9aa4",
+      "input_bytes": 6375800,
+      "original_min": 116171,
+      "original_max": 120033,
+      "truncated_min": 31743,
+      "truncated_max": 31744
+    }
+  }
+}

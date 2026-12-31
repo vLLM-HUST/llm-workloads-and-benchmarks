@@ -1,0 +1,104 @@
+{
+  "gsm8k": {
+    "source_url": "https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl",
+    "repo": "openai/grade-school-math",
+    "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+    "source_path": "grade_school_math/data/test.jsonl",
+    "source_bytes": 749738,
+    "source_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "source_hash_origin": "computed_full_file",
+    "original_verified_byte_ranges_inclusive": [],
+    "selection": "GSM8K main test JSONL first 200 rows in file order. Use question verbatim. No rewrites or filtering.",
+    "omitted_empty_0based": [],
+    "count": 200,
+    "file": "gsm8k.jsonl",
+    "input_bytes": 51312,
+    "input_sha256": "af20f3a0063df564809e96595c9470f43e4fd979ce7439c7605ab68118d64803",
+    "equivalent_question_source": {
+      "repo": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "source_path": "main/test-00000-of-00001.parquet",
+      "source_sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59",
+      "source_bytes": 419088,
+      "verification": "All 1,319 questions matched the JSONL verbatim and in the same order, including the first 200. Answer content excluded."
+    },
+    "distinct_prompts": 200,
+    "deduplicated": false
+  },
+  "ultrachat-200k": {
+    "source_url": "https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k/blob/8049631c405ae6576f93f445c6b8166f76f5505a/data/test_gen-00000-of-00001-3d4cd8309148a71f.parquet",
+    "repo": "HuggingFaceH4/ultrachat_200k",
+    "revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+    "source_path": "data/test_gen-00000-of-00001-3d4cd8309148a71f.parquet",
+    "source_bytes": 80359907,
+    "source_sha256": "937211dbe6e7db6315cd894efaedfe0231198a211ed5a1f856b0553a4b3844c0",
+    "source_hash_origin": "published_lfs_oid",
+    "original_verified_byte_ranges_inclusive": [
+      {
+        "first": 0,
+        "last": 4194303,
+        "sha256": "14f41abcdb88e70ef91aa512a5b1d39d23f33fa71c87f4466d1826ad8b139e94"
+      },
+      {
+        "first": 80243374,
+        "last": 80294370,
+        "sha256": "1dd53821a838691fe62db03b8f46b4abb788efe1582f2d39243717c80aaac0a8"
+      },
+      {
+        "first": 80294371,
+        "last": 80359906,
+        "sha256": "0c8c2b520f5175901941bf7f715c214e9d98671d3c38b34e58dac2c87738686b"
+      }
+    ],
+    "selection": "First 200 nonempty first user turns from the first shard of test_gen in file order. messages[0].role == user. Verbatim messages[0].content. Verbatim after testing for nonempty. Empty turns omitted before inference.",
+    "omitted_empty_0based": [],
+    "count": 200,
+    "file": "ultrachat-200k.jsonl",
+    "input_bytes": 209244,
+    "input_sha256": "bc241caa28e511685885285a7daa592b0df431a9576265a71d4ed78c14cf7b15",
+    "distinct_prompts": 200,
+    "deduplicated": false
+  },
+  "wildchat-4.8m": {
+    "source_url": "https://huggingface.co/datasets/allenai/WildChat-4.8M/blob/c827c6df8fcf008219ffaffa4d1dd77491099367/data/train-00000-of-00086.parquet",
+    "repo": "allenai/WildChat-4.8M",
+    "revision": "c827c6df8fcf008219ffaffa4d1dd77491099367",
+    "source_path": "data/train-00000-of-00086.parquet",
+    "source_bytes": 125527585,
+    "source_sha256": "6df660dca78dd92b865bef09b928992ceb6c913b4f06082315876a5997ad2eaa",
+    "source_hash_origin": "published_lfs_oid",
+    "original_verified_byte_ranges_inclusive": [
+      {
+        "first": 0,
+        "last": 4194303,
+        "sha256": "f3fd974bee009dea549d6e95eda89bae259f7d28dbf25cca0a5228a12564b15d"
+      },
+      {
+        "first": 124830428,
+        "last": 125462048,
+        "sha256": "4f2439b015fff870c90686327351efd8b094c85747acc79321e6aab2989c220c"
+      },
+      {
+        "first": 125462049,
+        "last": 125527584,
+        "sha256": "f58814d2df4c2ec35e557810bd475914c9aeec885b135ae259a1ff0bac79c15b"
+      }
+    ],
+    "selection": "First 200 nonempty first user turns from the first shard of train in file order. conversation[0].role == user. Verbatim conversation[0].content. Verbatim after testing for nonempty. Empty turns omitted before inference.",
+    "omitted_empty_0based": [
+      19,
+      99,
+      109,
+      124,
+      134,
+      162,
+      172
+    ],
+    "count": 200,
+    "file": "wildchat-4.8m.jsonl",
+    "input_bytes": 135298,
+    "input_sha256": "1ede867a85768cfe05c5c1b1d92e1d3732b55a118a8ad0753172c3f29c7059e9",
+    "distinct_prompts": 177,
+    "deduplicated": false
+  }
+}

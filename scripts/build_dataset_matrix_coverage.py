@@ -43,10 +43,8 @@ def load(name: str) -> dict:
 
 
 def write(name: str, payload: dict) -> None:
-    (ROOT / name).write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    (ROOT / name).write_bytes(text.encode("utf-8"))
 
 
 def load_report(name: str) -> dict:
@@ -306,6 +304,15 @@ def build_qwen25() -> dict:
         }
     ]
     payload["candidate_search"]["eligible_cells"] = 6
+    payload["limitations"] = [
+        (
+            "The 2026-10-03 audit admitted six ARC-Easy B1 cells. Six GSM8K candidates "
+            "remain unpaired because the Home archive lacks a matching B0."
+        )
+        if line.startswith("The 2026-10-03 candidate audit populated ")
+        else line
+        for line in payload["limitations"]
+    ]
     payload["coverage_contract"] = {
         "mode": "explicit-dataset-metric-applicability",
         "complete_cell_states_required": True,
@@ -504,13 +511,13 @@ def update_index() -> dict:
         "precision": "BF16",
         "data_file": QWEN35_WORKBOOK_FILE,
     }
-    index["scenarios"] = [
-        item
-        for item in index["scenarios"]
-        if item["id"] not in {scenario["id"], workbook_scenario["id"]}
-    ]
-    index["scenarios"].insert(1, scenario)
-    index["scenarios"].insert(2, workbook_scenario)
+    # The selector owns its display order, labels and visibility flags.
+    # Rebuilding a workbook must not move the planning view ahead of results.
+    for entry in (workbook_scenario, scenario):
+        if not any(item["id"] == entry["id"] for item in index["scenarios"]):
+            if entry is scenario:
+                entry["selector_visible"] = False
+            index["scenarios"].append(entry)
     return index
 
 
@@ -532,7 +539,7 @@ def update_checksums() -> None:
         f"{hashlib.sha256((ROOT / name).read_bytes()).hexdigest()}  {name}"
         for name in names
     ]
-    (ROOT / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (ROOT / "SHA256SUMS").write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
 
 
 def main() -> None:

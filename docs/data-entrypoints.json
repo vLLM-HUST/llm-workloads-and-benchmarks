@@ -8,7 +8,7 @@
   "production_manifest_error": null,
   "limits": "Offline navigation, not browser validation or evidence acceptance. Remote inventory is a dated snapshot. Literal links may be historical, dynamic, or unavailable. Reconstructed publication parts are checked locally; Release asset bytes are not downloaded.",
   "publication_inputs_sha256": {
-    "website-publication/data/DATASET_VALIDATION_RESULTS.md": "72e594b0e6a5be6db068931f4a580202c3387d30ed9043c9c4800929b4a610e4",
+    "website-publication/data/DATASET_VALIDATION_RESULTS.md": "708f7d3e08a5b7544bc3abe4bf3cee9949b599b91315181cc2191965cf479998",
     "website-publication/data/FIELD_SPECIFICATION.md": "23507a7a4c9a0d9a02de801f507123312c5049d9cb14e766a5908511d5380ed6",
     "website-publication/data/FORMAT_CHANGES.md": "f06329f61583e751f75f08bef715ce2d5d04a1e38567dd785f278555eceee3ed",
     "website-publication/data/README.md": "03fd8cfc0e70ab66ee9bf08d0bba593cb5b44a61e91acb8b932a78c968ee9665",
@@ -88,7 +88,7 @@
     "website-publication/data/dataset_validation_qwen35_mmlu_school028_inf_out256.json": "3de144124ec07eba0052b9c5131e219ca9aecaef2c29ee890f6caa37c028188e",
     "website-publication/data/dataset_validation_qwen35_tp2_ep_ctx32k_apcoff_inf_out256.json": "f75a86fb802d933e55ab12738fae198233b350f94d573bd16a5fbdcfb397f019",
     "website-publication/data/dataset_validation_qwen35_tp2_matrix.json": "8ac9f3d688d8543a75f3de70e69d3009a21ea48d1f1ed784be15f2fc2f8c4aa4",
-    "website-publication/data/dataset_validation_v1.b0.json": "806660ab87d26bd426bcaddacc30e9bc030028f57c0ea62b23c8560eb7298584",
+    "website-publication/data/dataset_validation_v1.b0.json": "7d21cd7bf9147cb78070d75a3dac1c8c15535cd915d5b43ee0fb5ee9f4b00ce6",
     "website-publication/data/dataset_validation_v1.empty.json": "c2ee55aa22a212142b7b313d2b178acf8c4bf8ba713a1d98b87e34914fe10ef5",
     "website-publication/data/ecosystem.json": "daba98bf8e53b9328c898c0560c56fdfbac2af5f23b9bc7e507109261d651d4a",
     "website-publication/data/engine-release-history-v1.json": "0a8aa523215b36760eed4daf3d3d36ecf7c3d8c3ce764c0d9c104780a139db16",
@@ -336,6 +336,7 @@
     "website-publication/data/schemas/official_target_registry_v1.schema.json": "f107f9cd1f136757be280a3ee5b7e2028f86acf1acbcb7988a23509d8417d658",
     "website-publication/data/schemas/plugin_workload_navigation_v1.schema.json": "890ffe5d444f46a7aee8e3891204a4abfc7ac3827204a30407e04167a72c3351",
     "website-publication/data/schemas/plugin_workshop_metadata_v1.schema.json": "3cff1a787c8079cc9c80415cff40d1b33769e0e2f37b7b8397d319f5c1d0c284",
+    "website-publication/data/serving-coverage-v1.json": "33797c5afb336a0829d518a1f315f6b60e9458f0252a416e801fae0bdef22eab",
     "website-publication/data/serving-plans.json": "3d891e5921db1441539a56cc713d9ffb7d5b609cf6001ffa401226b623f0069b",
     "website-publication/data/sr-development-results-v1.json": "078792b5d50c397b1c5a0cc82eec63585ccf5129cbc6874a3063c0e517b31789",
     "website-publication/data/swe-bench-pro-real-agent-threeway-20261022/report.json": "7457b63321dd45b42187a121915ca1274a39e3f3c60618ceca8e7cd0dfd6293c",
@@ -351,8 +352,8 @@
       "storage_paths": [
         "website-publication/data/DATASET_VALIDATION_RESULTS.md"
       ],
-      "sha256": "72e594b0e6a5be6db068931f4a580202c3387d30ed9043c9c4800929b4a610e4",
-      "snapshot_publication_status": "same-bytes"
+      "sha256": "708f7d3e08a5b7544bc3abe4bf3cee9949b599b91315181cc2191965cf479998",
+      "snapshot_publication_status": "changed-since-snapshot"
     },
     {
       "website_path": "data/FIELD_SPECIFICATION.md",
@@ -1071,8 +1072,8 @@
       "storage_paths": [
         "website-publication/data/dataset_validation_v1.b0.json"
       ],
-      "sha256": "806660ab87d26bd426bcaddacc30e9bc030028f57c0ea62b23c8560eb7298584",
-      "snapshot_publication_status": "same-bytes"
+      "sha256": "7d21cd7bf9147cb78070d75a3dac1c8c15535cd915d5b43ee0fb5ee9f4b00ce6",
+      "snapshot_publication_status": "changed-since-snapshot"
     },
     {
       "website_path": "data/dataset_validation_v1.empty.json",
@@ -3264,6 +3265,15 @@
       ],
       "sha256": "3cff1a787c8079cc9c80415cff40d1b33769e0e2f37b7b8397d319f5c1d0c284",
       "snapshot_publication_status": "same-bytes"
+    },
+    {
+      "website_path": "data/serving-coverage-v1.json",
+      "benchmark_path": "website-publication/data/serving-coverage-v1.json",
+      "storage_paths": [
+        "website-publication/data/serving-coverage-v1.json"
+      ],
+      "sha256": "33797c5afb336a0829d518a1f315f6b60e9458f0252a416e801fae0bdef22eab",
+      "snapshot_publication_status": "not-in-snapshot"
     },
     {
       "website_path": "data/serving-plans.json",
@@ -5509,6 +5519,30 @@
         "website-publication/data/leaderboard_historical.json.publication.json"
       ],
       "benchmark_path": "archive/legacy/missing-target-id/2026-08-07/historical-pr-pr37-head-instructcoder-online-228d93fe5b-7bce23cc05/run_leaderboard.json",
+      "resolution": "tracked-evidence-path"
+    },
+    {
+      "target": "archive/mod-git-20261022/website-source-vllm-hust-vSpec/snapshot/docs/gsm8k_b128_recovery_and_arc_easy_20260913.md",
+      "consumers": [
+        "website-publication/data/serving-coverage-v1.json"
+      ],
+      "benchmark_path": "archive/mod-git-20261022/website-source-vllm-hust-vSpec/snapshot/docs/gsm8k_b128_recovery_and_arc_easy_20260913.md",
+      "resolution": "tracked-evidence-path"
+    },
+    {
+      "target": "archive/mod-targeted-20261023/vspec-regression/snapshot/benchmark_results/regression_20260913/gsm8k_b16_eagle_adaptive.json",
+      "consumers": [
+        "website-publication/data/serving-coverage-v1.json"
+      ],
+      "benchmark_path": "archive/mod-targeted-20261023/vspec-regression/snapshot/benchmark_results/regression_20260913/gsm8k_b16_eagle_adaptive.json",
+      "resolution": "tracked-evidence-path"
+    },
+    {
+      "target": "archive/mod-targeted-20261023/vspec-regression/snapshot/benchmark_results/regression_20260913/gsm8k_b16_target.json",
+      "consumers": [
+        "website-publication/data/serving-coverage-v1.json"
+      ],
+      "benchmark_path": "archive/mod-targeted-20261023/vspec-regression/snapshot/benchmark_results/regression_20260913/gsm8k_b16_target.json",
       "resolution": "tracked-evidence-path"
     },
     {
@@ -23373,8 +23407,8 @@
     }
   ],
   "counts": {
-    "publication_bindings": 331,
-    "references": 1574,
+    "publication_bindings": 332,
+    "references": 1577,
     "releases": 33,
     "assets": 478
   }

@@ -313,6 +313,11 @@ def test_qwen35_workbook_b0_rebuild_is_reproducible() -> None:
         PUBLICATION / "dataset_validation_qwen35_tp2_ep_ctx32k_apcoff_inf_out256.json"
     )
     assert module.build_qwen35_workbook() == checked_in
+    assert module.update_index() == load_json(PUBLICATION / module.INDEX_FILE)
+    home = module.build_qwen25()
+    assert home == load_json(PUBLICATION / module.QWEN25_FILE)
+    assert home["candidate_search"]["eligible_cells"] == 6
+    assert "six ARC-Easy B1 cells" in " ".join(home["limitations"])
 
 
 def test_publication_documents_match_json_schemas() -> None:
