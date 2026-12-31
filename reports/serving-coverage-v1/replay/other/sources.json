@@ -1,0 +1,58 @@
+{
+  "sonnet": {
+    "source": "vLLM sonnet.txt",
+    "revision": "vLLM 0.23",
+    "file": "sonnet.txt",
+    "url": "https://github.com/vllm-project/vllm",
+    "method": "使用 vLLM 0.23 SonnetDataset，seed=0，input_len=550，prefix_len=200，output_len=256，return_prompt_formatted=False，生成 200 条。长度参数为生成器设置。",
+    "tokenizer": "Qwen/Qwen3.5-35B-A3B",
+    "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "transformers": "5.5.4",
+    "count": 200,
+    "output_file": "sonnet.jsonl",
+    "source_sha256": "d58663195ba6780da5f029b920c7ac00cad1e435ee1df7e03bf9ec2470f8dea4",
+    "output_sha256": "e3452352216bd8d11b966dd134d028bff3f7cb80a0ff33d04c064fdf47ca8cd1"
+  },
+  "sharegpt-v3": {
+    "source": "ShareGPT V3 unfiltered cleaned split",
+    "revision": "SHA-256 pinned file",
+    "file": "ShareGPT_V3_unfiltered_cleaned_split.json",
+    "url": "https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered",
+    "method": "ijson 3.5.1 按原序取前 200 条满足条件的首轮用户正文。至少两轮，首轮 from=human，首轮长度 4–1,024，第二轮至少 4 个 token，不加特殊 token。仅使用自行合法取得且哈希一致的原件。",
+    "source_bytes": 672837942,
+    "tokenizer": "Qwen/Qwen3.5-35B-A3B",
+    "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "transformers": "5.5.4",
+    "count": 200,
+    "output_file": "sharegpt-v3.jsonl",
+    "source_sha256": "35f0e213ce091ed9b9af2a1f0755e9d39f9ccec34ab281cd4ca60d70f6479ba4",
+    "output_sha256": "740861e1bd22b9ed477411ecf834a475d440c6a5a7bd276b1f8b1de0781b5e3c"
+  },
+  "burstgpt-trace": {
+    "source": "HPMLL/BurstGPT",
+    "revision": "v2.0",
+    "file": "BurstGPT_3.csv",
+    "url": "https://github.com/HPMLL/BurstGPT/releases/download/v2.0/BurstGPT_3.csv",
+    "method": "pandas 3.0.5 筛选 GPT-4、输出长度为正、输入长度 4–32,000 的记录。sample(n=200, random_state=0) 后按输入长度确定性生成 token ID 并用 35B 分词器解码。两个受测模型共用文本。只回放长度，无用户原文、到达时间或完整会话。",
+    "source_bytes": 231682327,
+    "tokenizer": "Qwen/Qwen3.5-35B-A3B",
+    "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "transformers": "5.5.4",
+    "count": 200,
+    "output_file": "burstgpt-trace.jsonl",
+    "source_sha256": "2299986a07388aa303ec2c41d1131e756db650a39ed6ef9dfe7cc3d7f9a43b8f",
+    "output_sha256": "d44dbee6affdaaa0e204a87a9938f574a90411d465ef49cd0b4fbc6fc85dc094"
+  },
+  "wildchat": {
+    "source": "allenai/WildChat",
+    "revision": "f66566ceaaeb619dd98ffb0f3bf3ce1f86775ac4",
+    "file": "train-00000-of-00006.parquet",
+    "url": "https://huggingface.co/datasets/allenai/WildChat/resolve/f66566ceaaeb619dd98ffb0f3bf3ce1f86775ac4/data/train-00000-of-00006.parquet",
+    "method": "PyArrow 25.0.1 按首分片原序排除会话级 toxic 或 redacted，首条 role=user 且 content.strip() 非空、原文不超过 18,000 个 UTF-8 字节。取前 200 条，保留首尾空白。",
+    "output_bytes": 106134,
+    "count": 200,
+    "output_file": "wildchat.jsonl",
+    "source_sha256": "d42159f2cc33b6c90aa5ca429aa625cff5ed7c72d6c66a64993957fa9444b48e",
+    "output_sha256": "35d6b24dc8bb231ed49993b2a198c456a5400174be6d6d1092f545b143d1cc0e"
+  }
+}

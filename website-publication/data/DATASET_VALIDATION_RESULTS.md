@@ -47,10 +47,17 @@ not measurements: datasets without a benchmark-result screenshot remain `not_tes
 to model, hardware, precision, dataset materialization, endpoint, arrival policy, execution mode, or
 metric definition make the result ineligible for the corresponding cell. The 2026-10-03 audit covers
 the benchmark snapshots, result-bearing remote branches, A1-A4 handoff, and evidence already
-published by the Plugin page. The vSpec raw artifacts provide 12 eligible B1 cells across GSM8K and
-ARC-Easy: request, output-token and total-token throughput, mean TTFT, mean TPOT, and request
-success rate. Each cell retains the vSpec repository revision, engine revision, raw artifact, model,
-hardware, precision, endpoint, request count, and arrival policy.
+published by the Plugin page. The archive admits six ARC-Easy B1 cells from vSpec. It separately
+retains six GSM8K candidates without a matched Home control. A new independent control does not make
+a historical candidate comparable.
+
+The [serving coverage supplement](serving-coverage-v1.json) resolves each historical `not_tested`
+entry by model, dataset and metric. It links existing Qwen3.5 TP2/EP workbook measurements, records
+independent serving runs with input and result digests, and separates specialist protocols,
+restricted records and missing inputs. The website and offline tables show these dispositions
+alongside the frozen historical source. References to the same run are counted once. No new B1
+comparisons are inferred. The 32K InfiniteBench diagnostic retains the beginning and end of
+math_find inputs. It does not evaluate full-context accuracy.
 
 Output-token throughput is a separate metric from total-token throughput. The Home workbook supplies
 the B0 output-token values for all 28 evidenced B0 datasets. GSM8K has a vSpec B1 measurement but no

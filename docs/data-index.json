@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17255,
+  "file_count": 17269,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -4957,6 +4957,26 @@
       "entrypoints_truncated": false
     },
     {
+      "path": "reports/serving-coverage-v1",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 13,
+      "formats": {
+        ".json": 4,
+        ".md": 4,
+        ".py": 4,
+        "[no extension]": 1
+      },
+      "entrypoint_count": 4,
+      "entrypoints": [
+        "reports/serving-coverage-v1/README.md",
+        "reports/serving-coverage-v1/SHA256SUMS",
+        "reports/serving-coverage-v1/replay/inputs/README.md",
+        "reports/serving-coverage-v1/replay/other/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
       "path": "reports/shared-kv-replay-20261221",
       "category": "reports-and-evidence",
       "write_policy": "preserve-raw-version-analysis",
@@ -8551,12 +8571,12 @@
       "path": "website-publication/data",
       "category": "publication-source",
       "write_policy": "update-source-validate-publish",
-      "file_count": 335,
+      "file_count": 336,
       "formats": {
         ".csv": 1,
         ".gz": 9,
         ".html": 4,
-        ".json": 273,
+        ".json": 274,
         ".md": 7,
         ".part-000": 3,
         ".part-001": 1,
