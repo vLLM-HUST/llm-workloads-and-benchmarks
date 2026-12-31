@@ -1,0 +1,32 @@
+{
+  "solver": {
+    "seal": "16726ed97a3e45034cc95bc25f50b0bf1cfeeb99606927425acfd3cff750100c",
+    "index": "18dbe22c784d4e1293b347c783593eb1e356a2c9314632541b2a69e9426aae60",
+    "run": "85a2e0772cbdf635ebbeadecac9ab63d5712395c4dbe24e6aa5378e715270bc0"
+  },
+  "judge": {
+    "seal": "8ff640ce5cdd168d1547720981ed95d7f5d6d1d2ba6d04820e50adbf978b364d",
+    "index": "29958fc707f911a84577436fb9ec70904deff562d179499c6fbb9458407bde05",
+    "run": "b2e0a79f15bff0bf4b0c04641aaff74469c21d5174b24512cd32feb4abca4cb1"
+  },
+  "stats": {
+    "gold": [
+      19,
+      55,
+      0
+    ],
+    "revision": [
+      41,
+      84,
+      1
+    ]
+  },
+  "track": "revision",
+  "prompt_sha256": "02fc0a0c7c7c7db417c9b5ff9ae02b058724c087145e6fd103e40c8e21301fdc",
+  "solver_record_sha256": "f9678e50f5728d716ed031ce2918a8572efd075a4d84c9bf837f10070c1b83ed",
+  "judge_record_sha256": "7a3214ced7a74e8ce5a97a3c33fa2a528b98d2da7ad15b58bddb1783572f8e7e",
+  "reviews": [
+    "incorrect",
+    "incorrect"
+  ]
+}

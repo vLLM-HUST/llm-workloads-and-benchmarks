@@ -137,6 +137,7 @@
     "website-publication/data/hle-blind-review-20261231-v1.json": "535df6a744ef9f53128a3777dd51ee8782d3b7f0305522a672a33cc525e2f17b",
     "website-publication/data/hle-judge-recheck-20261230-v1.json": "c5e6af390ade5fe7049eec3b633b25b02bee451a5e221337f293a56d1510592e",
     "website-publication/data/hle-reasoning-cap-20261230-v1.json": "c669412ff017648466407a7b99632314c35fec6b93b85a779ad43a45cb781042",
+    "website-publication/data/hle-remaining-20261231-v1.json": "54e808a79c4d1e10b64da9bcee3fe0c86fc98c9feed04f181540de80d4319d5a",
     "website-publication/data/hle-supplement-20261231-v1.json": "62e2fc874411da3a8424cddbb65167130784e68b29c4c594f0351e0f28082f28",
     "website-publication/data/hle-verified-20261015/bench-manifest.json.gz": "4e50b8fd370c96f20731374527f45208b93281970482952315f3fa29063cf109",
     "website-publication/data/hle-verified-20261015/bench-table.md.gz": "4f0d798f8ef8a8ed2b26179fa44435887fd5a2732c23c6136d4fddc0edfc6764",
@@ -1500,6 +1501,15 @@
         "website-publication/data/hle-reasoning-cap-20261230-v1.json"
       ],
       "sha256": "c669412ff017648466407a7b99632314c35fec6b93b85a779ad43a45cb781042",
+      "snapshot_publication_status": "not-in-snapshot"
+    },
+    {
+      "website_path": "data/hle-remaining-20261231-v1.json",
+      "benchmark_path": "website-publication/data/hle-remaining-20261231-v1.json",
+      "storage_paths": [
+        "website-publication/data/hle-remaining-20261231-v1.json"
+      ],
+      "sha256": "54e808a79c4d1e10b64da9bcee3fe0c86fc98c9feed04f181540de80d4319d5a",
       "snapshot_publication_status": "not-in-snapshot"
     },
     {
@@ -23234,7 +23244,7 @@
     }
   ],
   "counts": {
-    "publication_bindings": 327,
+    "publication_bindings": 328,
     "references": 1561,
     "releases": 33,
     "assets": 478

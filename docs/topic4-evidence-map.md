@@ -16,6 +16,7 @@ Qwen3.5-35B-A3B、BF16、双 Ascend 910B2、TP2。判据、样本及计时以
 
 正式判定使用固定 0.18。0.23 和 0.30 在发布目录中按独立观测列示，其长上下文与四租户使用 Terminal-Bench 2.1 的五条任务历史。
 
+- [HLE 其余版本双轮盲审](../reports/hle-remaining-20261231/README.md)覆盖 8 组的 29 条未解析记录，保留 1 条分歧，逐版比较补充成绩。
 - [HLE 补充成绩与 B0/B1 对照](../reports/hle-supplement-20261231/README.md)以两轮一致盲审补齐 13 份未决，单列版本差距，正式成绩不变。
 - [HLE 触顶答卷双轮盲审](../reports/hle-blind-review-20261231/README.md)列出剩余 9 份逐份比对及累计 13 份的唯一分歧，正式成绩不变。
 - [HLE 裁判解释限长与独立复核](../reports/hle-reasoning-cap-20261230/README.md)对照 13 份未决与 136 份存档答卷，保留正式成绩。
