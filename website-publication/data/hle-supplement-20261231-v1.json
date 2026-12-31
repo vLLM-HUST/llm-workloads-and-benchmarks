@@ -1,0 +1,119 @@
+{
+  "schema": "hle-supplement/v1",
+  "date": "2026-12-31",
+  "formal_pair": false,
+  "score_updates": 0,
+  "denominator": 200,
+  "sources": {
+    "data/hle-judge-recheck-20261230-v1.json": "c5e6af390ade5fe7049eec3b633b25b02bee451a5e221337f293a56d1510592e",
+    "data/hle-reasoning-cap-20261230-v1.json": "c669412ff017648466407a7b99632314c35fec6b93b85a779ad43a45cb781042",
+    "data/hle-blind-review-20261231-v1.json": "535df6a744ef9f53128a3777dd51ee8782d3b7f0305522a672a33cc525e2f17b",
+    "data/engine-release-history-v1.json": "0a8aa523215b36760eed4daf3d3d36ecf7c3d8c3ce764c0d9c104780a139db16",
+    "data/five-datasets-r6-20261114/summary-public-v3.json": "f36a7a4997934d9a000db101f4488e4bde90bdc92d8f5389b6802dc4453fb145",
+    "data/r11-comparison-coverage-v1.json": "b1ec5cbfb4d21c388d727f9117154e3138ffa405277f824c6eb95d1349ff309c"
+  },
+  "scores": {
+    "official-0.23.0": {
+      "original": 30,
+      "rejudged": 55,
+      "added_correct": 0,
+      "added_incorrect": 2,
+      "correct": 55,
+      "incorrect": 145,
+      "gold": 21,
+      "revision": 34
+    },
+    "candidate-0.28.0rc1-source": {
+      "original": 33,
+      "rejudged": 57,
+      "added_correct": 0,
+      "added_incorrect": 2,
+      "correct": 57,
+      "incorrect": 143,
+      "gold": 17,
+      "revision": 40
+    },
+    "official-0.30.0": {
+      "original": 30,
+      "rejudged": 51,
+      "added_correct": 1,
+      "added_incorrect": 1,
+      "correct": 52,
+      "incorrect": 148,
+      "gold": 17,
+      "revision": 35
+    },
+    "r4B0": {
+      "original": 33,
+      "rejudged": 59,
+      "added_correct": 0,
+      "added_incorrect": 3,
+      "correct": 59,
+      "incorrect": 141,
+      "gold": 19,
+      "revision": 40
+    },
+    "r4B1": {
+      "original": 34,
+      "rejudged": 61,
+      "added_correct": 2,
+      "added_incorrect": 2,
+      "correct": 63,
+      "incorrect": 137,
+      "gold": 19,
+      "revision": 44
+    }
+  },
+  "references": {
+    "r6": {
+      "B0": {
+        "correct": 54,
+        "unresolved": 3
+      },
+      "B1": {
+        "correct": 49,
+        "unresolved": 2
+      }
+    },
+    "r8": {
+      "B0": {
+        "correct": 57,
+        "unresolved": 1
+      },
+      "B1": {
+        "correct": 52,
+        "unresolved": 1
+      }
+    },
+    "r9": {
+      "B0": {
+        "correct": 57,
+        "unresolved": 1
+      },
+      "B1": {
+        "correct": 54,
+        "unresolved": 3
+      }
+    },
+    "r10": {
+      "B0": {
+        "correct": 48,
+        "unresolved": 3
+      },
+      "B1": {
+        "correct": 64,
+        "unresolved": 2
+      }
+    },
+    "r11": {
+      "B0": {
+        "correct": 55,
+        "unresolved": 2
+      },
+      "B1": {
+        "correct": 59,
+        "unresolved": 1
+      }
+    }
+  }
+}
