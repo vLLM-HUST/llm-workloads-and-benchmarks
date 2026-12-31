@@ -38,7 +38,8 @@ def digest(obj):
 def keyed(rows, key):
     indexed = {}
     for r in rows:
-        check(r[key] not in indexed or indexed[r[key]] == r, "key_conflict")
+        if r[key] in indexed:
+            same(indexed[r[key]], r, "key_conflict")
         indexed[r[key]] = r
     return indexed
 
@@ -129,6 +130,16 @@ def identity(data, result):
             sorted(v for v in (a or b) if (a or {}).get(v) != (b or {}).get(v)),
             "change_fields",
         )
+        exposed = [
+            {cap for cap in row["capabilities"] if row["path"] != "disabled"}
+            if row
+            else set()
+            for row in (a, b)
+        ]
+        check(
+            ("capability_binding" in entry["select"]) == bool(exposed[0] ^ exposed[1]),
+            "capability_coverage",
+        )
         if a != b:
             if allowed.pop(k, None) != pins:
                 issues.append(dict(component=k, reason="undeclared_change"))
@@ -158,7 +169,14 @@ def identity(data, result):
     if any(p["reason"] == "missing_role" for p in issues):
         selected.add("inventory")
     same(sorted(selected), result["required_checks"], "selections")
-    return ["component_pins", "layers", "paths", "admission", "blocker_bindings"]
+    return [
+        "component_pins",
+        "layers",
+        "paths",
+        "admission",
+        "blocker_bindings",
+        "capability_coverage",
+    ]
 
 
 def union(rows):
@@ -229,6 +247,272 @@ def resources(data, result, hosts):
     )
 
 
+def number(value, field):
+    check(type(value) is int and 0 <= value < 2**63, field)
+    return value
+
+
+def order(*events):
+    sequence = [e["seq"] for e in events if e]
+    check(all(x < y for x, y in zip(sequence, sequence[1:])), "event_order")
+
+
+def facts(data, tasks, calls, hosts):
+    """Index actual event records. Deduplicate transport repeats only."""
+    check(
+        len(tasks) == len(data["requests"]) == len({t["api"] for t in tasks.values()}),
+        "api_identity",
+    )
+    wires = {c["wire"]: c for c in calls.values()}
+    check(
+        len(wires) == len(calls) == len(data["calls"]) and hosts.keys() <= wires.keys(),
+        "wire_inventory",
+    )
+    check(
+        len({h["physical"] for h in hosts.values()}) == len(hosts), "execution_identity"
+    )
+    for wire, host in hosts.items():
+        same(host["endpoint"], wires[wire]["endpoint"], "host_endpoint")
+
+    by_sequence = {}
+    for record in data["events"]:
+        seq = number(record["seq"], "sequence")
+        if record["kind"] == "dispatch":
+            # The same membership set can arrive in a different order.
+            people = keyed(record["members"], "task")
+            record = dict(record, members=[people[k] for k in sorted(people)])
+        if seq in by_sequence:
+            same(by_sequence[seq], record, "sequence_conflict")
+        else:
+            by_sequence[seq] = record
+    streams = defaultdict(list)
+    unique = set()
+    last = 0
+    for seq in sorted(by_sequence):
+        e = by_sequence[seq]
+        kind = e["kind"]
+        at = number(e["at"], "gateway_time")
+        check(at >= last, "gateway_order")
+        last = at
+        if "call" in e:
+            check(e["call"] in calls, "unbound_call")
+        if "task" in e:
+            check(e["task"] in tasks, "unbound_task")
+        if kind == "admit":
+            same(e["api"], tasks[e["task"]]["api"], "admission_api")
+            if e["due"] is not None:
+                check(number(e["due"], "due") >= at, "due_before_admission")
+        elif kind == "step":
+            steps = tasks[e["task"]]["steps"]
+            i = number(e["step"], "step_index")
+            check(i < len(steps) and steps[i]["field"] == e["field"], "step_field")
+        elif kind == "receipt":
+            check(type(e["valid"]) is bool, "receipt_status")
+            number(e["elapsed"], "receipt_elapsed")
+        else:
+            check(kind in {"terminal", "abort", "dispatch", "detach"}, "unknown_event")
+        key = kind, e.get("task", e.get("call")), e.get("step")
+        check(key not in unique, "multiple_facts")
+        unique.add(key)
+        streams[kind].append(e)
+    return streams
+
+
+def decision_proof(e, tasks, admissions):
+    """Check the facts supporting one decision, including what is not established."""
+    chosen = keyed(e["members"], "task")
+    queue = e["candidates"]
+    check(
+        queue
+        and queue[0] in chosen
+        and chosen.keys() <= set(queue) <= tasks.keys()
+        and len(queue) == len(set(queue)),
+        "candidates",
+    )
+    times = [admissions.get(t, {}).get("due") for t in queue]
+    deadlines = [t for t in times if t is not None]
+    check(
+        sorted(deadlines) == deadlines and all(t >= e["at"] for t in deadlines),
+        "deadline_order",
+    )
+    specs = []
+    budgets = []
+    for task, row in chosen.items():
+        i = number(row["step"], "member_step")
+        plan = tasks[task]["steps"]
+        check(i < len(plan) and plan[i]["field"] == row["field"], "member_projection")
+        specs.append(plan[i])
+        budgets.append(number(row["budget"], "step_budget"))
+        due = admissions.get(task, {}).get("due")
+        if due is not None:
+            check(e["at"] + budgets[-1] <= due, "member_deadline")
+    why = e["reason"]
+    estimate = e["estimate"]
+    cap = e["capability"]
+    if estimate is not None:
+        number(estimate, "estimate")
+    check((why == "joint") == (len(chosen) > 1), "joint_size")
+    if why != "joint":
+        check(cap is None, "spurious_capability")
+        if why == "alone":
+            check(len(queue) == 1, "alone")
+        if why == "over_budget":
+            check(estimate is not None and estimate > budgets[0], "over_budget")
+        if why == "no_estimate":
+            check(estimate is None, "unexpected_estimate")
+        return None not in times and why in {"alone", "over_budget"}
+    check(
+        estimate is not None and all(estimate <= budget for budget in budgets),
+        "joint_budget",
+    )
+    check(all(x["share"] in ("allowed", "unknown") for x in specs), "joint_permission")
+    keys = {x["key"] for x in specs if x["key"] is not None}
+    check(len(keys) <= 1, "member_keys")
+    if cap is None:
+        return False
+    check(
+        cap["isolated"] is True and number(cap["expires"], "expiry") > e["at"],
+        "joint_availability",
+    )
+    expected = {x["field"] for x in specs}
+    check(
+        set(cap["fields"]) == expected and len(cap["fields"]) == len(expected),
+        "joint_fields",
+    )
+    check(all(k == cap["key"] for k in keys), "joint_key")
+    return None not in times and all(
+        x["key"] is not None and x["share"] == "allowed" for x in specs
+    )
+
+
+def audit_queue(streams, tasks):
+    """Only a complete stream can certify the entire candidate set."""
+    available = set()
+    chronology = sorted(
+        (e for events in streams.values() for e in events), key=lambda e: e["seq"]
+    )
+    for e in chronology:
+        if e["kind"] == "admit":
+            available.add(e["task"])
+        elif e["kind"] == "dispatch":
+            check(available == set(e["candidates"]), "ready_queue")
+            available.difference_update(m["task"] for m in e["members"])
+        elif e["kind"] == "terminal":
+            available.discard(e["task"])
+        elif e["kind"] == "step" and e["step"] + 1 < len(tasks[e["task"]]["steps"]):
+            available.add(e["task"])
+
+
+def audit_exits(call, members, release, receipt, abort, terminal, dispatch):
+    # Count outstanding participants from the original roster at each recorded
+    # departure. A surviving earlier cancellation can constrain a lost detach.
+    drops = [r for r in release if r["call"] == call]
+    leaving = {r["task"] for r in drops}
+    for index, drop in enumerate(drops, 1):
+        key = drop["task"]
+        end = terminal.get(key)
+        check(key in members, "foreign_departure")
+        order(dispatch, drop, abort, receipt)
+        order(drop, end)
+        check(not end or end["state"] in {"cancelled", "timeout"}, "detached_outcome")
+        earlier = sum(
+            t in terminal
+            and terminal[t]["seq"] < drop["seq"]
+            and terminal[t]["state"] in {"cancelled", "timeout"}
+            for t in members.keys() - leaving
+        )
+        same(drop["remaining"], len(members) - index - earlier, "remaining_members")
+    if abort:
+        for task in members.keys() - leaving:
+            end = terminal.get(task)
+            check(
+                end and end["state"] in {"cancelled", "timeout"}, "abort_with_members"
+            )
+            order(end, abort)
+
+
+def audit_timing(data, tasks, hosts, calls, streams, edges):
+    """Build per-domain use windows from raw events, independently of reported cost."""
+    domain = data["gateway_clock"]
+    lower = defaultdict(list)
+    upper = defaultdict(list)
+    by_task = defaultdict(list)
+    for (task, i), call in edges.items():
+        by_task[task].append((i, call))
+    task_points = defaultdict(list)
+    for kind in ("admit", "terminal", "detach", "step"):
+        for e in streams[kind]:
+            task_points[e["task"]].append(e)
+    for e in streams["dispatch"]:
+        lower[e["call"], domain].append(e["at"])
+    for e in streams["receipt"]:
+        if e["valid"]:
+            upper[e["call"], domain].append(e["at"])
+    service_times = defaultdict(list)
+    for kind in ("dispatch", "receipt"):
+        for e in streams[kind]:
+            service_times[e["call"]].append(e["at"])
+    for task, req in tasks.items():
+        client = req["client"]
+        related = by_task[task]
+        points = task_points[task]
+        for e in points:
+            if e["kind"] == "step":
+                upper[e["call"], domain].append(e["at"])
+            for i, c in related:
+                if e["kind"] == "admit" or (e["kind"] == "step" and e["step"] < i):
+                    lower[c, domain].append(e["at"])
+        if not client:
+            continue
+        sent, end = client["sent"], client["end"]
+        local = client["clock"]
+        success = client["state"] == "complete"
+        if sent is not None and end is not None:
+            check(sent <= end, "client_time_order")
+        if local == domain:
+            for e in points:
+                check(sent is None or sent <= e["at"], "late_client_send")
+                if success and end is not None and e["kind"] in ("admit", "step"):
+                    check(end >= e["at"], "early_client_result")
+        for _, call in related:
+            if local == domain:
+                for t in service_times[call]:
+                    check(sent is None or sent <= t, "late_client_send")
+                    check(not success or end is None or t <= end, "early_client_result")
+            if sent is not None:
+                lower[call, local].append(sent)
+            if success and end is not None:
+                upper[call, local].append(end)
+    for k in lower.keys() & upper.keys():
+        check(max(lower[k]) <= min(upper[k]), "inconsistent_participant_time")
+    intervals = keyed(data["intervals"], "lease")
+    for call, meta in calls.items():
+        for tag in hosts.get(meta["wire"], {}).get("leases", []):
+            if tag not in intervals:
+                continue
+            lease = intervals[tag]
+            times = {}
+            for point in ("begin", "last", "end"):
+                t = lease[point]
+                if t is None:
+                    continue
+                clock = lease.get(point + "_clock", lease["clock"])
+                check(
+                    number(t, "lease_timestamp") >= times.get(clock, 0), "lease_order"
+                )
+                times[clock] = t
+                if point == "begin":
+                    check(
+                        all(t <= limit for limit in upper[call, clock]),
+                        "allocation_after_success",
+                    )
+                else:
+                    check(
+                        all(t >= limit for limit in lower[call, clock]),
+                        "expired_allocation",
+                    )
+
+
 def execution(data, result):
     same(data["origin"], result["origin"], "origin")
     same(data["run"], result["run"], "run")
@@ -251,9 +535,11 @@ def execution(data, result):
     tasks = keyed(data["requests"], "task")
     hosts = keyed(data["hosts"], "wire")
     calls = keyed(data["calls"], "call")
-    streams = defaultdict(list)
-    for _, e in sorted(keyed(data["events"], "seq").items()):
-        streams[e["kind"]].append(e)
+    streams = facts(data, tasks, calls, hosts)
+    admissions = keyed(streams["admit"], "task")
+    finishes = keyed(streams["terminal"], "task")
+    stops = keyed(streams["abort"], "call")
+    drops = keyed(streams["detach"], "task")
     terminal = {e["task"]: e["state"] for e in streams["terminal"]}
     by_call = keyed(streams["dispatch"], "call")
     detach = {e["task"]: e["call"] for e in streams["detach"]}
@@ -261,20 +547,10 @@ def execution(data, result):
     completed = {(e["task"], e["step"]): e for e in streams["step"]}
     receipts = keyed(streams["receipt"], "call")
     edges = {}
-    due = {x["task"]: x["due"] for x in streams["admit"]}
     decision = bool(by_call)
     for e in by_call.values():
-        if any(due.get(t) is None for t in e["candidates"]):
+        if not decision_proof(e, tasks, admissions):
             decision = False
-        if e["reason"] not in {"joint", "alone", "disabled", "over_budget"}:
-            decision = False
-        if e["reason"] == "joint":
-            if not e["capability"]:
-                decision = False
-            for m in e["members"]:
-                step = tasks[m["task"]]["steps"][m["step"]]
-                if step["share"] != "allowed" or not step["key"]:
-                    decision = False
     shared = 0
     actual = keyed(result["calls"], "call")
     check(
@@ -300,6 +576,19 @@ def execution(data, result):
         same(x["host"], expected, "batch_binding")
         e = by_call.get(k, {})
         members = keyed(e.get("members", []), "task")
+        receipt = receipts.get(k)
+        abort = stops.get(k)
+        order(e, abort, receipt)
+        if abort and receipt:
+            check(not receipt["valid"], "success_after_abort")
+        if e:
+            audit_exits(k, members, streams["detach"], receipt, abort, finishes, e)
+            if e["reason"] == "disabled":
+                check(
+                    "reported_fallback_only" in x["gaps"]
+                    and "reported_fallback_only" in result["gaps"],
+                    "disabled_evidence",
+                )
         same([members[n] for n in sorted(members)], x["participants"], "members")
         shared += int(len(members) > 1)
         same(
@@ -324,6 +613,22 @@ def execution(data, result):
                 "projection",
             )
             edges[pos] = k
+            order(admissions.get(t), e, finishes.get(t))
+            if m["step"]:
+                order(completed.get((t, m["step"] - 1)), e)
+            if detach.get(t) != k and receipt and t in finishes:
+                state = terminal[t]
+                if (
+                    state in {"cancelled", "timeout"}
+                    and finishes[t]["seq"] < receipt["seq"]
+                ):
+                    intact = False
+                else:
+                    order(receipt, finishes[t])
+                    if not receipt["valid"]:
+                        check(state == "failed", "invalid_execution")
+                    elif m["step"] == len(tasks[t]["steps"]) - 1:
+                        check(state == "complete", "unpublished_success")
             if detach.get(t) == k:
                 check(pos not in completed, "detached_projection")
             elif receipts.get(k, {}).get("valid") and pos not in completed:
@@ -346,7 +651,10 @@ def execution(data, result):
     client_gaps = set()
     for t, v in tasks.items():
         x = rows[t]
+        order(admissions.get(t), drops.get(t), finishes.get(t))
         client = v["client"] or {}
+        if client.get("state") == "complete" and t in terminal:
+            check(terminal[t] == "complete", "client_status")
         elapsed = (
             None
             if None in (client.get("sent"), client.get("end"))
@@ -384,7 +692,29 @@ def execution(data, result):
         failed = False
         for i, spec in enumerate(v["steps"]):
             step = completed.get((t, i))
-            call = edges.get((t, i)) or (step and step["call"])
+            call = edges.get((t, i))
+            if step:
+                # Use the actual projection, even when dispatch information was lost.
+                if call:
+                    same(step["call"], call, "step_origin")
+                else:
+                    check(step["call"] not in by_call, "foreign_step")
+                    call = edges[t, i] = step["call"]
+                    intact = False
+                proof = receipts.get(call)
+                check(proof is None or proof["valid"], "step_after_failure")
+                order(
+                    admissions.get(t),
+                    by_call.get(call),
+                    proof,
+                    step,
+                    drops.get(t),
+                    finishes.get(t),
+                )
+                order(completed.get((t, i - 1)), step)
+                if i == len(v["steps"]) - 1 and t in terminal:
+                    check(terminal[t] == "complete", "published_failure")
+
             if call:
                 check(not failed, "failed_dependency")
                 failed = receipts.get(call, {}).get("valid") is False
@@ -398,6 +728,9 @@ def execution(data, result):
             p["call"] in receipts and not receipts[p["call"]]["valid"] for p in path
         ):
             intact = False
+    if intact:
+        audit_queue(streams, tasks)
+    audit_timing(data, tasks, hosts, calls, streams, edges)
     same(sorted(client_gaps), result["client_gaps"], "client_gaps")
     same(result["scope"]["gateway_chain"], intact, "gateway_scope")
     same(result["scope"]["decision_evidence"], intact and decision, "decision_scope")
@@ -427,7 +760,14 @@ def execution(data, result):
     return [
         "requests",
         "terminal",
+        "admission_api",
         "step_edges",
+        "receipt_order",
+        "remaining_members",
+        "reported_joint_conditions",
+        *(["complete_ready_queue"] if intact else []),
+        "host_endpoint",
+        "same_domain_bounds",
         "participants",
         "call_wire_batch",
         "clock_local_union",
@@ -442,14 +782,16 @@ def review(folder, seal):
         raise ValueError("invalid_evidence_structure") from error
 
 
-def review_files(folder, seal):
+def read_archive(folder, seal):
     check(not (folder / "seal.json").is_symlink(), "seal_link")
     raw = (folder / "seal.json").read_bytes()
     check(sha256(raw).hexdigest() == seal, "seal_digest")
     meta = decode(raw)
     expected = {"report.json", "summary.md", "input.json"}
     check(
-        meta["schema"] == "bio.attribution-seal.v1" and set(meta["files"]) == expected,
+        set(meta) == {"schema", "mode", "files"}
+        and meta["schema"] == "bio.attribution-seal.v1"
+        and set(meta["files"]) == expected,
         "seal_fields",
     )
     check(
@@ -467,9 +809,13 @@ def review_files(folder, seal):
             dict(bytes=len(content[name]), sha256=sha256(content[name]).hexdigest()),
             "member_digest",
         )
-    data, result = map(decode, [content["input.json"], content["report.json"]])
+    return meta["mode"], decode(content["input.json"]), decode(content["report.json"])
+
+
+def review_files(folder, seal):
+    mode, data, result = read_archive(folder, seal)
     check(result["benefit"] is None and result["release_authorized"] is None, "scope")
-    if meta["mode"] == "compare":
+    if mode == "compare":
         check(
             data["schema"] == "bio.deployment-pair.v1"
             and result["schema"] == "bio.identity-report.v1",
@@ -477,7 +823,7 @@ def review_files(folder, seal):
         )
         checked = identity(data, result)
     else:
-        check(meta["mode"] == "trace", "mode")
+        check(mode == "trace", "mode")
         check(
             data["schema"] == "bio.attribution.v1"
             and result["schema"] == "bio.attribution-report.v1",
@@ -492,7 +838,11 @@ def review_files(folder, seal):
             "raw_service_logs",
             "markdown_semantics",
             "all_possible_incomplete_chains",
-            "selection_policy",
+            "role_specific_test_completeness",
+            "scheduler_policy_implementation",
+            "estimate_provenance",
+            "external_clock_calibration",
+            "incomplete_ready_queue",
             "exhaustive_schema_validation",
             "all_gap_labels",
             "observed_authorization_inputs",

@@ -91,6 +91,13 @@ def inspect_snapshot(doc):
     return rows, sorted(issues, key=encode)
 
 
+def active_capabilities(component):
+    # Every binding belongs to one instance, including during a rolling replacement.
+    if not component or component["path"] == "disabled":
+        return frozenset()
+    return frozenset(component["capabilities"])
+
+
 def compare(doc):
     record(doc, "schema before after allow")
     require(doc["schema"] == "bio.deployment-pair.v1", "pair_version")
@@ -143,7 +150,7 @@ def compare(doc):
         for role in roles:
             if affected:
                 tests.update(IMPACT.get(role, ("manual_review",)))
-        if affected and old and new and old["capabilities"] != new["capabilities"]:
+        if active_capabilities(old) != active_capabilities(new):
             tests.add("capability_binding")
         if affected and "fallback" in paths:
             tests.update(("fallback", "loaded_operation"))

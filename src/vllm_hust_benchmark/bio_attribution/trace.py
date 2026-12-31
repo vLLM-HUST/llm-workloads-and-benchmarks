@@ -1,4 +1,4 @@
-"""Validate causal links without using a host timestamp on the gateway timeline."""
+"""Validate causal links using only comparable timestamps and explicit event bindings."""
 
 from collections import Counter, defaultdict
 
@@ -6,6 +6,7 @@ from ..bio_delivery.contract import name, record, require
 from .contract import call, gateway, index, request
 from .cost import account_hosts
 from .identity import ORIGINS, digest, fingerprint, inspect_snapshot
+from .timing import check_times
 
 
 def check_decision(event, tasks, admits, gaps):
@@ -49,7 +50,7 @@ def check_decision(event, tasks, admits, gaps):
             require(estimate is None, "estimate_present")
         if event["reason"] == "alone":
             require(len(candidates) == 1, "not_alone")
-        elif event["reason"] not in ("disabled", "over_budget"):
+        elif event["reason"] != "over_budget":
             gaps.add("reported_fallback_only")
         return
     require(
@@ -340,6 +341,7 @@ def trace(doc):
         check_call(key, events, tasks, assigned, call_gaps[key])
     requests = [check_task(k, tasks[k], events, assigned, set()) for k in sorted(tasks)]
     check_ready(ordered, tasks, events, call_gaps)
+    check_times(doc["gateway_clock"], tasks, events, requests, cost, links)
     joined = []
     for key, entry in sorted(calls.items()):
         decision = events["dispatch"].get(key, {})
