@@ -10,6 +10,8 @@ from zipfile import ZipFile
 import pytest
 
 from vllm_hust_benchmark.bio_attribution import cli
+from vllm_hust_benchmark.bio_attribution.contract import call as validate_call, index
+from vllm_hust_benchmark.bio_attribution.cost import account_hosts
 from vllm_hust_benchmark.bio_attribution.identity import compare
 from vllm_hust_benchmark.bio_attribution.trace import trace
 from vllm_hust_benchmark.bio_delivery.contract import Invalid
@@ -402,12 +404,53 @@ def test_release_cannot_precede_last_access(doc, key, value):
         trace(doc)
 
 
-def test_seeded_per_device_cost_oracle(doc):
+def interval_samples(doc):
     rng = Random(20261231)
     for _ in range(240):
         spans = set()
         for row in doc["intervals"]:
             start, last, end = sorted(rng.choices(range(16), k=3))
+            d = rng.choice("AB")
+            row.update(device=d, clock="clock" + d, begin=start, last=last, end=end)
+            spans.update((d, t) for t in range(start, end))
+        yield len(spans)
+
+
+def test_seeded_per_device_cost_oracle(doc):
+    # Retain the original unrestricted intervals, even for impossible traces.
+    calls = index(doc["calls"], "call", validate_call)
+    for size in interval_samples(doc):
+        ledger, _ = account_hosts(doc, calls)
+        assert ledger["visible_union_ns"] == ledger["total_device_ns"] == size
+
+
+def test_seeded_trace_order(doc):
+    # This fixture has three serialized, successful calls with one lease each.
+    # Earliest feasible use on each device is the maximum start so far.
+    conflicts = 0
+    for size in interval_samples(doc):
+        used = {}
+        for row in doc["intervals"]:
+            domain = row["clock"]
+            used[domain] = max(used.get(domain, 0), row["begin"])
+            if used[domain] > row["last"]:
+                conflicts += 1
+                with pytest.raises(Invalid, match="lease_|causal_"):
+                    trace(doc)
+                break
+        else:
+            assert trace(doc)["resources"]["total_device_ns"] == size
+    assert conflicts == 48
+
+
+def test_seeded_feasible_executions(doc):
+    rng = Random(20261231)
+    for _ in range(240):
+        spans = set()
+        for use, row in zip((10, 20, 30), doc["intervals"], strict=True):
+            start = rng.randint(0, use)
+            last = rng.randint(use, 45)
+            end = rng.randint(last, 60)
             d = rng.choice("AB")
             row.update(device=d, clock="clock" + d, begin=start, last=last, end=end)
             spans.update((d, t) for t in range(start, end))

@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import sys
 
 
@@ -48,7 +49,48 @@ def same(a, b, field):
     check(digest(a) == digest(b), field)
 
 
-def inventory_check(inventory):
+ORIGINS = {"historical", "local", "synthetic"}
+
+
+def identifier(text, *, version=False):
+    pattern = (
+        r"[a-zA-Z0-9][a-zA-Z0-9_.+!-]{0,127}"
+        if version
+        else r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}"
+    )
+    return (
+        isinstance(text, str)
+        and not text.lower().startswith(
+            ("sk-", "ghp_", "github_pat_", "bearer", "authorization")
+        )
+        and re.fullmatch(pattern, text) is not None
+    )
+
+
+def valid_pin(value):
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def unique_ids(rows, label):
+    # Identity records, unlike some transport events, are never retransmissions.
+    check(isinstance(rows, list), label + "_list")
+    seen = set()
+    for row in rows:
+        check(isinstance(row, dict) and identifier(row.get("id")), label + "_id")
+        check(row["id"] not in seen, "duplicate_" + label)
+        seen.add(row["id"])
+
+
+def inventory_check(snapshot):
+    check(
+        isinstance(snapshot, dict)
+        and set(snapshot) == {"id", "origin", "components"}
+        and identifier(snapshot["id"])
+        and snapshot["origin"] in ORIGINS,
+        "snapshot_fields",
+    )
+    inventory = snapshot["components"]
+    unique_ids(inventory, "component")
     names = {
         "engine",
         "harness",
@@ -69,6 +111,30 @@ def inventory_check(inventory):
         def issue(reason):
             issues.append(dict(component=row["id"], reason=reason))
 
+        check(
+            set(row)
+            == {
+                "id",
+                "role",
+                "path",
+                "capabilities",
+                "declared",
+                "installed",
+                "loaded",
+                "config",
+            }
+            and identifier(row["role"])
+            and row["path"] in {"executed", "fallback", "disabled", "unknown"}
+            and valid_pin(row["config"]),
+            "component_fields",
+        )
+        caps = row["capabilities"]
+        check(
+            isinstance(caps, list)
+            and all(map(identifier, caps))
+            and len(caps) == len(set(caps)),
+            "component_capabilities",
+        )
         if row["role"] not in names:
             issue("unknown_role")
         entries[row["id"]] = {**row, "capabilities": sorted(row["capabilities"])}
@@ -80,7 +146,16 @@ def inventory_check(inventory):
         if row["path"] == "executed" and not row["capabilities"]:
             issue("missing_capability")
         for k in ("declared", "installed", "loaded"):
-            if not row[k] and (not off or k == "declared"):
+            layer = row[k]
+            if layer is not None:
+                check(
+                    isinstance(layer, dict)
+                    and set(layer) == {"version", "sha256"}
+                    and valid_pin(layer["sha256"])
+                    and identifier(layer["version"], version=True),
+                    "component_layer",
+                )
+            elif not off or k == "declared":
                 issue("missing_" + k)
         for x, y in [("declared", "installed"), ("installed", "loaded")]:
             if row[x] and row[y] and row[x] != row[y]:
@@ -90,11 +165,21 @@ def inventory_check(inventory):
 
 def identity(data, result):
     issues = []
+    check(data["before"]["id"] != data["after"]["id"], "duplicate_snapshot")
+    unique_ids(data["allow"], "allow")
+    for entry in data["allow"]:
+        check(
+            set(entry) == {"id", "before", "after"}
+            and all(
+                entry[k] is None or valid_pin(entry[k]) for k in ("before", "after")
+            ),
+            "allow_binding",
+        )
     same(result["origins"], [data[x]["origin"] for x in ("before", "after")], "origins")
     allowed = {v["id"]: (v["before"], v["after"]) for v in data["allow"]}
     pair = []
     for side in ("before", "after"):
-        entries, problems = inventory_check(data[side]["components"])
+        entries, problems = inventory_check(data[side])
         issues.extend(dict(side=side, **p) for p in problems)
         pair.append(entries)
     if data["before"]["origin"] != data["after"]["origin"]:
@@ -170,6 +255,8 @@ def identity(data, result):
         selected.add("inventory")
     same(sorted(selected), result["required_checks"], "selections")
     return [
+        "unique_inventory_and_allow_ids",
+        "distinct_snapshots",
         "component_pins",
         "layers",
         "paths",
@@ -431,86 +518,139 @@ def audit_exits(call, members, release, receipt, abort, terminal, dispatch):
             order(end, abort)
 
 
+def check_chronology(after, times):
+    """Peel off possible last events, respecting each clock's remaining maximum."""
+    earlier = defaultdict(list)
+    for node, successors in after.items():
+        for other in successors:
+            earlier[other].append(node)
+    buckets = defaultdict(lambda: defaultdict(set))
+    for node, (domain, tick) in times.items():
+        buckets[domain][tick].add(node)
+    ticks = {domain: sorted(values) for domain, values in buckets.items()}
+
+    def can_finish(node):
+        if after[node]:
+            return False
+        if node not in times:
+            return True
+        domain, tick = times[node]
+        return tick == ticks[domain][-1]
+
+    # A tie permits any order consistent with the actual dependency edges.
+    free = {n for n in after if can_finish(n)}
+    while free:
+        node = free.pop()
+        del after[node]
+        for parent in earlier[node]:
+            after[parent].remove(node)
+            if can_finish(parent):
+                free.add(parent)
+        if node in times:
+            domain, tick = times[node]
+            group = buckets[domain][tick]
+            group.remove(node)
+            if not group:
+                levels = ticks[domain]
+                levels.pop()
+                if levels:
+                    free.update(x for x in buckets[domain][levels[-1]] if not after[x])
+    check(not after, "chronology")
+
+
 def audit_timing(data, tasks, hosts, calls, streams, edges):
-    """Build per-domain use windows from raw events, independently of reported cost."""
-    domain = data["gateway_clock"]
-    lower = defaultdict(list)
-    upper = defaultdict(list)
-    by_task = defaultdict(list)
-    for (task, i), call in edges.items():
-        by_task[task].append((i, call))
-    task_points = defaultdict(list)
-    for kind in ("admit", "terminal", "detach", "step"):
-        for e in streams[kind]:
-            task_points[e["task"]].append(e)
-    for e in streams["dispatch"]:
-        lower[e["call"], domain].append(e["at"])
-    for e in streams["receipt"]:
-        if e["valid"]:
-            upper[e["call"], domain].append(e["at"])
-    service_times = defaultdict(list)
-    for kind in ("dispatch", "receipt"):
-        for e in streams[kind]:
-            service_times[e["call"]].append(e["at"])
-    for task, req in tasks.items():
+    """Rebuild precedence from the export, without using report paths or cost."""
+    after = defaultdict(set)
+    times = {}
+
+    def stamp(key, clock, value):
+        if value is not None:
+            times[key] = (clock, number(value, "timestamp"))
+            after.setdefault(key, set())
+
+    def link(left, right):
+        after[left].add(right)
+        after.setdefault(right, set())
+
+    # Name gateway facts by their semantic keys. A missing fact has no timestamp.
+    by_seq = {}
+    success = set()
+    for kind, records in streams.items():
+        for e in records:
+            key = (kind, e.get("task", e.get("call")))
+            if kind == "step":
+                key += (e["step"],)
+            stamp(key, data["gateway_clock"], e["at"])
+            by_seq[e["seq"]] = key
+            if kind == "dispatch":
+                for task in e["candidates"]:
+                    link(("client", task), key)
+            if kind in {"receipt", "abort", "detach"}:
+                link(("dispatch", e["call"]), key)
+            if kind == "receipt" and e["valid"]:
+                success.add(e["call"])
+    ordered = [by_seq[i] for i in sorted(by_seq)]
+    for a, b in zip(ordered, ordered[1:]):
+        link(a, b)
+
+    def feedback(c):
+        return ("receipt" if c in success else "output", c)
+
+    detached = {e["task"]: e["call"] for e in streams["detach"]}
+    for t, req in tasks.items():
         client = req["client"]
-        related = by_task[task]
-        points = task_points[task]
-        for e in points:
-            if e["kind"] == "step":
-                upper[e["call"], domain].append(e["at"])
-            for i, c in related:
-                if e["kind"] == "admit" or (e["kind"] == "step" and e["step"] < i):
-                    lower[c, domain].append(e["at"])
-        if not client:
-            continue
-        sent, end = client["sent"], client["end"]
-        local = client["clock"]
-        success = client["state"] == "complete"
-        if sent is not None and end is not None:
-            check(sent <= end, "client_time_order")
-        if local == domain:
-            for e in points:
-                check(sent is None or sent <= e["at"], "late_client_send")
-                if success and end is not None and e["kind"] in ("admit", "step"):
-                    check(end >= e["at"], "early_client_result")
-        for _, call in related:
-            if local == domain:
-                for t in service_times[call]:
-                    check(sent is None or sent <= t, "late_client_send")
-                    check(not success or end is None or t <= end, "early_client_result")
-            if sent is not None:
-                lower[call, local].append(sent)
-            if success and end is not None:
-                upper[call, local].append(end)
-    for k in lower.keys() & upper.keys():
-        check(max(lower[k]) <= min(upper[k]), "inconsistent_participant_time")
-    intervals = keyed(data["intervals"], "lease")
-    for call, meta in calls.items():
-        for tag in hosts.get(meta["wire"], {}).get("leases", []):
-            if tag not in intervals:
+        source = ("client", t)
+        ready = ("admit", t)
+        link(source, ready)
+        end = ("terminal", t)
+        leave = ("detach", t)
+        link(ready, leave)
+        link(leave, end)
+        for i in range(len(req["steps"])):
+            if (t, i) not in edges:
                 continue
-            lease = intervals[tag]
-            times = {}
-            for point in ("begin", "last", "end"):
-                t = lease[point]
-                if t is None:
-                    continue
-                clock = lease.get(point + "_clock", lease["clock"])
-                check(
-                    number(t, "lease_timestamp") >= times.get(clock, 0), "lease_order"
-                )
-                times[clock] = t
-                if point == "begin":
-                    check(
-                        all(t <= limit for limit in upper[call, clock]),
-                        "allocation_after_success",
-                    )
-                else:
-                    check(
-                        all(t >= limit for limit in lower[call, clock]),
-                        "expired_allocation",
-                    )
+            c = edges[t, i]
+            launch = ("dispatch", c)
+            link(ready, launch)
+            link(launch, leave)
+            ready = ("step", t, i)
+            link(feedback(c), ready)
+            if client and client["state"] == "complete" and ("receipt", c) in times:
+                link(("receipt", c), ("received", t))
+        if t in detached and ("dispatch", detached[t]) not in times:
+            link(ready, ("dispatch", detached[t]))
+        if client:
+            stamp(source, client["clock"], client["sent"])
+            if client["state"] == "complete":
+                stamp(("received", t), client["clock"], client["end"])
+                link(ready, ("received", t))
+            elif client["sent"] is not None and client["end"] is not None:
+                check(client["sent"] <= client["end"], "client_time_order")
+    for e in streams["detach"]:
+        link(("admit", e["task"]), ("dispatch", e["call"]))
+    for e in streams["terminal"]:
+        if e["state"] == "complete":
+            t = e["task"]
+            for i in range(len(tasks[t]["steps"])):
+                if (t, i) in edges:
+                    link(("step", t, i), ("terminal", t))
+
+    leases = keyed(data["intervals"], "lease")
+    for tag, r in leases.items():
+        for point in ("begin", "last", "end"):
+            stamp((point, tag), r.get(point + "_clock", r["clock"]), r[point])
+        link(("begin", tag), ("last", tag))
+        link(("last", tag), ("end", tag))
+    for call, meta in calls.items():
+        launch = ("dispatch", call)
+        link(launch, feedback(call))
+        # Eliminate the hidden use point. [dispatch, output] must intersect
+        # [begin, last] for each individual binding, including shared leases.
+        for tag in hosts.get(meta["wire"], {}).get("leases", []):
+            if tag in leases:
+                link(("begin", tag), feedback(call))
+                link(launch, ("last", tag))
+    check_chronology(after, times)
 
 
 def execution(data, result):
@@ -519,13 +659,15 @@ def execution(data, result):
     same(data["coverage"], result["resources"]["scope"], "cost_scope")
     same(data["snapshot_sha256"], result["snapshot_sha256"], "snapshot_id")
     snapshot = data["snapshot"]
-    if snapshot:
-        check(digest(snapshot) == data["snapshot_sha256"], "bad_snapshot_pin")
-    problems = (
-        inventory_check(snapshot["components"])[1]
-        if snapshot
-        else [dict(reason="missing_snapshot")]
-    )
+    check(data["origin"] in ORIGINS, "origin")
+    pin = data["snapshot_sha256"]
+    check(pin is None or valid_pin(pin), "snapshot_pin")
+    if snapshot is None:
+        problems = [dict(reason="missing_snapshot")]
+    else:
+        _, problems = inventory_check(snapshot)
+        check(snapshot["origin"] == data["origin"], "snapshot_origin")
+        check(digest(snapshot) == pin, "bad_snapshot_pin")
     same(
         sorted(result["identity_gaps"], key=digest),
         sorted(problems, key=digest),
@@ -768,6 +910,8 @@ def execution(data, result):
         *(["complete_ready_queue"] if intact else []),
         "host_endpoint",
         "same_domain_bounds",
+        "cross_call_chronology",
+        "snapshot_binding",
         "participants",
         "call_wire_batch",
         "clock_local_union",

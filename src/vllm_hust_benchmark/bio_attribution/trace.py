@@ -341,7 +341,7 @@ def trace(doc):
         check_call(key, events, tasks, assigned, call_gaps[key])
     requests = [check_task(k, tasks[k], events, assigned, set()) for k in sorted(tasks)]
     check_ready(ordered, tasks, events, call_gaps)
-    check_times(doc["gateway_clock"], tasks, events, requests, cost, links)
+    check_times(doc["gateway_clock"], tasks, ordered, events, requests, cost, links)
     joined = []
     for key, entry in sorted(calls.items()):
         decision = events["dispatch"].get(key, {})

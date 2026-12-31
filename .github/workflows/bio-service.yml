@@ -99,7 +99,7 @@ jobs:
           "$client" -IB -m pytest -q tests/test_bio_receipt_semantics.py tests/test_bio_embeddings.py \
             --junitxml="$RUNNER_TEMP/review/receipts.xml"
           "$client" -IB -m pytest -q tests/test_bio_attribution.py tests/test_bio_attribution_causality.py \
-            --junitxml="$RUNNER_TEMP/review/attribution.xml"
+            tests/test_bio_attribution_chains.py --junitxml="$RUNNER_TEMP/review/attribution.xml"
       - name: Compare normal traffic, late send, delayed peer and receive stall controls
         if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
         run: |
