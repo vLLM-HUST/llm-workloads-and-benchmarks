@@ -66,3 +66,13 @@ def test_reject_corrupt_review(failure):
         rows[0]["review_2"] = "pending"
     with pytest.raises(ValueError):
         API["tally"](arms, rows)
+
+
+def test_development_variants_share_the_control():
+    doc = API["generate"]()
+    sr = doc["development"]
+    assert sr["control_correct"] == doc["pairs"]["r8"]["B1"]["correct"] == 52
+    assert sr["sr2"]["unresolved"] == 0 and sr["sr2"]["correct"] == 52
+    assert sr["sr4"]["unresolved"] == sr["sr4"]["added_incorrect"] == 1
+    assert sr["sr4"]["original"] == sr["sr4"]["correct"] == 60
+    assert len(doc["pairs"]) == 8 and doc["rows"] == 29

@@ -11,7 +11,28 @@
     "data/five-datasets-r6-20261114/summary-public-v3.json": "f36a7a4997934d9a000db101f4488e4bde90bdc92d8f5389b6802dc4453fb145",
     "data/r11-comparison-coverage-v1.json": "b1ec5cbfb4d21c388d727f9117154e3138ffa405277f824c6eb95d1349ff309c",
     "data/r10-native-rms-fixed-five-20261121/summary.json": "2ee1b5b5319be86b45f83e91e2d9b4bcc401d325cfe3114ef98f36ff335828d1",
-    "data/r10-contiguous-restore-fixed-five-20261121/summary.json": "06087f1fe2805c004202610df80a13bd884a3da46bb80dcf9e02f077f4939201"
+    "data/r10-contiguous-restore-fixed-five-20261121/summary.json": "06087f1fe2805c004202610df80a13bd884a3da46bb80dcf9e02f077f4939201",
+    "data/sr-development-results-v1.json": "078792b5d50c397b1c5a0cc82eec63585ccf5129cbc6874a3063c0e517b31789"
+  },
+  "development": {
+    "control": "B1-r8",
+    "control_correct": 52,
+    "sr2": {
+      "original": 52,
+      "unresolved": 0,
+      "added_correct": 0,
+      "added_incorrect": 0,
+      "split": 0,
+      "correct": 52
+    },
+    "sr4": {
+      "original": 60,
+      "unresolved": 1,
+      "added_correct": 0,
+      "added_incorrect": 1,
+      "split": 0,
+      "correct": 60
+    }
   },
   "unique_prompts": 26,
   "rows": 29,

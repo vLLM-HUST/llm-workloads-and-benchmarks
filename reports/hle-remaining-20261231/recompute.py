@@ -13,10 +13,7 @@ OUTPUT = DATA / "hle-remaining-20261231-v1.json"
 VERSIONS = ("r6", "r8", "r9", "r10initial", "r10native", "r10stable", "r10", "r11")
 SIDES = ("B0", "B1")
 TRACKS = {"gold": 74, "revision": 126}
-SEALED = {
-    "arms.json": "37de7fa8107c79b410280c464f49e727dc95f5f08ef1dc67379d295453c1123c",
-    "reviews.csv": "28218f070348a2074476288508243abccc8c0467979d1badb20a4915175ef917",
-}
+SEALED = {"arms.json", "reviews.csv", "sr4.json"}
 
 
 def require(condition, name):
@@ -195,13 +192,81 @@ def tally(arms, rows):
     return pairs, len(votes)
 
 
+def development(pairs, sources):
+    """SR variants use B1-r8 as control, outside the B0 versus B1 ledger."""
+    path = "sr-development-results-v1.json"
+    sources["data/" + path] = sha(DATA / path)
+    catalog = json.loads((DATA / path).read_bytes())
+    anchor = json.loads((HERE.parent / "b1-sr4-20261120/summary.json").read_bytes())
+    record = json.loads((HERE / "sr4.json").read_bytes())
+    ref = pairs["r8"]["B1"]
+    require(catalog["control"] == "B1-r8" and ref["split"] == 0, "SR control")
+    result = dict(control=catalog["control"], control_correct=ref["correct"])
+    for key in ("sr2", "sr4"):
+        hle = single(single(catalog["entries"], key)["rows"], "hle")
+        base, candidate = hle["arms"]
+        require(
+            base["requests"] == candidate["requests"] == 200
+            and (base["correct"], base["unresolved"])
+            == (ref["original"], ref["unresolved"]),
+            "R8 reuse",
+        )
+        pending = candidate["unresolved"]
+        yes = no = 0
+        if key == "sr2":
+            require(hle["variant"] == "v2" and pending == 0, "SR2 v2")
+        else:
+            require(pending == 1 and record["track"] == "revision", "SR4 pending")
+            for name in ("solver", "judge"):
+                stage = anchor["five_suite_verification"]["hle-" + name]
+                require(stage["seal_sha256"] == record[name]["seal"], "SR4 seal")
+            for track, n in TRACKS.items():
+                frozen = anchor["score_breakdown"]["hle-solver"]["candidate"]["tracks"][
+                    track
+                ]
+                c, w, u = record["stats"][track]
+                require(
+                    (c + w + u, c, u) == (n, frozen["successes"], frozen["unresolved"]),
+                    "SR4 counts",
+                )
+            require(
+                candidate["correct"] == sum(a[0] for a in record["stats"].values()),
+                "SR4 original",
+            )
+            votes = record["reviews"]
+            require(
+                len(votes) == 2 and set(votes) <= {"correct", "incorrect"}, "SR4 votes"
+            )
+            yes = int(votes == ["correct", "correct"])
+            no = int(votes == ["incorrect", "incorrect"])
+        result[key] = dict(
+            original=candidate["correct"],
+            unresolved=pending,
+            added_correct=yes,
+            added_incorrect=no,
+            split=pending - yes - no,
+            correct=candidate["correct"] + yes,
+        )
+    return result
+
+
 def generate():
-    for name, digest in SEALED.items():
+    entries = [
+        line.split()
+        for line in (HERE / "SHA256SUMS").read_text(encoding="ascii").splitlines()
+    ]
+    require(
+        len(entries) == len(SEALED) and {name for _, name in entries} == SEALED,
+        "checksum inventory",
+    )
+    for digest, name in entries:
         require(sha(HERE / name) == digest, name)
     arms = json.loads((HERE / "arms.json").read_bytes())
     with (HERE / "reviews.csv").open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     pairs, unique = tally(arms, rows)
+    sources = sources_and_checks(arms)
+    sr = development(pairs, sources)
     return dict(
         schema="hle-remaining/v1",
         date="2026-12-31",
@@ -209,7 +274,8 @@ def generate():
         formal_pair=False,
         score_updates=0,
         official_changed=False,
-        sources=sources_and_checks(arms),
+        sources=sources,
+        development=sr,
         unique_prompts=unique,
         rows=len(rows),
         pairs=pairs,
