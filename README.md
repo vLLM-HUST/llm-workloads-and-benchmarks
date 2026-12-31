@@ -43,6 +43,8 @@ V1：[从全新 CPU 工作区部署并运行一个真实 Agent](docs/SWE_BENCH_P
 
 Benchmark orchestration, workload data, immutable evidence and website publication sources.
 
+[部署身份与跨层归因](docs/BIO_ATTRIBUTION.zh-CN.md)核对组件变化，追踪请求、共享调用、取消、批次与资源释放。
+
 [公开文本嵌入评测](docs/BIO_EMBEDDINGS.zh-CN.md)支持独立发压、自检和脱敏归档复算。
 
 [BioVLLM 离线交付核算](docs/BIO_DELIVERY.zh-CN.md)可在 CPU 上按冻结清单复核交付、质量与资源记录。

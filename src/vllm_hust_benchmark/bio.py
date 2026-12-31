@@ -630,6 +630,10 @@ def verify(output, scientist):
 
 
 def main():
+    if sys.argv[1:2] == ["attribution"]:
+        from .bio_attribution.cli import main as attribution_main
+
+        return attribution_main(sys.argv[2:])
     if sys.argv[1:2] == ["embeddings"]:
         from .bio_embeddings.cli import main as embeddings_main
 
@@ -692,7 +696,7 @@ def main():
             return platform_main()
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="Also available: embeddings, delivery, list, plan, preflight, resume, review, calibrate, qualify, compare, analyze, study, history, analytics, service. Use bio-benchmark analytics --help for offline reports and packages.",
+        epilog="Also available: attribution, embeddings, delivery, list, plan, preflight, resume, review, calibrate, qualify, compare, analyze, study, history, analytics, service. Use bio-benchmark analytics --help for offline reports and packages.",
     )
     parser.add_argument("command", choices=["check", "run", "verify", "report"])
     parser.add_argument(

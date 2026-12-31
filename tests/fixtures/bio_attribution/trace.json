@@ -1,0 +1,332 @@
+{
+  "calls": [
+    {
+      "call": "c1",
+      "endpoint": "text",
+      "wire": "wc1"
+    },
+    {
+      "call": "c2",
+      "endpoint": "text",
+      "wire": "wc2"
+    },
+    {
+      "call": "c3",
+      "endpoint": "text",
+      "wire": "wc3"
+    }
+  ],
+  "coverage": "allocation",
+  "events": [
+    {
+      "api": "api-a",
+      "at": 0,
+      "due": 100,
+      "kind": "admit",
+      "seq": 0,
+      "task": "a"
+    },
+    {
+      "at": 1,
+      "call": "c1",
+      "candidates": [
+        "a"
+      ],
+      "capability": null,
+      "estimate": null,
+      "kind": "dispatch",
+      "members": [
+        {
+          "budget": 10,
+          "field": "vector",
+          "step": 0,
+          "task": "a"
+        }
+      ],
+      "reason": "alone",
+      "seq": 1
+    },
+    {
+      "at": 3,
+      "call": "c1",
+      "elapsed": 2,
+      "kind": "receipt",
+      "seq": 2,
+      "valid": true
+    },
+    {
+      "at": 3,
+      "call": "c1",
+      "field": "vector",
+      "kind": "step",
+      "seq": 3,
+      "step": 0,
+      "task": "a"
+    },
+    {
+      "at": 4,
+      "call": "c2",
+      "candidates": [
+        "a"
+      ],
+      "capability": null,
+      "estimate": null,
+      "kind": "dispatch",
+      "members": [
+        {
+          "budget": 10,
+          "field": "score",
+          "step": 1,
+          "task": "a"
+        }
+      ],
+      "reason": "alone",
+      "seq": 4
+    },
+    {
+      "at": 6,
+      "call": "c2",
+      "elapsed": 2,
+      "kind": "receipt",
+      "seq": 5,
+      "valid": true
+    },
+    {
+      "at": 6,
+      "call": "c2",
+      "field": "score",
+      "kind": "step",
+      "seq": 6,
+      "step": 1,
+      "task": "a"
+    },
+    {
+      "at": 7,
+      "kind": "terminal",
+      "seq": 7,
+      "state": "complete",
+      "task": "a"
+    },
+    {
+      "api": "api-b",
+      "at": 8,
+      "due": 70,
+      "kind": "admit",
+      "seq": 8,
+      "task": "b"
+    },
+    {
+      "api": "api-c",
+      "at": 9,
+      "due": 75,
+      "kind": "admit",
+      "seq": 9,
+      "task": "c"
+    },
+    {
+      "at": 10,
+      "call": "c3",
+      "candidates": [
+        "b",
+        "c"
+      ],
+      "capability": {
+        "expires": 90,
+        "fields": [
+          "vector",
+          "score"
+        ],
+        "isolated": true,
+        "key": "303bddcc6d6c8ea5cbbaa3605f837e7668e54aefe4fcd1c973fa27c1be4568be"
+      },
+      "estimate": 3,
+      "kind": "dispatch",
+      "members": [
+        {
+          "budget": 10,
+          "field": "vector",
+          "step": 0,
+          "task": "b"
+        },
+        {
+          "budget": 10,
+          "field": "score",
+          "step": 0,
+          "task": "c"
+        }
+      ],
+      "reason": "joint",
+      "seq": 10
+    },
+    {
+      "at": 11,
+      "call": "c3",
+      "kind": "detach",
+      "remaining": 1,
+      "seq": 11,
+      "task": "b"
+    },
+    {
+      "at": 11,
+      "kind": "terminal",
+      "seq": 12,
+      "state": "cancelled",
+      "task": "b"
+    },
+    {
+      "at": 12,
+      "call": "c3",
+      "elapsed": 2,
+      "kind": "receipt",
+      "seq": 13,
+      "valid": true
+    },
+    {
+      "at": 12,
+      "call": "c3",
+      "field": "score",
+      "kind": "step",
+      "seq": 14,
+      "step": 0,
+      "task": "c"
+    },
+    {
+      "at": 13,
+      "kind": "terminal",
+      "seq": 15,
+      "state": "complete",
+      "task": "c"
+    }
+  ],
+  "gateway_clock": "gateway",
+  "hosts": [
+    {
+      "batches": [
+        "bc1"
+      ],
+      "endpoint": "text",
+      "leases": [
+        "lc1"
+      ],
+      "physical": "pc1",
+      "wire": "wc1"
+    },
+    {
+      "batches": [
+        "bc2"
+      ],
+      "endpoint": "text",
+      "leases": [
+        "lc2"
+      ],
+      "physical": "pc2",
+      "wire": "wc2"
+    },
+    {
+      "batches": [
+        "bc3"
+      ],
+      "endpoint": "text",
+      "leases": [
+        "lc3"
+      ],
+      "physical": "pc3",
+      "wire": "wc3"
+    }
+  ],
+  "intervals": [
+    {
+      "begin": 1,
+      "clock": "worker-A",
+      "device": "A",
+      "end": 8,
+      "last": 7,
+      "lease": "lc1"
+    },
+    {
+      "begin": 5,
+      "clock": "worker-A",
+      "device": "A",
+      "end": 10,
+      "last": 9,
+      "lease": "lc2"
+    },
+    {
+      "begin": 2,
+      "clock": "worker-B",
+      "device": "B",
+      "end": 5,
+      "last": 4,
+      "lease": "lc3"
+    }
+  ],
+  "origin": "synthetic",
+  "requests": [
+    {
+      "api": "api-a",
+      "client": {
+        "clock": "caller",
+        "end": 40,
+        "sent": 1,
+        "state": "complete"
+      },
+      "group": "g",
+      "result": "r-a",
+      "steps": [
+        {
+          "field": "vector",
+          "key": "303bddcc6d6c8ea5cbbaa3605f837e7668e54aefe4fcd1c973fa27c1be4568be",
+          "share": "allowed"
+        },
+        {
+          "field": "score",
+          "key": "303bddcc6d6c8ea5cbbaa3605f837e7668e54aefe4fcd1c973fa27c1be4568be",
+          "share": "allowed"
+        }
+      ],
+      "task": "a"
+    },
+    {
+      "api": "api-b",
+      "client": {
+        "clock": "caller",
+        "end": 40,
+        "sent": 1,
+        "state": "cancelled"
+      },
+      "group": "g",
+      "result": "r-b",
+      "steps": [
+        {
+          "field": "vector",
+          "key": "303bddcc6d6c8ea5cbbaa3605f837e7668e54aefe4fcd1c973fa27c1be4568be",
+          "share": "allowed"
+        }
+      ],
+      "task": "b"
+    },
+    {
+      "api": "api-c",
+      "client": {
+        "clock": "caller",
+        "end": 40,
+        "sent": 1,
+        "state": "complete"
+      },
+      "group": "g",
+      "result": "r-c",
+      "steps": [
+        {
+          "field": "score",
+          "key": "303bddcc6d6c8ea5cbbaa3605f837e7668e54aefe4fcd1c973fa27c1be4568be",
+          "share": "allowed"
+        }
+      ],
+      "task": "c"
+    }
+  ],
+  "run": "toy",
+  "schema": "bio.attribution.v1",
+  "snapshot": null,
+  "snapshot_sha256": null
+}

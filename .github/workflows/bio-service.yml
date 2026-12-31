@@ -7,6 +7,11 @@ on:
       - 'src/vllm_hust_benchmark/bio_analysis/**'
       - 'src/vllm_hust_benchmark/bio_delivery/**'
       - 'src/vllm_hust_benchmark/bio_embeddings/**'
+      - 'src/vllm_hust_benchmark/bio_attribution/**'
+      - 'scripts/bio_import_dual.py'
+      - 'tests/bio_attribution_review.py'
+      - 'tests/fixtures/bio_attribution/**'
+      - 'docs/BIO_ATTRIBUTION.zh-CN.md'
       - 'tests/bio_embeddings_*.py'
       - 'tests/fixtures/bio_embeddings/**'
       - 'docs/BIO_EMBEDDINGS.zh-CN.md'
@@ -67,6 +72,18 @@ jobs:
       - name: Check delivery, reversed order and sealed replay against independent counts
         run: |
           python -IBS tests/bio_delivery_review.py "$RUNNER_TEMP/review" --python "$RUNNER_TEMP/client/bin/python"
+      - name: Check deployment and attribution with the base wheel and an isolated reviewer
+        run: |
+          tool="$RUNNER_TEMP/client/bin/bio-benchmark"
+          for mode in compare trace; do
+            input=tests/fixtures/bio_attribution/trace.json
+            if [ "$mode" = compare ]; then input=tests/fixtures/bio_attribution/pair.json; fi
+            folder="$RUNNER_TEMP/review/attribution/$mode"
+            "$tool" attribution "$mode" "$input" --output "$folder" > "$RUNNER_TEMP/$mode.json"
+            pin=$(python -IBS -c 'import json,sys;print(json.load(sys.stdin)["seal_sha256"])' < "$RUNNER_TEMP/$mode.json")
+            "$tool" attribution verify "$folder" --sha256 "$pin"
+            python -IBS tests/bio_attribution_review.py "$folder" --sha256 "$pin"
+          done
       - name: Check the isolated client against a loopback fault server
         run: |
           client="$RUNNER_TEMP/client/bin/python"
@@ -81,6 +98,7 @@ jobs:
           "$client" -m pip install 'pytest>=8'
           "$client" -IB -m pytest -q tests/test_bio_receipt_semantics.py tests/test_bio_embeddings.py \
             --junitxml="$RUNNER_TEMP/review/receipts.xml"
+          "$client" -IB -m pytest -q tests/test_bio_attribution.py --junitxml="$RUNNER_TEMP/review/attribution.xml"
       - name: Compare normal traffic, late send, delayed peer and receive stall controls
         if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
         run: |
