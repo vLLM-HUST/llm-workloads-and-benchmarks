@@ -1,0 +1,22 @@
+{
+  "run": "r10B0",
+  "track": "revision",
+  "prompt_sha256": "13a3de093d1b8d174fcda1ba08ee1bc82c59fa2c3160ffd5aefa5c983a386b9b",
+  "solver_record_sha256": "e0cfcccb8021bae11772e89aaf220f9525a368b6041885b69404979986e596ac",
+  "judge_record_sha256": "d210c739301f9c2f47545c19b0fdb9d43584e3fafd0911eff2df37754e44023b",
+  "review_1": "incorrect",
+  "review_2": "correct",
+  "solver_finish": "stop",
+  "judge_finish": "length",
+  "judge_status": "invalid_judge",
+  "judge_completion_tokens": 8192,
+  "judge_max_tokens": 8192,
+  "correct_field_present": false,
+  "explicit_answers": 4,
+  "matches_extracted": 4,
+  "special_case_in_explanation": true,
+  "special_case_in_extracted_answer": false,
+  "rule": "exact_final_answer",
+  "reason": "undefined_at_required_case",
+  "decision": "incorrect"
+}
