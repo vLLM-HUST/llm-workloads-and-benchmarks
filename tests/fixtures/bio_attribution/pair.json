@@ -1,0 +1,400 @@
+{
+  "after": {
+    "components": [
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "b094c9f5a3fb78b7c9c1378e6e6f5acfbe0cb2e6c53cd8e53316765aca0e7491",
+        "declared": {
+          "sha256": "54501934c850f4b6448825da408c0a7c2185c3c228a36efff787ef6af148110f",
+          "version": "1"
+        },
+        "id": "api",
+        "installed": {
+          "sha256": "54501934c850f4b6448825da408c0a7c2185c3c228a36efff787ef6af148110f",
+          "version": "1"
+        },
+        "loaded": {
+          "sha256": "54501934c850f4b6448825da408c0a7c2185c3c228a36efff787ef6af148110f",
+          "version": "1"
+        },
+        "path": "executed",
+        "role": "api"
+      },
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "570de055716aa2c6092b4da53a229ae7e3b974c36af0439e4bd71328cb74de21",
+        "declared": {
+          "sha256": "e20f7ccdb2a1c93078e622b462568243f663e964e5c16fe97b2a331217d985eb",
+          "version": "1"
+        },
+        "id": "engine",
+        "installed": {
+          "sha256": "e20f7ccdb2a1c93078e622b462568243f663e964e5c16fe97b2a331217d985eb",
+          "version": "1"
+        },
+        "loaded": {
+          "sha256": "e20f7ccdb2a1c93078e622b462568243f663e964e5c16fe97b2a331217d985eb",
+          "version": "1"
+        },
+        "path": "executed",
+        "role": "engine"
+      },
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "2a93e9206a8d90b5c76ba4aa7258e9744557370a7c75deb4dbb69ac8aef8bbfb",
+        "declared": {
+          "sha256": "3328b2fe25728ee890ded66faf1529939aa4af89500679c986f8ca26b328677a",
+          "version": "1"
+        },
+        "id": "backend",
+        "installed": {
+          "sha256": "3328b2fe25728ee890ded66faf1529939aa4af89500679c986f8ca26b328677a",
+          "version": "1"
+        },
+        "loaded": {
+          "sha256": "3328b2fe25728ee890ded66faf1529939aa4af89500679c986f8ca26b328677a",
+          "version": "1"
+        },
+        "path": "executed",
+        "role": "backend"
+      },
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "f7994b5671292ab0d5c1155d62cdea3b161f861cbd7331fcbda6c385681e25cb",
+        "declared": {
+          "sha256": "cdd662456ec7036d930cdff018145f38366b44cb74887c9598a1895f1ad24f46",
+          "version": "1"
+        },
+        "id": "model",
+        "installed": {
+          "sha256": "cdd662456ec7036d930cdff018145f38366b44cb74887c9598a1895f1ad24f46",
+          "version": "1"
+        },
+        "loaded": {
+          "sha256": "cdd662456ec7036d930cdff018145f38366b44cb74887c9598a1895f1ad24f46",
+          "version": "1"
+        },
+        "path": "executed",
+        "role": "model"
+      },
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "1283ac32f8259bbba42879493c5ed60e64d1dd9d4a8ed848402741bbc825775b",
+        "declared": {
+          "sha256": "946ededfa6f3f5d99ceaae909b4c15ed8888e181c29923854c11d345e744d7a3",
+          "version": "2"
+        },
+        "id": "harness",
+        "installed": {
+          "sha256": "946ededfa6f3f5d99ceaae909b4c15ed8888e181c29923854c11d345e744d7a3",
+          "version": "2"
+        },
+        "loaded": {
+          "sha256": "946ededfa6f3f5d99ceaae909b4c15ed8888e181c29923854c11d345e744d7a3",
+          "version": "2"
+        },
+        "path": "executed",
+        "role": "harness"
+      },
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "34220bfe76e253d90befcbdef2fe55204e9480bd9aeefcd6014c03e90ec8888b",
+        "declared": {
+          "sha256": "d9e54ee62c2c6a9aee1eb8bf72db7fbceba8f97d6129cdfe428b8aea8dc16764",
+          "version": "1"
+        },
+        "id": "mod",
+        "installed": {
+          "sha256": "d9e54ee62c2c6a9aee1eb8bf72db7fbceba8f97d6129cdfe428b8aea8dc16764",
+          "version": "1"
+        },
+        "loaded": {
+          "sha256": "d9e54ee62c2c6a9aee1eb8bf72db7fbceba8f97d6129cdfe428b8aea8dc16764",
+          "version": "1"
+        },
+        "path": "executed",
+        "role": "mod"
+      },
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "3e007d3750a2471062583bbfc9141b0f927a7cf9205c324f376e155f8ed908f1",
+        "declared": {
+          "sha256": "d0344e20d524cfe24f4dfcd41669d9a6a6118984527eadf2961ada45272d8a49",
+          "version": "1"
+        },
+        "id": "access",
+        "installed": {
+          "sha256": "d0344e20d524cfe24f4dfcd41669d9a6a6118984527eadf2961ada45272d8a49",
+          "version": "1"
+        },
+        "loaded": {
+          "sha256": "d0344e20d524cfe24f4dfcd41669d9a6a6118984527eadf2961ada45272d8a49",
+          "version": "1"
+        },
+        "path": "executed",
+        "role": "access"
+      },
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "cc236c03ef0a7ec32281cdea8959aad0d0d79c16df1315e14ff97de306883cc9",
+        "declared": {
+          "sha256": "e54b76721ce0bde9202fdfc4c52fd3a5334685f907a585056d2f2b7303cafe80",
+          "version": "1"
+        },
+        "id": "benchmark",
+        "installed": {
+          "sha256": "e54b76721ce0bde9202fdfc4c52fd3a5334685f907a585056d2f2b7303cafe80",
+          "version": "1"
+        },
+        "loaded": {
+          "sha256": "e54b76721ce0bde9202fdfc4c52fd3a5334685f907a585056d2f2b7303cafe80",
+          "version": "1"
+        },
+        "path": "executed",
+        "role": "benchmark"
+      },
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "9b38bd09bd5158bbd56600baddcfef0a9bc32f68c78627c6c378bd42c1516f0e",
+        "declared": {
+          "sha256": "e40eabe0e4fd317e0f9a49a385e0f594534d2904df184b29f544b83ba2471098",
+          "version": "1"
+        },
+        "id": "topology",
+        "installed": {
+          "sha256": "e40eabe0e4fd317e0f9a49a385e0f594534d2904df184b29f544b83ba2471098",
+          "version": "1"
+        },
+        "loaded": {
+          "sha256": "e40eabe0e4fd317e0f9a49a385e0f594534d2904df184b29f544b83ba2471098",
+          "version": "1"
+        },
+        "path": "executed",
+        "role": "topology"
+      }
+    ],
+    "id": "b",
+    "origin": "synthetic"
+  },
+  "allow": [
+    {
+      "after": "b5e9781134b7b38345fb14243140fea3d64ce3246459bac7d376378c01ea6619",
+      "before": "099d347ceeaf26aa13a74de7755817c7747d2ec9a35187c29ae448a361ae0430",
+      "id": "harness"
+    }
+  ],
+  "before": {
+    "components": [
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "b094c9f5a3fb78b7c9c1378e6e6f5acfbe0cb2e6c53cd8e53316765aca0e7491",
+        "declared": {
+          "sha256": "54501934c850f4b6448825da408c0a7c2185c3c228a36efff787ef6af148110f",
+          "version": "1"
+        },
+        "id": "api",
+        "installed": {
+          "sha256": "54501934c850f4b6448825da408c0a7c2185c3c228a36efff787ef6af148110f",
+          "version": "1"
+        },
+        "loaded": {
+          "sha256": "54501934c850f4b6448825da408c0a7c2185c3c228a36efff787ef6af148110f",
+          "version": "1"
+        },
+        "path": "executed",
+        "role": "api"
+      },
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "570de055716aa2c6092b4da53a229ae7e3b974c36af0439e4bd71328cb74de21",
+        "declared": {
+          "sha256": "e20f7ccdb2a1c93078e622b462568243f663e964e5c16fe97b2a331217d985eb",
+          "version": "1"
+        },
+        "id": "engine",
+        "installed": {
+          "sha256": "e20f7ccdb2a1c93078e622b462568243f663e964e5c16fe97b2a331217d985eb",
+          "version": "1"
+        },
+        "loaded": {
+          "sha256": "e20f7ccdb2a1c93078e622b462568243f663e964e5c16fe97b2a331217d985eb",
+          "version": "1"
+        },
+        "path": "executed",
+        "role": "engine"
+      },
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "2a93e9206a8d90b5c76ba4aa7258e9744557370a7c75deb4dbb69ac8aef8bbfb",
+        "declared": {
+          "sha256": "3328b2fe25728ee890ded66faf1529939aa4af89500679c986f8ca26b328677a",
+          "version": "1"
+        },
+        "id": "backend",
+        "installed": {
+          "sha256": "3328b2fe25728ee890ded66faf1529939aa4af89500679c986f8ca26b328677a",
+          "version": "1"
+        },
+        "loaded": {
+          "sha256": "3328b2fe25728ee890ded66faf1529939aa4af89500679c986f8ca26b328677a",
+          "version": "1"
+        },
+        "path": "executed",
+        "role": "backend"
+      },
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "f7994b5671292ab0d5c1155d62cdea3b161f861cbd7331fcbda6c385681e25cb",
+        "declared": {
+          "sha256": "cdd662456ec7036d930cdff018145f38366b44cb74887c9598a1895f1ad24f46",
+          "version": "1"
+        },
+        "id": "model",
+        "installed": {
+          "sha256": "cdd662456ec7036d930cdff018145f38366b44cb74887c9598a1895f1ad24f46",
+          "version": "1"
+        },
+        "loaded": {
+          "sha256": "cdd662456ec7036d930cdff018145f38366b44cb74887c9598a1895f1ad24f46",
+          "version": "1"
+        },
+        "path": "executed",
+        "role": "model"
+      },
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "1283ac32f8259bbba42879493c5ed60e64d1dd9d4a8ed848402741bbc825775b",
+        "declared": {
+          "sha256": "1a51e33d9e4477bd4d5695ae06dd248696084481b4e342c0afb5c0a62b5c3b1a",
+          "version": "1"
+        },
+        "id": "harness",
+        "installed": {
+          "sha256": "1a51e33d9e4477bd4d5695ae06dd248696084481b4e342c0afb5c0a62b5c3b1a",
+          "version": "1"
+        },
+        "loaded": {
+          "sha256": "1a51e33d9e4477bd4d5695ae06dd248696084481b4e342c0afb5c0a62b5c3b1a",
+          "version": "1"
+        },
+        "path": "executed",
+        "role": "harness"
+      },
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "34220bfe76e253d90befcbdef2fe55204e9480bd9aeefcd6014c03e90ec8888b",
+        "declared": {
+          "sha256": "d9e54ee62c2c6a9aee1eb8bf72db7fbceba8f97d6129cdfe428b8aea8dc16764",
+          "version": "1"
+        },
+        "id": "mod",
+        "installed": {
+          "sha256": "d9e54ee62c2c6a9aee1eb8bf72db7fbceba8f97d6129cdfe428b8aea8dc16764",
+          "version": "1"
+        },
+        "loaded": {
+          "sha256": "d9e54ee62c2c6a9aee1eb8bf72db7fbceba8f97d6129cdfe428b8aea8dc16764",
+          "version": "1"
+        },
+        "path": "executed",
+        "role": "mod"
+      },
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "3e007d3750a2471062583bbfc9141b0f927a7cf9205c324f376e155f8ed908f1",
+        "declared": {
+          "sha256": "d0344e20d524cfe24f4dfcd41669d9a6a6118984527eadf2961ada45272d8a49",
+          "version": "1"
+        },
+        "id": "access",
+        "installed": {
+          "sha256": "d0344e20d524cfe24f4dfcd41669d9a6a6118984527eadf2961ada45272d8a49",
+          "version": "1"
+        },
+        "loaded": {
+          "sha256": "d0344e20d524cfe24f4dfcd41669d9a6a6118984527eadf2961ada45272d8a49",
+          "version": "1"
+        },
+        "path": "executed",
+        "role": "access"
+      },
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "cc236c03ef0a7ec32281cdea8959aad0d0d79c16df1315e14ff97de306883cc9",
+        "declared": {
+          "sha256": "e54b76721ce0bde9202fdfc4c52fd3a5334685f907a585056d2f2b7303cafe80",
+          "version": "1"
+        },
+        "id": "benchmark",
+        "installed": {
+          "sha256": "e54b76721ce0bde9202fdfc4c52fd3a5334685f907a585056d2f2b7303cafe80",
+          "version": "1"
+        },
+        "loaded": {
+          "sha256": "e54b76721ce0bde9202fdfc4c52fd3a5334685f907a585056d2f2b7303cafe80",
+          "version": "1"
+        },
+        "path": "executed",
+        "role": "benchmark"
+      },
+      {
+        "capabilities": [
+          "text"
+        ],
+        "config": "9b38bd09bd5158bbd56600baddcfef0a9bc32f68c78627c6c378bd42c1516f0e",
+        "declared": {
+          "sha256": "e40eabe0e4fd317e0f9a49a385e0f594534d2904df184b29f544b83ba2471098",
+          "version": "1"
+        },
+        "id": "topology",
+        "installed": {
+          "sha256": "e40eabe0e4fd317e0f9a49a385e0f594534d2904df184b29f544b83ba2471098",
+          "version": "1"
+        },
+        "loaded": {
+          "sha256": "e40eabe0e4fd317e0f9a49a385e0f594534d2904df184b29f544b83ba2471098",
+          "version": "1"
+        },
+        "path": "executed",
+        "role": "topology"
+      }
+    ],
+    "id": "a",
+    "origin": "synthetic"
+  },
+  "schema": "bio.deployment-pair.v1"
+}

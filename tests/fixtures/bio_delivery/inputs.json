@@ -1,0 +1,960 @@
+{
+  "H1": {
+    "allocations": [
+      {
+        "begin": 1,
+        "device": "d",
+        "release": 6
+      },
+      {
+        "begin": 2,
+        "device": "d",
+        "release": 3
+      },
+      {
+        "begin": 5,
+        "device": "d",
+        "release": 9
+      },
+      {
+        "begin": 2,
+        "device": "e",
+        "release": 5
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "a1",
+        "end": 2,
+        "fields": [],
+        "outcome": "failed",
+        "quality": "unobserved",
+        "result": "a"
+      },
+      {
+        "attempt": "a2",
+        "end": 4,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "a"
+      },
+      {
+        "attempt": "a3",
+        "end": 7,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "a"
+      },
+      {
+        "attempt": "b1",
+        "end": 8,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "b"
+      }
+    ],
+    "manifest": [
+      {
+        "due": 4,
+        "fields": [
+          "value"
+        ],
+        "group": "g",
+        "result": "a"
+      },
+      {
+        "due": 8,
+        "fields": [
+          "value"
+        ],
+        "group": "g",
+        "result": "b"
+      }
+    ]
+  },
+  "H2": {
+    "allocations": [
+      {
+        "begin": 2,
+        "device": "d",
+        "release": 5
+      },
+      {
+        "begin": 0,
+        "device": "e",
+        "release": null
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "a1",
+        "end": 4,
+        "fields": [],
+        "outcome": "failed",
+        "quality": "unobserved",
+        "result": "a"
+      },
+      {
+        "attempt": "a2",
+        "end": 6,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "a"
+      },
+      {
+        "attempt": "b1",
+        "end": 1,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "b"
+      },
+      {
+        "attempt": "b2",
+        "end": 3,
+        "fields": [
+          "value",
+          "extra"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "b"
+      }
+    ],
+    "manifest": [
+      {
+        "due": 5,
+        "fields": [
+          "value"
+        ],
+        "group": "g",
+        "result": "a"
+      },
+      {
+        "due": 5,
+        "fields": [
+          "value"
+        ],
+        "group": "h",
+        "result": "b"
+      }
+    ]
+  },
+  "H3": {
+    "attempts": [
+      {
+        "attempt": "a1",
+        "end": 6,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "unobserved",
+        "result": "a"
+      }
+    ],
+    "manifest": [
+      {
+        "due": 9,
+        "fields": [
+          "value"
+        ],
+        "group": "g",
+        "result": "a"
+      },
+      {
+        "due": 9,
+        "fields": [
+          "value"
+        ],
+        "group": "g",
+        "result": "b"
+      }
+    ]
+  },
+  "H4": {
+    "allocations": [
+      {
+        "begin": 0,
+        "device": "d",
+        "release": 4
+      },
+      {
+        "begin": 0,
+        "device": "d",
+        "release": 4
+      },
+      {
+        "begin": 4,
+        "device": "d",
+        "release": 6
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "a1",
+        "end": 1,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "a"
+      },
+      {
+        "attempt": "b1",
+        "end": null,
+        "fields": [],
+        "outcome": "not_sent",
+        "quality": "unobserved",
+        "result": "b"
+      },
+      {
+        "attempt": "c1",
+        "end": 3,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "c"
+      }
+    ],
+    "manifest": [
+      {
+        "due": 9,
+        "fields": [
+          "value"
+        ],
+        "group": "g",
+        "result": "a"
+      },
+      {
+        "due": 9,
+        "fields": [
+          "value"
+        ],
+        "group": "g",
+        "result": "b"
+      },
+      {
+        "due": 9,
+        "fields": [
+          "value"
+        ],
+        "group": "h",
+        "result": "c"
+      }
+    ]
+  },
+  "T01": {
+    "allocations": [
+      {
+        "begin": 0,
+        "device": "d0",
+        "release": 11
+      },
+      {
+        "begin": 0,
+        "device": "d1",
+        "release": 11
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "A1",
+        "end": 8,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "A"
+      },
+      {
+        "attempt": "B1",
+        "end": 10,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "B"
+      }
+    ],
+    "manifest": [
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "A"
+      },
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "B"
+      }
+    ]
+  },
+  "T02": {
+    "allocations": [
+      {
+        "begin": 0,
+        "device": "d0",
+        "release": 11
+      },
+      {
+        "begin": 0,
+        "device": "d1",
+        "release": 11
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "A1",
+        "end": 8,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "A"
+      },
+      {
+        "attempt": "B1",
+        "end": 11,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "B"
+      }
+    ],
+    "manifest": [
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "A"
+      },
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "B"
+      }
+    ]
+  },
+  "T03": {
+    "allocations": [
+      {
+        "begin": 0,
+        "device": "d0",
+        "release": 11
+      },
+      {
+        "begin": 0,
+        "device": "d1",
+        "release": 11
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "A1",
+        "end": 8,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "A"
+      },
+      {
+        "attempt": "B1",
+        "end": null,
+        "fields": [],
+        "outcome": "not_sent",
+        "quality": "unobserved",
+        "result": "B"
+      }
+    ],
+    "manifest": [
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "A"
+      },
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "B"
+      }
+    ]
+  },
+  "T04": {
+    "allocations": [
+      {
+        "begin": 0,
+        "device": "d0",
+        "release": 11
+      },
+      {
+        "begin": 0,
+        "device": "d1",
+        "release": 11
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "A1",
+        "end": 3,
+        "fields": [],
+        "outcome": "failed",
+        "quality": "unobserved",
+        "result": "A"
+      },
+      {
+        "attempt": "A2",
+        "end": 9,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "A"
+      },
+      {
+        "attempt": "B1",
+        "end": 10,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "B"
+      }
+    ],
+    "manifest": [
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "A"
+      },
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "B"
+      }
+    ]
+  },
+  "T05": {
+    "allocations": [
+      {
+        "begin": 0,
+        "device": "d0",
+        "release": 11
+      },
+      {
+        "begin": 0,
+        "device": "d1",
+        "release": 11
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "A1",
+        "end": 7,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "A"
+      },
+      {
+        "attempt": "A2",
+        "end": 9,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "A"
+      },
+      {
+        "attempt": "B1",
+        "end": 8,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "B"
+      }
+    ],
+    "manifest": [
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "A"
+      },
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "B"
+      }
+    ]
+  },
+  "T06": {
+    "allocations": [
+      {
+        "begin": 0,
+        "device": "d0",
+        "release": 11
+      },
+      {
+        "begin": 0,
+        "device": "d1",
+        "release": 11
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "A1",
+        "end": 7,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "A"
+      },
+      {
+        "attempt": "B1",
+        "end": 9,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "unknown",
+        "result": "B"
+      }
+    ],
+    "manifest": [
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "A"
+      },
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "B"
+      }
+    ]
+  },
+  "T07": {
+    "allocations": [
+      {
+        "begin": 0,
+        "device": "d0",
+        "release": 11
+      },
+      {
+        "begin": 0,
+        "device": "d1",
+        "release": 11
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "A1",
+        "end": 5,
+        "fields": [
+          "value",
+          "extra"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "A"
+      },
+      {
+        "attempt": "A2",
+        "end": 8,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "A"
+      },
+      {
+        "attempt": "B1",
+        "end": 9,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "B"
+      }
+    ],
+    "manifest": [
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "A"
+      },
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "B"
+      }
+    ]
+  },
+  "T08": {
+    "allocations": [
+      {
+        "begin": 0,
+        "device": "d0",
+        "release": 9
+      },
+      {
+        "begin": 4,
+        "device": "d0",
+        "release": 12
+      },
+      {
+        "begin": 2,
+        "device": "d1",
+        "release": 10
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "A1",
+        "end": 8,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "A"
+      },
+      {
+        "attempt": "B1",
+        "end": 10,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "B"
+      }
+    ],
+    "manifest": [
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "A"
+      },
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "B"
+      }
+    ]
+  },
+  "T09": {
+    "allocations": [
+      {
+        "begin": 0,
+        "device": "d0",
+        "release": null
+      },
+      {
+        "begin": 0,
+        "device": "d1",
+        "release": 11
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "A1",
+        "end": 8,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "A"
+      },
+      {
+        "attempt": "B1",
+        "end": 10,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "B"
+      }
+    ],
+    "manifest": [
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "A"
+      },
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "B"
+      }
+    ]
+  },
+  "T10": {
+    "allocations": [
+      {
+        "begin": 0,
+        "device": "d0",
+        "release": 11
+      },
+      {
+        "begin": 0,
+        "device": "d1",
+        "release": 11
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "A1",
+        "end": 6,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "A"
+      },
+      {
+        "attempt": "B1",
+        "end": null,
+        "fields": [],
+        "outcome": "unfinished",
+        "quality": "unobserved",
+        "result": "B"
+      }
+    ],
+    "manifest": [
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "A"
+      },
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "B"
+      }
+    ]
+  },
+  "T11": {
+    "allocations": [
+      {
+        "begin": 0,
+        "device": "d0",
+        "release": 11
+      },
+      {
+        "begin": 0,
+        "device": "d1",
+        "release": 11
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "A1",
+        "end": 6,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "A"
+      },
+      {
+        "attempt": "B1",
+        "end": 8,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "fail",
+        "result": "B"
+      }
+    ],
+    "manifest": [
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "A"
+      },
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "B"
+      }
+    ]
+  },
+  "T12": {
+    "allocations": [
+      {
+        "begin": 0,
+        "device": "d0",
+        "release": 11
+      },
+      {
+        "begin": 0,
+        "device": "d1",
+        "release": 11
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": "A1",
+        "end": 8,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "A"
+      },
+      {
+        "attempt": "B1",
+        "end": 11,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "B"
+      },
+      {
+        "attempt": "C1",
+        "end": 6,
+        "fields": [
+          "value"
+        ],
+        "outcome": "delivered",
+        "quality": "pass",
+        "result": "C"
+      }
+    ],
+    "manifest": [
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "A"
+      },
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "one",
+        "result": "B"
+      },
+      {
+        "due": 10,
+        "fields": [
+          "value"
+        ],
+        "group": "two",
+        "result": "C"
+      }
+    ]
+  }
+}

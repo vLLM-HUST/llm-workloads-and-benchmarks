@@ -1,0 +1,42 @@
+{
+  "attempts": [
+    {
+      "attempt": "a1",
+      "end": 8,
+      "fields": [
+        "text"
+      ],
+      "first": 4,
+      "outcome": "delivered",
+      "request": "public1",
+      "result": "alpha",
+      "sent": 2
+    },
+    {
+      "attempt": "b1",
+      "end": 10,
+      "fields": [
+        "text"
+      ],
+      "first": 4,
+      "outcome": "delivered",
+      "request": "public1",
+      "result": "beta",
+      "sent": 2
+    }
+  ],
+  "plan_sha256": "cefdfdb47866b1c12b6551f4d4396fe26be18a2fe43bad20b123bab29cc7dc32",
+  "quality": [
+    {
+      "attempt": "a1",
+      "criterion": "exact-v1",
+      "verdict": "pass"
+    },
+    {
+      "attempt": "b1",
+      "criterion": "exact-v1",
+      "verdict": "pass"
+    }
+  ],
+  "schema": "bio.delivery-events.v1"
+}

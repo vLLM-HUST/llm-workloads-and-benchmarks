@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17251,
+  "file_count": 17277,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -1165,11 +1165,11 @@
       "path": "docs",
       "category": "contracts-and-guides",
       "write_policy": "edit-contract-with-tests",
-      "file_count": 69,
+      "file_count": 72,
       "formats": {
         ".json": 9,
         ".jsonl": 1,
-        ".md": 59
+        ".md": 62
       },
       "entrypoint_count": 0,
       "entrypoints": [],
@@ -1660,6 +1660,45 @@
       "entrypoint_count": 1,
       "entrypoints": [
         "reports/betterscale-warm-c32-microflow-20261020/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/biovllm-g01-g10-20261230",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 8,
+      "formats": {
+        ".json": 4,
+        ".md": 1,
+        ".py": 1,
+        ".zip": 1,
+        "[no extension]": 1
+      },
+      "entrypoint_count": 3,
+      "entrypoints": [
+        "reports/biovllm-g01-g10-20261230/README.md",
+        "reports/biovllm-g01-g10-20261230/SHA256SUMS",
+        "reports/biovllm-g01-g10-20261230/manifest.json"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/biovllm-g11-g15-20261231",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 6,
+      "formats": {
+        ".json": 2,
+        ".md": 1,
+        ".py": 1,
+        ".zip": 1,
+        "[no extension]": 1
+      },
+      "entrypoint_count": 2,
+      "entrypoints": [
+        "reports/biovllm-g11-g15-20261231/README.md",
+        "reports/biovllm-g11-g15-20261231/SHA256SUMS"
       ],
       "entrypoints_truncated": false
     },
@@ -6555,12 +6594,12 @@
       "path": "scripts",
       "category": "helpers",
       "write_policy": "edit-code-with-tests",
-      "file_count": 629,
+      "file_count": 630,
       "formats": {
         ".cjs": 1,
         ".env": 1,
         ".md": 1,
-        ".py": 599,
+        ".py": 600,
         ".sh": 27
       },
       "entrypoint_count": 0,
@@ -8501,6 +8540,42 @@
         "submissions/stable-trend-m3-visionarena-1aa7cd10b7-03ae1d03db-20260816/repeats/npu3/leaderboard_manifest.json",
         "submissions/stable-trend-m3-visionarena-1aa7cd10b7-03ae1d03db-20260816/repeats/npu5/leaderboard_manifest.json"
       ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "tests/fixtures/bio_attribution",
+      "category": "synthetic-test-fixtures",
+      "write_policy": "test-only-not-measurement",
+      "file_count": 2,
+      "formats": {
+        ".json": 2
+      },
+      "entrypoint_count": 0,
+      "entrypoints": [],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "tests/fixtures/bio_delivery",
+      "category": "synthetic-test-fixtures",
+      "write_policy": "test-only-not-measurement",
+      "file_count": 4,
+      "formats": {
+        ".json": 4
+      },
+      "entrypoint_count": 0,
+      "entrypoints": [],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "tests/fixtures/bio_embeddings",
+      "category": "synthetic-test-fixtures",
+      "write_policy": "test-only-not-measurement",
+      "file_count": 2,
+      "formats": {
+        ".json": 2
+      },
+      "entrypoint_count": 0,
+      "entrypoints": [],
       "entrypoints_truncated": false
     },
     {

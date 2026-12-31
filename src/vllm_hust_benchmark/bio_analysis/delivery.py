@@ -30,6 +30,10 @@ def sources():
             "README.md",
             "docs/BIO*.md",
             "tests/test_bio*.py",
+            "tests/bio_delivery_review.py",
+            "tests/bio_embeddings_*.py",
+            "tests/fixtures/bio_embeddings/*.json",
+            "tests/fixtures/bio_delivery/*.json",
         ):
             for item in sorted(project.glob(pattern)):
                 if item.is_file() and not item.is_symlink():

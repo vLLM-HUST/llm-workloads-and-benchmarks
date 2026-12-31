@@ -1,0 +1,467 @@
+{
+  "tree": "68bc0bd22ae56293c8e61af018b945de8fff8848",
+  "integrity": {
+    "full": {
+      "members": 6338,
+      "sha": "a9e541c3847b30d79bdde9dcf4a9cdaf6de4a138bbf7d7e452967db7c95175a7"
+    },
+    "client": {
+      "members": 1566,
+      "sha": "4edd0efa30878747a8a963e67aa40dfd0e6fae5b6df8c6e7562da8298787e38a"
+    },
+    "src": {
+      "members": 196,
+      "sha": "742b3847f03bc2aed69df2f58c05e6a6fc572da612f74c019c6a732ccc98626e"
+    },
+    "wheel": {
+      "members": 183,
+      "sha": "317c05abcf466dee82b96e0e87b2e24e85bce27293aec4c0d1defb334217d600"
+    },
+    "ledger": 26,
+    "scripts": {
+      "batch.py": true,
+      "compare.py": true,
+      "prior/probe_policy.py": true,
+      "run.py": true,
+      "http_checks.py": true,
+      "live_checks.py": true,
+      "tools/archive.py": true,
+      "tools/common.py": true,
+      "tools/contract.py": true,
+      "tools/delivery.py": true,
+      "tools/quality.py": true,
+      "tools/stress.py": true,
+      "tools/timing.py": true
+    }
+  },
+  "four_rebuilds": {
+    "out-BioVLLM-G01-G10-312": {
+      "files": 1071,
+      "captures": 158,
+      "independent_sha": "0c255db77ea15cfca5639ab19a1a881df7ae6a00f8acd879aa9dbea78d906834"
+    },
+    "out-BioVLLM-G01-G10-310": {
+      "files": 1071,
+      "captures": 158,
+      "independent_sha": "0c255db77ea15cfca5639ab19a1a881df7ae6a00f8acd879aa9dbea78d906834"
+    },
+    "out-client-312": {
+      "files": 1071,
+      "captures": 158,
+      "independent_sha": "0c255db77ea15cfca5639ab19a1a881df7ae6a00f8acd879aa9dbea78d906834"
+    },
+    "out-client-310": {
+      "files": 1071,
+      "captures": 158,
+      "independent_sha": "0c255db77ea15cfca5639ab19a1a881df7ae6a00f8acd879aa9dbea78d906834"
+    }
+  },
+  "roles": {
+    "timing": 32,
+    "protocol": 40,
+    "retry": 7,
+    "threshold": 7,
+    "historical_control": 10,
+    "idle": 2,
+    "real": 2,
+    "synthetic": 36,
+    "transport": 22
+  },
+  "fresh": {
+    "boundary/above": 1,
+    "boundary/below": 0,
+    "boundary/equal": 1,
+    "boundary/unit_below": 0,
+    "boundary/unit_equal": 1,
+    "boundary/wrong": 0,
+    "boundary/zero": 0,
+    "idle/off": {
+      "seal": "5c998bb8dafb9260e30c5ceb0f7eaac9fc0d5ffb378ace2fcdaf6d3e29af6df1",
+      "wake_ns": {
+        "observed": 8,
+        "p95": 1142244,
+        "p99": 1142244,
+        "planned": 8
+      }
+    },
+    "idle/on": {
+      "seal": "7cb670737816cfbebd79f0b502498ace4a4ce9095646b35ef3e4a4b734046bc0",
+      "wake_ns": {
+        "observed": 8,
+        "p95": 1118901,
+        "p99": 1118901,
+        "planned": 8
+      }
+    },
+    "protocol": {
+      "attempts_sent": 14,
+      "cleanup_ns": 173311,
+      "clock": "monotonic_ns",
+      "distorted": false,
+      "drain_ns": 154485378,
+      "idle": false,
+      "in_drain": 1,
+      "kind": "controlled",
+      "late": 0,
+      "late_retries": 0,
+      "late_retry_results": [],
+      "missed": 0,
+      "missed_by_reason": {},
+      "monitoring": {
+        "affected_attempts": [],
+        "attribution": "not_established",
+        "beyond_window": [
+          "r0013.1"
+        ],
+        "mode": "sampled",
+        "over_limit": 0,
+        "skipped_ticks": 0
+      },
+      "observe": true,
+      "planned": 13,
+      "policy_evidence": "consistent",
+      "references": 12,
+      "retries_sent": 1,
+      "retry_lag": {
+        "observed": 1,
+        "p95": 2272840,
+        "p99": 2272840,
+        "planned": 1
+      },
+      "samples": {
+        "observed": 47,
+        "p95": 2261387,
+        "p99": 2756480,
+        "planned": 47
+      },
+      "schema": "bio.embedding-diagnostics.v3",
+      "scope": "caller_observation",
+      "sent_results": 13,
+      "skipped_retries": 0,
+      "terminal_by_reason": {
+        "cancelled": 1,
+        "complete": 7,
+        "http": 3,
+        "malformed": 1,
+        "timeout": 1,
+        "unauthorized": 1
+      },
+      "terminal_rows": 14,
+      "wake": {
+        "observed": 13,
+        "p95": 2035666,
+        "p99": 2035666,
+        "planned": 13
+      },
+      "warmup_count": 1,
+      "warmup_ns": 47775354,
+      "window_ns": 950000000
+    },
+    "real/off": {
+      "elapsed_p95_ns": 68508671,
+      "groups": 4,
+      "match_min": 0.9999991398288757,
+      "real_results": 8,
+      "rejected": 56,
+      "seal": "393f9a2f51df622179f74cee549bb5a3501fc0a9f97349a0c5ad592d9839efac",
+      "wake_ns": {
+        "observed": 8,
+        "p95": 1034517,
+        "p99": 1034517,
+        "planned": 8
+      },
+      "wrong_max": 0.36803975206718204
+    },
+    "real/on": {
+      "elapsed_p95_ns": 68827074,
+      "groups": 4,
+      "match_min": 0.9999991398288757,
+      "real_results": 8,
+      "rejected": 56,
+      "seal": "6aec119cafa0561347f8d7d2fbee943ac13eda7176011f24bfd9d81f0dd88db9",
+      "wake_ns": {
+        "observed": 8,
+        "p95": 815263,
+        "p99": 815263,
+        "planned": 8
+      },
+      "wrong_max": 0.36803975206718204
+    }
+  },
+  "timing": {
+    "source/slow_peer": {
+      "scope": "caller_observation",
+      "planned": 1,
+      "sent": 1,
+      "terminals": 1,
+      "p99_ns": 2025448,
+      "lost_ns": [],
+      "affected": [],
+      "intervals_ns": [],
+      "agreement": true
+    },
+    "new/slow_peer": {
+      "scope": "diagnostic_only",
+      "planned": 1,
+      "sent": 1,
+      "terminals": 1,
+      "p99_ns": 18733703,
+      "lost_ns": [
+        370000000
+      ],
+      "affected": [
+        "r0001.1"
+      ],
+      "intervals_ns": [
+        [
+          360000000,
+          378733703
+        ]
+      ],
+      "agreement": true
+    },
+    "wheel/slow_peer": {
+      "scope": "caller_observation",
+      "planned": 1,
+      "sent": 1,
+      "terminals": 1,
+      "p99_ns": 2007092,
+      "lost_ns": [],
+      "affected": [],
+      "intervals_ns": [],
+      "agreement": true
+    },
+    "ci-312/protocol-noisy": {
+      "scope": "diagnostic_only",
+      "planned": 13,
+      "sent": 14,
+      "terminals": 14,
+      "p99_ns": 29016925,
+      "lost_ns": [
+        160000000
+      ],
+      "affected": [
+        "r0002.1",
+        "r0005.2",
+        "r0006.1",
+        "r0007.1"
+      ],
+      "intervals_ns": [
+        [
+          140000000,
+          169016925
+        ]
+      ],
+      "agreement": true
+    },
+    "core-noisy": {
+      "scope": "diagnostic_only",
+      "planned": 13,
+      "sent": 14,
+      "terminals": 14,
+      "p99_ns": 20893732,
+      "lost_ns": [
+        140000000,
+        240000000
+      ],
+      "affected": [
+        "r0002.1",
+        "r0006.1",
+        "r0007.1",
+        "r0011.1"
+      ],
+      "intervals_ns": [
+        [
+          120000000,
+          140218603
+        ],
+        [
+          220000000,
+          240893732
+        ]
+      ],
+      "agreement": true
+    },
+    "ci-310/controlled": {
+      "scope": "caller_observation",
+      "planned": 13,
+      "sent": 14,
+      "terminals": 14,
+      "p99_ns": 2154870,
+      "lost_ns": [],
+      "affected": [],
+      "intervals_ns": [],
+      "agreement": true
+    },
+    "ci-312/controlled": {
+      "scope": "caller_observation",
+      "planned": 13,
+      "sent": 14,
+      "terminals": 14,
+      "p99_ns": 2756480,
+      "lost_ns": [],
+      "affected": [],
+      "intervals_ns": [],
+      "agreement": true
+    },
+    "repeated/1/protocol": {
+      "scope": "diagnostic_only",
+      "planned": 13,
+      "sent": 14,
+      "terminals": 14,
+      "p99_ns": 43696621,
+      "lost_ns": [
+        40000000,
+        60000000,
+        160000000
+      ],
+      "affected": [
+        "r0002.1",
+        "r0006.1",
+        "r0007.1"
+      ],
+      "intervals_ns": [
+        [
+          20000000,
+          63696621
+        ],
+        [
+          140000000,
+          164363702
+        ]
+      ],
+      "agreement": true
+    },
+    "repeated/2/protocol": {
+      "scope": "caller_observation",
+      "planned": 13,
+      "sent": 14,
+      "terminals": 14,
+      "p99_ns": 1950980,
+      "lost_ns": [],
+      "affected": [],
+      "intervals_ns": [],
+      "agreement": true
+    },
+    "repeated/3/protocol": {
+      "scope": "caller_observation",
+      "planned": 13,
+      "sent": 14,
+      "terminals": 14,
+      "p99_ns": 2159764,
+      "lost_ns": [],
+      "affected": [],
+      "intervals_ns": [],
+      "agreement": true
+    },
+    "repeated/4/protocol": {
+      "scope": "caller_observation",
+      "planned": 13,
+      "sent": 14,
+      "terminals": 14,
+      "p99_ns": 2428798,
+      "lost_ns": [],
+      "affected": [],
+      "intervals_ns": [],
+      "agreement": true
+    },
+    "repeated/5/protocol": {
+      "scope": "caller_observation",
+      "planned": 13,
+      "sent": 14,
+      "terminals": 14,
+      "p99_ns": 12632468,
+      "lost_ns": [],
+      "affected": [],
+      "intervals_ns": [],
+      "agreement": true
+    },
+    "repeated/6/protocol": {
+      "scope": "caller_observation",
+      "planned": 13,
+      "sent": 14,
+      "terminals": 14,
+      "p99_ns": 18099034,
+      "lost_ns": [],
+      "affected": [],
+      "intervals_ns": [],
+      "agreement": true
+    },
+    "range-310/controlled": {
+      "scope": "caller_observation",
+      "planned": 13,
+      "sent": 14,
+      "terminals": 14,
+      "p99_ns": 2030795,
+      "lost_ns": [],
+      "affected": [],
+      "intervals_ns": [],
+      "agreement": true
+    },
+    "range-312/controlled": {
+      "scope": "diagnostic_only",
+      "planned": 13,
+      "sent": 14,
+      "terminals": 14,
+      "p99_ns": 27190410,
+      "lost_ns": [
+        160000000
+      ],
+      "affected": [
+        "r0002.1",
+        "r0005.2",
+        "r0006.1",
+        "r0007.1"
+      ],
+      "intervals_ns": [
+        [
+          140000000,
+          167190410
+        ]
+      ],
+      "agreement": true
+    },
+    "range-312/retest": {
+      "scope": "caller_observation",
+      "planned": 13,
+      "sent": 14,
+      "terminals": 14,
+      "p99_ns": 1739963,
+      "lost_ns": [],
+      "affected": [],
+      "intervals_ns": [],
+      "agreement": true
+    }
+  },
+  "ties": {
+    "cases": 15574,
+    "feasible": 4003,
+    "match": 15574
+  },
+  "monitor": {
+    "inputs": 7920,
+    "streams": 39600,
+    "skipped_ticks": 21372,
+    "positive_overlaps": 5748,
+    "touch_only_or_points": 1194,
+    "drain": 10180,
+    "mismatches": 0,
+    "first": []
+  },
+  "local_ci": {
+    "suite": 501,
+    "subtests": 19,
+    "pr_cpu": 482,
+    "core": 287,
+    "wheel_per_env": 180,
+    "remote": false
+  },
+  "protocol_repeat": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

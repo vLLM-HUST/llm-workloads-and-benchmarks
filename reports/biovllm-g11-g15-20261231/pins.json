@@ -1,0 +1,465 @@
+{
+  "chronology": {
+    "caller_cancel-01": {
+      "pin": "a3d6f7e9a117455d2048f44e3059b0e9027ca638b6dfba6e7f7b2405e482044a",
+      "product": "ok",
+      "review": "ok"
+    },
+    "caller_forward-01": {
+      "pin": "143f6e2fcdb0f10f6b15ca0c99d961156b9c907d20dffc59167c8386fe143dd6",
+      "product": "ok",
+      "review": "ok"
+    },
+    "caller_independent-01": {
+      "pin": "2d8385fadc045e60d99fbf63044a3c4f6e25a5b3a0660e1e2585f32885ff1587",
+      "product": "ok",
+      "review": "ok"
+    },
+    "caller_reversed-01": {
+      "pin": "369bdb4ac1ae0d0817c4797eb5d79afbebc9e37873a23a5ee20bd3c4c15c025c",
+      "product": "client_after_service",
+      "review": "chronology"
+    },
+    "independent_domains-01": {
+      "pin": "1ac4278c5ef72e20951cc4383c7fa55519c96f27b0208678bae100e345f781d3",
+      "product": "ok",
+      "review": "ok"
+    },
+    "late_release-01": {
+      "pin": "866c549815e94c1cbc9e3500a12a54c0aa5fa9981f72563059b761b69e5f017d",
+      "product": "lease_last_before_call",
+      "review": "chronology"
+    },
+    "later_client_early-01": {
+      "pin": "8462a8ff6f1658e7001e74acc4c9f80c6af6ef290cb79fbf8d1fa0d249bb7f49",
+      "product": "lease_after_success",
+      "review": "chronology"
+    },
+    "later_lease_early-01": {
+      "pin": "cf0c1fa04b6b3f6567147b64cb3bcfc73bb1349afcbf82f5ccea679a3bd207e6",
+      "product": "lease_last_before_call",
+      "review": "chronology"
+    },
+    "mixed-01": {
+      "pin": "f458218dfd17fc7ca5fe218a0ead79e6d398f8b15b4b2aee90794a2c4dd1e7b5",
+      "product": "lease_last_before_call",
+      "review": "chronology"
+    },
+    "original-01": {
+      "pin": "6600be618d27cd11d3f4787d27eec4f6654f2d7eb9a370daacfca220f8e60d43",
+      "product": "ok",
+      "review": "ok"
+    },
+    "reservation_overlap-01": {
+      "pin": "1a89bd288a8c2fbb1958e09b4c33922bdcb749f2447a00430ccb62ca23160537",
+      "product": "ok",
+      "review": "ok"
+    },
+    "reversed-01": {
+      "pin": "13dc27187ba5466a4fa7d0601d8fbb7774b39e2b9fef1bad5d510d8a8b408d56",
+      "product": "lease_last_before_call",
+      "review": "chronology"
+    },
+    "same_clock_forward-01": {
+      "pin": "b85310146eb71e361bee0e0794ca3e1c187d4157c46924a92be8f2627e3837ba",
+      "product": "ok",
+      "review": "ok"
+    },
+    "same_lease-01": {
+      "pin": "8b710ebe0d4b90715d8cae1c640aaefeb643738794b8ec2426596a7b7259aabb",
+      "product": "ok",
+      "review": "ok"
+    },
+    "same_tick-01": {
+      "pin": "d63141216cc5f382f7fc9c367cb883887e3fabcc3276637c0a232dbb00843d3c",
+      "product": "ok",
+      "review": "ok"
+    }
+  },
+  "identity": {
+    "admission-false": {
+      "pin": "119fbb67deecda712781c7f6fb832839d100276c32d978e48362f7d9c159c6d8",
+      "product": "replay_mismatch",
+      "review": "identity_admission"
+    },
+    "allow-conflict-first": {
+      "pin": "fe6e473e52184d64dcd8f617cde2329a5ab9dfc368e4d49de9511059c5165279",
+      "product": "duplicate_allow",
+      "review": "duplicate_allow"
+    },
+    "allow-conflict-last": {
+      "pin": "f7679a6253261bbba6135b70d394d0e1d0008628714d298120b8a30adf087628",
+      "product": "duplicate_allow",
+      "review": "duplicate_allow"
+    },
+    "allow-same": {
+      "pin": "b425a7532938b993561938373aa2389589a4b2a317961cd263030eba5eec12f5",
+      "product": "duplicate_allow",
+      "review": "duplicate_allow"
+    },
+    "component-conflict": {
+      "pin": "3d0eec7c34c15d41ff11e94f9e59604cdee0d22a6e95ab4c175bc1afaf49738f",
+      "product": "duplicate_component",
+      "review": "duplicate_component"
+    },
+    "component-same": {
+      "pin": "c43fd832269fdd8e5fbe154d6606828572da74ba8dd7659ae088968822b44787",
+      "product": "duplicate_component",
+      "review": "duplicate_component"
+    },
+    "pair-positive": {
+      "pin": "1d072fc2e406f57a311c8356c591b48ff50fbc138fdfa11e0a11557c54b7b75d",
+      "product": "ok",
+      "review": "ok"
+    },
+    "pair-same-id": {
+      "pin": "95db7efbb042cf896e0665e88aefd30cec7fcfb2a71a3d41e674464f8ee320d0",
+      "product": "duplicate_snapshot",
+      "review": "duplicate_snapshot"
+    },
+    "pair-wrong-allow": {
+      "pin": "8fd1cf7bc6991a56af2dfca93f8888ccf48bafd21ac741fe40f89eec57ac3b6b",
+      "product": "replay_mismatch",
+      "review": "blockers"
+    },
+    "pair-wrong-pin": {
+      "pin": "1587de68de61a8ec1374aff1802540ec9cb35a58721e2e3730b6c56ab306467c",
+      "product": "replay_mismatch",
+      "review": "snapshot"
+    },
+    "trace-bad-wire": {
+      "pin": "e529d5768dca2be12102afa83f09aeca2117a1f4aa6a4d224358fa02f9c805b6",
+      "product": "duplicate_wire",
+      "review": "wire_inventory"
+    },
+    "trace-duplicate": {
+      "pin": "e741249a1a99f258d3962457b7f43d34d59255ed496f300a98c3848c74ff9356",
+      "product": "duplicate_component",
+      "review": "duplicate_component"
+    },
+    "trace-invalid-inventory": {
+      "pin": "df5391008c276e046b977cc6c3c27c74be42ad7856c7859703c721dc0c0700a6",
+      "product": "replay_mismatch",
+      "review": "identity_gaps"
+    },
+    "trace-mixed": {
+      "pin": "1bc67faf9a0924b59b559b122947ab940090a02d27eb0a394a8ae6671293c708",
+      "product": "wrong_snapshot",
+      "review": "snapshot_origin"
+    },
+    "trace-positive": {
+      "pin": "6600be618d27cd11d3f4787d27eec4f6654f2d7eb9a370daacfca220f8e60d43",
+      "product": "ok",
+      "review": "ok"
+    },
+    "trace-wrong-origin": {
+      "pin": "d5ad050f95a4e3f873fd4e07529167dd1435798cf797f72621bc06b1cc2dda9f",
+      "product": "replay_mismatch",
+      "review": "origin"
+    },
+    "trace-wrong-pin": {
+      "pin": "0e333d4cd0a7762fb018537d0b880473d24d5e91ee27d29e48bb320d89161be8",
+      "product": "wrong_snapshot",
+      "review": "bad_snapshot_pin"
+    }
+  },
+  "reject": {
+    "reject-conflict": {
+      "error": "sequence_conflict",
+      "exit": 2,
+      "input_sha256": "508b1abc1440bb79e3f27aa8c7c73b4ea20e95154ae7cb277cb0eb227557e1dc"
+    },
+    "reject-duplicate-physical": {
+      "error": "reused_physical",
+      "exit": 2,
+      "input_sha256": "0abb5d0c756cf1f052909576f9c750f09391fb92d84d4716254714e93a20a724"
+    },
+    "reject-expired": {
+      "error": "unavailable_joint",
+      "exit": 2,
+      "input_sha256": "4ec7cc71661cd5df0130d487a61810b4d2d0a1188f8288a69a8789944e72808b"
+    },
+    "reject-negative-time": {
+      "error": "invalid_release_order",
+      "exit": 2,
+      "input_sha256": "f89b03e76034015339a91819dfa7ac977e5ab41e44f22a86e477db9a5caa0cfa"
+    },
+    "reject-not-isolated": {
+      "error": "unavailable_joint",
+      "exit": 2,
+      "input_sha256": "c84604fbc494b4872c1fa53d6ce661aa08c0da55b22f968e23e7156ba2d0ffaa"
+    },
+    "reject-over-budget": {
+      "error": "joint_budget",
+      "exit": 2,
+      "input_sha256": "71e434f63cb085b4eaec6a770ea69e0d3b7f166fc5a9602022afff407f50d100"
+    },
+    "reject-permission": {
+      "error": "unauthorized_joint",
+      "exit": 2,
+      "input_sha256": "cf4536ae7bbc6cdc8aeaa9edb34727cfcef33699ebe75a683deafe97c7a6b9a8"
+    },
+    "reject-wrong-field": {
+      "error": "wrong_step_field",
+      "exit": 2,
+      "input_sha256": "ab1e094fcdb64ffc346caa456d931d998fcbe74c709c0b0e6646993719ff0a28"
+    }
+  },
+  "reports": {
+    "absent": {
+      "pin": "dab66e0f0087b4b21f993d2fa0f36fc46870b05f02e3c9f8cafb630c37731089",
+      "product": "ok",
+      "review": "ok"
+    },
+    "both": {
+      "pin": "f0fa80996101b2b949e1e9e346eaf24b137bba3c95919e6c7b4dc1e16cd9266e",
+      "product": "ok",
+      "review": "ok"
+    },
+    "cpu": {
+      "pin": "f5bb31e653b9fd2f26a8ddec35c0e4dbd3939841a051f27b49c68349ac6a2953",
+      "product": "ok",
+      "review": "ok"
+    },
+    "denied": {
+      "pin": "8ae90a1edec6bd1e8293dad93c4dbea5515de5521a73ba33c056831b546b5c52",
+      "product": "ok",
+      "review": "ok"
+    },
+    "different": {
+      "pin": "0ca5f876c02f4c3b65c0189a3749262c691efaf12982aeec8f80d4e04c0652ea",
+      "product": "ok",
+      "review": "ok"
+    },
+    "disabled": {
+      "pin": "25dcfe1a86c535a66138622fcee4cf0021ffeed62e43d746a9be319c20c551e5",
+      "product": "ok",
+      "review": "ok"
+    },
+    "duplicate": {
+      "pin": "d56aea9272278641e23dcef1b66f88a072bedc93e4ec104efd49824434411315",
+      "product": "ok",
+      "review": "ok"
+    },
+    "expired": {
+      "pin": "04a687aa1737b9fb41f1f0daca4836035328c2428e710969f18771219be8d667",
+      "product": "ok",
+      "review": "ok"
+    },
+    "failed": {
+      "pin": "e44ed379a7396e128cefda4a42a96f3415beff7189b34ef796d8df70c957e4af",
+      "product": "ok",
+      "review": "ok"
+    },
+    "feedback": {
+      "pin": "c40fcd08cb3ad3539e80e542b9c7980caa38cf75641d5893607337e1ec2b3b51",
+      "product": "ok",
+      "review": "ok"
+    },
+    "fields": {
+      "pin": "ffb69983746b4e752c12f9142d44b119fc48977464a3cd725d4ea3317a9a0e4f",
+      "product": "ok",
+      "review": "ok"
+    },
+    "fixed": {
+      "pin": "2126fbb847bd79636a7df298b3a36deb59491a6cee77ce6257b857a39fdb4c1d",
+      "product": "ok",
+      "review": "ok"
+    },
+    "joint": {
+      "pin": "0a0a9207623f301f4150d37918651e16938128bcbb3e3111ac99deb16ded7e58",
+      "product": "ok",
+      "review": "ok"
+    },
+    "missing": {
+      "pin": "ff9241c4ee97269cc42cb500d3c26005cadf3364730543346a739c526dba4dfa",
+      "product": "ok",
+      "review": "ok"
+    },
+    "mixed": {
+      "pin": "8a3c58d1ad2e7015a1712667531a0bd52afa82512030e4c0c68f7cc8d34e81c7",
+      "product": "ok",
+      "review": "ok"
+    },
+    "native": {
+      "pin": "cf22d7775035c2ef626edd2810c21307e1fc935f04fcb8c642899ebfc16b464d",
+      "product": "ok",
+      "review": "ok"
+    },
+    "one": {
+      "pin": "b645f3c8d5d6b9b672437a933633f10f6bfc5b4ff981887e829ccb8f2aa7e447",
+      "product": "ok",
+      "review": "ok"
+    },
+    "partial": {
+      "pin": "22129f569c09a58e38d56894ccfa2364960d3fa4e64c070598e897fae8ac614f",
+      "product": "ok",
+      "review": "ok"
+    },
+    "sdk": {
+      "pin": "b9354011bb4beeaeecc041d9065702ef80baca2fa6db5efaa6f5d45e608ab1b0",
+      "product": "ok",
+      "review": "ok"
+    },
+    "timeout": {
+      "pin": "35cdbcfd7e4fc8c14f84001512e550b48f97bdb1aa61c0f92aba72446d21da9c",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-abort-all": {
+      "pin": "21b276fae79e3b0d21646654fdc1ee4caecd907e50fb2b8a06c33a663365604a",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-alias": {
+      "pin": "974f735deab812960c7713c40769fe006a1fa1ec96ff53553b4d7d4f778fb49c",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-approved": {
+      "pin": "1d072fc2e406f57a311c8356c591b48ff50fbc138fdfa11e0a11557c54b7b75d",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-change-access": {
+      "pin": "79029b278a3fbc0aa609a7bbb191c45458f1759f59e3b4085d194f1033d67901",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-change-api": {
+      "pin": "2ffa2597b176d1e0d639c0fb1220af967204379fb1d0cdf6670d5a32ed5e0b06",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-change-backend": {
+      "pin": "dc5d69c43ed3997021bf83cdab56a731f46863e406d8658a5a05145ca20b6307",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-change-benchmark": {
+      "pin": "7f9676f10051aa2e11aa332db873179ce6614ddf81dd5694461f225c1d2d970d",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-change-engine": {
+      "pin": "231ba762d216ffb5bb0ebae32b9e79f86f285e74ed3f2604ba4ed97cde3f7dd0",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-change-harness": {
+      "pin": "683e168c528af81f91fe175bae01560681fda0e36af6b2b59f2e5cf1d73e18a9",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-change-mod": {
+      "pin": "1095a17f522b54774c3fa6f745a4b5514583eff15e494b348b455d4006f94141",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-change-model": {
+      "pin": "3ae06d9c0747ab7b0cda8bf3a7eb86f6b2db48ff818db181f9a877a304eea163",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-change-topology": {
+      "pin": "3c43b485e4b1eab882ae97839f1d40f931d344f8bc64689984c38accaec297c9",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-cross": {
+      "pin": "6a0cc32e548f057bc4a763d452c8079b5b4edc0c06905950b22fd5bdc5cd303f",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-disabled": {
+      "pin": "e5624ff108d9aebd4458cbfafb561cc16ce4cdcd71e04e8ef1d4fb81d3855ea5",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-duplicate": {
+      "pin": "92fb0c72c7c6c094f94975a1a688e7b8cff618fd635698c87ce1c6635f3e0cfa",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-fallback": {
+      "pin": "e607313b737c7d6c08649a9f2ebbec7d2124842e9ec6ae8adaf7441067dd5d6e",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-load": {
+      "pin": "cbbe900785101c2301189cb90a43d885cb7f66b40f51129c14cc2a41206fdd68",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-missing": {
+      "pin": "5fbf514cbef774c3826787a62caaa5af041d0b5d2ba0215656b043c59e420c4c",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-no-host": {
+      "pin": "468921e3abe2cf302bd6aacba904070a5244077db3665e98d066d30decedf5b7",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-no-internal": {
+      "pin": "287a228c9129e356706635003970d5a098b9886a7fadb64896617cb3f0f4a3a1",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-no-terminal": {
+      "pin": "b27f1d2d4ddea7ef8f952a9dcfeee5e60ce7af3aeeda6a79c5a25e2dec7df6a3",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-open": {
+      "pin": "ae693fd7124b6be11e590a77c5132c283752b1a3e0e9a1bf589e6ad8404ed463",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-reversed": {
+      "pin": "22106f9ec470409d3c99a975a2635764f23a1f906c5544b88dc7d9775feb2c71",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-shared": {
+      "pin": "15d6db2f6bee61c1abb5e37f3d4403c7c4e65a1e1c6b96e663caddc8efdfcd2d",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-swapped": {
+      "pin": "43ecc7456a5011e0a30498ebf121a4b774bf9be3726f277f2f083664e8e22939",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-uncalibrated": {
+      "pin": "fc2d225d7a16720b20c068c0d4fee282fb38bfb7735598d9df0835e6bedd0cd3",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-undeclared": {
+      "pin": "778975ef2192222b7b1c9bc6bc1a8e3291b9528e81f66261f0ee0221de8d4df1",
+      "product": "ok",
+      "review": "ok"
+    },
+    "toy-unknown": {
+      "pin": "811b3d6fd79f3dbf0742479f294a2ac10a1381e3e6e9ed669274dc676d2ad085",
+      "product": "ok",
+      "review": "ok"
+    },
+    "unknown": {
+      "pin": "db4f8965934a7b6ef060798f6e9e2f7d759664eae1016a84603e38f828c31157",
+      "product": "ok",
+      "review": "ok"
+    },
+    "unsafe": {
+      "pin": "b4f2fa1a5f0ac53803d99dcd0d4f2aad553d98d22ff7e246dec343aa8e158004",
+      "product": "ok",
+      "review": "ok"
+    },
+    "version": {
+      "pin": "b0d92e78605a5fc803ec083999ed8c794a709cccafe81735514e2d690cbb9c10",
+      "product": "ok",
+      "review": "ok"
+    }
+  }
+}

@@ -11,23 +11,11 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, ValidationError
 
 from vllm_hust_benchmark.bio_interfaces import DriverSession, INTERFACES
+from .bio_io import strict_json
 
 
 def read_document(path):
-    def pairs(items):
-        result = {}
-        for key, value in items:
-            if key in result:
-                raise ValueError(f"Duplicate JSON key: {key}")
-            result[key] = value
-        return result
-
-    def invalid(value):
-        raise ValueError(f"Non-finite JSON value: {value}")
-
-    return json.loads(
-        Path(path).read_text(), object_pairs_hook=pairs, parse_constant=invalid
-    )
+    return strict_json(Path(path).read_text())
 
 
 @dataclass(frozen=True)
