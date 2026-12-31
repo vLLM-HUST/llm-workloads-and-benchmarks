@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17251,
+  "file_count": 17255,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -5111,6 +5111,21 @@
       "entrypoint_count": 1,
       "entrypoints": [
         "reports/sr-exploration-20261120/README.md"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/sr-rate-inputs-v1",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 4,
+      "formats": {
+        ".json": 3,
+        ".md": 1
+      },
+      "entrypoint_count": 1,
+      "entrypoints": [
+        "reports/sr-rate-inputs-v1/README.md"
       ],
       "entrypoints_truncated": false
     },
