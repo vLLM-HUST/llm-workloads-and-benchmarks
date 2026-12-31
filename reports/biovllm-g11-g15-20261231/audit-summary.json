@@ -1,0 +1,171 @@
+{
+  "accepted_delta": {
+    "archives": {
+      "compare": 19,
+      "trace": 32
+    },
+    "cli": {
+      "changed": {
+        "chains": 6,
+        "id-probes": 7
+      },
+      "extension": 33,
+      "unchanged_original": 73
+    },
+    "identity": {
+      "accept": 2,
+      "fixed": 7,
+      "reject": 15
+    },
+    "intervals": {
+      "external": {
+        "counts": {
+          "base": {
+            "accepted": 82,
+            "arithmetic": 512,
+            "rejected": 430
+          },
+          "missing_last": {
+            "accepted": 82,
+            "arithmetic": 512,
+            "rejected": 430
+          },
+          "missing_release": {
+            "accepted": 82,
+            "arithmetic": 512,
+            "rejected": 430
+          },
+          "permuted_duplicates": {
+            "accepted": 82,
+            "arithmetic": 512,
+            "rejected": 430
+          },
+          "slot": {
+            "accepted": 82,
+            "arithmetic": 512,
+            "rejected": 430
+          },
+          "unrelated_release": {
+            "accepted": 82,
+            "arithmetic": 512,
+            "rejected": 430
+          }
+        },
+        "matches": 3072,
+        "rejected": 2580
+      },
+      "repository": {
+        "counts": {
+          "base": {
+            "accepted": 192,
+            "arithmetic": 240,
+            "rejected": 48
+          }
+        },
+        "matches": 240,
+        "rejected": 48
+      }
+    },
+    "time": {
+      "accept": 129,
+      "fixed": 96,
+      "reject": 112
+    }
+  },
+  "history": {
+    "data_revision": "562c1b7d0cb7605e0b3262d4856f9b4e62d386ec",
+    "historical_input_revision": "9c6dda098999cefdd033ca50b2091cb5880cbc7a"
+  },
+  "originals": {
+    "delivery/BioVLLM-Phase3-Chains-G11-G15.zip": {
+      "bytes": 13518584,
+      "sha256": "a46ca894a01483014d274d772619d41c4386cad826cdc9de7c9402ade18a6069"
+    },
+    "delivery/BioVLLM-Phase3-G11-G15.zip": {
+      "bytes": 3337868,
+      "sha256": "e9de010c5f498cfd2ce6db2504a3bc954b3698ad207f253d85721af7d79b02c4"
+    },
+    "delivery/BioVLLM-Phase3-Repair-G11-G15.zip": {
+      "bytes": 7344620,
+      "sha256": "7d71e543ad660e6d41aca3b37a4834e6616f04e9115b4d2bb1188951f9f5656c"
+    },
+    "delivery/SHA256SUMS": {
+      "bytes": 377796,
+      "sha256": "47c57439f352b104e273988e995319486335900e8cb54382028f4f9f14ae0c6f"
+    },
+    "delivery/cpu/load-1.json": {
+      "bytes": 1658,
+      "sha256": "f0855687cad934c9eda1fc98c5e9bde94178bb286d3c9f76b50b35cb876a0221"
+    },
+    "delivery/cpu/load-2.json": {
+      "bytes": 1658,
+      "sha256": "6da10a4df8a08e37204e3cc97750206b08cd47f907d3416ac611fb6c1076a439"
+    },
+    "delivery/historical/provenance.json": {
+      "bytes": 1629,
+      "sha256": "d9b95b9e33353ad4ab042d0efaed23693152f3a9d5b2e874b9816b22b757b456"
+    },
+    "delivery/results/fingerprints.json": {
+      "bytes": 23780,
+      "sha256": "c9be0efee195ebd0e1d124403935dcdd5e23671375da8e59bbc7ddefbaf7ed53"
+    },
+    "delivery/results/raw-check.json": {
+      "bytes": 7152,
+      "sha256": "1942387617f836804dbef27e50e5569d1ac853ee7d2670e5494e4285db1780ef"
+    },
+    "delivery/source.zip": {
+      "bytes": 1146894,
+      "sha256": "3a8ae11bf748b8471da067f28cc8ea0b9e67fcc2934b204de1ead1fd585454ec"
+    },
+    "delivery/wheels/vllm_hust_benchmark-0.1.0-py3-none-any.whl": {
+      "bytes": 729911,
+      "sha256": "9197e67cd7a6a1ec9fb3344f936a16398a408327fd94b28eb0d5c3765aad7522"
+    },
+    "review/SHA256SUMS": {
+      "bytes": 1254,
+      "sha256": "562470b8fb23446dbe22cb219daf01f6176f10dc7f66caf4f237e1ec3432150b"
+    },
+    "review/独立复核证据.zip": {
+      "bytes": 675179,
+      "sha256": "182f285289d383458955a7537be577cf114e9c06d0962c85627a2e9a953922de"
+    },
+    "review/独立验收台账.xlsx": {
+      "bytes": 64981,
+      "sha256": "284d5b159e03b230ded10948789f21987459c378a0b391e340bc29c56146cd0b"
+    },
+    "review/第三阶段第三次独立复核报告.md": {
+      "bytes": 12904,
+      "sha256": "fac5a323cafeacadfbace09ccd7522506c1993d766d1c2a6a80ef0b92386e679"
+    }
+  },
+  "revision": "daef224fce2a6d3a8770b8a489c01baddb59d236",
+  "samples": {
+    "bytes": 353115,
+    "members": 340,
+    "pins_sha256": "6173b36eea31fbfff4e5d8c7a66fac8942aba07d7e253e56bb2d7d009796a269",
+    "sha256": "ffaaac4cc2b982c076de5eed5d8d07304b2bff6e941b8c9b843af5500d8c84f9",
+    "unpacked_bytes": 1663542
+  },
+  "sealed_replay": {
+    "ablations": 467,
+    "archives": 51,
+    "client_windows": {
+      "idle/off": "scheduler_only",
+      "idle/on": "scheduler_only",
+      "protocol/controlled": "caller_observation",
+      "protocol/protocol-noisy": "diagnostic_only",
+      "real/off": "caller_observation",
+      "real/on": "caller_observation"
+    },
+    "cpu": {
+      "identity": "blocked",
+      "loads": 2,
+      "missing_roles_per_side": 7,
+      "mode": "CPU",
+      "unlisted": "engine.config"
+    },
+    "host_executions": 103,
+    "rejections": 8
+  },
+  "tree": "275ac65f3a05557eae839ecd789ae5507d4d9e71"
+}

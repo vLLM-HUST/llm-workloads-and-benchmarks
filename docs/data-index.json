@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17268,
+  "file_count": 17274,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -1680,6 +1680,25 @@
         "reports/biovllm-g01-g10-20261230/README.md",
         "reports/biovllm-g01-g10-20261230/SHA256SUMS",
         "reports/biovllm-g01-g10-20261230/manifest.json"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/biovllm-g11-g15-20261231",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 6,
+      "formats": {
+        ".json": 2,
+        ".md": 1,
+        ".py": 1,
+        ".zip": 1,
+        "[no extension]": 1
+      },
+      "entrypoint_count": 2,
+      "entrypoints": [
+        "reports/biovllm-g11-g15-20261231/README.md",
+        "reports/biovllm-g11-g15-20261231/SHA256SUMS"
       ],
       "entrypoints_truncated": false
     },

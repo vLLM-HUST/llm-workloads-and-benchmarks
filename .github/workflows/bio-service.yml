@@ -16,6 +16,7 @@ on:
       - 'tests/fixtures/bio_embeddings/**'
       - 'docs/BIO_EMBEDDINGS.zh-CN.md'
       - 'reports/biovllm-g01-g10-20261230/**'
+      - 'reports/biovllm-g11-g15-20261231/**'
       - 'tests/test_bio*.py'
       - 'tests/bio_delivery_review.py'
       - 'tests/fixtures/bio_delivery/**'
@@ -69,6 +70,11 @@ jobs:
           python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheels" .
           python -m venv "$RUNNER_TEMP/client"
           "$RUNNER_TEMP/client/bin/python" -m pip install --no-index --no-deps "$RUNNER_TEMP"/wheels/*.whl
+      - name: Replay pinned attribution reports and negative controls with the base wheel
+        working-directory: reports/biovllm-g11-g15-20261231
+        run: |
+          sha256sum --check --strict SHA256SUMS
+          python -IBS verify.py --wheel "$RUNNER_TEMP"/wheels/*.whl
       - name: Check delivery, reversed order and sealed replay against independent counts
         run: |
           python -IBS tests/bio_delivery_review.py "$RUNNER_TEMP/review" --python "$RUNNER_TEMP/client/bin/python"
