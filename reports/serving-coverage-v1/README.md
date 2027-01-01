@@ -14,9 +14,9 @@ validation.csv。serving.csv 按原表、数据集、指标逐格列出依据。
 | ------------------------------------------------------------------------------------------- | -------: | -------: | -----: | ----------------------------------------------------------------------------------------- |
 | [引用已有实测](https://vllm-hust.sage.org.ai/reproduce.html?resolution=reused#coverage)     |       21 |        0 |    126 | [修正工作簿交叉核验](../qwen35-b0-xlsx-cross-validation-20261008/README.md)               |
 | [本轮公开补测](https://vllm-hust.sage.org.ai/reproduce.html?resolution=measured#coverage)   |       13 |        9 |    132 | 独立单轮服务测试                                                                          |
-| [企业内部复测](https://vllm-hust.sage.org.ai/reproduce.html?resolution=restricted#coverage) |        1 |        0 |      6 | 仅公开来源、配置、摘要和核验状态                                                          |
+| [企业内部复测](https://vllm-hust.sage.org.ai/reproduce.html?resolution=restricted#coverage) |        4 |        1 |     30 | 仅公开来源、配置、摘要和核验状态                                                          |
 | [专项协议](https://vllm-hust.sage.org.ai/reproduce.html?resolution=specialist#coverage)     |        5 |        5 |     60 | [专项任务范围 #244](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/issues/244) |
-| [未取得原件](https://vllm-hust.sage.org.ai/reproduce.html?resolution=missing#coverage)      |        3 |        1 |     24 | 缺少摘要一致的授权输入                                                                    |
+| [未取得原件](https://vllm-hust.sage.org.ai/reproduce.html?resolution=missing#coverage)      |        0 |        0 |      0 | 所有通用服务项均有实测依据                                                                |
 
 原有 35B 数据来自
 [具体配置场景](../../website-publication/data/dataset_validation_qwen35_tp2_ep_ctx32k_apcoff_inf_out256.json)。逐一比对工作簿中
@@ -63,7 +63,21 @@ InfiniteBench 仅测 math_find，取前 200 条，使用对应模型分词器保
 按原文件字段名取样，回放长度并合成文本，未复现原到达时间。WildChat-4.8M 按原频次保留重复请求。工具、代码和结构化文本只测单轮服务。HotpotQA
 ReAct、SyFi、τ²-bench、ToolBench 与 VisionArena 需要专用执行环境和判据，通用六项不适用。14B 文本模型不能接收 VisionArena 原图。
 
-PAIO Semantic-Similar 仅在受控环境完成固定子集验证，保留可公开的凭据。两模型缺 PAIO LongText，35B 另缺 Prefix-Shared 和
-Reuse-Conv。LongText 旧回执前三条约 7.7 万至 8.2 万 token，超过本次 32K 窗口。取得授权原件后仍须单列长上下文配置或约定分窗方法。逐组声明所需源摘要。旧版 27B
-的三条请求格式核验和不同配置的双后端路由试验无法填入上述缺项。保留
-[企业数据边界](../../docs/workload-data/ENTERPRISE_REQUESTS.zh-CN.md)，不发布企业原文、逐请求内容、模型回答、内部路径或运行凭据。
+## PAIO 原件追溯与受限补测
+
+2027 年 1 月 1 日补回此前缺失的 24 格。原公共表中 348 个空格的去向为 258 个公开值、30 个受限实测和 60 个需专项协议的指标。288
+个适用的通用服务指标均已有实测依据，未增加 B1 配对。
+
+- 对照[企业来源回执](../../docs/workload-data/ENTERPRISE_REQUESTS.zh-CN.md)和旧评测盘存档，逐文件核对原件大小与 SHA-256。
+- 对照[四卡路由实验](../prefix-router-qwen35-tp2-20261024/REPORT.zh-CN.md)追溯 Prefix-Shared 和 Reuse-Conv。两份
+  5,000 条请求的解包文件与归档原件逐字节一致。[固定子集](../prefix-router-qwen35-tp2-20261024/selected-manifest.json)中两组各
+  20 条消息的摘要也逐条吻合。现用 35B 单个双卡服务，关闭前缀缓存。未把旧双后端路由试验计作单服务吞吐。
+- [LongText](../../docs/workload-data/validation/paio-longtext-4000-npu-20261022.json) 共 4,000 条，旧版
+  27B 三条请求为 128K 配置的格式核验。本次分别用 35B 和 14B 在 32K 窗口补测。每条正文按对应模型的分词器从首尾各取至多 15,360 个
+  token，若切开字符则向内收缩，拼接后重新编码并确认不超过 30,720 个正文
+  token。聊天模板另计，保留输出空间。限于该窗口下的服务性能，不评价全长、答案正确率、缓存收益或生产请求代表性。
+
+以上四组独立补测均按原顺序取前 200 条单轮用户输入，沿用对应模型的硬件规格、服务和客户端配置。检查输入摘要、实际 token 总量、固定输出长度、请求状态、服务日志和结束后的设备状态。会话以新的
+session_id 单列，旧有 Semantic-Similar 和其他历史记录不变。归档位置仅能证明来源，早期公开回执未绑定具体宿主机。
+
+受限实测仅公开来源、配置、摘要及核验状态。离线包检查回执与服务会话的对应关系。数值栏保留空白，不能用公开材料独立复算这 30 个值。原始请求、回答、内部路径及私有日志不分发。

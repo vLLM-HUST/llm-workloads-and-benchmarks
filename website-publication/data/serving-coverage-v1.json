@@ -6156,10 +6156,18 @@
       "section": "A3",
       "label": "PAIO-LONGTEXT-4000",
       "profile": "qwen35-35b-a3b-bf16-tp2-ep-on-ctx32k-apc-off-full-decode-only-inf-out256",
-      "kind": "missing",
+      "kind": "restricted",
       "source_sha256": "97d40d4f66eb184ea13e24397b57614c70aedf2c9dea0d0f970c5b3547d6779c",
-      "note_zh": "未取得摘要匹配的授权原件。旧 27B 三条请求的格式核验与本配置不同，未补数。",
-      "note": "No matching authorized source file found. Prior three-request checks on 27B used a different contract."
+      "note_zh": "35B 双卡 vLLM 0.23。LongText 每条保留首尾各至多 15,360 个 token，正文上限 30,720。仅测窗口内服务，未验证原文全长或答案。 已核验原件及独立补测回执，企业数值不公开。",
+      "note": "35B TP2 vLLM 0.23. LongText retains up to 15,360 tokens from each end within a 30,720-token text budget. No full-length or answer-quality claim. The authorized source and independent measurement receipt were verified. Enterprise values are withheld.",
+      "session_id": "35b-paio",
+      "receipt": {
+        "input_sha256": "01256130d66f7bc763a9dd502a0c2b24dfe696414dab8a3b69b649e61b9ce10d",
+        "raw_sha256": "85472b1e245e11505d822deaca98cc99e9cdc12ffe785cd9d5d07c7e667c3a1f",
+        "terminal": "completed",
+        "checked": true
+      },
+      "date": "2027-01-01T02:33:16+00:00"
     },
     {
       "model": "35b",
@@ -6167,10 +6175,18 @@
       "section": "A1/A3",
       "label": "PAIO-PREFIX-SHARED-5000",
       "profile": "qwen35-35b-a3b-bf16-tp2-ep-on-ctx32k-apc-off-full-decode-only-inf-out256",
-      "kind": "missing",
+      "kind": "restricted",
       "source_sha256": "355ed42e0050bd178bee74f616d16c6036117f2eea338bb30eff0f941b86027e",
-      "note_zh": "未取得摘要匹配的授权原件。旧 27B 三条请求的格式核验与本配置不同，未补数。",
-      "note": "No matching authorized source file found. Prior three-request checks on 27B used a different contract."
+      "note_zh": "35B 双卡 vLLM 0.23。按原顺序取单轮请求，关闭前缀缓存，未评估缓存收益或任务正确率。 已核验原件及独立补测回执，企业数值不公开。",
+      "note": "35B TP2 vLLM 0.23. Single-turn inputs in source order with prefix caching off. No cache gain or task accuracy claim. The authorized source and independent measurement receipt were verified. Enterprise values are withheld.",
+      "session_id": "35b-paio",
+      "receipt": {
+        "input_sha256": "c13299b2f30e2767d996d9b87d0f307cb696c4301461a9a1149f7b8c0b8741da",
+        "raw_sha256": "e369311545d863de0d4405c1fa2f2edaea4f4f9a945a6368b5d3f91ca8b0baed",
+        "terminal": "completed",
+        "checked": true
+      },
+      "date": "2027-01-01T02:21:40+00:00"
     },
     {
       "model": "35b",
@@ -6178,10 +6194,18 @@
       "section": "A2/A4",
       "label": "PAIO-REUSE-CONV-5000",
       "profile": "qwen35-35b-a3b-bf16-tp2-ep-on-ctx32k-apc-off-full-decode-only-inf-out256",
-      "kind": "missing",
+      "kind": "restricted",
       "source_sha256": "3b69ef16266945121df6d752367c9d132f3a21de2dea0158fcd03f2014649a77",
-      "note_zh": "未取得摘要匹配的授权原件。旧 27B 三条请求的格式核验与本配置不同，未补数。",
-      "note": "No matching authorized source file found. Prior three-request checks on 27B used a different contract."
+      "note_zh": "35B 双卡 vLLM 0.23。按原顺序取单轮请求，关闭前缀缓存，未评估缓存收益或任务正确率。 已核验原件及独立补测回执，企业数值不公开。",
+      "note": "35B TP2 vLLM 0.23. Single-turn inputs in source order with prefix caching off. No cache gain or task accuracy claim. The authorized source and independent measurement receipt were verified. Enterprise values are withheld.",
+      "session_id": "35b-paio",
+      "receipt": {
+        "input_sha256": "8a80efeec048face16575706d0554141e61bb6f65e80da67be9b84865516271a",
+        "raw_sha256": "128156e2a8975ec1a70665c1bc9682224f9be4d62bdb88f7302e46d92bc92434",
+        "terminal": "completed",
+        "checked": true
+      },
+      "date": "2027-01-01T02:24:41+00:00"
     },
     {
       "model": "35b",
@@ -16469,10 +16493,18 @@
       "section": "A3",
       "label": "PAIO-LONGTEXT-4000",
       "profile": "qwen25-14b-fp16-tp1-ctx32k-apcoff-018-text",
-      "kind": "missing",
+      "kind": "restricted",
       "source_sha256": "97d40d4f66eb184ea13e24397b57614c70aedf2c9dea0d0f970c5b3547d6779c",
-      "note_zh": "未取得摘要匹配的授权原件。旧 27B 三条请求的格式核验与本配置不同，未补数。",
-      "note": "No matching authorized source file found. Prior three-request checks on 27B used a different contract."
+      "note_zh": "14B 单卡 vLLM 0.18 文本 SDK。LongText 每条保留首尾各至多 15,360 个 token，正文上限 30,720。仅测窗口内服务，未验证原文全长或答案。 已核验原件及独立补测回执，企业数值不公开。",
+      "note": "14B TP1 vLLM 0.18 text SDK. LongText retains up to 15,360 tokens from each end within a 30,720-token text budget. No full-length or answer-quality claim. The authorized source and independent measurement receipt were verified. Enterprise values are withheld.",
+      "session_id": "14b-paio",
+      "receipt": {
+        "input_sha256": "09b7702c1f978a86a11fe204e37514b779f5b494cbe4885c74cbb2d704ba140f",
+        "raw_sha256": "b8a1c31521f1eb7663ff8e46ea509f16bb2bf328038648d2164e533e7e2013ef",
+        "terminal": "completed",
+        "checked": true
+      },
+      "date": "2027-01-01T03:00:01+00:00"
     },
     {
       "model": "14b",
@@ -20039,6 +20071,48 @@
       "shutdown": "Owner SIGTERM after the last client",
       "started": "2026-12-31T18:09:54+00:00",
       "stopped": "2026-12-31T19:17:43+00:00"
+    },
+    "35b-paio": {
+      "model": "35b",
+      "model_config_sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944",
+      "automatic_cpu_binding_skipped": true,
+      "chat_requests_http_200": 600,
+      "effective_configuration_verified": true,
+      "groups": 3,
+      "hashes": {
+        "guard_after_sha256": "c90d05845e9573d7eb7e25f9f7f7e9e1de842741433e0d8c64db0d7ad5edd050",
+        "guard_before_sha256": "1611175b0300843b989112ebd615d997ce297eff73a5da2074cd57c365dd9441",
+        "server_log_sha256": "78e6dfea9177416015591a259e019448552783611c4d2ea63cc587cee18026d1",
+        "session_log_sha256": "60814e1075f4fd16435c5393e5ad2cf6e9bb1162e9449c01a250746d41b799a9"
+      },
+      "health": "ready",
+      "post_run_idle": true,
+      "ready": "2027-01-01T02:18:53+00:00",
+      "server_exit": 0,
+      "shutdown": "Owner SIGTERM after the last client",
+      "started": "2027-01-01T02:13:55+00:00",
+      "stopped": "2027-01-01T02:33:18+00:00"
+    },
+    "14b-paio": {
+      "model": "14b",
+      "model_config_sha256": "0f2085dbbe2ee251bd6a6a0797d84a6ce34436044d629aa3cba793b43d311a9e",
+      "automatic_cpu_binding_skipped": false,
+      "chat_requests_http_200": 200,
+      "effective_configuration_verified": true,
+      "groups": 1,
+      "hashes": {
+        "guard_after_sha256": "fc523b52d0918e86407a9dcb073831405170550fc9f2006e485885c280d248c4",
+        "guard_before_sha256": "d1db96be1e4a94501d92bb8fe6a4c0f1bfbc6b3a5b17600b1147e85e2a9b6e62",
+        "server_log_sha256": "8f7ef06eb5cdeaac5c2f4bb7f1b195db875318f2e79be20a608ab9a9cd00e141",
+        "session_log_sha256": "a191e942b83cd703ac01747c97a7961ca638151d33e9c7e050f45ead228ea4d7"
+      },
+      "health": "ready",
+      "post_run_idle": true,
+      "ready": "2027-01-01T02:25:45+00:00",
+      "server_exit": 0,
+      "shutdown": "Owner SIGTERM after the last client",
+      "started": "2027-01-01T02:19:58+00:00",
+      "stopped": "2027-01-01T03:00:10+00:00"
     }
   },
   "replay": {
