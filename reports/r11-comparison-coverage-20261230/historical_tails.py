@@ -16,7 +16,7 @@ C8 = "r10-35b-paired-full-20261125/continuous-c8.json"
 TAILS = ("ttft_p95_ms", "ttft_p99_ms", "tpot_p95_ms", "tpot_p99_ms")
 MODE = {"b0": ORIGINAL, "028": CANDIDATE, "r11": "r11"}
 SCHEMA = "r11-historical-tails/v1"
-CLOCKS_SHA256 = "64817ca2850e34a96ccddf49b734c3523e1f15dd3bc9cc9e7f8fd224df178c95"
+CLOCKS_SHA256 = "64817ca2850e34a96ccddf49b734c3523e1f15dd3bc9cc9e7f8fd224df178c95"  # pragma: allowlist secret - public relative clocks digest
 
 
 def check(ok, msg):
