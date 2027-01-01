@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17283,
+  "file_count": 17286,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -4689,10 +4689,11 @@
       "path": "reports/r11-comparison-coverage-20261230",
       "category": "reports-and-evidence",
       "write_policy": "preserve-raw-version-analysis",
-      "file_count": 4,
+      "file_count": 7,
       "formats": {
+        ".json": 1,
         ".md": 1,
-        ".py": 3
+        ".py": 5
       },
       "entrypoint_count": 1,
       "entrypoints": [

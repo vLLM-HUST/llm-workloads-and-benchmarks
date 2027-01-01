@@ -8,6 +8,7 @@ from pathlib import Path
 
 from extract_tails import extract
 from full_tails import extract_full
+import historical_tails
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "website-publication/data"
@@ -235,6 +236,7 @@ def build(archive, fullraw):
         set(rows) == set(observations["r11"]) and len(rows) == 11
         for rows in observations.values()
     )
+    historical_tails.include(result, DATA)
     return (
         json.dumps(
             result, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False

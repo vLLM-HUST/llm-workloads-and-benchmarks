@@ -6,7 +6,7 @@
   "official_changed": false,
   "denominator": 200,
   "sources": {
-    "data/hle-remaining-20261231-v1.json": "54e808a79c4d1e10b64da9bcee3fe0c86fc98c9feed04f181540de80d4319d5a"
+    "data/hle-remaining-20261231-v1.json": "3dd16f2dc40e752968f7efe55fa4b63cb91b3c00f58c218d0baa53cff228bfa7"
   },
   "review_sha256": "ebec6107f954114e0735d9911800e9442bff93396d3ffa7323b412aa3ca31f3b",
   "ledger_sha256": "28218f070348a2074476288508243abccc8c0467979d1badb20a4915175ef917",
