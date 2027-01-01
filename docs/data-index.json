@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17269,
+  "file_count": 17283,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -4960,19 +4960,21 @@
       "path": "reports/serving-coverage-v1",
       "category": "reports-and-evidence",
       "write_policy": "preserve-raw-version-analysis",
-      "file_count": 13,
+      "file_count": 27,
       "formats": {
-        ".json": 4,
-        ".md": 4,
-        ".py": 4,
+        ".json": 5,
+        ".md": 5,
+        ".py": 15,
+        ".txt": 1,
         "[no extension]": 1
       },
-      "entrypoint_count": 4,
+      "entrypoint_count": 5,
       "entrypoints": [
         "reports/serving-coverage-v1/README.md",
         "reports/serving-coverage-v1/SHA256SUMS",
         "reports/serving-coverage-v1/replay/inputs/README.md",
-        "reports/serving-coverage-v1/replay/other/README.md"
+        "reports/serving-coverage-v1/replay/other/README.md",
+        "reports/serving-coverage-v1/replay/specialist/README.md"
       ],
       "entrypoints_truncated": false
     },

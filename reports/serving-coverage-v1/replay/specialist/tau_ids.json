@@ -1,0 +1,8 @@
+[
+ "[mobile_data_issue]user_abroad_roaming_enabled_off[PERSONA:None]",
+ "[mobile_data_issue]user_abroad_roaming_disabled_on[PERSONA:Easy]",
+ "[mobile_data_issue]user_abroad_roaming_disabled_off[PERSONA:Hard]",
+ "[service_issue]lock_sim_card_pin[PERSONA:Hard]",
+ "[service_issue]contract_end_suspension[PERSONA:Hard]",
+ "[service_issue]airplane_mode_on|lock_sim_card_pin[PERSONA:Easy]"
+]
