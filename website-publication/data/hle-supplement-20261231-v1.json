@@ -10,7 +10,7 @@
     "data/hle-blind-review-20261231-v1.json": "535df6a744ef9f53128a3777dd51ee8782d3b7f0305522a672a33cc525e2f17b",
     "data/engine-release-history-v1.json": "0a8aa523215b36760eed4daf3d3d36ecf7c3d8c3ce764c0d9c104780a139db16",
     "data/five-datasets-r6-20261114/summary-public-v3.json": "f36a7a4997934d9a000db101f4488e4bde90bdc92d8f5389b6802dc4453fb145",
-    "data/r11-comparison-coverage-v1.json": "b1ec5cbfb4d21c388d727f9117154e3138ffa405277f824c6eb95d1349ff309c"
+    "data/r11-comparison-coverage-v1.json": "183843efd99a8b3c4b0e411da3c902120a66293afa6649948bf2e9d2a28bae57"
   },
   "scores": {
     "official-0.23.0": {

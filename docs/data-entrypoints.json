@@ -136,10 +136,10 @@
     "website-publication/data/greedy-bf16-v2-20261124/summary.json": "25164b4bea59dce65c33229a4629acd28682d7d1b8f323340bc43e5a5aa80557",
     "website-publication/data/hle-blind-review-20261231-v1.json": "535df6a744ef9f53128a3777dd51ee8782d3b7f0305522a672a33cc525e2f17b",
     "website-publication/data/hle-judge-recheck-20261230-v1.json": "c5e6af390ade5fe7049eec3b633b25b02bee451a5e221337f293a56d1510592e",
-    "website-publication/data/hle-r10-decision-20261231-v1.json": "e6d9a7b28e6afb63aceae891e647684e870caf883fd34a00228434834abc6d3c",
+    "website-publication/data/hle-r10-decision-20261231-v1.json": "48c02f04e50c4c02ed3e89a275453116d33a231d047758d1edf697e1caae7a65",
     "website-publication/data/hle-reasoning-cap-20261230-v1.json": "c669412ff017648466407a7b99632314c35fec6b93b85a779ad43a45cb781042",
-    "website-publication/data/hle-remaining-20261231-v1.json": "54e808a79c4d1e10b64da9bcee3fe0c86fc98c9feed04f181540de80d4319d5a",
-    "website-publication/data/hle-supplement-20261231-v1.json": "62e2fc874411da3a8424cddbb65167130784e68b29c4c594f0351e0f28082f28",
+    "website-publication/data/hle-remaining-20261231-v1.json": "3dd16f2dc40e752968f7efe55fa4b63cb91b3c00f58c218d0baa53cff228bfa7",
+    "website-publication/data/hle-supplement-20261231-v1.json": "4fda922795e2a610c9a153c764b0ef7ca3908582810e916f93889232fed7b3e0",
     "website-publication/data/hle-verified-20261015/bench-manifest.json.gz": "4e50b8fd370c96f20731374527f45208b93281970482952315f3fa29063cf109",
     "website-publication/data/hle-verified-20261015/bench-table.md.gz": "4f0d798f8ef8a8ed2b26179fa44435887fd5a2732c23c6136d4fddc0edfc6764",
     "website-publication/data/hle-verified-20261015/gold-manifest.json.gz": "0416563a7bcf2e227726f5888a8f0c1ea4e9935f2f40bc991c12d3e425799dec",
@@ -1504,7 +1504,7 @@
       "storage_paths": [
         "website-publication/data/hle-r10-decision-20261231-v1.json"
       ],
-      "sha256": "e6d9a7b28e6afb63aceae891e647684e870caf883fd34a00228434834abc6d3c",
+      "sha256": "48c02f04e50c4c02ed3e89a275453116d33a231d047758d1edf697e1caae7a65",
       "snapshot_publication_status": "not-in-snapshot"
     },
     {
@@ -1522,7 +1522,7 @@
       "storage_paths": [
         "website-publication/data/hle-remaining-20261231-v1.json"
       ],
-      "sha256": "54e808a79c4d1e10b64da9bcee3fe0c86fc98c9feed04f181540de80d4319d5a",
+      "sha256": "3dd16f2dc40e752968f7efe55fa4b63cb91b3c00f58c218d0baa53cff228bfa7",
       "snapshot_publication_status": "not-in-snapshot"
     },
     {
@@ -1531,7 +1531,7 @@
       "storage_paths": [
         "website-publication/data/hle-supplement-20261231-v1.json"
       ],
-      "sha256": "62e2fc874411da3a8424cddbb65167130784e68b29c4c594f0351e0f28082f28",
+      "sha256": "4fda922795e2a610c9a153c764b0ef7ca3908582810e916f93889232fed7b3e0",
       "snapshot_publication_status": "not-in-snapshot"
     },
     {
