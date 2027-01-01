@@ -336,7 +336,7 @@
     "website-publication/data/schemas/official_target_registry_v1.schema.json": "f107f9cd1f136757be280a3ee5b7e2028f86acf1acbcb7988a23509d8417d658",
     "website-publication/data/schemas/plugin_workload_navigation_v1.schema.json": "890ffe5d444f46a7aee8e3891204a4abfc7ac3827204a30407e04167a72c3351",
     "website-publication/data/schemas/plugin_workshop_metadata_v1.schema.json": "3cff1a787c8079cc9c80415cff40d1b33769e0e2f37b7b8397d319f5c1d0c284",
-    "website-publication/data/serving-coverage-v1.json": "631bc1aafc7d05ab23e395a723f33bc154ee858607b6cb4378ebe276a073d905",
+    "website-publication/data/serving-coverage-v1.json": "ce15a4fb5968a4e9332ef17790d7bea535a796d3859a8b296207b2bcdce4d4ad",
     "website-publication/data/serving-plans.json": "3d891e5921db1441539a56cc713d9ffb7d5b609cf6001ffa401226b623f0069b",
     "website-publication/data/sr-development-results-v1.json": "078792b5d50c397b1c5a0cc82eec63585ccf5129cbc6874a3063c0e517b31789",
     "website-publication/data/swe-bench-pro-real-agent-threeway-20261022/report.json": "7457b63321dd45b42187a121915ca1274a39e3f3c60618ceca8e7cd0dfd6293c",
@@ -3272,7 +3272,7 @@
       "storage_paths": [
         "website-publication/data/serving-coverage-v1.json"
       ],
-      "sha256": "631bc1aafc7d05ab23e395a723f33bc154ee858607b6cb4378ebe276a073d905",
+      "sha256": "ce15a4fb5968a4e9332ef17790d7bea535a796d3859a8b296207b2bcdce4d4ad",
       "snapshot_publication_status": "not-in-snapshot"
     },
     {
