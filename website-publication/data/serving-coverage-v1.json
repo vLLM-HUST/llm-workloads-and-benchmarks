@@ -34699,5 +34699,93 @@
         "tokens30": 33
       }
     ]
+  },
+  "hermes_followup": {
+    "schema": 1,
+    "date": "2027-01-01",
+    "model": "14b",
+    "call": 53,
+    "frontend": "python",
+    "cpu_only": true,
+    "scores_changed": false,
+    "requests": 51,
+    "targets": 54,
+    "response_tokens": 83,
+    "token_splits": 81,
+    "intervals": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      16,
+      82
+    ],
+    "runs": [
+      {
+        "kind": "stable",
+        "ref": "v0.36.0",
+        "pr": null,
+        "revision": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+        "parser_blob": "930215eba3b412e5a7abf6dbbbdbdc38a4b29ed7",
+        "stream_empty": 53,
+        "stream_invalid": 1,
+        "nonstream_empty": 52,
+        "nonstream_missing": 2,
+        "bytes53": 298,
+        "chunks_ok": 0,
+        "chunks_invalid": 88,
+        "synthetic": "invalid",
+        "malformed_outer": "invalid"
+      },
+      {
+        "kind": "main",
+        "ref": "main",
+        "pr": null,
+        "revision": "537c0cbd2dfb611dcb7841b1380139688450a2fd",
+        "parser_blob": "930215eba3b412e5a7abf6dbbbdbdc38a4b29ed7",
+        "stream_empty": 53,
+        "stream_invalid": 1,
+        "nonstream_empty": 52,
+        "nonstream_missing": 2,
+        "bytes53": 298,
+        "chunks_ok": 0,
+        "chunks_invalid": 88,
+        "synthetic": "invalid",
+        "malformed_outer": "invalid"
+      },
+      {
+        "kind": "candidate",
+        "ref": "#65247",
+        "pr": 65247,
+        "revision": "a139e767a6a9c80022ed6e186c9bc2dbfad899cf",
+        "parser_blob": "2ef6808a5c3001f67bd2ce16db4baf1dfe128327",
+        "stream_empty": 54,
+        "stream_invalid": 0,
+        "nonstream_empty": 52,
+        "nonstream_missing": 2,
+        "bytes53": 2,
+        "chunks_ok": 88,
+        "chunks_invalid": 0,
+        "synthetic": "empty",
+        "malformed_outer": "empty"
+      },
+      {
+        "kind": "candidate",
+        "ref": "#53638",
+        "pr": 53638,
+        "revision": "9fbb5eb5f70b46fedbc362f2c9a768e76800ed78",
+        "parser_blob": "9ef2ac4fc8aa7e83fedbbfe5874e545d9866aec1",
+        "stream_empty": 54,
+        "stream_invalid": 0,
+        "nonstream_empty": 52,
+        "nonstream_missing": 2,
+        "bytes53": 2,
+        "chunks_ok": 88,
+        "chunks_invalid": 0,
+        "synthetic": "empty",
+        "malformed_outer": "empty"
+      }
+    ]
   }
 }
