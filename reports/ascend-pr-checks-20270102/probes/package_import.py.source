@@ -1,0 +1,88 @@
+"""Direct import by package name from a pip --target installation."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+
+
+def run():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--site", required=True, type=Path)
+    parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--device", type=int, required=True)
+    parser.add_argument("--early", action="store_true")
+    args = parser.parse_args()
+    site = args.site.resolve(strict=True)
+    sys.path.insert(0, str(site))
+    vendor = site / "vllm_ascend/_cann_ops_custom/vendors/custom_transformer"
+    opp = "ASCEND_CUSTOM_OPP_PATH"
+    assert not os.getenv(opp)
+    if args.early:
+        os.environ[opp] = str(vendor)
+    data = dict(early=args.early, passed=False, phase="load")
+
+    def checkpoint():
+        args.out.write_text(json.dumps(data, indent=2) + "\n")
+
+    checkpoint()
+    try:
+        import torch
+        import torch_npu  # noqa: F401
+        import vllm_ascend.vllm_ascend_C as extension
+        import vllm_ascend
+
+        assert Path(vllm_ascend.__file__).resolve() == site / "vllm_ascend/__init__.py"
+        ext = Path(extension.__file__).resolve()
+        assert ext.parent == site / "vllm_ascend"
+        assert os.getenv(opp) == (str(vendor) if args.early else None)
+        data.update(
+            phase="inputs",
+            extension_sha256=hashlib.sha256(ext.read_bytes()).hexdigest(),
+        )
+        checkpoint()
+        torch.npu.set_device(args.device)
+        torch.set_num_threads(1)
+        g = torch.Generator(device="cpu").manual_seed(45)
+        cpu = [
+            torch.empty(shape, dtype=torch.float32).uniform_(1, 10, generator=g)
+            for shape in [(1000, 128), (1000, 128), (128,), (128,)]
+        ]
+        dev = torch.device(f"npu:{args.device}")
+        inputs = [v.to(dev) for v in cpu]
+        torch.npu.synchronize()
+        data.update(
+            phase="invoke",
+            inputs_sha256=hashlib.sha256(
+                b"".join(v.numpy().tobytes() for v in cpu)
+            ).hexdigest(),
+        )
+        checkpoint()
+        out = torch.ops._C_ascend.npu_add_rms_norm_bias(*inputs, 1e-6)
+        torch.npu.synchronize()
+        data.update(phase="compare")
+        x = cpu[0] + cpu[1]
+        inv = (x.square().mean(dim=-1, keepdim=True) + 1e-6).sqrt().reciprocal()
+        for name, value, ref in zip(
+            ("y", "rstd", "x"), out, (x * inv * cpu[2] + cpu[3], inv, x), strict=True
+        ):
+            assert value.device == dev
+            host = value.cpu()
+            torch.testing.assert_close(host, ref, rtol=2**-12, atol=2**-12)
+            data[name] = hashlib.sha256(host.contiguous().numpy().tobytes()).hexdigest()
+        data.update(phase="done", passed=True)
+    except Exception as exc:
+        data["exception"] = type(exc).__name__
+        raise
+    finally:
+        data["packaged_api_mapped"] = (
+            str(vendor / "op_api/lib/libcust_opapi.so")
+            in Path("/proc/self/maps").read_text()
+        )
+        checkpoint()
+
+
+if __name__ == "__main__":
+    run()

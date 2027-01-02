@@ -1,0 +1,42 @@
+"""Check every hashed member of the wheel RECORD before and after pip installation."""
+import base64
+import csv
+import hashlib
+import io
+import json
+from pathlib import Path
+import sys
+import zipfile
+
+
+def verify(wheel, site):
+    sha = hashlib.sha256(wheel.read_bytes()).hexdigest()
+    with zipfile.ZipFile(wheel) as z:
+        names = z.namelist()
+        (record,) = (name for name in names if name.endswith(".dist-info/RECORD"))
+        rows = list(csv.reader(io.StringIO(z.read(record).decode())))
+        assert len(names) == len(set(names)) == len(rows)
+        assert {r[0] for r in rows} == set(names)
+        assert (site / record).is_file()
+        count = 0
+        for name, expected, length in rows:
+            if name == record:
+                assert not expected and not length
+                continue
+            payload = z.read(name)
+            assert len(payload) == int(length)
+            digest = base64.urlsafe_b64encode(hashlib.sha256(payload).digest())
+            assert expected == "sha256=" + digest.decode().rstrip("=")
+            assert name.startswith(("vllm_ascend/", "vllm_ascend-"))
+            assert (site / name).read_bytes() == payload
+            count += 1
+        return {
+            "name": wheel.name,
+            "wheel_sha256": sha,
+            "verified_members": count,
+            "bytes": wheel.stat().st_size,
+        }
+
+
+if __name__ == "__main__":
+    print(json.dumps(verify(Path(sys.argv[1]), Path(sys.argv[2]))))

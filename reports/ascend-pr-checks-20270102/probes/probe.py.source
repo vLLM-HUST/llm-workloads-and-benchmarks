@@ -1,0 +1,455 @@
+"""Single-run A/B hardware probes for vllm-ascend #15543 and #15544.
+
+Set the scheduler/device visibility environment BEFORE invocation. Logs and
+results are local evidence, not sanitized for direct publication.
+"""
+
+import argparse
+import builtins
+import hashlib
+import importlib
+import importlib.metadata
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import sysconfig
+import traceback
+from types import ModuleType
+
+
+ROOT = Path(__file__).resolve().parent
+SOURCES = {
+    "triton": (
+        "vllm_ascend/__init__.py",
+        "e7f1f3fec51ed81c6da70d454cb0105cb303a11d",  # pragma: allowlist secret
+        "c2ca21e850e6378b1caf8b52c077e6cb71601acb",  # pragma: allowlist secret
+    ),
+    "cmake": (
+        "CMakeLists.txt",
+        "403b09a31e41821f076d275455c2135f9d16a0b3",  # pragma: allowlist secret
+        "844575c74d746e8f3c9210b74e0a55a7fa9ea118",  # pragma: allowlist secret
+    ),
+}
+GLUON = "triton.experimental.gluon"
+STUBS = [GLUON, GLUON + ".language"]
+FAULTS = [
+    "absent_parent",
+    "unusable_runtime",
+    "missing_experimental",
+    "missing_gluon",
+    "internal_dependency",
+    "import_error",
+]
+
+
+def blob(p):
+    data = p.read_bytes()
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def save(path, data):
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=True) + "\n")
+
+
+def dist_info():
+    info = {}
+    for name in (
+        "torch",
+        "torch-npu",
+        "triton",
+        "triton-ascend",
+        "vllm",
+        "vllm-ascend",
+        "pybind11",
+    ):
+        try:
+            info[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            pass
+    return info
+
+
+def verify_vector(a, row):
+    import torch
+    import torch_npu
+
+    torch.npu.set_device(a.device)
+    row.update(
+        device=torch.npu.current_device(),
+        device_name=torch.npu.get_device_name(a.device),
+        torch=torch.__version__,
+        torch_npu=torch_npu.__version__,
+        operation="triton.jit.add" if a.kind == "triton" else "torch.add",
+        dtype="float32",
+        vectors=[],
+    )
+    assert row["device"] == a.device
+    if a.kind == "triton":
+        from add_kernel import add
+    for n in (65536, 65539):
+        i = torch.arange(n, dtype=torch.int64, device="cpu")
+        x = ((i % 257) - 128).float() / 8
+        y = (((17 * i) % 509) - 254).float() / 16
+        expected = x + y
+        device = "npu:" + str(a.device)
+        xx, yy = x.to(device), y.to(device)
+        zz = torch.full_like(xx, float("nan"))
+        assert xx.device.type == yy.device.type == zz.device.type == "npu"
+        if a.kind == "triton":
+            add(xx, yy, zz)
+        else:
+            torch.add(xx, yy, out=zz)
+        torch.npu.synchronize()
+        value = zz.cpu()
+        row["vectors"].append(
+            dict(
+                n=n,
+                mismatches=int((value != expected).sum()),
+                max_abs=float((value - expected).abs().max()),
+                sha256=hashlib.sha256(value.numpy().tobytes()).hexdigest(),
+            )
+        )
+        torch.testing.assert_close(value, expected, atol=0, rtol=0)
+
+
+def triton_case(a, row):
+    case = a.child
+    assert "vllm_ascend" not in sys.modules
+    sys.path.insert(0, str(a.source))
+    expected = a.source / SOURCES["triton"][0]
+    assert Path(importlib.util.find_spec("vllm_ascend").origin).resolve() == expected
+    isolated = case != "native" or a.isolate_logger
+    row["isolated_logger"] = isolated
+    if isolated:
+        sys.modules["vllm_ascend.logger"] = ModuleType("vllm_ascend.logger")
+    # Deliberate controls only. The unmodified path has neither fault nor
+    # pre-imported Triton. Never share sys.modules between test cases.
+    if case == "absent_parent":
+        assert not any(k == "triton" or k.startswith("triton.") for k in sys.modules)
+        sys.modules["triton"] = None
+    elif case in FAULTS:
+        assert importlib.util.find_spec("triton") is not None
+        if case != "unusable_runtime":
+            import triton
+
+            row["parent_version"] = triton.__version__
+            for k in tuple(sys.modules):
+                if k == GLUON or k.startswith(GLUON + "."):
+                    del sys.modules[k]
+                if case == "missing_experimental" and k == "triton.experimental":
+                    del sys.modules[k]
+
+    original = builtins.__import__
+    faults = dict(
+        unusable_runtime="triton.runtime.jit",
+        missing_experimental="triton.experimental",
+        missing_gluon=GLUON,
+        internal_dependency="probe_missing_internal_dependency",
+    )
+    injected = []
+
+    def guarded(name, globals=None, locals=None, fromlist=(), level=0):
+        if (globals or {}).get("__name__") == "vllm_ascend":
+            if name == GLUON or (name == "triton" and case == "unusable_runtime"):
+                injected.append(name)
+                if case == "import_error":
+                    raise ImportError("induced import error inside Gluon")
+                raise ModuleNotFoundError("induced missing module", name=faults[case])
+        return original(name, globals, locals, fromlist, level)
+
+    if case in FAULTS[1:]:
+        builtins.__import__ = guarded
+    try:
+        plugin = importlib.import_module("vllm_ascend")
+    except ImportError as ex:
+        row["error"] = [type(ex).__name__, ex.name, str(ex)]
+        if a.role != "head" or case not in ("internal_dependency", "import_error"):
+            raise
+        if case == "internal_dependency":
+            assert isinstance(ex, ModuleNotFoundError) and ex.name == faults[case]
+        else:
+            assert (
+                type(ex) is ImportError
+                and str(ex) == "induced import error inside Gluon"
+            )
+        row["plugin_import"] = False
+    else:
+        row["plugin_import"] = True
+        assert Path(plugin.__file__).resolve() == expected
+        row["registered"] = plugin.register()
+        row["available"] = plugin._triton_available
+        assert row["registered"] == "vllm_ascend.platform.NPUPlatform"
+    finally:
+        builtins.__import__ = original
+        row["injected"] = injected
+        row["modules"] = {
+            k: (
+                "absent"
+                if k not in sys.modules
+                else "file"
+                if getattr(sys.modules[k], "__file__", None)
+                else "stub"
+            )
+            for k in ["triton", "triton.experimental"] + STUBS
+        }
+
+    if case in FAULTS:
+        if case != "absent_parent":
+            assert len(injected) == 1
+        head = a.role == "head"
+        propagate = head and case in ("internal_dependency", "import_error")
+        available = case != "absent_parent" and not (
+            head and case == "unusable_runtime"
+        )
+        stub = not head or case in ("missing_gluon", "missing_experimental")
+        assert row["plugin_import"] == (not propagate)
+        assert propagate or row["available"] == available
+        assert all(row["modules"][k] == ("stub" if stub else "absent") for k in STUBS)
+        return
+
+    assert row["available"]
+    import triton
+
+    row["triton"] = triton.__version__
+    row["triton_path"] = triton.__file__
+    row["gluon"] = {}
+    for k in STUBS:
+        module = importlib.import_module(k)
+        row["gluon"][k] = getattr(module, "__file__", None)
+    assert bool(row["gluon"][GLUON]) == bool(row["gluon"][STUBS[1]])
+    row["native_gluon"] = bool(row["gluon"][GLUON])
+    if not a.skip_npu:
+        verify_vector(a, row)
+
+
+def get_probe_results(trace):
+    found = {}
+    if not trace.exists():
+        return found
+    for line in trace.read_text(errors="replace").splitlines():
+        try:
+            t = json.loads(line)
+        except ValueError:
+            continue
+        args = t.get("args", [])
+        if (
+            t.get("cmd") == "list"
+            and args[:2] == ["APPEND", "CMAKE_PREFIX_PATH"]
+            and len(args) == 3
+        ):
+            found.setdefault("prefix", args[2])
+        if t.get("cmd") == "set" and args[:1] == ["TORCH_VERSION"] and len(args) >= 2:
+            found.setdefault("version", args[1])
+    return found
+
+
+def configure(a, case, row):
+    import pybind11
+
+    guard = case == "blocked"
+    path = a.out / case
+    build = path / "build"
+    audit = path / "audit"
+    audit.mkdir(parents=True)
+    report = path / "audit.jsonl"
+    trace = path / "trace.jsonl"
+    shutil.copyfile(ROOT / "import_audit.py", audit / "sitecustomize.py")
+    env = os.environ.copy()
+    for k in ("Torch_ROOT", "Torch_DIR", "CMAKE_PREFIX_PATH"):
+        env.pop(k, None)
+    env.update(
+        PROBE_BLOCK=str(int(guard)),
+        PROBE_FILE=str(report),
+        PYTHONPATH=os.pathsep.join(
+            [str(audit)] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else [])
+        ),
+    )
+    torch_root = Path(importlib.util.find_spec("torch").origin).resolve().parent
+    npu_root = Path(importlib.util.find_spec("torch_npu").origin).resolve().parent
+    prefix = torch_root / "share" / "cmake"
+    torch_version = importlib.metadata.version("torch")
+    row.update(torch_expected=torch_version, prefix_expected=str(prefix))
+    assert (prefix / "Torch/TorchConfig.cmake").is_file()
+    cmd = [
+        a.cmake,
+        "-S",
+        str(a.source),
+        "-B",
+        str(build),
+        "--trace-expand",
+        "--trace-format=json-v1",
+        "--trace-redirect=" + str(trace),
+        "--trace-source=" + str(a.source / "CMakeLists.txt"),
+        "--trace-source=" + str(a.source / "cmake/utils.cmake"),
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_INSTALL_PREFIX=" + str(path / "install"),
+        "-DPYTHON_EXECUTABLE=" + sys.executable,
+        "-DPYTHON_INCLUDE_PATH=" + sysconfig.get_path("include"),
+        "-DCMAKE_PREFIX_PATH=" + pybind11.get_cmake_dir(),
+        "-DSOC_VERSION=" + a.soc,
+        "-DASCEND_HOME_PATH=" + a.home,
+        "-DTORCH_NPU_PATH=" + str(npu_root),
+    ]
+    save(path / "cmd.json", cmd)
+    with (path / "configure.log").open("wb") as f:
+        cp = subprocess.run(
+            cmd,
+            cwd=path,
+            env=env,
+            stdout=f,
+            stderr=subprocess.STDOUT,
+            timeout=a.timeout,
+        )
+    probes = get_probe_results(trace)
+    imports = (
+        [json.loads(s) for s in report.read_text().splitlines()]
+        if report.exists()
+        else []
+    )
+    row.update(configure_rc=cp.returncode, probes=probes, imports=imports)
+    cache = build / "CMakeCache.txt"
+    if cache.is_file():
+        for line in cache.read_text(errors="replace").splitlines():
+            if line.startswith("Torch_DIR:"):
+                row["torch_dir"] = line.split("=", 1)[1]
+    assert all(not i["pre"] for i in imports)
+    if guard and a.role == "base":
+        assert cp.returncode != 0
+        assert len(imports) == 1 and imports[0]["stage"] == "prefix"
+        assert imports[0]["blocked"] == ["torch"]
+        assert "Induced import failure in configure" in (
+            path / "configure.log"
+        ).read_text(errors="replace")
+        row["blocked_as_expected"] = True
+        return
+    assert [i["stage"] for i in imports] == ["prefix", "version"]
+    if a.role == "head":
+        assert all(not i["loaded"] and not i["attempts"] for i in imports)
+    else:
+        assert all("torch" in i["loaded"] and "torch" in i["attempts"] for i in imports)
+    assert Path(probes["prefix"]).resolve() == prefix
+    assert Path(row["torch_dir"]).resolve() == (prefix / "Torch").resolve()
+    assert probes["version"] == torch_version
+    row["discovery_verified"] = True
+    assert cp.returncode == 0, "see configure.log"
+
+
+def run_case(a, case, row):
+    path = a.out / case
+    path.mkdir()
+    if case in ("normal", "blocked"):
+        configure(a, case, row)
+        return
+    log = path / "run.log"
+    cmd = [
+        sys.executable,
+        "-B",
+        str(ROOT / "probe.py"),
+        a.kind,
+        "--child",
+        case,
+        "--source",
+        str(a.source),
+        "--role",
+        a.role,
+        "--out",
+        str(a.out),
+        "--device",
+        str(a.device),
+    ]
+    if a.skip_npu:
+        cmd.append("--skip-npu")
+    if a.isolate_logger:
+        cmd.append("--isolate-logger")
+    with log.open("wb") as f:
+        cp = subprocess.run(
+            cmd, cwd=path, stdout=f, stderr=subprocess.STDOUT, timeout=a.timeout
+        )
+    details = path / "case.json"
+    if details.is_file():
+        row.update(json.loads(details.read_text()))
+    assert cp.returncode == 0 and details.exists(), "see " + str(log)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("kind", choices=("triton", "cmake"))
+    p.add_argument("--source", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--role", choices=("base", "head"), required=True)
+    p.add_argument("--device", type=int, default=0)
+    p.add_argument("--timeout", type=int, default=600)
+    p.add_argument("--soc")
+    p.add_argument("--home", default=os.environ.get("ASCEND_HOME_PATH"))
+    p.add_argument("--cmake", default="cmake")
+    p.add_argument("--isolate-logger", action="store_true")
+    p.add_argument("--skip-npu", action="store_true")
+    p.add_argument("--child", help=argparse.SUPPRESS)
+    a = p.parse_args()
+    if not __debug__:
+        raise RuntimeError("Requires assertions enabled. Do not run under -O.")
+    a.out = a.out.resolve()
+    a.source = a.source.resolve(strict=True)
+    src, base, head = SOURCES[a.kind]
+    source_blob = blob(a.source / src)
+    assert source_blob == (base if a.role == "base" else head), (
+        a.source / src,
+        source_blob,
+    )
+    if a.child:
+        row = {}
+        try:
+            if a.kind == "triton":
+                triton_case(a, row)
+            else:
+                verify_vector(a, row)
+        finally:
+            save(a.out / a.child / "case.json", row)
+        return
+    if a.kind == "cmake":
+        if not a.soc or not a.home:
+            p.error("cmake requires --soc and --home (or ASCEND_HOME_PATH)")
+        assert (
+            blob(a.source / "cmake/utils.cmake")
+            == "57b38acfe6b5043816a5d2d417cc58d52f68eaec"  # pragma: allowlist secret
+        )
+        cases = ["normal", "blocked"] + ([] if a.skip_npu else ["torch_npu"])
+    else:
+        cases = FAULTS + ["native"]
+    a.out.mkdir(parents=True)
+    result = dict(
+        kind=a.kind,
+        role=a.role,
+        blob=source_blob,
+        python=sys.version,
+        versions=dist_info(),
+        no_device=a.skip_npu,
+        cases={},
+    )
+    if a.kind == "cmake":
+        result.update(
+            soc=a.soc,
+            cmake=subprocess.check_output(
+                [a.cmake, "--version"], text=True
+            ).splitlines()[0],
+        )
+    for case in cases:
+        row = result["cases"][case] = {}
+        try:
+            run_case(a, case, row)
+            row["as_expected"] = True
+        except Exception:
+            row["as_expected"] = False
+            row["exception"] = traceback.format_exc()
+        print(case, json.dumps(row), flush=True)
+        save(a.out / "result.json", result)
+    if not all(row["as_expected"] for row in result["cases"].values()):
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

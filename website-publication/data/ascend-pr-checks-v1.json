@@ -1,0 +1,88 @@
+{
+  "schema": "ascend-pr-checks/v1",
+  "date": "2027-01-02",
+  "category": "supplementary",
+  "report": "reports/ascend-pr-checks-20270102",
+  "evidence_sha256": "b2acff5217011e484014da5f3bf78a2dd9815c610b993cd4f9e0cb54bd18102f",
+  "environment": {
+    "zh": "Ascend 910B2 · CANN 9.1.0 · Torch 2.13.0+cpu · torch-npu 2.13.0.post1",
+    "en": "Ascend 910B2 · CANN 9.1.0 · Torch 2.13.0+cpu · torch-npu 2.13.0.post1"
+  },
+  "checks": [
+    {
+      "number": 12316,
+      "base": "51133d998eea2dbfb16d14cadbcc75c7df652dd5",
+      "head": "549103a024096228774b3dd03af40356b3a52e6b",
+      "title": {
+        "zh": "安装 wheel 后加载自定义算子",
+        "en": "Custom operator lookup in installed wheels"
+      },
+      "method": {
+        "zh": "分别构建并安装两个完整 A2 wheel，每份核对 2,179 个带哈希的文件。用 AddRmsNormBias 区分符号查找和 NPU 执行。",
+        "en": "Built and installed both full A2 wheels and verified all 2,179 hashed members per wheel. Tested symbol lookup and NPU execution separately with AddRmsNormBias."
+      },
+      "before": {
+        "zh": "未注册或在导入后才注册算子目录，均找不到所需符号。提前注册可正常执行。",
+        "en": "Lookup failed when the operator directory was unset or registered after import. Registering it before import worked."
+      },
+      "after": {
+        "zh": "导入后再注册也可执行。指定独立副本时，两个符号均优先来自该副本。若始终未注册，虽能绑定包内符号，执行仍报 EZ1009。",
+        "en": "Late registration worked. Both symbols came from the explicitly registered copy when supplied. Without registration, the packaged symbols bound but execution still failed with EZ1009."
+      },
+      "scope": {
+        "zh": "成功用例的三个输出分别逐位一致。当前环境执行该算子仍需设置 ASCEND_CUSTOM_OPP_PATH。",
+        "en": "All successful runs produced bitwise-identical results for each of the three outputs. This operator still needs ASCEND_CUSTOM_OPP_PATH in the tested environment."
+      }
+    },
+    {
+      "number": 15543,
+      "base": "51133d998eea2dbfb16d14cadbcc75c7df652dd5",
+      "head": "148473cbab4bfcb7c859adcef0712136c22313fb",
+      "title": {
+        "zh": "Triton 与 Gluon 的导入回退",
+        "en": "Triton and Gluon import fallback"
+      },
+      "method": {
+        "zh": "分别注入 6 种导入故障。正常环境另用原生 Gluon 和实际日志模块加载插件，在 NPU 上运行 Triton JIT 向量加法。",
+        "en": "Checked six induced import failures separately. With native Gluon and the real logger, loaded the plugin and ran Triton JIT vector addition on the NPU."
+      },
+      "before": {
+        "zh": "6 种故障都触发 Gluon 占位模块，内部依赖缺失和导入异常也被掩盖。",
+        "en": "All six faults installed Gluon stubs, hiding a missing internal dependency and a separate import error."
+      },
+      "after": {
+        "zh": "仅缺少 experimental 或 Gluon 时使用占位模块。Triton 缺失或不可用时标记为不可用，另外两种内部异常原样抛出。",
+        "en": "Only missing experimental or Gluon triggered stubs. Missing or broken Triton was marked unavailable. Both internal errors propagated."
+      },
+      "scope": {
+        "zh": "两版正常路径各测 65,536 和 65,539 个 FP32 元素，均与 CPU 逐元素一致。故障注入仅验证导入逻辑。",
+        "en": "Both revisions matched the CPU reference exactly for 65,536 and 65,539 FP32 elements on the normal path. The induced faults test import behavior only."
+      }
+    },
+    {
+      "number": 15544,
+      "base": "51133d998eea2dbfb16d14cadbcc75c7df652dd5",
+      "head": "76ecf3c47df80c332a3d8d76fb0964a081465419",
+      "title": {
+        "zh": "CMake 探测 Torch 路径和版本",
+        "en": "Torch path and version discovery in CMake"
+      },
+      "method": {
+        "zh": "用 CMake 4.4.2 配置项目，分别允许和阻断探测进程导入 Torch。两版各自用普通配置编译扩展，在 NPU 上运行 Gemma RMSNorm。",
+        "en": "Ran CMake 4.4.2 with and without Torch imports blocked in the probes. Built the extension from each normal configuration and ran Gemma RMSNorm on the NPU."
+      },
+      "before": {
+        "zh": "普通配置成功，两次探测都加载了 torch 和 torch_npu。阻断后，配置在探测路径时失败。",
+        "en": "Configuration succeeded normally. Both probes loaded torch and torch_npu. Blocking imports caused configuration to fail at path discovery."
+      },
+      "after": {
+        "zh": "两种配置均成功。路径和版本与安装值一致，两次探测都没有尝试导入 torch 或 torch_npu。",
+        "en": "Both configurations succeeded with the installed path and version. Neither probe attempted to import torch or torch_npu."
+      },
+      "scope": {
+        "zh": "两个扩展的 FP32 输出 y 和 rstd 分别逐位一致。相对 CPU 参考，最大绝对误差分别为 4.77×10⁻⁷ 和 1.19×10⁻⁷。仅验证 127 × 1,024 这一种形状。",
+        "en": "Both extensions produced bitwise-identical FP32 y and rstd. Maximum absolute errors against the CPU reference were 4.77×10⁻⁷ and 1.19×10⁻⁷, respectively. Only shape 127 × 1,024 was tested."
+      }
+    }
+  ]
+}

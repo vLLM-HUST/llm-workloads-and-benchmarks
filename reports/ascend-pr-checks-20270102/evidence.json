@@ -1,0 +1,1253 @@
+{
+  "schema": "ascend-pr-evidence/v1",
+  "date": "2027-01-02",
+  "environment": {
+    "device_name": "Ascend910B2",
+    "platform": "openEuler aarch64",
+    "toolkit": "CANN 9.1.0",
+    "driver": "26.0.rc1",
+    "python": "3.12.13",
+    "torch": "2.13.0+cpu",
+    "torch_npu": "2.13.0.post1",
+    "catlass": "41bf90da655bba3c66d0acd7e00abe33960ecfd6"
+  },
+  "runs": {
+    "12316": {
+      "source": "csrc/aclnn_torch_adapter/op_api_common.h",
+      "base": {
+        "commit": "51133d998eea2dbfb16d14cadbcc75c7df652dd5",
+        "wheel": "vllm_ascend-0.36.0.dev0-cp312-cp312-linux_aarch64.whl",
+        "wheel_sha256": "d6993355f04bdb322b169eb0c0c8f51dcc54d141d57b118c3cfb2407831eb263",
+        "probe_sha256": "18100b89b4b25d4ec97a1d231ac72fda857d0b2a7c3cf14aaf8e2be773de1d79",
+        "matching_kernel_objects": 3,
+        "files": {
+          "vllm_ascend/_cann_ops_custom/vendors/custom_transformer/op_api/lib/libcust_opapi.so": "58c3e6d123d35c7564b8250023c7412878e3f48fcb9bd7b3bb7ca855c4ff8d9a",
+          "vllm_ascend/_cann_ops_custom/vendors/custom_transformer/op_impl/ai_core/tbe/kernel/ascend910b/add_rms_norm_bias/AddRmsNormBias_19e35017264aa50680f35d13d8badd71.o": "bb08d51527c2928342429e681006a97ea0488b5788df85711f6ff25ae4f5e1b4",
+          "vllm_ascend/_cann_ops_custom/vendors/custom_transformer/op_impl/ai_core/tbe/kernel/ascend910b/add_rms_norm_bias/AddRmsNormBias_352d2859a07d64c080e8dfc836d9897f.o": "a2d046e510f90f48a102a1065eeeb55b2fe26f933ebb2b26e0de8a25d18ad3b6",
+          "vllm_ascend/_cann_ops_custom/vendors/custom_transformer/op_impl/ai_core/tbe/kernel/ascend910b/add_rms_norm_bias/AddRmsNormBias_6dc9d65746f49267d3d534b1b9ba85f9.o": "00976f18e261b499ba12b0a74e82974db43d292261356da049b7df6dbcb25867",
+          "vllm_ascend/vllm_ascend_C.cpython-312-aarch64-linux-gnu.so": "e39a7e8162b9ffbed72d989b2d3159d96daec148c234cf083fce528ffb956270"
+        },
+        "source_sha256": {
+          "wheel": "30a2889f38c64a89fd0a5bc7fd0e6be8f426164c4fec6c8af29f2bb526c9c1ea",
+          "bare": "e22b43cac93e345103ee54c4c389f024a1205a73590f22e839622d261050a84c",
+          "late": "cc8c1d5da8463399176b68dbc3f306fdfc21fcdbf35a22933102aaa3219e6d9d",
+          "early": "54d3b5b2dfe6c82f93335fd0d0dc6908be7cc8e2e59eeb1e108d9db8ef954bc6",
+          "priority": "81518045009d6339d5fdc2ecdfd9d1e1f0dae803d3d91285b25cbbf33d90288f",
+          "package_bare": "4d47739dc31c1aec75b6938bd4372b432392740d8e3bb5646217eeb0489d47cf",
+          "package_early": "bf67c79815392f8fbbdfdfc8b21f66b8acffd6924d7c435606667fb96d08f54f"
+        },
+        "cases": {
+          "bare": {
+            "rc": 1,
+            "phase": "torch_op",
+            "call_markers": [
+              "begin",
+              "end"
+            ],
+            "wheel_api_bound": false,
+            "dladdr_matches": false,
+            "numeric_ok": false,
+            "wheel_op_pass": false,
+            "python_plugin_imported": false,
+            "inputs_sha256": "397e691e9d24d93652556eea0b3461b3799548df7f765fd0c256b116a9843b55",
+            "seed": 45,
+            "atol": 0.000244140625,
+            "rtol": 0.000244140625,
+            "shape": [
+              1000,
+              128
+            ],
+            "dtype": "torch.float32",
+            "device_name": "Ascend910B2",
+            "python": "3.12.13",
+            "glibc": [
+              "glibc",
+              "2.38"
+            ],
+            "torch": "2.13.0+cpu",
+            "torch_npu": "2.13.0.post1",
+            "opp": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "outputs": {},
+            "error_kind": "symbol_lookup",
+            "symbol_observations": {
+              "aclnnAddRmsNormBias": {
+                "observed": false,
+                "selected_packaged_library": false
+              },
+              "aclnnAddRmsNormBiasGetWorkspaceSize": {
+                "observed": false,
+                "selected_packaged_library": false
+              }
+            }
+          },
+          "late": {
+            "rc": 1,
+            "phase": "torch_op",
+            "call_markers": [
+              "begin",
+              "end"
+            ],
+            "wheel_api_bound": false,
+            "dladdr_matches": false,
+            "numeric_ok": false,
+            "wheel_op_pass": false,
+            "python_plugin_imported": false,
+            "inputs_sha256": "397e691e9d24d93652556eea0b3461b3799548df7f765fd0c256b116a9843b55",
+            "seed": 45,
+            "atol": 0.000244140625,
+            "rtol": 0.000244140625,
+            "shape": [
+              1000,
+              128
+            ],
+            "dtype": "torch.float32",
+            "device_name": "Ascend910B2",
+            "python": "3.12.13",
+            "glibc": [
+              "glibc",
+              "2.38"
+            ],
+            "torch": "2.13.0+cpu",
+            "torch_npu": "2.13.0.post1",
+            "opp": [
+              false,
+              false,
+              true,
+              true
+            ],
+            "outputs": {},
+            "error_kind": "symbol_lookup",
+            "symbol_observations": {
+              "aclnnAddRmsNormBias": {
+                "observed": false,
+                "selected_packaged_library": false
+              },
+              "aclnnAddRmsNormBiasGetWorkspaceSize": {
+                "observed": false,
+                "selected_packaged_library": false
+              }
+            }
+          },
+          "early": {
+            "rc": 0,
+            "phase": "done",
+            "call_markers": [
+              "begin",
+              "end"
+            ],
+            "wheel_api_bound": true,
+            "dladdr_matches": true,
+            "numeric_ok": true,
+            "wheel_op_pass": true,
+            "python_plugin_imported": false,
+            "inputs_sha256": "397e691e9d24d93652556eea0b3461b3799548df7f765fd0c256b116a9843b55",
+            "seed": 45,
+            "atol": 0.000244140625,
+            "rtol": 0.000244140625,
+            "shape": [
+              1000,
+              128
+            ],
+            "dtype": "torch.float32",
+            "device_name": "Ascend910B2",
+            "python": "3.12.13",
+            "glibc": [
+              "glibc",
+              "2.38"
+            ],
+            "torch": "2.13.0+cpu",
+            "torch_npu": "2.13.0.post1",
+            "opp": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "outputs": {
+              "rstd": {
+                "shape": [
+                  1000,
+                  1
+                ],
+                "max_abs": 1.4901161193847656e-08,
+                "sha256": "2726826eeb25756f0a1ac4eb5fa408d752488167467acb9a294677c77b3a4431"
+              },
+              "x": {
+                "shape": [
+                  1000,
+                  128
+                ],
+                "max_abs": 0.0,
+                "sha256": "54ba852c8520bf37c8528779224fffc4989eae52b9487c50319566564c527a4b"
+              },
+              "y": {
+                "shape": [
+                  1000,
+                  128
+                ],
+                "max_abs": 3.814697265625e-06,
+                "sha256": "da555bbe7e845445b77c4cf08a5754a7f5c386d6dd0fcbb103780fbd3da39873"
+              }
+            },
+            "symbol_observations": {
+              "aclnnAddRmsNormBias": {
+                "observed": true,
+                "selected_packaged_library": true
+              },
+              "aclnnAddRmsNormBiasGetWorkspaceSize": {
+                "observed": true,
+                "selected_packaged_library": true
+              }
+            }
+          }
+        },
+        "installation": {
+          "name": "vllm_ascend-0.36.0.dev0-cp312-cp312-linux_aarch64.whl",
+          "wheel_sha256": "d6993355f04bdb322b169eb0c0c8f51dcc54d141d57b118c3cfb2407831eb263",
+          "verified_members": 2179,
+          "bytes": 22463402
+        },
+        "build": {
+          "MAX_JOBS": 12,
+          "COMPILE_CUSTOM_KERNELS": 1,
+          "SOC_VERSION": "ascend910b2",
+          "SETUPTOOLS_SCM_PRETEND_VERSION": "0.36.0.dev0"
+        },
+        "priority": {
+          "case": "late_distinct_vendor",
+          "copy": {
+            "additional_pyc": 0,
+            "all_copied_files_verified": true,
+            "all_wheel_members_verified": true,
+            "files": 948,
+            "manifest_sha256": "94930cc4dea97b8e21ede0e1b15c9ec67fd81b888854807c1b4db2268442ea26",
+            "wheel_files": 948
+          },
+          "early_control": {
+            "early_wheel_op_pass": true,
+            "same_base_env": true,
+            "same_runtime_and_inputs": true,
+            "same_wheel": true
+          },
+          "explicit_priority_verified": false,
+          "inputs_sha256": "397e691e9d24d93652556eea0b3461b3799548df7f765fd0c256b116a9843b55",
+          "late_registration_verified": true,
+          "markers_complete": true,
+          "module_relative_observed": false,
+          "numeric_ok": false,
+          "output_max_abs": {},
+          "pass": false,
+          "phase": "torch_op",
+          "probe_sha256": "ef98bdc7a458b82d6e21c320bca6a24fe18d41059cc2c9e9e72c0c930ed61634",
+          "rc": 1,
+          "selected": "unverified",
+          "symbols": {
+            "aclnnAddRmsNormBias": {
+              "dladdr_matches": false,
+              "first_handle": "unobserved",
+              "first_provider": "unobserved",
+              "observed_providers": []
+            },
+            "aclnnAddRmsNormBiasGetWorkspaceSize": {
+              "dladdr_matches": false,
+              "first_handle": "unobserved",
+              "first_provider": "unobserved",
+              "observed_providers": []
+            }
+          },
+          "wheel_sha256": "d6993355f04bdb322b169eb0c0c8f51dcc54d141d57b118c3cfb2407831eb263",
+          "output_sha256": {},
+          "error_kind": "symbol_lookup"
+        },
+        "package": {
+          "bare": {
+            "early": false,
+            "passed": false,
+            "phase": "invoke",
+            "extension_sha256": "e39a7e8162b9ffbed72d989b2d3159d96daec148c234cf083fce528ffb956270",
+            "inputs_sha256": "397e691e9d24d93652556eea0b3461b3799548df7f765fd0c256b116a9843b55",
+            "exception": "RuntimeError",
+            "packaged_api_mapped": false,
+            "error_kind": "symbol_lookup"
+          },
+          "early": {
+            "early": true,
+            "passed": true,
+            "phase": "done",
+            "extension_sha256": "e39a7e8162b9ffbed72d989b2d3159d96daec148c234cf083fce528ffb956270",
+            "inputs_sha256": "397e691e9d24d93652556eea0b3461b3799548df7f765fd0c256b116a9843b55",
+            "y": "da555bbe7e845445b77c4cf08a5754a7f5c386d6dd0fcbb103780fbd3da39873",
+            "rstd": "2726826eeb25756f0a1ac4eb5fa408d752488167467acb9a294677c77b3a4431",
+            "x": "54ba852c8520bf37c8528779224fffc4989eae52b9487c50319566564c527a4b",
+            "packaged_api_mapped": true
+          }
+        },
+        "blob": "04d27d0cf56100a77c5826d4a8cb513902dc749c"
+      },
+      "head": {
+        "commit": "549103a024096228774b3dd03af40356b3a52e6b",
+        "wheel": "vllm_ascend-0.36.0.dev0-cp312-cp312-linux_aarch64.whl",
+        "wheel_sha256": "a682dbe788ba10327562b74f84bba58778ab14fcefd1f9c1ede12a1cef6b7e15",
+        "probe_sha256": "18100b89b4b25d4ec97a1d231ac72fda857d0b2a7c3cf14aaf8e2be773de1d79",
+        "matching_kernel_objects": 3,
+        "files": {
+          "vllm_ascend/_cann_ops_custom/vendors/custom_transformer/op_api/lib/libcust_opapi.so": "624c5406c6c0cbfe3c3afec69e04a9e56f5f5f9c64c95fa60e511cd5b5d384d5",
+          "vllm_ascend/_cann_ops_custom/vendors/custom_transformer/op_impl/ai_core/tbe/kernel/ascend910b/add_rms_norm_bias/AddRmsNormBias_19e35017264aa50680f35d13d8badd71.o": "bb08d51527c2928342429e681006a97ea0488b5788df85711f6ff25ae4f5e1b4",
+          "vllm_ascend/_cann_ops_custom/vendors/custom_transformer/op_impl/ai_core/tbe/kernel/ascend910b/add_rms_norm_bias/AddRmsNormBias_352d2859a07d64c080e8dfc836d9897f.o": "a2d046e510f90f48a102a1065eeeb55b2fe26f933ebb2b26e0de8a25d18ad3b6",
+          "vllm_ascend/_cann_ops_custom/vendors/custom_transformer/op_impl/ai_core/tbe/kernel/ascend910b/add_rms_norm_bias/AddRmsNormBias_6dc9d65746f49267d3d534b1b9ba85f9.o": "00976f18e261b499ba12b0a74e82974db43d292261356da049b7df6dbcb25867",
+          "vllm_ascend/vllm_ascend_C.cpython-312-aarch64-linux-gnu.so": "c432119caf5d5f7f50a4a5a5c65fdb6cbd30bc1b81e8025c633a24aa1efdf9e1"
+        },
+        "source_sha256": {
+          "wheel": "3749309567c387dc85a149614761f382aa412e54a4237c8ea3b2e90d6fbd08db",
+          "bare": "dbaaeafc6372eafb19e9ef1f62ff2494e719d2e846f91e7c1a83f78de65f8984",
+          "late": "a8442912c7fcfaddff0533f506b23a83ac5ace8d45e421c1ab06c4cf282e5982",
+          "early": "bca4d36cbe71f3244e660a96cfd30380844519ab4b7bcac12eecbad1239a05bc",
+          "priority": "a8f15358864770062af30309e4c2b41aab0404030fcda85508045aac72cf2da1",
+          "package_bare": "663844479a310df3e687a3176a605e1b1800d6395976ed6ec6861eb434549760",
+          "package_early": "3a291a077832b8804dc65332656ff0e8379d2c55c3400304f822317c28c1bb4f"
+        },
+        "cases": {
+          "bare": {
+            "rc": 1,
+            "phase": "torch_op",
+            "call_markers": [
+              "begin",
+              "end"
+            ],
+            "wheel_api_bound": true,
+            "dladdr_matches": true,
+            "numeric_ok": false,
+            "wheel_op_pass": false,
+            "python_plugin_imported": false,
+            "inputs_sha256": "397e691e9d24d93652556eea0b3461b3799548df7f765fd0c256b116a9843b55",
+            "seed": 45,
+            "atol": 0.000244140625,
+            "rtol": 0.000244140625,
+            "shape": [
+              1000,
+              128
+            ],
+            "dtype": "torch.float32",
+            "device_name": "Ascend910B2",
+            "python": "3.12.13",
+            "glibc": [
+              "glibc",
+              "2.38"
+            ],
+            "torch": "2.13.0+cpu",
+            "torch_npu": "2.13.0.post1",
+            "opp": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "outputs": {},
+            "error_kind": "EZ1009",
+            "symbol_observations": {
+              "aclnnAddRmsNormBias": {
+                "observed": true,
+                "selected_packaged_library": true
+              },
+              "aclnnAddRmsNormBiasGetWorkspaceSize": {
+                "observed": true,
+                "selected_packaged_library": true
+              }
+            }
+          },
+          "late": {
+            "rc": 0,
+            "phase": "done",
+            "call_markers": [
+              "begin",
+              "end"
+            ],
+            "wheel_api_bound": true,
+            "dladdr_matches": true,
+            "numeric_ok": true,
+            "wheel_op_pass": true,
+            "python_plugin_imported": false,
+            "inputs_sha256": "397e691e9d24d93652556eea0b3461b3799548df7f765fd0c256b116a9843b55",
+            "seed": 45,
+            "atol": 0.000244140625,
+            "rtol": 0.000244140625,
+            "shape": [
+              1000,
+              128
+            ],
+            "dtype": "torch.float32",
+            "device_name": "Ascend910B2",
+            "python": "3.12.13",
+            "glibc": [
+              "glibc",
+              "2.38"
+            ],
+            "torch": "2.13.0+cpu",
+            "torch_npu": "2.13.0.post1",
+            "opp": [
+              false,
+              false,
+              true,
+              true
+            ],
+            "outputs": {
+              "rstd": {
+                "shape": [
+                  1000,
+                  1
+                ],
+                "max_abs": 1.4901161193847656e-08,
+                "sha256": "2726826eeb25756f0a1ac4eb5fa408d752488167467acb9a294677c77b3a4431"
+              },
+              "x": {
+                "shape": [
+                  1000,
+                  128
+                ],
+                "max_abs": 0.0,
+                "sha256": "54ba852c8520bf37c8528779224fffc4989eae52b9487c50319566564c527a4b"
+              },
+              "y": {
+                "shape": [
+                  1000,
+                  128
+                ],
+                "max_abs": 3.814697265625e-06,
+                "sha256": "da555bbe7e845445b77c4cf08a5754a7f5c386d6dd0fcbb103780fbd3da39873"
+              }
+            },
+            "symbol_observations": {
+              "aclnnAddRmsNormBias": {
+                "observed": true,
+                "selected_packaged_library": true
+              },
+              "aclnnAddRmsNormBiasGetWorkspaceSize": {
+                "observed": true,
+                "selected_packaged_library": true
+              }
+            }
+          },
+          "early": {
+            "rc": 0,
+            "phase": "done",
+            "call_markers": [
+              "begin",
+              "end"
+            ],
+            "wheel_api_bound": true,
+            "dladdr_matches": true,
+            "numeric_ok": true,
+            "wheel_op_pass": true,
+            "python_plugin_imported": false,
+            "inputs_sha256": "397e691e9d24d93652556eea0b3461b3799548df7f765fd0c256b116a9843b55",
+            "seed": 45,
+            "atol": 0.000244140625,
+            "rtol": 0.000244140625,
+            "shape": [
+              1000,
+              128
+            ],
+            "dtype": "torch.float32",
+            "device_name": "Ascend910B2",
+            "python": "3.12.13",
+            "glibc": [
+              "glibc",
+              "2.38"
+            ],
+            "torch": "2.13.0+cpu",
+            "torch_npu": "2.13.0.post1",
+            "opp": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "outputs": {
+              "rstd": {
+                "shape": [
+                  1000,
+                  1
+                ],
+                "max_abs": 1.4901161193847656e-08,
+                "sha256": "2726826eeb25756f0a1ac4eb5fa408d752488167467acb9a294677c77b3a4431"
+              },
+              "x": {
+                "shape": [
+                  1000,
+                  128
+                ],
+                "max_abs": 0.0,
+                "sha256": "54ba852c8520bf37c8528779224fffc4989eae52b9487c50319566564c527a4b"
+              },
+              "y": {
+                "shape": [
+                  1000,
+                  128
+                ],
+                "max_abs": 3.814697265625e-06,
+                "sha256": "da555bbe7e845445b77c4cf08a5754a7f5c386d6dd0fcbb103780fbd3da39873"
+              }
+            },
+            "symbol_observations": {
+              "aclnnAddRmsNormBias": {
+                "observed": true,
+                "selected_packaged_library": true
+              },
+              "aclnnAddRmsNormBiasGetWorkspaceSize": {
+                "observed": true,
+                "selected_packaged_library": true
+              }
+            }
+          }
+        },
+        "installation": {
+          "name": "vllm_ascend-0.36.0.dev0-cp312-cp312-linux_aarch64.whl",
+          "wheel_sha256": "a682dbe788ba10327562b74f84bba58778ab14fcefd1f9c1ede12a1cef6b7e15",
+          "verified_members": 2179,
+          "bytes": 22465166
+        },
+        "build": {
+          "MAX_JOBS": 8,
+          "COMPILE_CUSTOM_KERNELS": 1,
+          "SOC_VERSION": "ascend910b2",
+          "SETUPTOOLS_SCM_PRETEND_VERSION": "0.36.0.dev0",
+          "custom_operator_cache_hits": 128
+        },
+        "priority": {
+          "case": "late_distinct_vendor",
+          "copy": {
+            "additional_pyc": 0,
+            "all_copied_files_verified": true,
+            "all_wheel_members_verified": true,
+            "files": 948,
+            "manifest_sha256": "1b9f73388e408dcc70989640c1b4d48b8662d0e52b568228f9d296e01ec38903",
+            "wheel_files": 948
+          },
+          "early_control": {
+            "early_wheel_op_pass": true,
+            "same_base_env": true,
+            "same_output_bits": {
+              "rstd": true,
+              "x": true,
+              "y": true
+            },
+            "same_runtime_and_inputs": true,
+            "same_wheel": true
+          },
+          "explicit_priority_verified": true,
+          "inputs_sha256": "397e691e9d24d93652556eea0b3461b3799548df7f765fd0c256b116a9843b55",
+          "late_registration_verified": true,
+          "markers_complete": true,
+          "module_relative_observed": false,
+          "numeric_ok": true,
+          "output_max_abs": {
+            "rstd": 1.4901161193847656e-08,
+            "x": 0.0,
+            "y": 3.814697265625e-06
+          },
+          "pass": true,
+          "phase": "done",
+          "probe_sha256": "ef98bdc7a458b82d6e21c320bca6a24fe18d41059cc2c9e9e72c0c930ed61634",
+          "rc": 0,
+          "selected": "explicit_copy",
+          "symbols": {
+            "aclnnAddRmsNormBias": {
+              "dladdr_matches": true,
+              "first_handle": "explicit_copy",
+              "first_provider": "explicit_copy",
+              "observed_providers": [
+                "explicit_copy"
+              ]
+            },
+            "aclnnAddRmsNormBiasGetWorkspaceSize": {
+              "dladdr_matches": true,
+              "first_handle": "explicit_copy",
+              "first_provider": "explicit_copy",
+              "observed_providers": [
+                "explicit_copy"
+              ]
+            }
+          },
+          "wheel_sha256": "a682dbe788ba10327562b74f84bba58778ab14fcefd1f9c1ede12a1cef6b7e15",
+          "output_sha256": {
+            "rstd": "2726826eeb25756f0a1ac4eb5fa408d752488167467acb9a294677c77b3a4431",
+            "x": "54ba852c8520bf37c8528779224fffc4989eae52b9487c50319566564c527a4b",
+            "y": "da555bbe7e845445b77c4cf08a5754a7f5c386d6dd0fcbb103780fbd3da39873"
+          }
+        },
+        "package": {
+          "bare": {
+            "early": false,
+            "passed": false,
+            "phase": "invoke",
+            "extension_sha256": "c432119caf5d5f7f50a4a5a5c65fdb6cbd30bc1b81e8025c633a24aa1efdf9e1",
+            "inputs_sha256": "397e691e9d24d93652556eea0b3461b3799548df7f765fd0c256b116a9843b55",
+            "exception": "RuntimeError",
+            "packaged_api_mapped": true,
+            "error_kind": "EZ1009"
+          },
+          "early": {
+            "early": true,
+            "passed": true,
+            "phase": "done",
+            "extension_sha256": "c432119caf5d5f7f50a4a5a5c65fdb6cbd30bc1b81e8025c633a24aa1efdf9e1",
+            "inputs_sha256": "397e691e9d24d93652556eea0b3461b3799548df7f765fd0c256b116a9843b55",
+            "y": "da555bbe7e845445b77c4cf08a5754a7f5c386d6dd0fcbb103780fbd3da39873",
+            "rstd": "2726826eeb25756f0a1ac4eb5fa408d752488167467acb9a294677c77b3a4431",
+            "x": "54ba852c8520bf37c8528779224fffc4989eae52b9487c50319566564c527a4b",
+            "packaged_api_mapped": true
+          }
+        },
+        "blob": "313358254da35c9331e3db626896eb422f72eadf"
+      }
+    },
+    "15543": {
+      "source": "vllm_ascend/__init__.py",
+      "base": {
+        "commit": "51133d998eea2dbfb16d14cadbcc75c7df652dd5",
+        "role": "base",
+        "kind": "triton",
+        "blob": "e7f1f3fec51ed81c6da70d454cb0105cb303a11d",
+        "versions": {
+          "torch": "2.13.0+cpu",
+          "torch-npu": "2.13.0.post1",
+          "triton": "3.5.0",
+          "triton-ascend": "3.6.0.post4",
+          "vllm": "0.23.0+empty",
+          "vllm-ascend": "0.23.0",
+          "pybind11": "3.1.0"
+        },
+        "no_device": false,
+        "source_sha256": "b00d1cd615dfdfc3f717f15243dd8efeb49374a67eabb2eb8b5fde1ac987a356",
+        "python": "3.12.13",
+        "cases": {
+          "absent_parent": {
+            "as_expected": true,
+            "isolated_logger": true,
+            "plugin_import": true,
+            "available": false,
+            "registered": "vllm_ascend.platform.NPUPlatform",
+            "injected": [],
+            "modules": {
+              "triton": "stub",
+              "triton.experimental": "stub",
+              "triton.experimental.gluon": "stub",
+              "triton.experimental.gluon.language": "stub"
+            }
+          },
+          "unusable_runtime": {
+            "as_expected": true,
+            "isolated_logger": true,
+            "plugin_import": true,
+            "available": true,
+            "registered": "vllm_ascend.platform.NPUPlatform",
+            "injected": [
+              "triton.experimental.gluon"
+            ],
+            "modules": {
+              "triton": "file",
+              "triton.experimental": "stub",
+              "triton.experimental.gluon": "stub",
+              "triton.experimental.gluon.language": "stub"
+            }
+          },
+          "missing_experimental": {
+            "as_expected": true,
+            "isolated_logger": true,
+            "plugin_import": true,
+            "available": true,
+            "registered": "vllm_ascend.platform.NPUPlatform",
+            "injected": [
+              "triton.experimental.gluon"
+            ],
+            "modules": {
+              "triton": "file",
+              "triton.experimental": "stub",
+              "triton.experimental.gluon": "stub",
+              "triton.experimental.gluon.language": "stub"
+            },
+            "parent_version": "3.6.0"
+          },
+          "missing_gluon": {
+            "as_expected": true,
+            "isolated_logger": true,
+            "plugin_import": true,
+            "available": true,
+            "registered": "vllm_ascend.platform.NPUPlatform",
+            "injected": [
+              "triton.experimental.gluon"
+            ],
+            "modules": {
+              "triton": "file",
+              "triton.experimental": "stub",
+              "triton.experimental.gluon": "stub",
+              "triton.experimental.gluon.language": "stub"
+            },
+            "parent_version": "3.6.0"
+          },
+          "internal_dependency": {
+            "as_expected": true,
+            "isolated_logger": true,
+            "plugin_import": true,
+            "available": true,
+            "registered": "vllm_ascend.platform.NPUPlatform",
+            "injected": [
+              "triton.experimental.gluon"
+            ],
+            "modules": {
+              "triton": "file",
+              "triton.experimental": "stub",
+              "triton.experimental.gluon": "stub",
+              "triton.experimental.gluon.language": "stub"
+            },
+            "parent_version": "3.6.0"
+          },
+          "import_error": {
+            "as_expected": true,
+            "isolated_logger": true,
+            "plugin_import": true,
+            "available": true,
+            "registered": "vllm_ascend.platform.NPUPlatform",
+            "injected": [
+              "triton.experimental.gluon"
+            ],
+            "modules": {
+              "triton": "file",
+              "triton.experimental": "stub",
+              "triton.experimental.gluon": "stub",
+              "triton.experimental.gluon.language": "stub"
+            },
+            "parent_version": "3.6.0"
+          },
+          "native": {
+            "as_expected": true,
+            "isolated_logger": false,
+            "plugin_import": true,
+            "available": true,
+            "registered": "vllm_ascend.platform.NPUPlatform",
+            "injected": [],
+            "modules": {
+              "triton": "file",
+              "triton.experimental": "file",
+              "triton.experimental.gluon": "file",
+              "triton.experimental.gluon.language": "file"
+            },
+            "native_gluon": true,
+            "triton": "3.6.0",
+            "device_name": "Ascend910B2",
+            "torch": "2.13.0+cpu",
+            "torch_npu": "2.13.0.post1",
+            "operation": "triton.jit.add",
+            "dtype": "float32",
+            "vectors": [
+              {
+                "n": 65536,
+                "mismatches": 0,
+                "max_abs": 0.0,
+                "sha256": "43671b324f1825207169e4fbfe09ab31fd15fe3ba14fe28a5d35eca18507908a"
+              },
+              {
+                "n": 65539,
+                "mismatches": 0,
+                "max_abs": 0.0,
+                "sha256": "65a18758c46ff634e952cecb60665e5840d9fd5e0cc8c684078f699a6f2b411d"
+              }
+            ]
+          }
+        }
+      },
+      "head": {
+        "commit": "148473cbab4bfcb7c859adcef0712136c22313fb",
+        "role": "head",
+        "kind": "triton",
+        "blob": "c2ca21e850e6378b1caf8b52c077e6cb71601acb",
+        "versions": {
+          "torch": "2.13.0+cpu",
+          "torch-npu": "2.13.0.post1",
+          "triton": "3.5.0",
+          "triton-ascend": "3.6.0.post4",
+          "vllm": "0.23.0+empty",
+          "vllm-ascend": "0.23.0",
+          "pybind11": "3.1.0"
+        },
+        "no_device": false,
+        "source_sha256": "a24b3ea0d1164f9a43ac485eb93fde26b279ca6c8a8e6b8fa9876a0f5424ef86",
+        "python": "3.12.13",
+        "cases": {
+          "absent_parent": {
+            "as_expected": true,
+            "isolated_logger": true,
+            "plugin_import": true,
+            "available": false,
+            "registered": "vllm_ascend.platform.NPUPlatform",
+            "injected": [],
+            "modules": {
+              "triton": "stub",
+              "triton.experimental": "absent",
+              "triton.experimental.gluon": "absent",
+              "triton.experimental.gluon.language": "absent"
+            }
+          },
+          "unusable_runtime": {
+            "as_expected": true,
+            "isolated_logger": true,
+            "plugin_import": true,
+            "available": false,
+            "registered": "vllm_ascend.platform.NPUPlatform",
+            "injected": [
+              "triton"
+            ],
+            "modules": {
+              "triton": "absent",
+              "triton.experimental": "absent",
+              "triton.experimental.gluon": "absent",
+              "triton.experimental.gluon.language": "absent"
+            }
+          },
+          "missing_experimental": {
+            "as_expected": true,
+            "isolated_logger": true,
+            "plugin_import": true,
+            "available": true,
+            "registered": "vllm_ascend.platform.NPUPlatform",
+            "injected": [
+              "triton.experimental.gluon"
+            ],
+            "modules": {
+              "triton": "file",
+              "triton.experimental": "stub",
+              "triton.experimental.gluon": "stub",
+              "triton.experimental.gluon.language": "stub"
+            },
+            "parent_version": "3.6.0"
+          },
+          "missing_gluon": {
+            "as_expected": true,
+            "isolated_logger": true,
+            "plugin_import": true,
+            "available": true,
+            "registered": "vllm_ascend.platform.NPUPlatform",
+            "injected": [
+              "triton.experimental.gluon"
+            ],
+            "modules": {
+              "triton": "file",
+              "triton.experimental": "stub",
+              "triton.experimental.gluon": "stub",
+              "triton.experimental.gluon.language": "stub"
+            },
+            "parent_version": "3.6.0"
+          },
+          "internal_dependency": {
+            "as_expected": true,
+            "isolated_logger": true,
+            "plugin_import": false,
+            "injected": [
+              "triton.experimental.gluon"
+            ],
+            "modules": {
+              "triton": "file",
+              "triton.experimental": "absent",
+              "triton.experimental.gluon": "absent",
+              "triton.experimental.gluon.language": "absent"
+            },
+            "parent_version": "3.6.0",
+            "error": [
+              "ModuleNotFoundError",
+              "probe_missing_internal_dependency"
+            ]
+          },
+          "import_error": {
+            "as_expected": true,
+            "isolated_logger": true,
+            "plugin_import": false,
+            "injected": [
+              "triton.experimental.gluon"
+            ],
+            "modules": {
+              "triton": "file",
+              "triton.experimental": "absent",
+              "triton.experimental.gluon": "absent",
+              "triton.experimental.gluon.language": "absent"
+            },
+            "parent_version": "3.6.0",
+            "error": [
+              "ImportError",
+              null
+            ]
+          },
+          "native": {
+            "as_expected": true,
+            "isolated_logger": false,
+            "plugin_import": true,
+            "available": true,
+            "registered": "vllm_ascend.platform.NPUPlatform",
+            "injected": [],
+            "modules": {
+              "triton": "file",
+              "triton.experimental": "file",
+              "triton.experimental.gluon": "file",
+              "triton.experimental.gluon.language": "file"
+            },
+            "native_gluon": true,
+            "triton": "3.6.0",
+            "device_name": "Ascend910B2",
+            "torch": "2.13.0+cpu",
+            "torch_npu": "2.13.0.post1",
+            "operation": "triton.jit.add",
+            "dtype": "float32",
+            "vectors": [
+              {
+                "n": 65536,
+                "mismatches": 0,
+                "max_abs": 0.0,
+                "sha256": "43671b324f1825207169e4fbfe09ab31fd15fe3ba14fe28a5d35eca18507908a"
+              },
+              {
+                "n": 65539,
+                "mismatches": 0,
+                "max_abs": 0.0,
+                "sha256": "65a18758c46ff634e952cecb60665e5840d9fd5e0cc8c684078f699a6f2b411d"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "15544": {
+      "source": "CMakeLists.txt",
+      "base": {
+        "commit": "51133d998eea2dbfb16d14cadbcc75c7df652dd5",
+        "role": "base",
+        "kind": "cmake",
+        "blob": "403b09a31e41821f076d275455c2135f9d16a0b3",
+        "versions": {
+          "torch": "2.13.0+cpu",
+          "torch-npu": "2.13.0.post1",
+          "triton": "3.5.0",
+          "triton-ascend": "3.6.0.post4",
+          "vllm": "0.23.0+empty",
+          "vllm-ascend": "0.23.0",
+          "pybind11": "3.1.0"
+        },
+        "no_device": false,
+        "soc": "ascend910b2",
+        "cmake": "cmake version 4.4.2",
+        "source_sha256": "173160bcad369faa1c4b14d9f4a4266d47937d9f97c716cf4fd714f2e00b7010",
+        "python": "3.12.13",
+        "cases": {
+          "normal": {
+            "as_expected": true,
+            "configure_rc": 0,
+            "torch_expected": "2.13.0+cpu",
+            "discovery_verified": true,
+            "imports": [
+              {
+                "stage": "prefix",
+                "pre": [],
+                "attempts": [
+                  "torch"
+                ],
+                "blocked": [],
+                "loaded": [
+                  "torch",
+                  "torch_npu"
+                ]
+              },
+              {
+                "stage": "version",
+                "pre": [],
+                "attempts": [
+                  "torch"
+                ],
+                "blocked": [],
+                "loaded": [
+                  "torch",
+                  "torch_npu"
+                ]
+              }
+            ],
+            "detected_version": "2.13.0+cpu",
+            "prefix_matches": true,
+            "torch_config_matches": true
+          },
+          "blocked": {
+            "as_expected": true,
+            "configure_rc": 1,
+            "torch_expected": "2.13.0+cpu",
+            "blocked_as_expected": true,
+            "imports": [
+              {
+                "stage": "prefix",
+                "pre": [],
+                "attempts": [
+                  "torch"
+                ],
+                "blocked": [
+                  "torch"
+                ],
+                "loaded": []
+              }
+            ],
+            "detected_version": null,
+            "prefix_matches": false,
+            "torch_config_matches": false
+          },
+          "torch_npu": {
+            "as_expected": true,
+            "device_name": "Ascend910B2",
+            "torch": "2.13.0+cpu",
+            "torch_npu": "2.13.0.post1",
+            "operation": "torch.add",
+            "dtype": "float32",
+            "vectors": [
+              {
+                "n": 65536,
+                "mismatches": 0,
+                "max_abs": 0.0,
+                "sha256": "43671b324f1825207169e4fbfe09ab31fd15fe3ba14fe28a5d35eca18507908a"
+              },
+              {
+                "n": 65539,
+                "mismatches": 0,
+                "max_abs": 0.0,
+                "sha256": "65a18758c46ff634e952cecb60665e5840d9fd5e0cc8c684078f699a6f2b411d"
+              }
+            ]
+          }
+        },
+        "compiled_extension": {
+          "extension": "vllm_ascend_C.cpython-312-aarch64-linux-gnu.so",
+          "extension_sha256": "e39a7e8162b9ffbed72d989b2d3159d96daec148c234cf083fce528ffb956270",
+          "device_name": "Ascend910B2",
+          "operator": "torch.ops._C_ascend.npu_gemma_rms_norm",
+          "shape": [
+            127,
+            1024
+          ],
+          "dtype": "float32",
+          "eps": 1e-06,
+          "atol": 1e-05,
+          "rtol": 1e-05,
+          "x": "b2406b1305f2a816e5ffe01e0f6fc6440274377871de55bc465acdb243e57bf4",
+          "gamma": "47c9848c1c3e76f49a74e42df7d014cfd5b0c2f41e89673245cf76dac1fa3d05",
+          "y": {
+            "max_abs": 4.76837158203125e-07,
+            "shape": [
+              127,
+              1024
+            ],
+            "sha256": "f40e6417a9200b98eb37a553052bc9d0d7c25ca0037e6f09583812b13ecfe4bd"
+          },
+          "rstd": {
+            "max_abs": 1.1920928955078125e-07,
+            "shape": [
+              127,
+              1
+            ],
+            "sha256": "e0309d51b6401e3a243c312481ae4e3a7d96566c89d15197bcf5fb19860d00e3"
+          },
+          "source_sha256": "ab497bf84da370bb540aa55c877a38b71db12f54a94263dd0bb4f874252bef38"
+        }
+      },
+      "head": {
+        "commit": "76ecf3c47df80c332a3d8d76fb0964a081465419",
+        "role": "head",
+        "kind": "cmake",
+        "blob": "844575c74d746e8f3c9210b74e0a55a7fa9ea118",
+        "versions": {
+          "torch": "2.13.0+cpu",
+          "torch-npu": "2.13.0.post1",
+          "triton": "3.5.0",
+          "triton-ascend": "3.6.0.post4",
+          "vllm": "0.23.0+empty",
+          "vllm-ascend": "0.23.0",
+          "pybind11": "3.1.0"
+        },
+        "no_device": false,
+        "soc": "ascend910b2",
+        "cmake": "cmake version 4.4.2",
+        "source_sha256": "daea755fc3cc19781181a04a9cdfd2baa388dd6833e0f2d8849be2ffe954424d",
+        "python": "3.12.13",
+        "cases": {
+          "normal": {
+            "as_expected": true,
+            "configure_rc": 0,
+            "torch_expected": "2.13.0+cpu",
+            "discovery_verified": true,
+            "imports": [
+              {
+                "stage": "prefix",
+                "pre": [],
+                "attempts": [],
+                "blocked": [],
+                "loaded": []
+              },
+              {
+                "stage": "version",
+                "pre": [],
+                "attempts": [],
+                "blocked": [],
+                "loaded": []
+              }
+            ],
+            "detected_version": "2.13.0+cpu",
+            "prefix_matches": true,
+            "torch_config_matches": true
+          },
+          "blocked": {
+            "as_expected": true,
+            "configure_rc": 0,
+            "torch_expected": "2.13.0+cpu",
+            "discovery_verified": true,
+            "imports": [
+              {
+                "stage": "prefix",
+                "pre": [],
+                "attempts": [],
+                "blocked": [],
+                "loaded": []
+              },
+              {
+                "stage": "version",
+                "pre": [],
+                "attempts": [],
+                "blocked": [],
+                "loaded": []
+              }
+            ],
+            "detected_version": "2.13.0+cpu",
+            "prefix_matches": true,
+            "torch_config_matches": true
+          },
+          "torch_npu": {
+            "as_expected": true,
+            "device_name": "Ascend910B2",
+            "torch": "2.13.0+cpu",
+            "torch_npu": "2.13.0.post1",
+            "operation": "torch.add",
+            "dtype": "float32",
+            "vectors": [
+              {
+                "n": 65536,
+                "mismatches": 0,
+                "max_abs": 0.0,
+                "sha256": "43671b324f1825207169e4fbfe09ab31fd15fe3ba14fe28a5d35eca18507908a"
+              },
+              {
+                "n": 65539,
+                "mismatches": 0,
+                "max_abs": 0.0,
+                "sha256": "65a18758c46ff634e952cecb60665e5840d9fd5e0cc8c684078f699a6f2b411d"
+              }
+            ]
+          }
+        },
+        "compiled_extension": {
+          "extension": "vllm_ascend_C.cpython-312-aarch64-linux-gnu.so",
+          "extension_sha256": "ffedc4e1467658ce35ef44f286e8ebae22d3adf137c471731330fc427df2cf2f",
+          "device_name": "Ascend910B2",
+          "operator": "torch.ops._C_ascend.npu_gemma_rms_norm",
+          "shape": [
+            127,
+            1024
+          ],
+          "dtype": "float32",
+          "eps": 1e-06,
+          "atol": 1e-05,
+          "rtol": 1e-05,
+          "x": "b2406b1305f2a816e5ffe01e0f6fc6440274377871de55bc465acdb243e57bf4",
+          "gamma": "47c9848c1c3e76f49a74e42df7d014cfd5b0c2f41e89673245cf76dac1fa3d05",
+          "y": {
+            "max_abs": 4.76837158203125e-07,
+            "shape": [
+              127,
+              1024
+            ],
+            "sha256": "f40e6417a9200b98eb37a553052bc9d0d7c25ca0037e6f09583812b13ecfe4bd"
+          },
+          "rstd": {
+            "max_abs": 1.1920928955078125e-07,
+            "shape": [
+              127,
+              1
+            ],
+            "sha256": "e0309d51b6401e3a243c312481ae4e3a7d96566c89d15197bcf5fb19860d00e3"
+          },
+          "source_sha256": "c07e426e8db55bd3e01d93c225a6b0b90e68b8542e40028c3c0080d0ff42b23a"
+        }
+      }
+    }
+  },
+  "cross_checks": {
+    "same_script": true,
+    "same_base_env": true,
+    "different_extension": true,
+    "different_wheels": true,
+    "controls_ok": true,
+    "no_python_plugin": true,
+    "same_device": true,
+    "same_device_name": true,
+    "same_python": true,
+    "same_torch": true,
+    "same_torch_npu": true,
+    "same_glibc": true,
+    "same_inputs_sha256": true,
+    "same_seed": true,
+    "same_shape": true,
+    "same_dtype": true,
+    "same_rtol": true,
+    "same_atol": true,
+    "opp_timing": true
+  },
+  "probe_sources": {
+    "probe.py": {
+      "original_sha256": "66470e1cbad0990e964f01d7cf96c9dc74cc88f49b9ca0d6a75524947da54d3d",
+      "restore_extra_lf": false,
+      "public_git_blob_lines": [
+        28,
+        29,
+        33,
+        34,
+        418
+      ]
+    },
+    "import_audit.py": {
+      "original_sha256": "32d60fa6538e730be4065fdbc48469c8705d2ea6cb636a0f72a5e28e07cd0a61",
+      "restore_extra_lf": false
+    },
+    "add_kernel.py": {
+      "original_sha256": "5c74d3c6759b8e06931c51f0b035fb4dca8bdcf7b8286590a274a313c0084a73",
+      "restore_extra_lf": false
+    },
+    "op15544.py": {
+      "original_sha256": "83747d1286318aec9c8f459c966bc89279210a721b907f11d958e230550ec971",
+      "restore_extra_lf": false
+    },
+    "verify_install.py": {
+      "original_sha256": "d0f3526b3db52d30787672301a25a105de9e6ca9f7573f730060242bbd3aaece",
+      "restore_extra_lf": false
+    },
+    "probe12316_import.py": {
+      "original_sha256": "18100b89b4b25d4ec97a1d231ac72fda857d0b2a7c3cf14aaf8e2be773de1d79",
+      "restore_extra_lf": true
+    },
+    "probe12316_priority.py": {
+      "original_sha256": "ef98bdc7a458b82d6e21c320bca6a24fe18d41059cc2c9e9e72c0c930ed61634",
+      "restore_extra_lf": true
+    },
+    "package_import.py": {
+      "original_sha256": "bccf4a85ebfecfef26b6825de6c01fa02f13daa70c6c2a82429ab47bced77f65",
+      "restore_extra_lf": false
+    },
+    "compare12316.py": {
+      "original_sha256": "d072fef03beb8beb3b88eac775ef3d6aa7b4e77faee221263206df8eb1f954a7",
+      "restore_extra_lf": true
+    }
+  }
+}

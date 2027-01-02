@@ -1,0 +1,63 @@
+"""Run the Gemma RMSNorm operator from exactly one fresh CMake build."""
+import argparse
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+
+import torch
+import torch_npu  # noqa: F401
+
+
+def sha(tensor):
+    return hashlib.sha256(tensor.contiguous().numpy().tobytes()).hexdigest()
+
+
+def run():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--build", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--device", type=int, default=0)
+    args = p.parse_args()
+    build = args.build.resolve(strict=True)
+    (ext,) = build.rglob("vllm_ascend_C*.so")
+    spec = importlib.util.spec_from_file_location("vllm_ascend_C", ext)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert Path(mod.__file__).resolve() == ext
+    torch.npu.set_device(args.device)
+    dev = torch.device(f"npu:{args.device}")
+    data = {
+        "extension": ext.name,
+        "extension_sha256": hashlib.sha256(ext.read_bytes()).hexdigest(),
+        "device_name": torch.npu.get_device_name(args.device),
+        "operator": "torch.ops._C_ascend.npu_gemma_rms_norm",
+        "shape": [127, 1024],
+        "dtype": "float32",
+        "eps": 1e-6,
+        "atol": 1e-5,
+        "rtol": 1e-5,
+    }
+    # Exact binary fractions for a deterministic CPU reference.
+    x = (torch.arange(127 * 1024).reshape(127, 1024) % 53 - 25).float() / 16
+    gamma = (torch.arange(1024) % 37 - 17).float() / 32
+    inv = (x.double().square().mean(-1, keepdim=True) + data["eps"]).rsqrt()
+    ref = ((x.double() * inv * (1 + gamma.double())).float(), inv.float())
+    data.update(x=sha(x), gamma=sha(gamma))
+    outputs = torch.ops._C_ascend.npu_gemma_rms_norm(x.to(dev), gamma.to(dev), data["eps"])
+    torch.npu.synchronize()
+    for name, got, expected in zip(("y", "rstd"), outputs, ref, strict=True):
+        assert got.device == dev
+        cpu = got.cpu()
+        data[name] = {
+            "max_abs": (cpu - expected).abs().max().item(),
+            "shape": list(cpu.shape),
+            "sha256": sha(cpu),
+        }
+        torch.testing.assert_close(cpu, expected, atol=data["atol"], rtol=data["rtol"])
+    args.out.write_text(json.dumps(data, indent=2) + "\n")
+    print(json.dumps(data))
+
+
+if __name__ == "__main__":
+    run()

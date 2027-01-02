@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Summarize two #12316 probe output directories. Contains no absolute paths."""
+import argparse
+import json
+from pathlib import Path
+
+
+def read(root, name):
+    return json.loads((root / f"{name}.json").read_text())
+
+
+def item(root):
+    info = read(root, "wheel")
+    dsos = {Path(k).name: v for k, v in info["files"].items() if k.endswith(".so")}
+    ext, = [h for k, h in dsos.items() if k.startswith("vllm_ascend_C")]
+    cases = [read(root, n) for n in ("bare", "late", "early")]
+    return info, ext, cases
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("base", type=Path)
+    p.add_argument("head", type=Path)
+    a = p.parse_args()
+    b, h = item(a.base), item(a.head)
+    records = b[2] + h[2]
+    checks = dict(
+        same_script=b[0]["probe_sha256"] == h[0]["probe_sha256"],
+        same_base_env=b[0]["base_env"] == h[0]["base_env"],
+        different_extension=b[1] != h[1],
+        different_wheels=b[0]["wheel_sha256"] != h[0]["wheel_sha256"],
+        controls_ok=all(run[2][-1]["wheel_op_pass"] for run in (b, h)),
+        no_python_plugin=all(r.get("python_plugin_imported") is False for r in records),
+    )
+    for field in ("device", "device_name", "python", "torch", "torch_npu", "glibc",
+                  "inputs_sha256", "seed", "shape", "dtype", "rtol", "atol"):
+        checks["same_" + field] = all(field in r and r[field] == records[0][field] for r in records)
+    checks["opp_timing"] = True
+    for r in records:
+        case = r["case"]
+        flags = [bool(r.get(k)) for k in ("opp_start", "opp_before_load", "opp_after_load", "opp_before_op")]
+        checks["opp_timing"] &= flags == [case == "early"] * 2 + [case != "bare"] * 2
+    baseline = b[2][-1].get("outputs", {})
+    results = {}
+    for label, (wheel, ext, cases) in zip(("base", "head"), (b, h)):
+        results[label] = {
+            "wheel_sha256": wheel["wheel_sha256"], "extension_sha256": ext,
+            "matching_kernel_objects": wheel["matching_kernel_objects"],
+        }
+        for r in cases:
+            obj = {k: r.get(k) for k in ("rc", "phase", "wheel_api_bound", "dladdr_matches",
+                                         "numeric_ok", "wheel_op_pass")}
+            outputs = r.get("outputs", {})
+            if r.get("numeric_ok"):
+                obj["max_abs"] = {k: v["max_abs"] for k, v in outputs.items()}
+                if baseline:
+                    obj["same_as_early_base_bits"] = all(
+                        outputs[k]["sha256"] == baseline[k]["sha256"] for k in ("y", "rstd", "x"))
+            results[label][r["case"]] = obj
+    print(json.dumps(dict(checks=checks, results=results), indent=2))
+    return 0 if all(checks.values()) else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
