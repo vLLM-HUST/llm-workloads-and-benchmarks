@@ -1,0 +1,42 @@
+"""Compare stock and replay in fresh processes. Reuse the startup report's child and environment."""
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+from time import perf_counter_ns
+
+from runner import environment
+
+root = Path(sys.argv[1]).resolve(strict=True)
+expected = None
+with Path(sys.argv[2]).open("x") as f:
+    for block in range(13):
+        order = ["stock_auto", "once_auto"]
+        if block and block % 2 == 0:
+            order.reverse()
+        for position, arm in enumerate(order, 1):
+            env, args = environment(root, arm)
+            t0 = perf_counter_ns()
+            proc = subprocess.run(
+                args, env=env, capture_output=True, text=True, timeout=180
+            )
+            if proc.returncode:
+                raise RuntimeError(proc.stdout[-1200:] + proc.stderr[-1200:])
+            (row,) = [
+                json.loads(s[8:])
+                for s in proc.stdout.splitlines()
+                if s.startswith("MEASURE ")
+            ]
+            row.update(
+                block=block,
+                position=position,
+                arm=arm,
+                launch_ns=row.pop("ready_ns") - t0,
+            )
+            actual = row["inputs"], row["outputs"]
+            if expected is None:
+                expected = actual
+            assert expected == actual and row["launch_ns"] > row["torch_ns"] > 0
+            print(json.dumps(row), file=f, flush=True)
+            print(block, position, arm, row["launch_ns"], row["first_ns"], flush=True)

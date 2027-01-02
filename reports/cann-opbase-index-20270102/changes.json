@@ -1,0 +1,225 @@
+{
+  "master": {
+    "commit": "fdff2eb78d9c96c8f40017f556548750cf22ffde",
+    "files": {
+      "src/nnopbase/individual_op/executor/indv_collector.cpp": {
+        "original_sha256": "aba525bbe4911dc0f48a71485650c63fe26f311cf20e5858f2eed10ed9c62fb9",
+        "patched_sha256": "33afc0a1480cd5b641ffff1d4fb52577ddda20ac5ba04cb33a8aab710ed611a1",
+        "edits": [
+          {
+            "offset": 1275,
+            "remove": 0,
+            "insert": [
+              "    std::map<std::string, nlohmann::json> vendorConfigs;"
+            ]
+          },
+          {
+            "offset": 1294,
+            "remove": 2,
+            "insert": [
+              "            // Explicit paths may recur in vendors/config.ini. Replay registration in the original order:",
+              "            // different vendors can set different simplified key modes for the same op.",
+              "            const bool isVendor = static_cast<int32_t>(i) != builtInStartIndex &&",
+              "                                  basePath[i].second == gert::OppImplVersionTag::kOpp;",
+              "            auto cached = isVendor ? vendorConfigs.find(basePath[i].first) : vendorConfigs.end();",
+              "            if (cached != vendorConfigs.end()) {",
+              "                binaryInfoConfig = std::move(cached->second);",
+              "                vendorConfigs.erase(cached);",
+              "            } else if (NnopbaseReadJsonConfig(binaryInfoPath, binaryInfoConfig) != OK) {",
+              "                continue;",
+              "            }",
+              "            if (NnopbaseCollectorReadDynamicKernelOpInfoConfig(collector, binaryInfoConfig, basePath[i].first,"
+            ]
+          },
+          {
+            "offset": 1297,
+            "remove": 0,
+            "insert": [
+              "                if (isVendor && std::find(basePath.begin() + i + 1, basePath.end(), basePath[i]) != basePath.end()) {",
+              "                    vendorConfigs.emplace(basePath[i].first, std::move(binaryInfoConfig));",
+              "                }"
+            ]
+          }
+        ]
+      },
+      "tests/nnopbase/ut/individual_op/collecter_utest.cpp": {
+        "original_sha256": "45e698dbe52b0efbd5a447912f469d4c6ccf84baa61da645abdf02010197b086",
+        "patched_sha256": "9f023a0c7082146d175d0bd7b89e2b904d44ae6f4727cee6e9f3389137055eb3",
+        "edits": [
+          {
+            "offset": 383,
+            "remove": 0,
+            "insert": [
+              "TEST_F(NnopbaseCollectorUnitTest, DynamicVendorIndexIsLoadedOncePerScan)",
+              "{",
+              "    using Tag = gert::OppImplVersionTag;",
+              "    const std::vector<std::pair<std::string, Tag>> paths = {",
+              "        {\"/vendor\", Tag::kOpp}, {\"/wheel\", Tag::kOpp}, {\"/vendor\", Tag::kOpp}};",
+              "    NnopbaseBinCollector collector;",
+              "    MOCKER(NnopbaseReadJsonConfig).expects(exactly(4)).will(returnValue(OK));",
+              "    MOCKER(NnopbaseCollectorReadDynamicKernelOpInfoConfig).expects(exactly(6)).will(returnValue(OK));",
+              "    EXPECT_EQ(NnopbaseCollectorGetDynamicKernelPathAndReadConfig(&collector, paths, -1), OK);",
+              "    EXPECT_EQ(NnopbaseCollectorGetDynamicKernelPathAndReadConfig(&collector, paths, -1), OK);",
+              "    GlobalMockObject::verify();",
+              "}",
+              "",
+              "TEST_F(NnopbaseCollectorUnitTest, DynamicVendorIndexRetriesAfterReadFailure)",
+              "{",
+              "    using Tag = gert::OppImplVersionTag;",
+              "    const std::vector<std::pair<std::string, Tag>> paths = {{\"/vendor\", Tag::kOpp}, {\"/vendor\", Tag::kOpp}};",
+              "    NnopbaseBinCollector collector;",
+              "    MOCKER(NnopbaseReadJsonConfig)",
+              "        .expects(exactly(2))",
+              "        .will(returnValue(static_cast<aclnnStatus>(ACLNN_ERR_INNER_LOAD_JSON_FAILED)))",
+              "        .then(returnValue(OK));",
+              "    EXPECT_EQ(NnopbaseCollectorGetDynamicKernelPathAndReadConfig(&collector, paths, -1), OK);",
+              "    GlobalMockObject::verify();",
+              "}",
+              "",
+              "TEST_F(NnopbaseCollectorUnitTest, DynamicVendorIndexRetriesAfterRegistrationFailure)",
+              "{",
+              "    using Tag = gert::OppImplVersionTag;",
+              "    const std::vector<std::pair<std::string, Tag>> paths = {{\"/vendor\", Tag::kOpp}, {\"/vendor\", Tag::kOpp}};",
+              "    NnopbaseBinCollector collector;",
+              "    MOCKER(NnopbaseReadJsonConfig).expects(exactly(2)).will(returnValue(OK));",
+              "    MOCKER(NnopbaseCollectorReadDynamicKernelOpInfoConfig)",
+              "        .expects(exactly(2))",
+              "        .will(returnValue(static_cast<aclnnStatus>(ACLNN_ERR_PARAM_INVALID)))",
+              "        .then(returnValue(OK));",
+              "    EXPECT_EQ(NnopbaseCollectorGetDynamicKernelPathAndReadConfig(&collector, paths, -1), OK);",
+              "    GlobalMockObject::verify();",
+              "}",
+              "",
+              "TEST_F(NnopbaseCollectorUnitTest, DynamicVendorIndexRereadsAfterReplayFailure)",
+              "{",
+              "    using Tag = gert::OppImplVersionTag;",
+              "    const std::vector<std::pair<std::string, Tag>> paths = {",
+              "        {\"/vendor\", Tag::kOpp}, {\"/vendor\", Tag::kOpp}, {\"/vendor\", Tag::kOpp}};",
+              "    NnopbaseBinCollector collector;",
+              "    MOCKER(NnopbaseReadJsonConfig).expects(exactly(2)).will(returnValue(OK));",
+              "    MOCKER(NnopbaseCollectorReadDynamicKernelOpInfoConfig)",
+              "        .expects(exactly(3))",
+              "        .will(returnValue(OK))",
+              "        .then(returnValue(static_cast<aclnnStatus>(ACLNN_ERR_PARAM_INVALID)))",
+              "        .then(returnValue(OK));",
+              "    EXPECT_EQ(NnopbaseCollectorGetDynamicKernelPathAndReadConfig(&collector, paths, -1), OK);",
+              "    GlobalMockObject::verify();",
+              "}",
+              "",
+              "TEST_F(NnopbaseCollectorUnitTest, DynamicVendorIndexReplaysMixedKeyModes)",
+              "{",
+              "    using Tag = gert::OppImplVersionTag;",
+              "    const std::vector<std::pair<std::string, Tag>> paths = {",
+              "        {\"/first\", Tag::kOpp}, {\"/second\", Tag::kOpp}, {\"/first\", Tag::kOpp}};",
+              "    NnopbaseBinCollector collector;",
+              "    ASSERT_EQ(NnopbaseCollectorInit(&collector), OK);",
+              "    auto readIndex = +[](const std::string& path, nlohmann::json& config) -> aclnnStatus {",
+              "        const bool custom = path.find(\"/first/\") == 0;",
+              "        auto& op = config[\"StubMixKeyOp\"];",
+              "        op[\"simplifiedKeyMode\"] = custom ? 2 : 0;",
+              "        auto& bin = op[\"binaryList\"][0];",
+              "        bin[\"coreType\"] = 0;",
+              "        bin[\"binPath\"] = \"stub.o\";",
+              "        bin[\"simplifiedKey\"] = {custom ? \"StubMixKeyOp/d=0,p=0/diy,zzz\" : \"StubMixKeyOp/d=0,p=0/0,2/0,2\"};",
+              "        return OK;",
+              "    };",
+              "    MOCKER(NnopbaseReadJsonConfig).stubs().will(invoke(readIndex));",
+              "    MOCKER(NnopbaseCollectorSetTiling).stubs().will(returnValue(OK));",
+              "    EXPECT_EQ(NnopbaseCollectorGetDynamicKernelPathAndReadConfig(&collector, paths, -1), OK);",
+              "    char opType[] = \"StubMixKeyOp\";",
+              "    const auto hash = NnopbaseHashBinary(op::internal::PtrCastTo<NnopbaseUChar>(opType), strlen(opType)) %",
+              "                      NNOPBASE_NORM_MAX_BIN_BUCKETS;",
+              "    auto* regInfo = NnopbaseCollectorFindRegInfoInTbl(&collector, opType, hash);",
+              "    EXPECT_NE(regInfo, nullptr);",
+              "    if (regInfo != nullptr) {",
+              "        EXPECT_TRUE(regInfo->customizedSimplifiedKey);",
+              "    }",
+              "    GlobalMockObject::verify();",
+              "    CollectorClean(&collector);",
+              "}",
+              "",
+              "TEST_F(NnopbaseCollectorUnitTest, DynamicVendorIndexKeepsDistinctPathsAndTags)",
+              "{",
+              "    using Tag = gert::OppImplVersionTag;",
+              "    const std::vector<std::pair<std::string, Tag>> paths = {",
+              "        {\"/vendor\", Tag::kOpp}, {\"/./vendor\", Tag::kOpp}, {\"/vendor\", Tag::kOppKernel}};",
+              "    NnopbaseBinCollector collector;",
+              "    MOCKER(NnopbaseReadJsonConfig).expects(exactly(3)).will(returnValue(OK));",
+              "    EXPECT_EQ(NnopbaseCollectorGetDynamicKernelPathAndReadConfig(&collector, paths, -1), OK);",
+              "    GlobalMockObject::verify();",
+              "}",
+              "",
+              "TEST_F(NnopbaseCollectorUnitTest, DynamicVendorIndexDoesNotSkipBuiltInPackages)",
+              "{",
+              "    using Tag = gert::OppImplVersionTag;",
+              "    const std::vector<std::pair<std::string, Tag>> paths = {{\"/same\", Tag::kOpp}, {\"/same\", Tag::kOpp}};",
+              "    NnopbaseBinCollector collector;",
+              "    MOCKER(NnopbaseReadJsonConfig).expects(atLeast(2)).will(returnValue(OK));",
+              "    EXPECT_EQ(NnopbaseCollectorGetDynamicKernelPathAndReadConfig(&collector, paths, 1), OK);",
+              "    GlobalMockObject::verify();",
+              "}",
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "git_diff_sha256": "246ae33cb8722f30a22615009dea8e16ec2e8d34c852a0dacc23813a644a3e9c",
+    "host": {
+      "cmake": "554820eb5034fecde3a1b3bcc68023e8f6872cf4",
+      "runtime": "570fc64d97ca8b0c39b066739de38096228b658d",
+      "header": "include/external/acl/acl_rt.h",
+      "header_sha256": "27889155c4b53424957a398da7a1a60061d413f817a676ec74280b7d631a487c"
+    }
+  },
+  "v9.1.0": {
+    "commit": "0e247b8c759c48ae42fda6c6f2bd5daab323be0f",
+    "files": {
+      "src/nnopbase/individual_op/executor/indv_collecter.cpp": {
+        "original_sha256": "9e5cd9b8426e643187a7a1542dd0a36f79e70f88440f04b445186441341de496",
+        "patched_sha256": "a7618f3128bcd138d25fcf697dc2668dad5d9f67b636dc83bf032971acb13732",
+        "edits": [
+          {
+            "offset": 1455,
+            "remove": 0,
+            "insert": [
+              "    std::map<std::string, nlohmann::json> vendorConfigs;"
+            ]
+          },
+          {
+            "offset": 1473,
+            "remove": 2,
+            "insert": [
+              "            // Explicit paths may recur in vendors/config.ini. Replay registration in the original order:",
+              "            // different vendors can set different simplified key modes for the same op.",
+              "            const bool isVendor = static_cast<int32_t>(i) != builtInStartIndex &&",
+              "                                  basePath[i].second == gert::OppImplVersionTag::kOpp;",
+              "            auto cached = isVendor ? vendorConfigs.find(basePath[i].first) : vendorConfigs.end();",
+              "            if (cached != vendorConfigs.end()) {",
+              "                binaryInfoConfig = std::move(cached->second);",
+              "                vendorConfigs.erase(cached);",
+              "            } else if (NnopbaseReadJsonConfig(binaryInfoPath, binaryInfoConfig) != OK) {",
+              "                continue;",
+              "            }",
+              "            if (NnopbaseCollecterReadDynamicKernelOpInfoConfig(collecter, binaryInfoConfig, basePath[i].first, basePath[i].second) == OK) {",
+              "                if (isVendor && std::find(basePath.begin() + i + 1, basePath.end(), basePath[i]) != basePath.end()) {",
+              "                    vendorConfigs.emplace(basePath[i].first, std::move(binaryInfoConfig));",
+              "                }"
+            ]
+          }
+        ]
+      }
+    },
+    "git_diff_sha256": "0a3c4b4c1a79233668dba88ffded74dc42526fa2f69b0e2991ceb3b10d7e5427",
+    "device": {
+      "cmake": "7e5691ce110367662017d9d94114845a7d6a8d8a",
+      "vllm_ascend": "14880cfff984142128ca9cd0916129eb939ae3cc",
+      "wheel": {
+        "name": "vllm_ascend-0.36.0.dev0-cp312-cp312-linux_aarch64.whl",
+        "wheel_sha256": "ea440a009280937f09d360151f20e97bd38f52bfd2e199026836c0b334de4217",
+        "verified_members": 2179,
+        "bytes": 22466320
+      }
+    }
+  }
+}
