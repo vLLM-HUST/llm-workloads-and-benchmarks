@@ -1,0 +1,42 @@
+"""Compare default order and explicit priority on the two earlier installed wheels."""
+
+import json
+from pathlib import Path
+import sys
+import tempfile
+
+import runner
+from vendors import probe
+
+
+def main():
+    root = Path(sys.argv[1]).resolve(strict=True)
+    fixture = Path(sys.argv[2]).resolve(strict=True)
+    cases = {"forward": "A", "reverse": "B", "explicit": "E", "mixed": "B"}
+    vendors = fixture / "opp/vendors"
+    dirs = {"A": vendors / "A", "B": vendors / "B", "E": fixture / "E"}
+    with (
+        tempfile.TemporaryDirectory(dir=fixture) as tmp,
+        Path(sys.argv[3]).open("x") as result,
+    ):
+        source = runner.child.read_text()
+        # Older extensions must leave the original environment untouched, including unset.
+        old_check = (
+            'assert os.environ.get(key) == (before or os.environ["EXPECTED_PATH"])'
+        )
+        assert source.count(old_check) == 1
+        runner.child = Path(tmp) / "historical_start.py"
+        runner.child.write_text(
+            source.replace(old_check, "assert os.environ.get(key) == before")
+        )
+        for build in ("base", "prev"):
+            dirs["W"] = (
+                root / build / "vllm_ascend/_cann_ops_custom/vendors/custom_transformer"
+            )
+            for case, selected in cases.items():
+                row = probe(root, build, fixture, case, dirs, selected)
+                print(json.dumps(row), file=result, flush=True)
+
+
+if __name__ == "__main__":
+    main()

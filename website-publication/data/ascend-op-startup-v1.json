@@ -1,0 +1,233 @@
+{
+  "schema": "ascend-op-startup/v1",
+  "date": "2027-01-02",
+  "category": "supplementary",
+  "number": 12316,
+  "head": "14880cfff984142128ca9cd0916129eb939ae3cc",
+  "prior_head": "14880cfff984142128ca9cd0916129eb939ae3cc",
+  "prior_sha256": "d44b93a46b7a936546c2101c8d63c34964ef6a0c106517b504d5f77049fcc4dc",
+  "report": "reports/ascend-op-startup-20270102",
+  "evidence_sha256": "557c31d282fa81f0e3098177e0d5fb925012ed3aaf40741b650dd6865f0d0256",
+  "method": {
+    "zh": "同一张 Ascend 910B2，6 种配置、12 个平衡区组，共 72 个正式进程。原始版为 51133d99，新版为 #12316 的 14880cff。去重只在两份隔离重编的 CANN 库之间比较。",
+    "en": "We ran six configurations in 12 balanced blocks on one Ascend 910B2, with 72 timed processes. The original revision was 51133d99 and the new revision was 14880cff from #12316. We isolated deduplication using two private CANN builds."
+  },
+  "finding": {
+    "zh": "新版自动注册与原始版显式注册相比，启动时间的配对中位差为 +7.763 ms，95% 区间为 −32.03 至 +56.32 ms。四组主要比较的五项指标区间都跨零，现有样本未能分辨稳定的性能变化，仍不能排除小幅开销。",
+    "en": "Automatic registration on the new revision took a median 7.763 ms longer per paired launch than manual registration on the original revision (95% interval −32.03 to +56.32 ms). All 20 intervals across four main comparisons and five metrics included zero. A small overhead remains possible."
+  },
+  "cases": [
+    {
+      "label": {
+        "zh": "计时口径",
+        "en": "Timing boundaries"
+      },
+      "result": {
+        "zh": "启动从拉起新进程计至首个目标算子同步完成。首调不计输入准备。后续均值来自每个进程再调用 50 次并逐次同步。",
+        "en": "Launch time ends when the first target call synchronizes. The first-call metric excludes input preparation. The later-call mean covers 50 more calls per process, each synchronized."
+      }
+    },
+    {
+      "label": {
+        "zh": "新版自动注册",
+        "en": "Automatic registration"
+      },
+      "result": {
+        "zh": "使用系统库自动注册时，启动至首调完成的中位数为 6.876 秒，单独首调为 415.86 ms，后续逐次同步的均值中位数为 143.53 µs。",
+        "en": "With automatic registration and the system library, median launch time was 6.876 s. The first call took a median 415.86 ms. The median of subsequent per-process means was 143.53 µs."
+      }
+    },
+    {
+      "label": {
+        "zh": "默认索引重复读取",
+        "en": "Repeated read"
+      },
+      "result": {
+        "zh": "系统库和未改重编库都把默认索引读了两次。独立插桩测得第二次读取、解析和登记的中位耗时为 1.979 ms。CANN 实验补丁将读取次数降到一次。",
+        "en": "The system and unmodified rebuilt libraries both read the default index twice. A separate instrumented run measured a median 1.979 ms for the second read, parse and registration. The CANN experiment reduced the count to one."
+      }
+    },
+    {
+      "label": {
+        "zh": "去重后的耗时",
+        "en": "Measured effect of deduplication"
+      },
+      "result": {
+        "zh": "去重库与未改库相比，启动时间的配对中位差为 +11.38 ms，首次调用为 −1.85 ms。两项区间都跨零，局部耗时不能直接折算成启动收益。",
+        "en": "Compared with the unmodified rebuild, the paired median change was +11.38 ms for launch and −1.85 ms for the first call. Both intervals included zero. The local timing cannot establish launch savings."
+      }
+    },
+    {
+      "label": {
+        "zh": "厂商选择",
+        "en": "Vendor selection"
+      },
+      "result": {
+        "zh": "三种运行库各测 9 个场景，两个接口符号和内核均选中预期厂商。交换默认顺序会切换到新的首选厂商，显式路径优先。两份旧 wheel 各复核 4 例，选择与新版一致。缺失索引仍会重试。",
+        "en": "Both API symbols and the kernel selected the expected provider in nine cases on each of three libraries. Reversing the defaults switched the provider. Explicit paths took precedence. Each of two earlier wheels matched the new selection in four collision cases. Missing indexes were retried."
+      }
+    },
+    {
+      "label": {
+        "zh": "去重边界",
+        "en": "Path matching"
+      },
+      "result": {
+        "zh": "只跳过同一次扫描内已处理成功且路径和标签完全相同的非内置厂商索引。含 /./ 的路径仍会另读一次。目录软链接在三种库中都被入口检查跳过。",
+        "en": "Only successful non-built-in entries with the same path and tag were skipped on repetition within a scan. A path containing /./ was read separately. All three libraries rejected the directory symlink before scanning."
+      }
+    },
+    {
+      "label": {
+        "zh": "多精度核对",
+        "en": "Numerical checks"
+      },
+      "result": {
+        "zh": "三种配置下 13 组输入的 39 份输出哈希全部一致。与两种固定 CPU 舍入参考相比，y 仍有 104 和 758 个元素超差，与上轮相同。",
+        "en": "All 39 output hashes across 13 inputs matched across the three configurations. As before, 104 and 758 elements of y fell outside tolerance against two fixed CPU rounding references."
+      }
+    }
+  ],
+  "scope": {
+    "zh": "CANN 去重是隔离实验，不在 #12316 中。测量只覆盖 AddRmsNormBias，未测模型服务、首个 token 或整体吞吐。原有 B0/B1 正式成绩保持不变。",
+    "en": "CANN deduplication was an isolated experiment outside #12316. We measured AddRmsNormBias only. Model serving, time to first token and overall throughput were not tested. Official B0/B1 scores are unchanged."
+  },
+  "comparisons": [
+    {
+      "label": {
+        "zh": "新版自动 − 原始显式",
+        "en": "New auto − original manual"
+      },
+      "pair": "head_auto-base_manual",
+      "values": {
+        "ready": [
+          7.7629095,
+          -32.033271,
+          56.3194795
+        ],
+        "extension": [
+          -0.588327,
+          -1.0288325,
+          0.559199
+        ],
+        "first": [
+          1.8518975,
+          -16.368203,
+          11.4241745
+        ],
+        "extension_plus_first": [
+          1.112741,
+          -17.3970355,
+          12.1378295
+        ],
+        "repeat_mean": [
+          0.00392064,
+          -0.00450978,
+          0.00986562
+        ]
+      }
+    },
+    {
+      "label": {
+        "zh": "新版显式 − 原始显式",
+        "en": "New manual − original manual"
+      },
+      "pair": "head_manual-base_manual",
+      "values": {
+        "ready": [
+          8.2341885,
+          -22.450096,
+          72.3765365
+        ],
+        "extension": [
+          -0.453012,
+          -0.9985125,
+          0.5229565
+        ],
+        "first": [
+          0.9654605,
+          -14.4996305,
+          13.4778945
+        ],
+        "extension_plus_first": [
+          -0.8390565,
+          -13.779217,
+          12.9484965
+        ],
+        "repeat_mean": [
+          0.00304521,
+          -0.00152783,
+          0.00801534
+        ]
+      }
+    },
+    {
+      "label": {
+        "zh": "新版自动 − 新版显式",
+        "en": "New auto − new manual"
+      },
+      "pair": "head_auto-head_manual",
+      "values": {
+        "ready": [
+          14.397584,
+          -103.9156425,
+          75.1089555
+        ],
+        "extension": [
+          -0.06068,
+          -1.235505,
+          1.950651
+        ],
+        "first": [
+          4.0278665,
+          -18.3141965,
+          14.706511
+        ],
+        "extension_plus_first": [
+          5.1786705,
+          -18.23306,
+          14.156895
+        ],
+        "repeat_mean": [
+          -0.00057669,
+          -0.00541416,
+          0.00969036
+        ]
+      }
+    },
+    {
+      "label": {
+        "zh": "去重库 − 未改库（均重编）",
+        "en": "Deduplicated − unmodified rebuild"
+      },
+      "pair": "once_auto-stock_auto",
+      "values": {
+        "ready": [
+          11.3832305,
+          -19.899944,
+          119.5735595
+        ],
+        "extension": [
+          0.9047915,
+          -0.2774095,
+          1.84194
+        ],
+        "first": [
+          -1.850037,
+          -9.3166925,
+          16.20692
+        ],
+        "extension_plus_first": [
+          -2.4795725,
+          -9.6051915,
+          17.8539195
+        ],
+        "repeat_mean": [
+          0.00374847,
+          -0.00074788,
+          0.01135445
+        ]
+      }
+    }
+  ]
+}
