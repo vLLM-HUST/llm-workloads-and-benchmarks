@@ -16,7 +16,7 @@
     "scripts"
   ],
   "linked_entrypoints": "docs/data-entrypoints.json",
-  "file_count": 17319,
+  "file_count": 17333,
   "collections": [
     {
       "path": "archive/concur-14b-tuned-20261205",
@@ -1752,6 +1752,28 @@
       "entrypoints": [
         "reports/c16-request-latency-reuse-20261026/README.md",
         "reports/c16-request-latency-reuse-20261026/summary.json"
+      ],
+      "entrypoints_truncated": false
+    },
+    {
+      "path": "reports/cann-opbase-index-20270102",
+      "category": "reports-and-evidence",
+      "write_policy": "preserve-raw-version-analysis",
+      "file_count": 14,
+      "formats": {
+        ".hpp": 1,
+        ".json": 5,
+        ".md": 2,
+        ".py": 4,
+        ".source": 1,
+        "[no extension]": 1
+      },
+      "entrypoint_count": 4,
+      "entrypoints": [
+        "reports/cann-opbase-index-20270102/README.md",
+        "reports/cann-opbase-index-20270102/SHA256SUMS",
+        "reports/cann-opbase-index-20270102/summary.json",
+        "reports/cann-opbase-index-20270102/replay/README.md"
       ],
       "entrypoints_truncated": false
     },

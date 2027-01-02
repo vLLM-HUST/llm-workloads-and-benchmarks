@@ -1,0 +1,168 @@
+{
+  "inputs": {
+    "master": "fdff2eb78d9c96c8f40017f556548750cf22ffde",
+    "v9.2.5": "3052c296821403ead94a61068ee963fbd3294951",
+    "skip_insertions": [
+      [
+        1275,
+        "    // Explicit paths can also occur in vendors/config.ini. Keep the first successful load in this scan.\n    std::vector<size_t> loadedVendors;\n"
+      ],
+      [
+        1276,
+        "        const bool isVendor = static_cast<int32_t>(i) != builtInStartIndex &&\n                              basePath[i].second == gert::OppImplVersionTag::kOpp;\n        if (isVendor && std::any_of(loadedVendors.begin(), loadedVendors.end(),\n                                    [&](size_t j) { return basePath[j] == basePath[i]; })) {\n            continue;\n        }\n"
+      ],
+      [
+        1297,
+        "                if (isVendor) {\n                    loadedVendors.push_back(i);\n                }\n"
+      ]
+    ],
+    "skip_sha256": "020dff4772124e4b24e1506081769e8c73326221c4666ab9355c85e5b2d7a62b"
+  },
+  "results": {
+    "v9.2.5": {
+      "mode202": [
+        2,
+        2,
+        2,
+        "A"
+      ],
+      "mode020": [
+        2,
+        2,
+        0,
+        "A"
+      ],
+      "mode222": [
+        2,
+        2,
+        2,
+        "A"
+      ],
+      "registration_error": [
+        2,
+        2,
+        1
+      ],
+      "read_error": [
+        2,
+        1,
+        1
+      ],
+      "second_registration_error": [
+        3,
+        3,
+        2
+      ]
+    },
+    "master": {
+      "mode202": [
+        2,
+        2,
+        2,
+        "A"
+      ],
+      "mode020": [
+        2,
+        2,
+        0,
+        "A"
+      ],
+      "mode222": [
+        2,
+        2,
+        2,
+        "A"
+      ],
+      "registration_error": [
+        2,
+        2,
+        1
+      ],
+      "read_error": [
+        2,
+        1,
+        1
+      ],
+      "second_registration_error": [
+        3,
+        3,
+        2
+      ]
+    },
+    "skip": {
+      "mode202": [
+        1,
+        1,
+        0,
+        "B"
+      ],
+      "mode020": [
+        1,
+        1,
+        2,
+        "B"
+      ],
+      "mode222": [
+        1,
+        1,
+        2,
+        "A"
+      ],
+      "registration_error": [
+        2,
+        2,
+        1
+      ],
+      "read_error": [
+        2,
+        1,
+        1
+      ],
+      "second_registration_error": [
+        1,
+        1,
+        1
+      ]
+    },
+    "replay": {
+      "mode202": [
+        1,
+        2,
+        2,
+        "A"
+      ],
+      "mode020": [
+        1,
+        2,
+        0,
+        "A"
+      ],
+      "mode222": [
+        1,
+        2,
+        2,
+        "A"
+      ],
+      "registration_error": [
+        2,
+        2,
+        1
+      ],
+      "read_error": [
+        2,
+        1,
+        1
+      ],
+      "second_registration_error": [
+        2,
+        3,
+        2
+      ]
+    },
+    "paired": {
+      "cases": [
+        11616
+      ]
+    }
+  }
+}
