@@ -1,0 +1,60 @@
+"""Trace path admission separately from index scanning, reusing the private vendor fixture."""
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+from runner import environment, key
+
+root = Path(sys.argv[1]).resolve(strict=True)
+fixture = Path(sys.argv[2]).resolve(strict=True)
+view = fixture / "opp"
+assert (view / "vendors/config.ini").read_text().strip() == "load_priority=A,B"
+assert (fixture / "S").resolve(strict=True) == (view / "vendors/A")
+for build in ["head", "stock", "once"]:
+    for name, path in [
+        ("symlink", str(fixture / "S")),
+        ("dotted", str(view) + "/vendors/./A"),
+    ]:
+        env, args = environment(root, build + "_auto")
+        env.update(
+            ASCEND_GLOBAL_LOG_LEVEL="1",
+            ASCEND_SLOG_PRINT_TO_STDOUT="1",
+            ASCEND_OPP_PATH=str(view),
+        )
+        env[key] = str(fixture / "E") + ":" + path
+        p = subprocess.run(args, env=env, capture_output=True, timeout=160, check=True)
+        lines = (
+            (p.stdout + b"\n" + p.stderr).decode("utf-8", errors="replace").splitlines()
+        )
+        (result,) = [json.loads(s[8:]) for s in lines if s.startswith("MEASURE ")]
+        success = [
+            s
+            for s in lines
+            if "Read jsonfile [" in s and "/binary_info_config.json] successfully" in s
+        ]
+
+        def count(folder):
+            return sum("Read jsonfile [" + folder + "/" in s for s in success)
+
+        print(
+            json.dumps(
+                dict(
+                    build=build,
+                    case=name,
+                    valid=sum("Valid customPath '" + path + "'" in s for s in lines),
+                    skipped=sum(
+                        "CustomPath '" + path + "' is invalid, which is skipped." in s
+                        for s in lines
+                    ),
+                    alias=count(path),
+                    normal=count(str(view / "vendors/A")),
+                    first=count(str(fixture / "E")),
+                    second=count(str(view / "vendors/B")),
+                    runtime=result["runtime"],
+                    outputs=result["outputs"],
+                )
+            ),
+            flush=True,
+        )

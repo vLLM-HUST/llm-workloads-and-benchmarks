@@ -16,6 +16,7 @@
     "website-publication/data/accepted-state-fusion-20261124/summary.json": "529f064764f81b1aa8dedcbe18034c29c9e39f8585ab8e0f363c62084db2867b",
     "website-publication/data/agent_dataset_results.json": "e76bd9824e4ef756519c10968f89111d775dc72586244eab362f53c51563c930",
     "website-publication/data/ascend-op-registration-v1.json": "d44b93a46b7a936546c2101c8d63c34964ef6a0c106517b504d5f77049fcc4dc",
+    "website-publication/data/ascend-op-startup-v1.json": "8f6783b69ae6cde3429bac572935e30ed34282334037ef09720a96470044c199",
     "website-publication/data/ascend-pr-checks-v1.json": "41574ee0811e37a14cab190932181ba396a9c3bb441cebd643b0bc79e4fd9637",
     "website-publication/data/b0-030-draft-envelope-audit-v1.json": "3dd55ba4b944fa10af1e216da12bcf28802632b86339049a5c4921daceb519ef",
     "website-publication/data/b0-archived-card-provenance-v1.json": "ae563011c99efe2986cb31b7325491a7dcfc7959f85d3e209f2d5333a9101249",
@@ -418,6 +419,15 @@
         "website-publication/data/ascend-op-registration-v1.json"
       ],
       "sha256": "d44b93a46b7a936546c2101c8d63c34964ef6a0c106517b504d5f77049fcc4dc",
+      "snapshot_publication_status": "not-in-snapshot"
+    },
+    {
+      "website_path": "data/ascend-op-startup-v1.json",
+      "benchmark_path": "website-publication/data/ascend-op-startup-v1.json",
+      "storage_paths": [
+        "website-publication/data/ascend-op-startup-v1.json"
+      ],
+      "sha256": "8f6783b69ae6cde3429bac572935e30ed34282334037ef09720a96470044c199",
       "snapshot_publication_status": "not-in-snapshot"
     },
     {
@@ -13329,6 +13339,14 @@
       "resolution": "tracked-evidence-directory"
     },
     {
+      "target": "reports/ascend-op-startup-20270102",
+      "consumers": [
+        "website-publication/data/ascend-op-startup-v1.json"
+      ],
+      "benchmark_path": "reports/ascend-op-startup-20270102",
+      "resolution": "tracked-evidence-directory"
+    },
+    {
       "target": "reports/ascend-pr-checks-20270102",
       "consumers": [
         "website-publication/data/ascend-pr-checks-v1.json"
@@ -23443,8 +23461,8 @@
     }
   ],
   "counts": {
-    "publication_bindings": 334,
-    "references": 1579,
+    "publication_bindings": 335,
+    "references": 1580,
     "releases": 33,
     "assets": 478
   }

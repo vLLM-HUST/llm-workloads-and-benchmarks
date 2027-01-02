@@ -1,0 +1,160 @@
+"""Untimed vendor-collision and support-library probes. Use a new private scratch dir."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+
+from runner import environment, key
+
+
+def tree(root):
+    return {
+        str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in root.rglob("*")
+        if p.is_file()
+    }
+
+
+def probe(root, build, scratch, case, dirs, selected):
+    env, args = environment(root, build + "_auto")
+    env.update(
+        ASCEND_GLOBAL_LOG_LEVEL="1",
+        ASCEND_SLOG_PRINT_TO_STDOUT="1",
+        LD_DEBUG="bindings",
+    )
+    assert "LD_DEBUG_OUTPUT" not in env
+    if case != "system":
+        view = scratch / "opp"
+        env["ASCEND_OPP_PATH"] = str(view)
+        order = "B,A" if case == "reverse" else "A,B"
+        if case == "retry":
+            order = "M,A,B"
+        (view / "vendors/config.ini").write_text(f"load_priority={order}\n")
+        expected = [*order.split(","), "W"]
+        explicit = {
+            "explicit": ["E"],
+            "wheel_first": ["W"],
+            "mixed": ["B", "E"],
+            "missing": ["M", "W"],
+            "retry": ["M", "W"],
+            "alias": ["E", "S"],
+        }.get(case)
+        if explicit:
+            env[key] = ":".join(str(dirs[c]) for c in explicit)
+        env["EXPECTED_PATH"] = ":".join(str(dirs[c]) for c in expected)
+
+    def label(path):
+        for name, folder in dirs.items():
+            if path.startswith(str(folder) + "/"):
+                return name
+        if "/built-in/" in path:
+            return path.split("/")[-2]
+        raise AssertionError(path)
+
+    with tempfile.TemporaryFile(dir=scratch) as log:
+        subprocess.run(
+            args, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=180, check=True
+        )
+        log.seek(0)
+        result = None
+        calls = {}
+        indexes, kernels, attempts = [], [], []
+        for line in log:
+            if b"MEASURE " in line:
+                result = json.loads(line.split(b"MEASURE ")[-1])
+            if b"binding file " in line and b"aclnnAddRmsNormBias" in line:
+                m = re.search(
+                    r"binding file (.*?) \[\d+\] to (.*?) \[\d+\].*?symbol .(aclnnAddRmsNormBias(?:GetWorkspaceSize)?)'",
+                    line.decode(),
+                )
+                if m and m[3] not in calls:
+                    calls[m[3]] = [label(m[1]), label(m[2])]
+            if (
+                b"NnopbaseReadJsonConfig" in line
+                and b"/op_impl/" in line
+                and b"binary_info_config.json" in line
+            ):
+                if b"Reading json path: " in line:
+                    attempts.append(
+                        label(line.decode().split("Reading json path: ")[-1])
+                    )
+                if b"Read jsonfile [" in line and b"] successfully" in line:
+                    indexes.append(label(line.decode().split("Read jsonfile [")[-1]))
+            if b"Op[AddRmsNormBias]" in line and b"bin path is " in line:
+                kernels.append(label(line.decode().split("bin path is ")[-1]))
+    row = dict(
+        build=build,
+        case=case,
+        attempts=attempts,
+        indexes=indexes,
+        api=calls,
+        kernel=kernels,
+        expected=selected,
+        outputs=result["outputs"],
+        runtime=result["runtime"],
+    )
+    print(json.dumps(row), flush=True)
+    assert len(calls) == 2 and all(pair == [selected] * 2 for pair in calls.values())
+    assert set(kernels) == {selected}
+    return row
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("root", type=Path)
+    p.add_argument("scratch", type=Path)
+    p.add_argument("output", type=Path)
+    p.add_argument("builds", nargs="+", choices=["head", "stock", "once"])
+    a = p.parse_args()
+    root = a.root.resolve(strict=True)
+    scratch = a.scratch.resolve()
+    scratch.mkdir()
+    view = scratch / "opp"
+    vendors = view / "vendors"
+    vendors.mkdir(parents=True)
+    origin = Path(os.environ["ASCEND_OPP_PATH"])
+    for path in origin.iterdir():
+        if path.name != "vendors":
+            (view / path.name).symlink_to(path)
+    dirs = {
+        "D": origin / "vendors/batch_invariant",
+        "W": root / "head/vllm_ascend/_cann_ops_custom/vendors/custom_transformer",
+        "A": vendors / "A",
+        "B": vendors / "B",
+        "E": scratch / "E",
+        "M": vendors / "M",
+        "S": scratch / "S",
+    }
+    dirs["M"].mkdir()
+    source = tree(dirs["W"])
+    for name in "ABE":
+        shutil.copytree(dirs["W"], dirs[name])
+        assert tree(dirs[name]) == source
+    dirs["S"].symlink_to(dirs["A"], target_is_directory=True)
+    print("vendor files", len(source), flush=True)
+    cases = {
+        "system": "W",
+        "forward": "A",
+        "reverse": "B",
+        "explicit": "E",
+        "mixed": "B",
+        "wheel_first": "W",
+        "missing": "W",
+        "retry": "W",
+        "alias": "E",
+    }
+    with a.output.open("x") as f:
+        for build in a.builds:
+            for case, selected in cases.items():
+                row = probe(root, build, scratch, case, dirs, selected)
+                print(json.dumps(row), file=f, flush=True)
+
+
+if __name__ == "__main__":
+    main()

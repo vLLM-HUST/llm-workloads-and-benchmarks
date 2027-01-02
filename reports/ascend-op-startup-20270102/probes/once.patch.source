@@ -1,0 +1,18 @@
+diff --git a/src/nnopbase/individual_op/executor/indv_collecter.cpp b/src/nnopbase/individual_op/executor/indv_collecter.cpp
+index 7899c71..2a552c1 100644
+--- a/src/nnopbase/individual_op/executor/indv_collecter.cpp
++++ b/src/nnopbase/individual_op/executor/indv_collecter.cpp
+@@ -1455,0 +1456,2 @@ aclnnStatus NnopbaseCollecterGetDynamicKernelPathAndReadConfig(NnopbaseBinCollec
++    // Keep the first successful dynamic index for each exact vendor path and tag.
++    std::vector<size_t> loadedVendors;
+@@ -1456,0 +1459,6 @@ aclnnStatus NnopbaseCollecterGetDynamicKernelPathAndReadConfig(NnopbaseBinCollec
++        const bool vendor = static_cast<int32_t>(i) != builtInStartIndex &&
++                            basePath[i].second == gert::OppImplVersionTag::kOpp;
++        if (vendor && std::any_of(loadedVendors.begin(), loadedVendors.end(),
++                                  [&](size_t j) { return basePath[j] == basePath[i]; })) {
++            continue;
++        }
+@@ -1475,0 +1484,3 @@ aclnnStatus NnopbaseCollecterGetDynamicKernelPathAndReadConfig(NnopbaseBinCollec
++                if (vendor) {
++                    loadedVendors.push_back(i);
++                }
