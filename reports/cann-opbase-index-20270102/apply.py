@@ -10,8 +10,8 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 COMMITS = {
-    "master": "fdff2eb78d9c96c8f40017f556548750cf22ffde",
-    "v9.1.0": "0e247b8c759c48ae42fda6c6f2bd5daab323be0f",
+    "master": "fdff2eb78d9c96c8f40017f556548750cf22ffde",  # pragma: allowlist secret - public opbase commit
+    "v9.1.0": "0e247b8c759c48ae42fda6c6f2bd5daab323be0f",  # pragma: allowlist secret - public opbase commit
 }
 
 
