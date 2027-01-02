@@ -19,7 +19,7 @@ KEY = "ASCEND_CUSTOM_OPP_PATH"
 VENDOR = Path("vllm_ascend/_cann_ops_custom/vendors/custom_transformer")
 API = Path("op_api/lib/libcust_opapi.so")
 INDEX = Path("op_impl/ai_core/tbe/kernel/config/ascend910b/binary_info_config.json")
-INPUT = "397e691e9d24d93652556eea0b3461b3799548df7f765fd0c256b116a9843b55"
+INPUT = "397e691e9d24d93652556eea0b3461b3799548df7f765fd0c256b116a9843b55"  # pragma: allowlist secret
 CASES = {
     "previous": "bare late api impl no_index after_device after_copy after_add registered_add warm_late warm_early package early copy retry".split(),
     "current": "bare package early empty override warm warm_package removed torchlib".split(),

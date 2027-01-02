@@ -217,6 +217,8 @@ python -m pytest -q tests/test_ascend_pr_checks.py tests/test_ascend_op_registra
 
 ## 在设备上复测
 
+归档中的 `isolated.py.source` 仅为固定输入张量的 SHA256 标注了扫描误报。以下步骤移除行尾标记，再校验实跑脚本的哈希。
+
 使用与实测匹配的环境。先让测试进程只看见获配的一张卡。新增的 pytest 子进程使用默认设备，其他探针指定同一张逻辑卡。
 
 将 `WORK` 指向全新工作目录，`PREVIOUS` 和 `CURRENT` 分别指向上表两个固定提交的独立源码树。三个路径都使用绝对路径。按各自的 `.gitmodules` 准备
@@ -237,6 +239,8 @@ import sys
 report = Path("reports/ascend-op-registration-20270102")
 for name, info in json.loads((report / "evidence.json").read_bytes())["probes"].items():
     src = (report / "probes" / (name + ".source")).read_bytes()
+    if name == "isolated.py":
+        src = src.replace(b"  # pragma: allowlist secret\n", b"\n", 1)
     src += b"\n" * info["extra_lf"]
     assert hashlib.sha256(src).hexdigest() == info["sha256"]
     (Path(sys.argv[1]) / name).write_bytes(src)
