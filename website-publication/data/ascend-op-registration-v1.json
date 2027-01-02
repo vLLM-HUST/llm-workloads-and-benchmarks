@@ -1,0 +1,85 @@
+{
+  "date": "2027-01-02",
+  "category": "supplementary",
+  "number": 12316,
+  "prior_head": "549103a024096228774b3dd03af40356b3a52e6b",
+  "prior_sha256": "41574ee0811e37a14cab190932181ba396a9c3bb441cebd643b0bc79e4fd9637",
+  "head": "14880cfff984142128ca9cd0916129eb939ae3cc",
+  "schema": "ascend-op-registration/v1",
+  "report": "reports/ascend-op-registration-20270102",
+  "evidence_sha256": "ce5d4983499bb6e8ebbb61e8f19258aef1deac8742860205c04ee969a89578fb",
+  "method": {
+    "zh": "在同一张 Ascend 910B2 上复测 #12316 的两个已安装 wheel，比较 549103a0 与 14880cff。两版各核对 2,179 个带哈希的安装文件。",
+    "en": "Retested two installed wheels from #12316 on the same Ascend 910B2. Verified all 2,179 hashed files in each installation, comparing 549103a0 with 14880cff."
+  },
+  "finding": {
+    "zh": "旧版能绑定包内 API，但未设置 ASCEND_CUSTOM_OPP_PATH 时，CANN 找不到算子索引。14880cff 在导入 Python 扩展时自动注册包内算子目录，直接导入和按包名导入都能执行 AddRmsNormBias。",
+    "en": "The previous revision bound the packaged API, but CANN missed the operator index when ASCEND_CUSTOM_OPP_PATH was unset. Revision 14880cff registers the packaged vendor on Python extension import. AddRmsNormBias ran after both direct and package imports."
+  },
+  "cases": [
+    {
+      "label": {
+        "zh": "旧版 · 拆分目录",
+        "en": "Previous · Directory controls"
+      },
+      "result": {
+        "zh": "只注册 op_api 仍报 EZ1009。仅注册 op_impl 即通过。从完整副本仅移除 ascend910b/binary_info_config.json，又出现 EZ1009。",
+        "en": "Registering op_api alone still gave EZ1009. Registering just op_impl worked. Removing only ascend910b/binary_info_config.json from a full copy brought the error back."
+      }
+    },
+    {
+      "label": {
+        "zh": "旧版 · 注册时机",
+        "en": "Previous · Timing"
+      },
+      "result": {
+        "zh": "在首次调用前注册可执行。第一次失败后才设置路径并在同一进程重试，两次均报 EZ1009，日志只记录一次注册表扫描。",
+        "en": "Registering before the first call worked. Setting the path after a failure and retrying in the same process gave two EZ1009 errors and only one registry scan."
+      }
+    },
+    {
+      "label": {
+        "zh": "新版 · 导入与负控",
+        "en": "Current · Imports and controls"
+      },
+      "result": {
+        "zh": "7 项常规检查通过，包括空字符串、预热后导入和显式覆盖。导入后删除路径、用 torch.ops.load_library 绕过 Python 初始化，这两个负控仍报 EZ1009。",
+        "en": "Seven checks passed, including an empty path, import after warm-up and explicit override. Both negative controls still gave EZ1009 when the path was removed after import or torch.ops.load_library bypassed Python initialization."
+      }
+    },
+    {
+      "label": {
+        "zh": "新版 · 显式覆盖",
+        "en": "Current · Priority"
+      },
+      "result": {
+        "zh": "导入后显式指定完整副本，两个 API 符号都优先绑定到副本。副本 948 个文件逐个核验，三个输出均与提前注册一致。",
+        "en": "After import, an explicit copy took priority for both API symbols. All 948 files were verified. The three outputs matched the early-registration control."
+      }
+    },
+    {
+      "label": {
+        "zh": "新增回归用例",
+        "en": "New regression test"
+      },
+      "result": {
+        "zh": "同一用例在旧版报 EZ1009，在新版通过。三个内核对象和 910B 索引的摘要均未变化。",
+        "en": "The same test gave EZ1009 on the previous revision and passed on the new one. The three kernel objects and the 910B index had unchanged hashes."
+      }
+    },
+    {
+      "label": {
+        "zh": "两版数值对照",
+        "en": "Output comparison"
+      },
+      "result": {
+        "zh": "旧版提前注册，新版自动注册。FP32、FP16 和 BF16 共 13 组的 39 个输出摘要逐一一致。每版 48,367,536 个 y 元素中，按末端及分步舍入的 CPU 参考分别有 104 和 758 个超差，分布在相同测试项。",
+        "en": "With early registration on the previous revision and automatic registration on the new one, all 39 output hashes matched across 13 FP32, FP16 and BF16 cases. Of 48,367,536 y elements per revision, 104 exceeded tolerance with the final-rounding CPU reference and 758 with staged rounding, in the same test cases."
+      }
+    }
+  ],
+  "scope": {
+    "zh": "自动注册会修改当前进程的环境，保留已有非空配置。默认厂商仍排在 wheel 前面，本机一次注册表扫描读取了两次同一默认索引。未测启动开销、吞吐或整模型精度。B0/B1 正式成绩不变。",
+    "en": "Automatic registration changes the process environment and preserves nonempty user settings. Default vendors stay ahead of the wheel. Here CANN read the same default index twice in one scan. Startup cost, throughput and model accuracy were not measured. Official B0/B1 scores are unchanged."
+  }
+}
