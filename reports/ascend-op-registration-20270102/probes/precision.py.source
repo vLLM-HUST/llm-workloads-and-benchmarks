@@ -1,0 +1,135 @@
+"""Compare fixed inputs in fresh pip targets. Run from outside any checkout."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+
+
+def digest(tensor):
+    return hashlib.sha256(
+        tensor.contiguous().view(torch.uint8).numpy().tobytes()
+    ).hexdigest()
+
+
+p = argparse.ArgumentParser()
+p.add_argument("--site", type=Path, required=True)
+p.add_argument("--device", type=int, required=True)
+p.add_argument("--early", action="store_true")
+p.add_argument("--out", type=Path, required=True)
+a = p.parse_args()
+site = a.site.resolve(strict=True)
+vendor = site / "vllm_ascend/_cann_ops_custom/vendors/custom_transformer"
+key = "ASCEND_CUSTOM_OPP_PATH"
+assert key not in os.environ
+if a.early:
+    os.environ[key] = str(vendor)
+sys.path.insert(0, str(site))
+import torch  # noqa: E402
+import torch_npu  # noqa: E402,F401
+import vllm_ascend.vllm_ascend_C as ext  # noqa: E402
+
+assert Path(ext.__file__).resolve().parent == site / "vllm_ascend"
+assert str(vendor) in os.environ[key].split(":")
+torch.set_num_threads(1)
+torch.npu.set_device(a.device)
+dev = torch.device(f"npu:{a.device}")
+gen = torch.Generator(device="cpu").manual_seed(45)
+cases = []
+for dt, tol in [
+    (torch.float32, 2**-12),
+    (torch.float16, 0.0010986328125),
+    (torch.bfloat16, 0.0079345703125),
+]:
+    for rows, cols in [(1, 8), (1000, 128), (128, 7168), (1000, 15000)] + (
+        [(77, 3000)] if dt == torch.float16 else []
+    ):
+        cpu = [
+            torch.empty(s, dtype=torch.float32).uniform_(1, 10, generator=gen).to(dt)
+            for s in [(rows, cols), (rows, cols), (cols,), (cols,)]
+        ]
+        x = cpu[0] + cpu[1]
+        inv = torch.rsqrt((x.float().square() / cols).sum(-1, keepdim=True) + 1e-6)
+
+        def affine(rstd):
+            normalized = (x.float() * rstd).to(dt)
+            if dt == torch.float16:
+                return normalized * cpu[2] + cpu[3]
+            return (normalized.float() * cpu[2].float() + cpu[3].float()).to(dt)
+
+        single = (x.float() * inv * cpu[2].float() + cpu[3].float()).to(dt)
+        y = affine(inv)
+        ins = [t.to(dev) for t in cpu]
+        out = torch.ops._C_ascend.npu_add_rms_norm_bias(*ins, 1e-6)
+        torch.npu.synchronize()
+        result = dict(
+            dtype=str(dt),
+            shape=[rows, cols],
+            tolerance=tol,
+            inputs=[digest(t) for t in cpu],
+            outputs={},
+        )
+        measured = out[0].cpu()
+        # The non-split BF16 path can keep the sum in FP32 for normalization,
+        # while returning the rounded residual. Evaluate this separately.
+        refs = [
+            ("single_round", single),
+            ("kernel_round", y),
+            ("reported_rstd", affine(out[1].cpu())),
+        ]
+        if dt == torch.bfloat16:
+            full_sum = cpu[0].float() + cpu[1].float()
+            full_inv = torch.rsqrt(
+                (full_sum.square() / cols).sum(-1, keepdim=True) + 1e-6
+            )
+            result["full_sum_rstd_max_abs"] = (
+                (full_inv - out[1].cpu()).abs().max().item()
+            )
+            for key, rec in [
+                ("full_sum", full_inv),
+                ("full_sum_reported_rstd", out[1].cpu()),
+            ]:
+                normalized = (full_sum * rec).to(dt)
+                refs.append(
+                    (key, (normalized.float() * cpu[2].float() + cpu[3].float()).to(dt))
+                )
+        for label, ref in refs:
+            result[label] = dict(
+                failures=int((~torch.isclose(measured, ref, rtol=tol, atol=tol)).sum()),
+                unequal=int((measured != ref).sum()),
+                max_abs=(measured - ref).abs().max().item(),
+            )
+        for name, t, ref in zip(
+            ("y", "rstd", "residual"), out, (y, inv, x), strict=True
+        ):
+            assert t.device == dev
+            host = t.cpu()
+            assert (
+                host.shape == ref.shape
+                and host.dtype == ref.dtype
+                and host.isfinite().all()
+            )
+            failures = (~torch.isclose(host, ref, rtol=tol, atol=tol)).sum().item()
+            result["outputs"][name] = dict(
+                sha256=digest(host),
+                max_abs=(host - ref).abs().max().item(),
+                failures=failures,
+            )
+        cases.append(result)
+        a.out.write_text(json.dumps(cases, indent=2) + "\n")
+        print(
+            dt,
+            rows,
+            cols,
+            [
+                (result[k]["failures"], result[k]["unequal"])
+                for k in ("single_round", "kernel_round", "reported_rstd")
+            ],
+            flush=True,
+        )
+assert len(cases) == 13
+assert all(
+    c["outputs"][k]["failures"] == 0 for c in cases for k in ("rstd", "residual")
+)

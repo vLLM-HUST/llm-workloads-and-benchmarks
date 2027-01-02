@@ -1,0 +1,346 @@
+#!/usr/bin/env python3
+"""Reproduce the #12316 FP32 vendor-path matrix with an installed Ascend 910B wheel."""
+
+import argparse
+import base64
+import csv
+import ctypes
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+KEY = "ASCEND_CUSTOM_OPP_PATH"
+VENDOR = Path("vllm_ascend/_cann_ops_custom/vendors/custom_transformer")
+API = Path("op_api/lib/libcust_opapi.so")
+INDEX = Path("op_impl/ai_core/tbe/kernel/config/ascend910b/binary_info_config.json")
+INPUT = "397e691e9d24d93652556eea0b3461b3799548df7f765fd0c256b116a9843b55"
+CASES = {
+    "previous": "bare late api impl no_index after_device after_copy after_add registered_add warm_late warm_early package early copy retry".split(),
+    "current": "bare package early empty override warm warm_package removed torchlib".split(),
+}
+COPIES = {"api", "impl", "no_index", "copy", "override"}
+
+
+def check(ok):
+    if not ok:
+        raise ValueError("Invalid installation, copy, environment or output")
+
+
+def digest(p):
+    with p.open("rb") as f:
+        h = hashlib.sha256()
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+        return h.hexdigest()
+
+
+def verify(site, ext):
+    (record,) = site.glob("vllm_ascend-*.dist-info/RECORD")
+    root = site / VENDOR
+    check(root.resolve(strict=True) == root and not ext.is_symlink())
+    files = {}
+    with record.open(encoding="utf-8", newline="") as f:
+        for name, encoded, _ in csv.reader(f):
+            rel = Path(name)
+            if site / rel != ext and VENDOR not in rel.parents:
+                continue
+            check(".." not in rel.parts)
+            p = site / rel
+            check(p.resolve(strict=True) == p and p.is_file())
+            if not encoded and p.suffix == ".pyc":
+                continue
+            sha = digest(p)
+            check(encoded == "sha256=" + base64.urlsafe_b64encode(bytes.fromhex(sha)).decode().rstrip("="))
+            if p != ext:
+                files[p.relative_to(root)] = sha
+            else:
+                ext_sha = sha
+    check(API in files and INDEX in files and "AddRmsNormBias" in json.loads((root / INDEX).read_bytes()))
+    check(any(p.suffix == ".o" and p.name.startswith("AddRmsNormBias_") for p in files))
+    for p in root.rglob("*"):
+        check(not p.is_symlink() and (p.is_dir() or p.suffix == ".pyc" or p.relative_to(root) in files))
+    return files, dict(
+        extension_sha256=ext_sha, api_sha256=files[API], index_sha256=files[INDEX], vendor_files=len(files)
+    )
+
+
+def make_copy(root, target, files, case):
+    part = {"api": "op_api", "impl": "op_impl"}.get(case)
+    selected = {p: h for p, h in files.items() if not part or p.parts[0] == part}
+    check(selected and not target.exists())
+    for rel, sha in selected.items():
+        src, dst = root / rel, target / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+        check(not src.samefile(dst) and digest(dst) == sha)
+    if case == "no_index":
+        (target / INDEX).unlink()
+        check(not (target / INDEX).exists() and digest(root / INDEX) == files[INDEX])
+        del selected[INDEX]
+    check({p.relative_to(target) for p in target.rglob("*") if p.is_file()} == set(selected))
+    return len(selected)
+
+
+def write(p, data):
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    tmp.replace(p)
+
+
+def child(a, ext, case):
+    vendor = a.site / VENDOR
+    replica = Path.cwd() / "replica"
+    log = a.out / (case + ".json")
+    info = json.loads(log.read_text(encoding="utf-8"))
+    libc = ctypes.CDLL(None)
+    libc.getenv.restype = ctypes.c_char_p
+
+    def mark(phase):
+        info["phase"] = phase
+        write(log, info)
+
+    def label(path):
+        return {str(vendor): "installed", str(replica): "copy", "": "empty"}.get(path, "other")
+
+    def paths():
+        c = libc.getenv(KEY.encode())
+        v = os.getenv(KEY)
+        return dict(
+            synced=(os.fsdecode(c) if c is not None else None) == v,
+            entries=None if v is None else [label(p) for p in v.split(":")],
+        )
+
+    def add():
+        v = torch.ones(20, device=dev)
+        check((v + v).cpu().sum().item() == 40)
+
+    def mapped():
+        return {
+            line.split(maxsplit=5)[-1]
+            for line in Path("/proc/self/maps").read_text().splitlines()
+            if "libcust_opapi.so" in line or "vllm_ascend_C" in line
+        }
+
+    try:
+        mark("import")
+        check(KEY not in os.environ and libc.getenv(KEY.encode()) is None)
+        if case in ("early", "warm_early"):
+            os.environ[KEY] = str(vendor)
+        if case in ("api", "impl", "no_index", "copy"):
+            os.environ[KEY] = str(replica)
+        if case == "empty":
+            os.environ[KEY] = ""
+        import torch
+        import torch_npu  # noqa: F401
+
+        torch.set_num_threads(1)
+        dev = torch.device(f"npu:{a.device}")
+        if case.startswith("warm"):
+            torch.npu.set_device(a.device)
+            add()
+        info["before"] = paths()
+        mark("extension")
+        if case.startswith("warm"):
+            # torch-npu may already have opened a configured vendor for add.
+            # Only an earlier extension import would invalidate this test.
+            check(not any("vllm_ascend_C" in name for name in mapped()) and "vllm_ascend" not in sys.modules)
+            info["api_after_warmup"] = sorted({label(str(Path(p).parents[2])) for p in mapped()})
+        else:
+            check(not mapped() and "vllm_ascend" not in sys.modules)
+        if case.endswith("package"):
+            sys.path.insert(0, str(a.site))
+            import vllm_ascend.vllm_ascend_C as module
+        elif case == "torchlib":
+            torch.ops.load_library(str(ext))
+            module = None
+        else:
+            spec = importlib.util.spec_from_file_location("vllm_ascend_C", ext)
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[spec.name] = module
+            spec.loader.exec_module(module)
+        check(str(ext) in mapped() and (module is None or Path(module.__file__).resolve() == ext))
+        info["after"] = paths()
+        if case in ("late", "warm_late"):
+            os.environ[KEY] = str(vendor)
+        if case == "override":
+            os.environ[KEY] = str(replica)
+        if case == "removed":
+            os.environ.pop(KEY, None)
+        mark("device")
+        torch.npu.set_device(a.device)
+        if case == "after_device":
+            os.environ[KEY] = str(vendor)
+        gen = torch.Generator(device="cpu").manual_seed(45)
+        cpu = [
+            torch.empty(s, dtype=torch.float32, device="cpu").uniform_(1, 10, generator=gen)
+            for s in [(1000, 128), (1000, 128), (128,), (128,)]
+        ]
+        info["inputs"] = hashlib.sha256(b"".join(t.numpy().tobytes() for t in cpu)).hexdigest()
+        check(info["inputs"] == INPUT)
+        ins = [t.to(dev) for t in cpu]
+        torch.npu.synchronize()
+        if case == "after_copy":
+            os.environ[KEY] = str(vendor)
+        if case in ("after_add", "registered_add"):
+            if case == "registered_add":
+                os.environ[KEY] = str(vendor)
+            add()
+            if case == "after_add":
+                os.environ[KEY] = str(vendor)
+        info["call"] = paths()
+        mark("call")
+        try:
+            out = torch.ops._C_ascend.npu_add_rms_norm_bias(*ins, 1e-6)
+        except Exception as exc:
+            if case != "retry" or "EZ1009" not in str(exc):
+                raise
+            info["first_ez"] = True
+            os.environ[KEY] = str(vendor)
+            info["retry"] = paths()
+            mark("retry")
+            out = torch.ops._C_ascend.npu_add_rms_norm_bias(*ins, 1e-6)
+        torch.npu.synchronize()
+        mark("verify")
+        x = cpu[0] + cpu[1]
+        inv = 1 / torch.sqrt((x.square() / 128).sum(-1, keepdim=True) + 1e-6)
+        for name, o, r in zip(
+            ("y", "rstd", "residual"), out, (x * inv * cpu[2] + cpu[3], inv, x), strict=True
+        ):
+            check(o.device == dev)
+            z = o.cpu()
+            check(z.shape == r.shape and z.dtype == r.dtype and z.isfinite().all().item())
+            info["outputs"][name] = dict(
+                sha256=hashlib.sha256(z.contiguous().numpy().tobytes()).hexdigest(),
+                max_abs=(z - r).abs().max().item(),
+            )
+            torch.testing.assert_close(z, r, rtol=2**-12, atol=2**-12)
+        info["passed"] = True
+        mark("done")
+    except Exception as exc:
+        info["ez1009"] = "EZ1009" in str(exc)
+        info["error"] = "runtime" if isinstance(exc, RuntimeError) else "validation"
+    finally:
+        info["api"] = sorted(
+            {
+                label(str(Path(p).parents[2])) if len(Path(p).parents) >= 3 else "other"
+                for p in mapped()
+                if p.endswith("/libcust_opapi.so")
+            }
+        )
+        mark(info["phase"])
+
+
+def run(a, case, meta, files):
+    log = a.out / (case + ".json")
+    data = dict(
+        case=case,
+        revision=a.revision,
+        phase="launch",
+        passed=False,
+        ez1009=False,
+        first_ez=False,
+        outputs={},
+        **meta,
+    )
+    with tempfile.TemporaryDirectory(dir=a.out) as temp:
+        if case in COPIES:
+            data["copy_files"] = make_copy(a.site / VENDOR, Path(temp) / "replica", files, case)
+        if a.check_only:
+            return data.get("copy_files", 0)
+        write(log, data)
+        env = os.environ.copy()
+        env.pop(KEY, None)
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        cmd = [
+            sys.executable,
+            "-B",
+            str(Path(__file__).resolve()),
+            "--revision",
+            a.revision,
+            "--site",
+            str(a.site),
+            "--out",
+            str(a.out),
+            "--device",
+            str(a.device),
+            "--child",
+            case,
+        ]
+        try:
+            rc = subprocess.run(
+                cmd,
+                env=env,
+                cwd=temp,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=a.timeout,
+            ).returncode
+        except subprocess.TimeoutExpired:
+            rc = None
+        data = json.loads(log.read_text(encoding="utf-8"))
+        data["rc"] = rc
+        if rc != 0:
+            data.update(passed=False, error="timeout" if rc is None else "process")
+        write(log, data)
+        return data
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--revision", choices=CASES, required=True)
+    p.add_argument("--site", type=Path, required=True)
+    p.add_argument("--device", type=int, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--timeout", type=int, default=240)
+    p.add_argument(
+        "--check-only", action="store_true", help="verify RECORD and isolated copies without torch"
+    )
+    p.add_argument("--child", help=argparse.SUPPRESS)
+    a = p.parse_args()
+    a.site = a.site.resolve(strict=True)
+    a.out = a.out.resolve()
+    (ext,) = (a.site / "vllm_ascend").glob("vllm_ascend_C*.so")
+    cases = CASES[a.revision]
+    if a.child:
+        check(a.child in cases)
+        child(a, ext, a.child)
+        return 0
+    check(a.device >= 0 and a.timeout > 0 and a.out != a.site and a.site not in a.out.parents)
+    check(":" not in str(a.out) + str(a.site) and not os.getenv("LD_PRELOAD") and not os.getenv("LD_AUDIT"))
+    a.out.mkdir(parents=True, exist_ok=True)
+    check(not any(a.out.iterdir()))
+    files, meta = verify(a.site, ext)
+    if a.check_only:
+        copies = {c: run(a, c, meta, files) for c in cases if c in COPIES}
+        write(a.out / "preflight.json", dict(revision=a.revision, copies=copies, **meta))
+        print("CPU preflight passed. No NPU calls.")
+        return 0
+    rows = []
+    for case in cases:
+        row = run(a, case, meta, files)
+        rows.append(row)
+        write(a.out / "summary.json", rows)
+        print(
+            case,
+            row["phase"],
+            "pass" if row["passed"] else "EZ1009" if row["ez1009"] else "error",
+            flush=True,
+        )
+    return (
+        0
+        if all(r["passed"] or r["ez1009"] and r["rc"] == 0 and r["phase"] in ("call", "retry") for r in rows)
+        else 2
+    )
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception:
+        sys.exit("Probe setup failed. Check the pip target, fresh output directory and prerequisites.")

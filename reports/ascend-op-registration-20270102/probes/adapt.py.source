@@ -1,0 +1,24 @@
+"""Adjust prior loader probes to require automatic CANN registration by PyInit."""
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+for test in ("import", "priority"):
+    src=(root / f"probe12316_{test}.py").read_text()
+    after='''        obj["auto_paths"] = (os.getenv(OPP) or "").split(":")
+        libc = ctypes.CDLL(None)
+        libc.getenv.restype = ctypes.c_char_p
+        if (obj["auto_paths"][-1] != str(a.site / VENDOR)
+                or libc.getenv(OPP.encode()) != os.fsencode(os.environ[OPP])):
+            raise RuntimeError("Automatic vendor registration missing")
+'''
+    marker='        obj.update(imported_extension=module.__file__)\n'
+    assert marker in src
+    src=src.replace(marker,marker+after)
+    if test=="import":
+        src=src.replace('None if case == "bare" else vendor','":".join(obj["auto_paths"]) if case == "bare" else vendor')
+    else:
+        src=src.replace('obj["opp_after_import"] is not None','obj["opp_after_import"] != ":".join(obj["auto_paths"])')
+        src=src.replace('and obj.get("opp_after_import") is None','and obj.get("opp_after_import") == ":".join(obj["auto_paths"])')
+        src=src.replace("and no vendor before registration","and the wheel before overriding registration")
+    (Path.cwd() / f"registered_{test}.py").write_text(src, newline="\n")
