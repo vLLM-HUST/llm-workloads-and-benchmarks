@@ -1,0 +1,376 @@
+#!/usr/bin/env python3
+"""Isolated late-path priority test for vllm-ascend #12316 (Ascend A2/A3, glibc)."""
+import argparse
+import collections
+import ctypes
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import threading
+import zipfile
+
+
+SYM = "aclnnAddRmsNormBias"
+SYMS = [SYM + "GetWorkspaceSize", SYM]
+VENDOR = Path("vllm_ascend/_cann_ops_custom/vendors/custom_transformer")
+API = VENDOR / "op_api/lib/libcust_opapi.so"
+OPP = "ASCEND_CUSTOM_OPP_PATH"
+CASES = ("late",)
+TOL = 0.000244140625
+SEED = 45
+
+
+def digest(f):
+    h = hashlib.sha256()
+    with f:
+        for buf in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(buf)
+    return h.hexdigest()
+
+
+def extension(site):
+    (path,) = (site / "vllm_ascend").glob("vllm_ascend_C*.so")
+    return path.resolve(strict=True)
+
+
+def verify_files(site, wheel):
+    paths = [extension(site), (site / API).resolve(strict=True)]
+    kernels = [p for p in (site / VENDOR / "op_impl").rglob("*")
+               if p.is_file() and "addrmsnormbias" in re.sub("[^a-z]", "", str(p).lower())
+               and p.suffix in (".o", ".bin")]
+    paths.extend(kernels)
+    files = {}
+    with zipfile.ZipFile(wheel) as z:
+        names = z.namelist()
+        (record,) = [p for p in names if p.endswith(".dist-info/RECORD")]
+        if not (site / record).is_file():
+            raise RuntimeError("pip-installed wheel RECORD not found")
+        for path in paths:
+            key = path.relative_to(site).as_posix()
+            (member,) = [p for p in names if p == key or p.endswith("/" + key)]
+            files[key] = digest(path.open("rb"))
+            if files[key] != digest(z.open(member)):
+                raise RuntimeError(f"Installed file differs from wheel: {key}")
+    return dict(wheel=wheel.name, wheel_sha256=digest(wheel.open("rb")),
+                record=record, files=files, matching_kernel_objects=len(kernels))
+
+
+def save(path, obj):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n")
+    tmp.replace(path)
+
+
+def mapped():
+    paths = set()
+    for line in Path("/proc/self/maps").read_text().splitlines():
+        if "libcust_opapi.so" in line or "vllm_ascend_C" in line:
+            cols = line.split(maxsplit=5)
+            if len(cols) == 6 and cols[5].startswith("/"):
+                paths.add(os.path.realpath(cols[5]))
+    return sorted(paths)
+
+
+class DlInfo(ctypes.Structure):
+    _fields_ = [("dli_fname", ctypes.c_char_p), ("dli_fbase", ctypes.c_void_p),
+                ("dli_sname", ctypes.c_char_p), ("dli_saddr", ctypes.c_void_p)]
+
+
+def dladdr_noload(path):
+    # Only after the torch call. No fallback dlopen and no LD_DEBUG evidence
+    # collected here. This independently checks the provider of each address.
+    handle = ctypes.CDLL(str(path), mode=os.RTLD_NOLOAD | os.RTLD_NOW | os.RTLD_LOCAL)
+    dl = ctypes.CDLL("libdl.so.2")
+    dl.dladdr.argtypes = [ctypes.c_void_p, ctypes.POINTER(DlInfo)]
+    dl.dladdr.restype = ctypes.c_int
+    owners = {}
+    for sym in SYMS:
+        ptr = ctypes.cast(getattr(handle, sym), ctypes.c_void_p)
+        info = DlInfo()
+        if not dl.dladdr(ptr, ctypes.byref(info)):
+            raise RuntimeError("dladdr failed for " + sym)
+        owners[sym] = os.path.realpath(os.fsdecode(info.dli_fname))
+    return owners
+
+
+def run_child(a):
+    case = a.child
+    path = a.out / (case + ".json")
+    ext = extension(a.site)
+    vendor = str(a.out / "registered" / VENDOR)
+    obj = dict(case=case, device=a.device, phase="import_torch", numeric_ok=False,
+               opp_start=os.environ.get(OPP), python=platform.python_version(),
+               glibc=platform.libc_ver(), initial_mappings=mapped())
+    save(path, obj)
+    try:
+        import torch
+        import torch_npu
+
+        torch.set_num_threads(1)
+        obj.update(torch=str(torch.__version__), torch_npu=str(torch_npu.__version__),
+                   phase="load_library", before_extension=mapped(), opp_before_load=os.getenv(OPP))
+        save(path, obj)
+        if obj["before_extension"] or os.getenv(OPP) != (vendor if case == "early" else None):
+            raise RuntimeError("Unexpected bootstrap, library or vendor already present")
+        # Invoke PyInit_vllm_ascend_C, bypassing Python package bootstrap.
+        spec = importlib.util.spec_from_file_location("vllm_ascend_C", ext)
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = module
+        spec.loader.exec_module(module)
+        obj.update(imported_extension=module.__file__)
+        if Path(module.__file__).resolve() != ext:
+            raise RuntimeError("Unexpected module origin")
+        obj.update(opp_after_import=os.getenv(OPP), before_registration=mapped())
+        save(path, obj)
+        if obj["opp_after_import"] is not None or str(ext) not in obj["before_registration"]:
+            raise RuntimeError("Expected a loaded extension and no vendor before registration")
+        os.environ[OPP] = vendor
+        obj.update(phase="device", after_extension=mapped(), opp_after_load=os.getenv(OPP))
+        save(path, obj)
+        if str(ext) not in obj["after_extension"]:
+            raise RuntimeError("Selected wheel extension not mapped")
+        torch.npu.set_device(a.device)
+        dev = torch.device(f"npu:{a.device}")
+        obj.update(device_name=torch.npu.get_device_name(a.device), phase="inputs")
+        g = torch.Generator(device="cpu").manual_seed(SEED)
+        x1, x2, gamma, beta = cpu = [
+            torch.empty(s, dtype=torch.float32, device="cpu").uniform_(1, 10, generator=g)
+            for s in ((1000, 128), (1000, 128), (128,), (128,))]
+        x = x1 + x2
+        rstd = 1 / torch.sqrt((x.square() / 128).sum(-1, keepdim=True) + 1e-6)
+        ref = (x * rstd * gamma + beta, rstd, x)
+        ins = [t.to(dev) for t in cpu]
+        torch.npu.synchronize()
+        obj.update(phase="torch_op", before_op=mapped(), opp_before_op=os.getenv(OPP),
+                   inputs_sha256=hashlib.sha256(b"".join(t.numpy().tobytes() for t in cpu)).hexdigest(),
+                   seed=SEED, atol=TOL, rtol=TOL, shape=list(x.shape), dtype=str(x.dtype))
+        save(path, obj)
+        if any(n == "vllm_ascend" or n.startswith("vllm_ascend.") for n in sys.modules):
+            raise RuntimeError("Python plugin bootstrap contaminated direct import")
+        if os.getenv(OPP) != (None if case == "bare" else vendor):
+            raise RuntimeError("Vendor path modified unexpectedly")
+        os.write(2, b"\nPR12316_CALL_BEGIN\n")
+        try:
+            actual = torch.ops._C_ascend.npu_add_rms_norm_bias(*ins, 1e-6)
+            obj["phase"] = "synchronize"
+            torch.npu.synchronize()
+        finally:
+            os.write(2, b"\nPR12316_CALL_END\n")
+        obj.update(phase="compare", outputs={})
+        save(path, obj)
+        if len(actual) != len(ref):
+            raise RuntimeError("Expected three outputs")
+        for name, got, expected in zip(("y", "rstd", "x"), actual, ref):
+            if got.device != dev:
+                raise RuntimeError("Unexpected output device " + str(got.device))
+            host = got.cpu()
+            obj["outputs"][name] = dict(shape=list(host.shape), device=str(got.device),
+                                        max_abs=(host - expected).abs().max().item(),
+                                        sha256=hashlib.sha256(host.contiguous().numpy().tobytes()).hexdigest())
+            torch.testing.assert_close(host, expected, rtol=TOL, atol=TOL)
+        obj.update(phase="done", numeric_ok=True)
+    except Exception as e:
+        obj.update(error=f"{type(e).__name__}: {e}"[:3000])
+    finally:
+        obj.update(after_op=mapped(), python_plugin_imported="vllm_ascend" in sys.modules)
+        save(path, obj)
+        obj["dladdr"] = {}
+        for key, base in [("explicit_copy", a.out / "registered"), ("module_relative", a.site)]:
+            api = str((base / API).resolve())
+            if api in obj["after_op"]:
+                try:
+                    obj["dladdr"][key] = dladdr_noload(api)
+                except Exception as e:
+                    obj.setdefault("dladdr_error", {})[key] = repr(e)
+        save(path, obj)
+    return 0 if obj["numeric_ok"] else 1
+
+
+def run_one(a, case):
+    env = os.environ.copy()
+    for k in [OPP, "LD_DEBUG_OUTPUT"]:
+        env.pop(k, None)
+    env.update(LD_DEBUG="bindings", PYTHONDONTWRITEBYTECODE="1")
+    path = a.out / (case + ".json")
+    save(path, {"case": case, "phase": "launch"})
+    cmd = [sys.executable, "-B", str(Path(__file__).resolve()), "--child", case,
+           "--out", str(a.out), "--device", str(a.device), "--site", str(a.site)]
+    bindings = {s: [] for s in SYMS}
+    tail = collections.deque(maxlen=14)
+    markers = []
+
+    def read(pipe):
+        active = False
+        for raw in pipe:
+            if b"PR12316_CALL_" in raw:
+                active = b"PR12316_CALL_BEGIN" in raw
+                markers.append("begin" if active else "end")
+            elif b"binding file " in raw:
+                if active and b"aclnnAddRmsNormBias" in raw:
+                    line = raw.decode("utf-8", "replace").strip()
+                    m = re.search(r"binding file (.*?) \[\d+\] to (.*?) \[\d+\].*?symbol .(aclnnAddRmsNormBias(?:GetWorkspaceSize)?)'", line)
+                    if m and len(bindings[m[3]]) < 24:
+                        bindings[m[3]].append({"from": os.path.realpath(m[1]), "to": os.path.realpath(m[2])})
+            elif raw.strip() and not re.match(rb"^\s*\d+:\s", raw):
+                tail.append(raw.decode("utf-8", "replace").strip()[:450])
+
+    with subprocess.Popen(cmd, env=env, cwd=a.out, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE) as proc:
+        reader = threading.Thread(target=read, args=(proc.stderr,), daemon=True)
+        reader.start()
+        try:
+            proc.wait(timeout=a.timeout)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait()
+            tail.append("Timeout")
+        reader.join(timeout=10)
+    obj = json.loads(path.read_text())
+    obj.update(rc=proc.returncode, call_markers=markers, bindings=bindings, stderr_tail=list(tail))
+    save(path, obj)
+    return obj
+
+
+def copy_vendor(a):
+    original = a.site / VENDOR
+    duplicate = a.out / "registered" / VENDOR
+    source = original.resolve(strict=True)
+    if source != original or source in duplicate.parents or ":" in str(duplicate):
+        raise RuntimeError("Expected disjoint, canonical vendor roots without ':'")
+    # Wheel installation is authoritative; reject links to avoid accidentally
+    # copying another tree or retaining a link to the original API library.
+    if any(p.is_symlink() for p in original.rglob("*")):
+        raise RuntimeError("Use the normal pip wheel installation with regular files")
+    shutil.copytree(original, duplicate, symlinks=False)
+    files = {}
+    for p in sorted(original.rglob("*")):
+        if p.is_file():
+            key = p.relative_to(original)
+            q = duplicate / key
+            d = digest(p.open("rb"))
+            if q.samefile(p) or d != digest(q.open("rb")):
+                raise RuntimeError("Vendor copy could not be independently verified")
+            files[key.as_posix()] = d
+    with zipfile.ZipFile(a.wheel) as z:
+        prefix = VENDOR.as_posix() + "/"
+        zipped = {}
+        for entry in z.namelist():
+            if prefix in entry and not entry.endswith("/"):
+                key = entry.split(prefix, 1)[1]
+                if key in zipped:
+                    raise RuntimeError("Ambiguous wheel member")
+                zipped[key] = digest(z.open(entry))
+    if not zipped or any(files.get(k) != d for k, d in zipped.items()):
+        raise RuntimeError("Vendor files differ from wheel or missing")
+    extras = set(files) - set(zipped)
+    if any(not k.endswith(".pyc") for k in extras):
+        raise RuntimeError("Unexpected files in installed vendor. Use a fresh pip target")
+    return dict(files=len(files), wheel_files=len(zipped), additional_pyc=len(extras),
+                all_wheel_members_verified=True, all_copied_files_verified=True,
+                manifest_sha256=hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest())
+
+
+def assess(a, payload, obj):
+    paths = {"explicit_copy": str((a.out / "registered" / API).resolve()),
+             "module_relative": str((a.site / API).resolve())}
+
+    def label(path):
+        return next((k for k, v in paths.items() if path == v), "other")
+
+    symbols = {}
+    providers = []
+    for sym in SYMS:
+        rows = obj["bindings"][sym]
+        # Require the first observed dlsym-like binding to use the matching
+        # handle and provider. Do not infer the selected API from maps alone.
+        first = label(rows[0]["to"]) if rows else "unobserved"
+        first_handle = label(rows[0]["from"]) if rows else "unobserved"
+        owner = obj.get("dladdr", {}).get(first, {}).get(sym)
+        verified = (first in paths and first_handle == first and owner == paths[first])
+        symbols[sym] = dict(first_provider=first, first_handle=first_handle,
+                            dladdr_matches=verified,
+                            observed_providers=sorted({label(x["to"]) for x in rows}))
+        providers.append(first if verified else "unverified")
+    selected = providers[0] if len(set(providers)) == 1 else "mixed"
+    vendor = str(a.out / "registered" / VENDOR)
+    late = (obj.get("opp_start") is None and obj.get("opp_before_load") is None
+            and obj.get("opp_after_import") is None
+            and str(extension(a.site)) in obj.get("before_registration", [])
+            and obj.get("opp_after_load") == obj.get("opp_before_op") == vendor
+            and obj.get("python_plugin_imported") is False)
+    markers_ok = obj["call_markers"] == ["begin", "end"]
+    explicit = late and markers_ok and selected == "explicit_copy"
+    summary = dict(case="late_distinct_vendor", phase=obj.get("phase"), rc=obj["rc"],
+                   wheel_sha256=payload["wheel_sha256"], probe_sha256=payload["probe_sha256"],
+                   copy=payload["copy"], late_registration_verified=late,
+                   markers_complete=markers_ok, selected=selected, symbols=symbols,
+                   explicit_priority_verified=explicit,
+                   module_relative_observed=selected == "module_relative",
+                   inputs_sha256=obj.get("inputs_sha256"), numeric_ok=obj.get("numeric_ok", False),
+                   output_max_abs={k: v["max_abs"] for k, v in obj.get("outputs", {}).items()})
+    control = None
+    if a.control:
+        prev = json.loads((a.control / "wheel.json").read_text())
+        early = json.loads((a.control / "early.json").read_text())
+        fields = ("device", "device_name", "python", "torch", "torch_npu", "glibc", "inputs_sha256",
+                  "seed", "shape", "dtype", "rtol", "atol")
+        control = dict(same_wheel=prev["wheel_sha256"] == payload["wheel_sha256"],
+                       same_base_env=prev["base_env"] == payload["base_env"],
+                       early_wheel_op_pass=early["wheel_op_pass"],
+                       same_runtime_and_inputs=all(k in obj and obj[k] == early.get(k) for k in fields))
+        if obj.get("numeric_ok") and early.get("numeric_ok"):
+            control["same_output_bits"] = {
+                k: early["outputs"][k]["sha256"] == obj["outputs"][k]["sha256"]
+                for k in ("y", "rstd", "x")}
+    summary["early_control"] = control
+    matched = control is None or (all(control.values()) and all(control.get("same_output_bits", {}).values()))
+    summary["pass"] = bool(explicit and obj["rc"] == 0 and obj.get("numeric_ok") and matched)
+    return summary
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--site", type=Path, required=True, help="pip target directory containing vllm_ascend")
+    p.add_argument("--wheel", type=Path, help="the actual wheel installed with pip")
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--control", type=Path, help="previous same-wheel probe directory containing early.json and wheel.json")
+    p.add_argument("--device", type=int, required=True, help="assigned logical NPU")
+    p.add_argument("--timeout", type=int, default=240, help="seconds per process")
+    p.add_argument("--child", choices=CASES, help=argparse.SUPPRESS)
+    a = p.parse_args()
+    a.site = a.site.resolve(strict=True)
+    a.out = a.out.resolve()
+    if a.child:
+        return run_child(a)
+    if a.wheel is None:
+        p.error("--wheel is required")
+    if os.getenv("LD_PRELOAD") or os.getenv("LD_AUDIT"):
+        p.error("Use an isolated environment without LD_PRELOAD or LD_AUDIT")
+    if a.site == a.out or a.site in a.out.parents:
+        p.error("Keep --out outside the installation")
+    os.umask(0o077)
+    a.out.mkdir(parents=True, exist_ok=True)
+    if any(a.out.iterdir()):
+        p.error("--out must be a new or empty directory")
+    payload = verify_files(a.site, a.wheel.resolve(strict=True))
+    payload.update(probe_sha256=digest(Path(__file__).open("rb")),
+                   base_env={k: os.getenv(k) for k in ("ASCEND_OPP_PATH", "ASCEND_HOME_PATH",
+                            "LD_LIBRARY_PATH", "ASCEND_RT_VISIBLE_DEVICES", "ASCEND_VISIBLE_DEVICES",
+                            "PYTHONPATH", "TASK_QUEUE_ENABLE", "ASCEND_LAUNCH_BLOCKING")})
+    payload["copy"] = copy_vendor(a)
+    save(a.out / "wheel.json", payload)
+    summary = assess(a, payload, run_one(a, "late"))
+    save(a.out / "priority.json", summary)
+    print(json.dumps(summary, indent=2))
+    # A baseline failure is diagnostic; both arms must still be run.
+    return 0 if summary["pass"] else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,47 @@
+"""Installed as sitecustomize ONLY on configure subprocesses."""
+
+import atexit
+import json
+import os
+import sys
+
+
+def setup():
+    argv = getattr(sys, "orig_argv", [])
+    if "-c" not in argv:
+        return
+    command = argv[argv.index("-c") + 1]
+    if "cmake_prefix_path" in command or "find_spec('torch')" in command:
+        stage = "prefix"
+    elif "torch.__version__" in command or "version('torch')" in command:
+        stage = "version"
+    else:
+        return
+
+    names = ("torch", "torch_npu")
+    row = dict(
+        stage=stage,
+        command=command,
+        pre=[k for k in names if k in sys.modules],
+        attempts=[],
+        blocked=[],
+        pid=os.getpid(),
+    )
+
+    def audit(event, args):
+        if event == "import" and args[0] in names:
+            row["attempts"].append(args[0])
+            if os.environ.get("PROBE_BLOCK") == "1":
+                row["blocked"].append(args[0])
+                raise ImportError("Induced import failure in configure: " + args[0])
+
+    sys.addaudithook(audit)
+
+    @atexit.register
+    def finish():
+        row["loaded"] = [k for k in names if k in sys.modules]
+        with open(os.environ["PROBE_FILE"], "a") as f:
+            f.write(json.dumps(row) + "\n")
+
+
+setup()

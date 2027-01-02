@@ -1,0 +1,18 @@
+"""Exercise the actual installed Triton runtime and compiler."""
+
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def add_kernel(x, y, z, n, BLOCK: tl.constexpr):
+    offsets = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
+    mask = offsets < n
+    a = tl.load(x + offsets, mask=mask, other=0.0)
+    b = tl.load(y + offsets, mask=mask, other=0.0)
+    tl.store(z + offsets, a + b, mask=mask)
+
+
+def add(x, y, z):
+    n = x.numel()
+    add_kernel[(triton.cdiv(n, 1024),)](x, y, z, n, BLOCK=1024)
